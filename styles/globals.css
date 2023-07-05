@@ -3,25 +3,198 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --color-gray100: #f8f9f9;
+  --color-gray200: #e9ebed;
+  --color-gray300: #d8dcde;
+  --color-gray400: #c2c8cc;
+  --color-gray500: #87929d;
+  --color-gray600: #68737d;
+  --color-gray800: #2f3941;
+
+  --color-blue600: #1f73b7;
+  --color-blue100: #edf7ff;
+  --color-blueok: #136cb5;
+
+  --color-darkgreen: #30aabc;
+
+  --color-kale800: #012b30;
+  --color-kale200: #daeded;
+
+  --color-dark: #202123;
+  --color-dark-divider: #3b3d3f;
+  --color-divider-active: #fff;
+  --color-gray-border: #e1e3e5;
+
+  --color-main-bg: #e9ebed;
+  --color-main-content-bg: #fff;
+  --color-main-text: #2f3941;
+  --color-link: #1f73b7;
+  --color-link-bg: #edf4fe;
+
+  --color-logo-text: #202223;
+  --color-main-highlight: #03363d;
+
+  --color-divider: #d8dcde;
+  --color-warning: #ed8f1c;
+  --color-text-gray-light: #6a737d;
+
+  --color-badge-bg: #edf4ff;
+  --color-badge-main: #1f73b7;
+
+  --color-slider-dots: #d8dcde;
+  --color-slider-dots-active: #3b3d3f;
+
+  --color-main-footer-bg: #fff;
+
+  --color-main-button: #1f73b7;
+  --color-main-button-text: #fff;
+
+  --color-custom-select-border: #d8dcde;
+
+  --color-intro-bg: #17494D;
+  --color-intro-color: #f3f0ee;
+  --color-intro-button: #ece0ce;
+  --color-intro-button-text: #012b30;
+  --color-intro-highlight: #ff6224;
+  --color-intro-join: #daeded;
+
+  --max-page-width: 1032px;
+  --min-page-width: 320px;
+  --main-nav-height: 64px;
+  --secondary-nav-height: 48px;
+
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+*, *::after, *::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+html, body, #app {
+  height: 100%;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: var(--color-main-bg);
+  color: var(--color-main-text);
+  line-height: 1.4;
+  font-size: 1.4rem;
+  font-family:
+    system-ui,
+    "PingFang SC",
+    "Helvetica Neue", Helvetica,
+    "Nimbus Sans L", Arial,
+    "Liberation Sans",
+    "Hiragino Sans GB",
+    "Source Han Sans CN", "Source Han Sans SC",
+    "Microsoft YaHei", "Wenquanyi Micro Hei", "WenQuanYi Zen Hei",
+    "ST Heiti", SimHei,
+    "WenQuanYi Zen Hei Sharp",
+    sans-serif;
+}
+
+
+@supports (-webkit-touch-callout: none) {
+  body {
+    height: -webkit-fill-available;
+  }
+}
+
+[multiple], [type=date], [type=datetime-local], [type=email], [type=month], [type=number], [type=password], [type=search], [type=tel], [type=text], [type=time], [type=url], [type=week], select, textarea,
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: 1em;
+}
+
+button:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible) {
+  outline: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+fieldset {
+  border: none;
+}
+
+a {
+  text-decoration: none;
+  color: var(--color-main-text);
+}
+
+button[reset] {
+  border: none;
+  width: auto;
+  overflow: visible;
+
+  background: transparent;
+
+  /* inherit font & color from ancestor */
+  color: inherit;
+  font: inherit;
+
+  /* Normalize `line-height`. Cannot be changed from `normal` in Firefox 4+. */
+  line-height: normal;
+
+  /* Corrects font smoothing for webkit */
+  -webkit-font-smoothing: inherit;
+  -moz-osx-font-smoothing: inherit;
+
+  /* Corrects inability to style clickable `input` types in iOS */
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  pointer-events: none;
+}
+
+/* Remove excess padding and border in Firefox */
+button::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+
+/* for Firefox */
+input:required {
+  box-shadow: none;
+}
+
+/* fix extra padding in safari */
+input[type="search"] {
+  -webkit-appearance: textfield;
+}
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+.page-content {
+  width: calc(100% - 40px);
+  max-width: var(--max-page-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+  box-sizing: content-box;
+  position: relative;
+}
+
+/* Hide element from SK */
+#svelte-announcer {
+  display: none;
 }
