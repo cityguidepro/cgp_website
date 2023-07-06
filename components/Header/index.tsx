@@ -3,6 +3,7 @@ import PageContent from '@/components/PageContent';
 import Logo from '@/components/Logo';
 import NavLink from '@/components/NavLink';
 import styles from '@/styles/header.module.css';
+import { useTranslation } from 'next-i18next';
 
 type Props = {
   children?: React.ReactNode;
@@ -40,6 +41,7 @@ const Header: React.FC<Props> = ({
   wrapClass = '',
   footer,
 }) => {
+  const { t } = useTranslation('common');
   const dark = checkDark('');
   const color = dark ? '#fff' : '#68737d';
   return (
@@ -58,7 +60,7 @@ const Header: React.FC<Props> = ({
           </ul>
           <div className={styles.settings}>
             <div className={styles.login}>
-              <a href="/auth">登录</a>
+              <a href="/auth">{t('login')}</a>
             </div>
           </div>
           {/*
