@@ -60,7 +60,7 @@ const Header: React.FC<Props> = ({
           </ul>
           <div className={styles.settings}>
             <div className={styles.login}>
-              <a href="/auth">{t('login')}</a>
+              <a href="/auth">{t('登录')}</a>
             </div>
           </div>
           {/*
