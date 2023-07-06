@@ -1,0 +1,139 @@
+import React from 'react';
+import PageContent from '@/components/PageContent';
+import Logo from '@/components/Logo';
+import NavLink from '@/components/NavLink';
+import styles from '@/styles/header.module.css';
+
+type Props = {
+  children?: React.ReactNode;
+  title?: React.ReactNode;
+  wrapClass?: string;
+  footer?: React.ReactNode;
+};
+
+const darkList = ['/introduction/', '/auth/', '/agent/', '/contractor/'];
+
+const tallList = ['/agent/', '/contractor/'];
+
+const navs = [
+  { text: '地产频道', href: '/real-estate' },
+  { text: '本地服务', href: '/local-service' },
+  { text: '移民', href: '/immigrate' },
+  { text: '报税', href: '/taxes' },
+  { text: '新闻咨询', href: '/news' },
+];
+
+function checkDark(page: any) {
+  const params = page.params;
+  if (params && params.user) {
+    return true;
+  }
+  // const pathname = page.url.pathname;
+  // for (let i = 0; i < darkList.length; ++i) {
+  //   if (pathname.startsWith(darkList[i])) return true;
+  // }
+}
+
+const Header: React.FC<Props> = ({
+  children,
+  // title,
+  wrapClass = '',
+  footer,
+}) => {
+  const dark = checkDark('');
+  const color = dark ? '#fff' : '#68737d';
+  return (
+    <div className={styles.headerWrap}>
+      <PageContent>
+        <header className={styles.header}>
+          <a href="/">
+            <Logo size={30} withTitle={true} color={color} />
+          </a>
+          <ul className={styles.nav}>
+            {navs.map((nav) => (
+              <li key={nav.text}>
+                <NavLink href={nav.href}>{nav.text}</NavLink>
+              </li>
+            ))}
+          </ul>
+          <div className={styles.settings}>
+            <div className={styles.login}>
+              <a href="/auth">登录</a>
+            </div>
+          </div>
+          {/*
+          <div class="settings">
+            {#if isLogined}
+              <Button type="button" filled href="/dock/publications/">
+                <IconPlus />
+                {T`发布`}
+              </Button>
+            {/if}
+            <div class="language">
+              <button reset title="Language" on:click={togglePopoverLang}><IconGlobe size={24} {color} /></button>
+              <Popover bind:display={popoverLang} on:open={handlepopoverOpen}>
+                <div class="dropdown">
+                  <ul>
+                    <li><a on:click={switchLang('en')}>English</a></li>
+                    <li><a on:click={switchLang('zh-cn')}>简体中文</a></li>
+                    <li><a on:click={switchLang('zh-tw')}>繁体中文</a></li>
+                  </ul>
+                </div>
+              </Popover>
+            </div>
+            {#if isLogined}
+              <div class="logined-wrapper">
+                <span class="logined avatar" on:click={togglePopover}>
+                  <!--<IconUser color="#fff" size={24} weight="bold" />-->
+                  <img src={$UserInfo.avatar || ''} on:error={handleAvatarError} />
+                </span>
+                <Popover bind:display={popover} on:open={handlepopoverOpen}>
+                  <div class="dropdown">
+                    <ul>
+                      <li><a href={`/${$UserInfo.domain || $UserInfo.nickname}`}>{T`个人主页`}</a></li>
+                      <li><a href="/dashboard">{T`后台管理`}</a></li>
+                      <li><a href="/dock/settings/profile">{T`编辑个人资料`}</a></li>
+                      <li><a href="/dock/settings/account">{T`账号与密码`}</a></li>
+                      <li><a href="/dock/settings/help">{T`帮助中心`}</a></li>
+                      <li><a href="/" on:click|preventDefault={handleExit}>{T`退出登录`}</a></li>
+                    </ul>
+                  </div>
+                </Popover>
+              </div>
+            {:else}
+              <div class="login">
+                <a href="/auth" use:hideMenu>{T`登录`}</a>
+              </div>
+            {/if}
+
+            <div class="menu">
+              <button class:cross={openNavMobile} reset on:click={toggleNav(!openNavMobile)}>
+                {#if openNavMobile}
+                  <IconX size={24} {color} />
+                {:else}
+                  <IconList size={24} {color} />
+                {/if}
+              </button>
+              {#if openNavMobile}
+                <div class="nav-mobile">
+                  <ul>
+                    <li><a href="/" use:hideMenu>{T`首页`} <IconArrowRight size={16} /></a></li>
+                    {#each navs as nav}
+                      <li><a href={nav.href} use:hideMenu>{nav.text} <IconArrowRight size={16} /></a></li>
+                    {/each}
+                  </ul>
+                  <div class="site-info">
+                    <PageFooterSiteinfo />
+                  </div>
+                </div>
+                <div class="overlay"></div>
+              {/if}
+            </div>
+          </div> */}
+        </header>
+      </PageContent>
+    </div>
+  );
+};
+
+export default Header;
