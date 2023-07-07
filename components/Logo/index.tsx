@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from '@/styles/logo.module.css';
+import styles from './index.module.css';
 
 type Props = {
   size?: number;

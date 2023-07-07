@@ -2,7 +2,7 @@ import React from 'react';
 import PageContent from '@/components/PageContent';
 import Logo from '@/components/Logo';
 import NavLink from '@/components/NavLink';
-import styles from '@/styles/header.module.css';
+import styles from './index.module.css';
 import { useTranslation } from 'next-i18next';
 
 type Props = {
