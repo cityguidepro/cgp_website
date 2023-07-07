@@ -1,0 +1,94 @@
+.button {
+  --icon-size: 1.6rem;
+  height: var(--button-height, 32px);
+  width: var(--button-width, auto);
+  line-height: 0;
+  display: inline-block;
+  border-radius: 4px;
+  transition: 0.2s;
+  vertical-align: middle;
+  text-decoration: none;
+  font-weight: 600;
+  flex-shrink: 0;
+
+  --color: var(--button-color, var(--color-gray600));
+
+  /* default */
+  background-color: var(--button-bg, #fff);
+  border: 2px solid var(--button-border, var(--color-gray400));
+  color: var(--color);
+
+  &:hover,
+  &:active,
+  &.forceActive {
+  }
+  &:active {
+  }
+}
+
+.link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.link:hover,
+.link:active {
+  text-decoration: none !important;
+}
+
+.box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  border-radius: inherit;
+  padding: 4px 12px;
+}
+
+/* primary button */
+.button.filled {
+  background-color: var(--color-blue600);
+  border-color: var(--color-blue600);
+  color: #fff;
+  &:hover {
+  }
+  &:active {
+  }
+}
+
+/* danger button */
+.button.danger {
+}
+
+.button.noborder {
+  background-color: transparent;
+  border: none;
+  height: auto;
+  .container-box {
+    padding: 0;
+  }
+}
+
+.button.light {
+  background-color: transparent;
+  border: transparent;
+  color: var(--color-blue600);
+  a {
+    color: var(--color-blue600);
+  }
+  &:hover {
+    background-color: var(--color-blue100);
+  }
+}
+
+button:disabled {
+}
+
+.button.loading {
+  pointer-events: none;
+}
+.button.loading :global(.icon) {
+  display: none;
+}
