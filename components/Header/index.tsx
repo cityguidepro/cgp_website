@@ -16,14 +16,6 @@ const darkList = ['/introduction/', '/auth/', '/agent/', '/contractor/'];
 
 const tallList = ['/agent/', '/contractor/'];
 
-const navs = [
-  { text: '地产频道', href: '/real-estate' },
-  { text: '本地服务', href: '/local-service' },
-  { text: '移民', href: '/immigrate' },
-  { text: '报税', href: '/taxes' },
-  { text: '新闻咨询', href: '/news' },
-];
-
 function checkDark(page: any) {
   const params = page.params;
   if (params && params.user) {
@@ -44,6 +36,14 @@ const Header: React.FC<Props> = ({
   const { t } = useTranslation('common');
   const dark = checkDark('');
   const color = dark ? '#fff' : '#68737d';
+
+  const navs = [
+    { text: t('地产频道'), href: '/real-estate' },
+    { text: t('本地服务'), href: '/local-service' },
+    { text: t('移民'), href: '/immigrate' },
+    { text: t('报税'), href: '/taxes' },
+    { text: t('新闻咨询'), href: '/news' },
+  ];
   return (
     <div className={styles.headerWrap}>
       <PageContent>
