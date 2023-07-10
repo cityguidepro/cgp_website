@@ -1,0 +1,20 @@
+.badge,
+.icon {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+.badge {
+  padding: 5px 5px;
+  border-radius: 2px;
+  background: var(--color-badge-bg);
+  font-size: 1.2rem;
+}
+.icon {
+  color: var(--color-badge-main);
+  margin-right: 5px;
+}
+.badge span,
+.icon span {
+  line-height: 1;
+}
