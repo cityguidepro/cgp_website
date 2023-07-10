@@ -22,7 +22,7 @@ function getRateList(value: number) {
   return list;
 }
 
-const AgentBasicInfo: React.FC<Props> = ({ size = 16, value = 0 }) => {
+const Rating: React.FC<Props> = ({ size = 16, value = 0 }) => {
   const [rateList] = useState(getRateList(value));
   return (
     <span className={styles.rating}>
@@ -39,4 +39,4 @@ const AgentBasicInfo: React.FC<Props> = ({ size = 16, value = 0 }) => {
   );
 };
 
-export default AgentBasicInfo;
+export default Rating;
