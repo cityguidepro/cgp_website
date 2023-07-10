@@ -1,8 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useRouter } from 'next/router';
 import PageContent from '@/components/PageContent';
 import Logo from '@/components/Logo';
 import NavLink from '@/components/NavLink';
+import Button from '@/components/Button';
+import Popover from '@/components/Popover';
 import styles from './index.module.scss';
+import { Plus, Globe } from '@phosphor-icons/react';
 import { useTranslation } from 'next-i18next';
 
 type Props = {
@@ -16,23 +20,10 @@ const darkList = ['/introduction/', '/auth/', '/agent/', '/contractor/'];
 
 const tallList = ['/agent/', '/contractor/'];
 
-function checkDark(page: any) {
-  const params = page.params;
-  if (params && params.user) {
-    return true;
-  }
-  // const pathname = page.url.pathname;
-  // for (let i = 0; i < darkList.length; ++i) {
-  //   if (pathname.startsWith(darkList[i])) return true;
-  // }
-}
-
-const Header: React.FC<Props> = ({
-  children,
-  // title,
-  wrapClass = '',
-  footer,
-}) => {
+const Header: React.FC<Props> = ({}) => {
+  const router = useRouter();
+  const [popoverLang, togglePopoverLang] = useState(false);
+  const [openNavMobile, handleOpenNavMobile] = useState(false);
   const { t } = useTranslation('common');
   const dark = checkDark('');
   const color = dark ? '#fff' : '#68737d';
@@ -44,6 +35,38 @@ const Header: React.FC<Props> = ({
     { text: t('报税'), href: '/taxes' },
     { text: t('新闻咨询'), href: '/news' },
   ];
+  function checkDark(page: any) {
+    const params = page.params;
+    if (params && params.user) {
+      return true;
+    }
+    const { pathname } = router;
+    for (let i = 0; i < darkList.length; ++i) {
+      if (pathname.startsWith(darkList[i])) return true;
+    }
+  }
+
+  function toggleNav(value: boolean) {
+    return () => {
+      handleOpenNavMobile(value);
+      if (openNavMobile) {
+        document.body.classList.add('noscroll');
+      } else {
+        document.body.classList.remove('noscroll');
+      }
+    };
+  }
+  function switchLang(name: string) {
+    return () => {
+      // setLanguage(name);
+      console.log('name: ', name);
+      if (typeof location !== 'undefined') {
+        setTimeout(() => {
+          location.reload();
+        }, 200);
+      }
+    };
+  }
   return (
     <div className={styles.headerWrap}>
       <PageContent>
@@ -59,6 +82,43 @@ const Header: React.FC<Props> = ({
             ))}
           </ul>
           <div className={styles.settings}>
+            <div className={styles.settings}>
+              <Button type="button" filled href="/dock/publications/">
+                <Plus />
+                {t('发布')}
+              </Button>
+            </div>
+            <div className={styles.language}>
+              <button
+                className={styles.button}
+                title="Language"
+                onClick={() => {
+                  togglePopoverLang(!popoverLang);
+                }}
+              >
+                <Globe size={24} color={color} />
+              </button>
+              <Popover
+                display={popoverLang}
+                onChange={(value) => {
+                  togglePopoverLang(value);
+                }}
+              >
+                <div className={styles.dropdown}>
+                  <ul>
+                    <li>
+                      <a onClick={switchLang('en')}>English</a>
+                    </li>
+                    <li>
+                      <a onClick={switchLang('zh-cn')}>简体中文</a>
+                    </li>
+                    <li>
+                      <a onClick={switchLang('zh-tw')}>繁体中文</a>
+                    </li>
+                  </ul>
+                </div>
+              </Popover>
+            </div>
             <div className={styles.login}>
               <a href="/auth">{t('登录')}</a>
             </div>

@@ -100,6 +100,11 @@ body {
     sans-serif;
 }
 
+:global(body.noscroll) {
+  overflow: hidden;
+  position: relative;
+}
+
 
 @supports (-webkit-touch-callout: none) {
   body {
