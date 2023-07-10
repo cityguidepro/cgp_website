@@ -1,0 +1,73 @@
+.banners {
+  margin-top: 2.4rem;
+}
+
+.banners :global(> *) {
+  margin-top: 2.4rem;
+}
+
+.banners .more {
+  font-weight: bold;
+  display: flex;
+  font-size: 1.6rem;
+}
+@media screen and (max-width: 420px) {
+  .banners .more {
+    font-size: 1.4rem;
+  }
+}
+.banners .more :global(button) {
+  margin-right: 2rem;
+}
+
+.agents {
+  margin-top: 4rem;
+  margin-bottom: 4rem;
+}
+
+.title {
+  font-size: 2.4rem;
+  display: flex;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  gap: 2.4rem;
+  margin-top: 2.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+@media screen and (max-width: 420px) {
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
+  }
+}
+
+.more {
+  margin-left: auto;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--color-blueok);
+  padding: 6px 12px;
+  border-radius: 2px;
+  transition: 0.2s;
+}
+.more:hover {
+  background: var(--color-blue100);
+}
+
+@media screen and (max-width: 47em) {
+  .title {
+    font-size: 1.8rem;
+  }
+  .more {
+    font-size: 1.4rem;
+  }
+}
+
+@media screen and (min-width: 47em) {
+  .more {
+    --button-height: 40px;
+  }
+}

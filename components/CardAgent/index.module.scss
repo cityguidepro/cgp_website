@@ -1,0 +1,57 @@
+.agent {
+  background: var(--color-main-content-bg);
+  padding: 2.4rem;
+  border-radius: 8px;
+  box-shadow: 0px 1px 1px rgba(47, 57, 65, 0.25),
+    0px 0px 1px rgba(47, 57, 65, 0.32);
+}
+@media screen and (max-width: 320px) {
+  .agent {
+    padding: 1rem;
+  }
+}
+
+.contact {
+  margin-top: 2.4rem;
+}
+
+.contact li {
+  display: flex;
+  align-items: center;
+  & + li {
+    margin-top: 8px;
+  }
+  span {
+    margin-left: 1.6rem;
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+}
+
+.buttons {
+  margin-left: auto;
+  display: flex;
+}
+.buttons :global(button + button) {
+  margin-left: 8px;
+}
+
+@media screen and (max-width: 57.5em) {
+  .footer {
+    display: block;
+  }
+  .buttons {
+    width: 100%;
+    margin-top: 1.6rem;
+    display: flex;
+  }
+  .buttons :global(button) {
+    flex: 1;
+  }
+  .buttons :global(button .container-box) {
+    justify-content: center;
+  }
+}
