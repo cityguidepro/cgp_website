@@ -10,7 +10,7 @@ type Props = {
     avatar: string;
     nickname: string;
     rate: number;
-    comments: string;
+    comments: number;
     is_pro: boolean;
   };
 };
@@ -25,7 +25,7 @@ const AgentBasicInfo: React.FC<Props> = ({ data }) => {
       </a>
       <div className={styles.info}>
         <p className={styles.name}>
-          <span onClick={() => router.push('/agent')}>{data.nickname}111</span>
+          <span onClick={() => router.push('/agent')}>{data.nickname}</span>
         </p>
         <div className={styles.rating}>
           <Rating value={data.rate} />
