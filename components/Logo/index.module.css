@@ -6,8 +6,5 @@
   margin-left: 5px;
   font-size: 2rem;
   font-weight: bold;
-  /* color: var(--color, #f00); */
   color: var(--color, #202223);
-  /* color: #202223; */
-  /* color: #ff0; */
 }

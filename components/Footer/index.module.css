@@ -1,0 +1,39 @@
+.footer {
+  background: var(--color-main-footer-bg);
+  padding: 5rem 0 8rem;
+  margin-top: 8rem;
+}
+.intro {
+  margin-top: 0;
+}
+.content {
+  display: flex;
+}
+.links, .info {
+  flex: 1;
+}
+.links li {
+  margin-bottom: 6px;
+}
+
+.links a:hover {
+  color: var(--color-blue600);
+}
+
+@media screen and (max-width: 47em) {
+  .content {
+    justify-content: space-between;
+  }
+  .links, .info {
+    flex: auto;
+  }
+}
+
+@media screen and (max-width: 32em) {
+  .content {
+    display: block;
+  }
+  .links {
+    margin-top: 2.4rem;
+  }
+}

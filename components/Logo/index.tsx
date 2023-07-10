@@ -17,7 +17,7 @@ const Logo: React.FC<Props> = ({
       className={styles.logo}
       style={
         {
-          '--color': color,
+          '--color': color ? color : null,
         } as React.CSSProperties
       }
     >
