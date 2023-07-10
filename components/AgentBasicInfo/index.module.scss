@@ -1,0 +1,42 @@
+.basic {
+  display: flex;
+}
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 4px;
+  object-fit: cover;
+  margin-right: 2.4rem;
+}
+@media screen and (max-width: 400px) {
+  .avatar {
+    margin-right: 1.6rem;
+  }
+}
+
+.name {
+  font-size: 2rem;
+  font-weight: bold;
+}
+.name span {
+  cursor: pointer;
+}
+.badges {
+  white-space: nowrap;
+}
+
+.badges,
+.rating {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+}
+.badges :global(.badge + .badge) {
+  margin-left: 0.8rem;
+}
+.count {
+  margin-left: 1rem;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--color-text-gray-light);
+}
