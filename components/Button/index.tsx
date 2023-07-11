@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { HtmlHTMLAttributes } from 'react';
 import classnames from 'classnames';
 import styles from './index.module.scss';
 
-type Props = {
+type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   children?: React.ReactNode;
   href?: string;
   filled?: boolean;
@@ -10,7 +10,6 @@ type Props = {
   noBorder?: boolean;
   danger?: boolean;
   light?: boolean;
-  type?: React.ButtonHTMLAttributes<HTMLButtonElement>['type'];
 };
 
 const Button: React.FC<Props> = ({
@@ -21,7 +20,6 @@ const Button: React.FC<Props> = ({
   noBorder,
   danger,
   light,
-  type = 'button',
   ...props
 }) => {
   const customClassName = classnames(
@@ -33,7 +31,7 @@ const Button: React.FC<Props> = ({
     light ? styles.light : '',
   );
   return (
-    <button className={customClassName} type={type} {...props}>
+    <button {...props} className={customClassName}>
       {href ? (
         <a href={href} className={styles.link}>
           <div className={styles.box}>{children}</div>
