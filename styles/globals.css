@@ -105,6 +105,10 @@ body {
   position: relative;
 }
 
+input {
+  -webkit-appearance: none;
+}
+
 
 @supports (-webkit-touch-callout: none) {
   body {
