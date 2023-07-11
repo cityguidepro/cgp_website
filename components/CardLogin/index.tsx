@@ -228,7 +228,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                   <button type="submit" className={styles.actionLogin}>
                     {t('登录')}
                   </button>
-                  <p className={classnames([styles.help, styles.flex])}>
+                  <p className={classnames([styles.help, 'flex'])}>
                     {t('忘记密码？')}
                     <a href="/auth/password">{t('点击找回')}</a>
                     {loginMode === 'sms-code' ? (
