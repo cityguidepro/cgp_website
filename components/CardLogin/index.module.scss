@@ -1,0 +1,224 @@
+.card {
+  width: 100%;
+  box-shadow: 0px 1px 1px rgba(47, 57, 65, 0.25),
+    0px 0px 1px rgba(47, 57, 65, 0.32);
+  border-radius: 4px;
+  background: var(--color-main-content-bg);
+  padding: 2.4rem;
+}
+
+.header {
+  margin-bottom: 1.6rem;
+  display: none;
+  p {
+    color: var(--color-gray600);
+  }
+  a {
+    color: var(--color-link);
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// input {
+//   -webkit-appearance: none;
+// }
+
+.nav {
+  box-shadow: inset 0 -1px 0 var(--color-gray-border);
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 1.6rem;
+}
+
+.nav a {
+  display: block;
+  flex: 1;
+  text-align: center;
+  position: relative;
+  padding-bottom: 10px;
+  font-weight: bold;
+  color: var(--color-gray600);
+}
+
+.agreement {
+  color: var(--gray600);
+}
+.help a:link,
+.help a:visited,
+.agreement a:link,
+.agreement a:visited {
+  color: var(--color-link);
+}
+.help a:hover,
+.help a:active,
+.agreement a:hover,
+.agreement a:active {
+  text-decoration: underline;
+}
+
+.active {
+  color: var(--color-gray800);
+}
+
+.active:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 2em;
+  height: 4px;
+  background: var(--color-blue600);
+}
+
+.agreement {
+  margin-bottom: 1.6rem;
+  font-size: 1.2rem;
+}
+
+.other {
+  margin-top: 1.6rem;
+}
+.other.other :global(button svg) {
+  margin: 0 1rem 0 0.5rem;
+}
+
+.other.other :global(button) {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin-top: 1.6rem;
+  font-weight: bold;
+}
+
+.help {
+  margin-top: 1.6rem;
+}
+
+.or {
+  text-align: center;
+  background: linear-gradient(var(--color-gray300), var(--color-gray300)),
+    linear-gradient(var(--color-gray300), var(--color-gray300));
+  background-size: calc(50% - 1em) 1px, calc(50% - 1em) 1px;
+  background-position: 0 50%, 100% 50%;
+  background-repeat: no-repeat;
+}
+
+.formFields > * + * {
+  margin-top: 1.6rem;
+}
+
+.actionLogin {
+  display: block;
+  background: var(--color-blue600);
+  color: var(--color-main-content-bg);
+  height: 40px;
+  width: 100%;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+
+.phoneInput {
+  display: flex;
+  border: 2px solid var(--color-gray300);
+  border-radius: 4px;
+  &.phoneInput.phoneInput :global(select) {
+    border: none;
+    height: 40px;
+    font-weight: normal;
+    color: var(--color-gray800);
+  }
+  input {
+    min-width: 0;
+    flex: 1;
+    padding: 0 1.4rem;
+    position: relative;
+    border: none !important;
+    height: 40px;
+    margin-left: 1px;
+    font-size: 1.6rem;
+    box-shadow: inset 2px 0 0 var(--color-gray300);
+    border-radius: 0 !important;
+  }
+}
+
+.pwdInput,
+.accountInput {
+  display: flex;
+  input {
+    min-width: 0;
+    flex: 1;
+    border: 2px solid var(--color-gray300);
+    padding: 0 1.4rem;
+    height: 40px;
+    border-radius: 4px;
+    font-size: 1.6rem;
+  }
+  & :global(button) {
+    --button-height: 40px;
+    margin-left: 0.8rem;
+    font-weight: bold;
+    color: var(--color-gray600);
+  }
+}
+
+.register li + li {
+  margin-top: 1.6rem;
+}
+
+.register label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.register input {
+  width: 100%;
+  height: 40px;
+  padding: 0 1.4rem;
+  border-radius: 4px;
+  border: 2px solid var(--color-gray300);
+  font-size: 1.6rem;
+}
+
+.register .pwdInput {
+  margin-top: 1.6rem;
+}
+
+@media screen and (min-width: 40em) {
+  .expand {
+    border-radius: 8px;
+    display: flex;
+  }
+  .expand .form {
+    width: 55%;
+  }
+  .expand header {
+    display: block;
+  }
+  .expand .or {
+    display: none;
+  }
+  .expand .other {
+    flex: 1;
+    border-left: 1px solid var(--color-gray300);
+    margin-left: 2.4rem;
+    padding-left: 2.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .expand .other.other :global(button) {
+    margin-top: 0;
+  }
+  .expand .other.other :global(button) {
+    margin-bottom: 1.6rem;
+  }
+  .expand .nav {
+    display: none;
+  }
+}

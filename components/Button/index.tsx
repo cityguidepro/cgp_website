@@ -10,6 +10,9 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   noBorder?: boolean;
   danger?: boolean;
   light?: boolean;
+  bg?: string;
+  color?: string;
+  border?: string;
 };
 
 const Button: React.FC<Props> = ({
@@ -20,6 +23,9 @@ const Button: React.FC<Props> = ({
   noBorder,
   danger,
   light,
+  bg,
+  color,
+  border,
   ...props
 }) => {
   const customClassName = classnames(
@@ -31,7 +37,17 @@ const Button: React.FC<Props> = ({
     light ? styles.light : '',
   );
   return (
-    <button {...props} className={customClassName}>
+    <button
+      {...props}
+      className={customClassName}
+      style={
+        {
+          '--button-color': color ? color : 'inherit',
+          '--button-bg': bg ? bg : 'inherit',
+          '--button-border': border ? border : 'inherit',
+        } as React.CSSProperties
+      }
+    >
       {href ? (
         <a href={href} className={styles.link}>
           <div className={styles.box}>{children}</div>
