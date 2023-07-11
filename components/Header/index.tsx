@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { NextRouter } from 'next/router';
+import classnames from 'classnames';
 import { useRouter } from 'next/router';
 import PageContent from '@/components/PageContent';
 import Logo from '@/components/Logo';
@@ -16,17 +18,23 @@ type Props = {
   footer?: React.ReactNode;
 };
 
-const darkList = ['/introduction/', '/auth/', '/agent/', '/contractor/'];
+const darkList = ['/introduction', '/auth', '/agent', '/contractor'];
 
-const tallList = ['/agent/', '/contractor/'];
+const tallList = ['/agent', '/contractor'];
 
 const Header: React.FC<Props> = ({}) => {
   const router = useRouter();
   const [popoverLang, togglePopoverLang] = useState(false);
   const [openNavMobile, handleOpenNavMobile] = useState(false);
   const { t } = useTranslation('common');
-  const dark = checkDark('');
+  const dark = checkDark(router);
+  const tall = checkTall(router);
   const color = dark ? '#fff' : '#68737d';
+  const customClassName = classnames(
+    styles.headerWrap,
+    dark ? styles.dark : '',
+    tall ? styles.tall : '',
+  );
 
   const navs = [
     { text: t('地产频道'), href: '/real-estate' },
@@ -35,14 +43,24 @@ const Header: React.FC<Props> = ({}) => {
     { text: t('报税'), href: '/taxes' },
     { text: t('新闻咨询'), href: '/news' },
   ];
-  function checkDark(page: any) {
-    const params = page.params;
-    if (params && params.user) {
+  function checkDark(router: NextRouter) {
+    const { query } = router;
+    if (query && query.user) {
       return true;
     }
     const { pathname } = router;
     for (let i = 0; i < darkList.length; ++i) {
       if (pathname.startsWith(darkList[i])) return true;
+    }
+  }
+  function checkTall(router: NextRouter) {
+    const { query } = router;
+    if (query && query.user) {
+      return true;
+    }
+    const { pathname } = router;
+    for (let i = 0; i < tallList.length; ++i) {
+      if (pathname.startsWith(tallList[i])) return true;
     }
   }
 
@@ -68,7 +86,7 @@ const Header: React.FC<Props> = ({}) => {
     };
   }
   return (
-    <div className={styles.headerWrap}>
+    <div className={customClassName}>
       <PageContent>
         <header className={styles.header}>
           <a href="/">
