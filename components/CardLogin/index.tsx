@@ -38,14 +38,15 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
   });
   const customClassName = classnames(styles.card, expand ? styles.expand : '');
   const handleSubmit = () => {};
-  function switchTab(name: string) {
-    return (e: React.MouseEvent<HTMLButtonElement>) => {
-      e.preventDefault();
-      // tab = name;
-      setTab(name);
-      location.hash = name;
-    };
-  }
+
+  const switchTab = (
+    e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
+    name: string,
+  ) => {
+    e.preventDefault();
+    setTab(name);
+    location.hash = name;
+  };
   const handleSelectChange = (value: string) => {
     console.log('value: ', value);
   };
@@ -69,14 +70,14 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
           <a
             href="#login"
             className={tab === '#login' ? styles.active : ''}
-            onClick={() => switchTab('#login')}
+            onClick={(e) => switchTab(e, '#login')}
           >
             {t('登录')}
           </a>
           <a
             href="#register"
             className={tab === '#register' ? styles.active : ''}
-            onClick={() => switchTab('#register')}
+            onClick={(e) => switchTab(e, '#register')}
           >
             {t('注册')}
           </a>
@@ -88,7 +89,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
               <h1>{t('登录')}</h1>
               <p>
                 {t('还没有账号')}{' '}
-                <a href="#register" onClick={() => switchTab('#register')}>
+                <a href="#register" onClick={(e) => switchTab(e, '#register')}>
                   {t('注册')}
                 </a>
               </p>
@@ -99,7 +100,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
               <h1>{t('注册')}</h1>
               <p>
                 {t('已有账号')}{' '}
-                <a href="#login" onClick={() => switchTab('#login')}>
+                <a href="#login" onClick={(e) => switchTab(e, '#login')}>
                   {t('登录')}
                 </a>
               </p>
