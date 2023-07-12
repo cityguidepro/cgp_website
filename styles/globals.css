@@ -51,7 +51,7 @@
 
   --color-custom-select-border: #d8dcde;
 
-  --color-intro-bg: #17494D;
+  --color-intro-bg: #17494d;
   --color-intro-color: #f3f0ee;
   --color-intro-button: #ece0ce;
   --color-intro-button-text: #012b30;
@@ -62,10 +62,11 @@
   --min-page-width: 320px;
   --main-nav-height: 64px;
   --secondary-nav-height: 48px;
-
 }
 
-*, *::after, *::before {
+*,
+*::after,
+*::before {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
@@ -75,7 +76,9 @@ html {
   font-size: 62.5%;
 }
 
-html, body, #app {
+html,
+body,
+#app {
   height: 100%;
 }
 
@@ -86,18 +89,11 @@ body {
   color: var(--color-main-text);
   line-height: 1.4;
   font-size: 1.4rem;
-  font-family:
-    system-ui,
-    "PingFang SC",
-    "Helvetica Neue", Helvetica,
-    "Nimbus Sans L", Arial,
-    "Liberation Sans",
-    "Hiragino Sans GB",
-    "Source Han Sans CN", "Source Han Sans SC",
-    "Microsoft YaHei", "Wenquanyi Micro Hei", "WenQuanYi Zen Hei",
-    "ST Heiti", SimHei,
-    "WenQuanYi Zen Hei Sharp",
-    sans-serif;
+  font-family: system-ui, 'PingFang SC', 'Helvetica Neue', Helvetica,
+    'Nimbus Sans L', Arial, 'Liberation Sans', 'Hiragino Sans GB',
+    'Source Han Sans CN', 'Source Han Sans SC', 'Microsoft YaHei',
+    'Wenquanyi Micro Hei', 'WenQuanYi Zen Hei', 'ST Heiti', SimHei,
+    'WenQuanYi Zen Hei Sharp', sans-serif;
 }
 
 :global(body.noscroll) {
@@ -109,15 +105,31 @@ input {
   -webkit-appearance: none;
 }
 
-
 @supports (-webkit-touch-callout: none) {
   body {
     height: -webkit-fill-available;
   }
 }
 
-[multiple], [type=date], [type=datetime-local], [type=email], [type=month], [type=number], [type=password], [type=search], [type=tel], [type=text], [type=time], [type=url], [type=week], select, textarea,
-button, input, select, textarea {
+[multiple],
+[type='date'],
+[type='datetime-local'],
+[type='email'],
+[type='month'],
+[type='number'],
+[type='password'],
+[type='search'],
+[type='tel'],
+[type='text'],
+[type='time'],
+[type='url'],
+[type='week'],
+select,
+textarea,
+button,
+input,
+select,
+textarea {
   font-family: inherit;
   font-size: 1em;
 }
@@ -128,7 +140,8 @@ select:focus:not(:focus-visible) {
   outline: 0;
 }
 
-ul, ol {
+ul,
+ol {
   list-style: none;
 }
 
@@ -185,10 +198,10 @@ input:required {
 }
 
 /* fix extra padding in safari */
-input[type="search"] {
+input[type='search'] {
   -webkit-appearance: textfield;
 }
-input[type="search"]::-webkit-search-decoration {
+input[type='search']::-webkit-search-decoration {
   -webkit-appearance: none;
 }
 

@@ -9,7 +9,8 @@
 .content {
   display: flex;
 }
-.links, .info {
+.links,
+.info {
   flex: 1;
 }
 .links li {
@@ -24,7 +25,8 @@
   .content {
     justify-content: space-between;
   }
-  .links, .info {
+  .links,
+  .info {
     flex: auto;
   }
 }

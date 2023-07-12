@@ -1,5 +1,5 @@
 .box {
-  animation: slide .2s;
+  animation: slide 0.2s;
   z-index: 1001;
   position: relative;
 }

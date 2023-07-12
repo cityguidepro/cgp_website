@@ -4,4 +4,4 @@ module.exports = {
     defaultLocale: 'zh',
     locales: ['zh', 'en'],
   },
-}
+};
