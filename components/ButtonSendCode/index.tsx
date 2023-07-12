@@ -21,18 +21,16 @@ const useCountDown = (second: number) => {
 };
 
 const ButtonSendCode: React.FC<Props> = ({ children, onClick }) => {
-  const [countDown, setCountDown] = useState(false);
   const { t } = useTranslation('common');
   const [seconds, setSeconds] = useCountDown(0);
 
   function handleClick() {
     onClick();
-    setCountDown(true);
-    setSeconds(60);
+    setSeconds(6);
   }
   return (
-    <Button onClick={handleClick} disabled={countDown}>
-      {countDown ? <p>{t('%ss 后重发', { s: seconds })}</p> : children}
+    <Button onClick={handleClick} disabled={seconds > 0}>
+      {seconds ? <p>{t('%ss 后重发', { s: seconds })}</p> : children}
     </Button>
   );
 };
