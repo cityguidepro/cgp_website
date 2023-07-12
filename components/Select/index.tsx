@@ -41,13 +41,13 @@ const Select: React.FC<Props> = ({
         className={styles.select}
         id={id}
         onChange={handleChange}
-        defaultValue={value}
+        value={value}
       >
-        <option defaultValue="" disabled hidden>
+        <option value="" disabled hidden>
           Please Choose...
         </option>
         {options.map((item) => (
-          <option key={item.text} defaultValue={item.value || item.text}>
+          <option key={item.text} value={item.value || item.text}>
             {getText(item.text)}
           </option>
         ))}
