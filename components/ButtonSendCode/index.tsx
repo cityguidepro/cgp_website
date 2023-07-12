@@ -26,7 +26,7 @@ const ButtonSendCode: React.FC<Props> = ({ children, onClick }) => {
 
   function handleClick() {
     onClick();
-    setSeconds(6);
+    setSeconds(60);
   }
   return (
     <Button onClick={handleClick} disabled={seconds > 0}>

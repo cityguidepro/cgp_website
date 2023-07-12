@@ -6,11 +6,14 @@ import ButtonSendCode from '@/components/ButtonSendCode';
 import Select from '@/components/Select';
 import Button from '@/components/Button';
 import { useTranslation } from 'next-i18next';
+import { accounts } from '@/utils/api';
 
 type Props = {
   children?: React.ReactNode;
   expand?: boolean;
 };
+
+type TCategory = 'login' | 'register';
 
 const countryCodeList = [
   { text: 'Canada(+1)', value: '+1' },
@@ -37,7 +40,10 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
     sms_code: '',
   });
   const customClassName = classnames(styles.card, expand ? styles.expand : '');
-  const handleSubmit = () => {};
+  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    console.log(22, 'handleSubmit');
+  };
 
   const switchTab = (
     e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
@@ -50,19 +56,44 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
   const handleSelectChange = (value: string) => {
     console.log('value: ', value);
   };
-  function handleCodeSend(type: string) {
-    // return async next => {
-    //   let data = {
-    //     category: type,
-    //     mobile: type == 'login' ? login.mobile : register.mobile,
-    //     country_code: type == 'login' ? login.country_code : register.country_code,
-    //   }
-    //   if (data.mobile) {
-    //     next();
-    //     await API.getVerifyCode({ data });
-    //   }
-    // }
-  }
+  const handleInputChange = (
+    e: React.FormEvent<HTMLInputElement>,
+    category: TCategory,
+    key: string,
+  ) => {
+    const { value } = e.currentTarget;
+    if (category === 'login') {
+      setLogin({
+        ...login,
+        [key]: value,
+      });
+    }
+  };
+  const handleMobileChange = (e: React.FormEvent<HTMLInputElement>) => {
+    const { value } = e.currentTarget;
+    setLogin({
+      ...login,
+      mobile: value,
+    });
+  };
+  const handleCodeSend = (category: TCategory) => {
+    if (!login.mobile) {
+      return;
+    }
+    accounts
+      .sendCode({
+        mobile: login.mobile,
+        category,
+        country_code: login.countryCode,
+      })
+      .then((res) => {
+        const { code, data } = res;
+        console.log('data: ', data);
+        if (code === 0) {
+          // setSeconds(60);
+        }
+      });
+  };
   return (
     <div className={customClassName}>
       <div className={styles.form}>
@@ -131,6 +162,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                   <input
                     type="tel"
                     defaultValue={login.mobile}
+                    onChange={(e) => handleInputChange(e, 'login', 'mobile')}
                     placeholder={t('请输入手机号码')}
                     required
                   />
@@ -140,6 +172,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                     type="number"
                     placeholder={t('输入验证码')}
                     defaultValue={login.code}
+                    onChange={(e) => handleInputChange(e, 'login', 'code')}
                     required
                   />
                   <ButtonSendCode onClick={() => handleCodeSend('login')}>
