@@ -153,7 +153,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                   <input
                     type="text"
                     placeholder={t('用户名 / 手机号 / 邮箱')}
-                    value={login.nickname}
+                    defaultValue={login.nickname}
                     required
                   />
                 </div>
@@ -161,7 +161,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                   <input
                     type="password"
                     placeholder={t('密码')}
-                    value={login.password}
+                    defaultValue={login.password}
                     required
                   />
                 </div>
@@ -175,7 +175,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                     type="text"
                     id="nick"
                     required
-                    value={register.nickname}
+                    defaultValue={register.nickname}
                   />
                 </li>
                 <li>
@@ -184,7 +184,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                     type="email"
                     id="account"
                     required
-                    value={register.email}
+                    defaultValue={register.email}
                   />
                 </li>
                 <li>
@@ -195,13 +195,13 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                       value={register.country_code}
                       onChange={handleSelectChange}
                     />
-                    <input type="tel" value={register.mobile} required />
+                    <input type="tel" defaultValue={register.mobile} required />
                   </div>
                   <div className={styles.pwdInput}>
                     <input
                       type="number"
                       placeholder={t('验证码')}
-                      value={register.sms_code}
+                      defaultValue={register.sms_code}
                       required
                     />
                     <ButtonSendCode onClick={() => handleCodeSend('register')}>
@@ -217,7 +217,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                     id="password"
                     required
                     autoComplete="new-password"
-                    value={register.password}
+                    defaultValue={register.password}
                   />
                 </li>
               </ul>
