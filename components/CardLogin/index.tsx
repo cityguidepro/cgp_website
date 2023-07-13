@@ -6,7 +6,8 @@ import ButtonSendCode from '@/components/ButtonSendCode';
 import Select from '@/components/Select';
 import Button from '@/components/Button';
 import { useTranslation } from 'next-i18next';
-import { accounts } from '@/utils/api';
+import { accounts } from '@api';
+import { saveLoginToken } from '@util';
 
 type Props = {
   children?: React.ReactNode;
@@ -14,6 +15,8 @@ type Props = {
 };
 
 type TCategory = 'login' | 'register';
+type TTab = '#login' | '#register';
+type TLoginMode = 'sms-code' | 'account';
 
 const countryCodeList = [
   { text: 'Canada(+1)', value: '+1' },
@@ -22,8 +25,8 @@ const countryCodeList = [
 
 const CardLogin: React.FC<Props> = ({ children, expand }) => {
   const { t } = useTranslation('common');
-  const [tab, setTab] = useState('#login');
-  const [loginMode, setLoginMode] = useState('sms-code');
+  const [tab, setTab] = useState<TTab>('#login');
+  const [loginMode, setLoginMode] = useState<TLoginMode>('sms-code');
   const [login, setLogin] = useState({
     countryCode: '+1',
     mobile: '',
@@ -43,11 +46,84 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log(22, 'handleSubmit');
+    if (tab === '#login') {
+      if (loginMode === 'sms-code') {
+        accounts
+          .smsLogin({
+            mobile: login.mobile,
+            sms_code: login.code,
+          })
+          .then((res) => {
+            const { code, data } = res;
+            console.log('data: ', data);
+            if (code === 0) {
+              saveLoginToken(data);
+            }
+          });
+      }
+    }
+    /*
+    if (tab === '#login') {
+      if(loginMode === 'sms-code') {
+        let { error, result } = await API.smsLogin({ data: {
+          mobile: login.mobile,
+          sms_code: login.code,
+        }});
+        if (error) {
+          alert(error.message);
+        } else {
+          if (result.api_token) {
+            $AuthToken = result.api_token;
+            await getUserInfo();
+            goto('/dashboard');
+          } else {
+            alert('Login failed. Please try again!');
+          }
+        }
+      }
+      if(loginMode === 'account') {
+        const encryptedPwd = await md5(login.password)
+        let { error, result } = await API.login({ data: {
+          nickname: login.nickname,
+          password: encryptedPwd,
+        }});
+        if (error) {
+          alert(error.message);
+        } else {
+          if (result) {
+            $AuthToken = result.api_token;
+            await getUserInfo();
+            goto('/dashboard');
+          } else {
+            alert('Login failed. Please try again!');
+          }
+        }
+      }
+
+    } else {
+      const encryptedPwd = await md5(register.password)
+      let { error, result } = await API.register({ data: {
+        ...register,
+        password: encryptedPwd
+      }});
+      if (error) {
+        alert(error.message);
+      } else {
+        if (result) {
+          $AuthToken = result.api_token;
+          alert('Register successfully, go to login');
+          switchTab('#login')()
+        } else {
+          alert('Registe failed. Please try again!');
+        }
+      }
+    }
+    */
   };
 
   const switchTab = (
     e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
-    name: string,
+    name: TTab,
   ) => {
     e.preventDefault();
     setTab(name);
