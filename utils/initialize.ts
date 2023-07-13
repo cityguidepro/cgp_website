@@ -1,12 +1,12 @@
 import { NextPageContext } from 'next';
 import Router from 'next/router';
-import { getCookies, setCookie, deleteCookie } from 'cookies-next';
+import { getCookies, deleteCookie } from 'cookies-next';
 import {
   LOGIN_PATH_PROTECTED,
   TOKEN_NAME,
   LOGIN_PAGE_PATHNAME,
 } from '@/utils/constant';
-import { isBrowser, isServer } from '@/utils/util';
+import { isBrowser, isServer, saveLoginToken } from '@util';
 import { data } from '@/utils/request';
 
 /**
@@ -22,9 +22,8 @@ const initialize = (ctx: NextPageContext) => {
   }
   if (token) {
     data.token = token;
-    setCookie(TOKEN_NAME, token, {
-      maxAge: 60 * 60 * 24, // 1天
-    });
+    const maxAge = 60 * 60 * 24; // 1天
+    saveLoginToken({ api_token: token, expires_in: maxAge });
   } else {
     if (isServer) {
       // 清除 server cookie

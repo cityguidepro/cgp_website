@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import Router from 'next/router';
-import { OSS_DOMAIN, TOKEN_NAME, LOGIN_PAGE_PATHNAME } from '@/utils/constant';
+import { TOKEN_NAME, LOGIN_PAGE_PATHNAME } from '@/utils/constant';
 import { hasCookie, setCookie } from 'cookies-next';
 
 export const isDev = process.env.NODE_ENV !== 'production';
@@ -8,6 +8,12 @@ export const isDev = process.env.NODE_ENV !== 'production';
 export const isServer = typeof window === 'undefined';
 
 export const isBrowser = typeof window !== 'undefined';
+
+export const saveLoginToken = (data: API.SmsLoginResp) => {
+  setCookie(TOKEN_NAME, data.api_token, {
+    maxAge: data.expires_in,
+  });
+};
 
 export const useCountDown = (second: number) => {
   const [seconds, setSeconds] = useState(second);
@@ -20,15 +26,6 @@ export const useCountDown = (second: number) => {
   }, [seconds]);
 
   return [seconds, setSeconds] as const;
-};
-
-export const getCoverUrl = (picKey: string): string => {
-  if (picKey?.includes('http')) {
-    return picKey;
-  } else if (picKey) {
-    return `${OSS_DOMAIN}${picKey}`;
-  }
-  return 'https://via.placeholder.com/300';
 };
 
 export const isLogin = () => {

@@ -19,12 +19,12 @@ function addAuthTokenToHeader(obj = {}) {
   const { token } = data;
   const cookieToken = getCookie(TOKEN_NAME);
   const headers: API.Obj = {
-    Origin: 'http://test.api.cityguidepro.com',
+    // Origin: 'http://test.api.cityguidepro.com',
     ...obj,
   };
   const headerToken = token || cookieToken;
   if (headerToken) {
-    headers[TOKEN_NAME] = headerToken;
+    headers[TOKEN_NAME] = `bearer ${headerToken}`;
   }
   return headers;
 }
@@ -74,6 +74,8 @@ export async function request<T>(
 
 async function checkResponseStatus(response: Response) {
   const { status, headers } = response;
+  console.log(991, 'status: ', status);
+  /*
   // get token from headers
   const token = headers.get(TOKEN_NAME);
   if (token) {
@@ -81,8 +83,10 @@ async function checkResponseStatus(response: Response) {
       maxAge: 60 * 60 * 24, // 1天
     });
   }
+  */
   if (status === 200 || status === 400 || status === 422 || status === 429) {
     const resp: TResponse = await response.json();
+    /*
     if (resp.code === 1004) {
       // 登录过期
       console.error('登录过期');
@@ -98,9 +102,11 @@ async function checkResponseStatus(response: Response) {
       }
     }
     // TODO: 未登录
+    */
     return resp;
   }
   if (status === 401) {
+    /*
     deleteCookie(TOKEN_NAME);
     if (isBrowser) {
       const { pathname } = window.location;
@@ -112,6 +118,7 @@ async function checkResponseStatus(response: Response) {
       return 401;
     }
     return false;
+    */
   }
   if (status === 500) {
     // TODO: 处理错误
