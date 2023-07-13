@@ -7,9 +7,9 @@ type Props = {
   id?: string;
   fullWidth?: boolean;
   value: string;
-  onChange: (value: string) => void;
+  onChange: (value: API.TCountryCode) => void;
   options: {
-    value: string;
+    value: API.TCountryCode;
     text: string;
   }[];
 };
@@ -33,7 +33,7 @@ const Select: React.FC<Props> = ({
     return value;
   }
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    onChange(e.target.value);
+    onChange(e.target.value as API.TCountryCode);
   };
   return (
     <div className={customClassName}>

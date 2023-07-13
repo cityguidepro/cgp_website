@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import classnames from 'classnames';
+import { useRouter } from 'next/router';
+import { md5 } from 'hash-wasm';
 import styles from './index.module.scss';
 import { IdentificationCard, CircleWavyCheck } from '@phosphor-icons/react';
 import ButtonSendCode from '@/components/ButtonSendCode';
 import Select from '@/components/Select';
 import Button from '@/components/Button';
 import { useTranslation } from 'next-i18next';
-import { accounts } from '@api';
+import { user } from '@api';
 import { saveLoginToken } from '@util';
 
 type Props = {
@@ -18,107 +20,89 @@ type TCategory = 'login' | 'register';
 type TTab = '#login' | '#register';
 type TLoginMode = 'sms-code' | 'account';
 
-const countryCodeList = [
+const countryCodeList: { text: string; value: API.TCountryCode }[] = [
   { text: 'Canada(+1)', value: '+1' },
   { text: 'China(+86)', value: '+86' },
 ];
 
 const CardLogin: React.FC<Props> = ({ children, expand }) => {
   const { t } = useTranslation('common');
+  const { asPath } = useRouter();
   const [tab, setTab] = useState<TTab>('#login');
   const [loginMode, setLoginMode] = useState<TLoginMode>('sms-code');
   const [login, setLogin] = useState({
-    countryCode: '+1',
+    country_code: '+1',
     mobile: '',
-    code: '',
+    sms_code: '',
     nickname: '',
     password: '',
-  });
+  } as API.SendCodeReq & API.SmsLoginReq & API.LoginReq);
   const [register, setRegister] = useState({
     nickname: '',
     email: '',
     mobile: '',
     password: '',
-    country_code: '',
+    country_code: '+1',
     sms_code: '',
-  });
+  } as API.RegisterReq);
   const customClassName = classnames(styles.card, expand ? styles.expand : '');
-  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log(22, 'handleSubmit');
     if (tab === '#login') {
       if (loginMode === 'sms-code') {
-        accounts
+        user
           .smsLogin({
             mobile: login.mobile,
-            sms_code: login.code,
+            sms_code: login.sms_code,
           })
           .then((res) => {
             const { code, data } = res;
             console.log('data: ', data);
             if (code === 0) {
               saveLoginToken(data);
+              // TODO: 跳转个人页面
+            } else {
+              alert('Login failed. Please try again!');
+            }
+          });
+      } else if (loginMode === 'account') {
+        const encryptedPwd = await md5(login.password);
+        user
+          .login({
+            nickname: login.nickname,
+            password: encryptedPwd,
+          })
+          .then((res) => {
+            const { code, msg, data } = res;
+            console.log('data: ', data);
+            if (code === 0) {
+              saveLoginToken(data);
+              // TODO: 跳转个人页面
+            } else {
+              alert(msg);
             }
           });
       }
-    }
-    /*
-    if (tab === '#login') {
-      if(loginMode === 'sms-code') {
-        let { error, result } = await API.smsLogin({ data: {
-          mobile: login.mobile,
-          sms_code: login.code,
-        }});
-        if (error) {
-          alert(error.message);
-        } else {
-          if (result.api_token) {
-            $AuthToken = result.api_token;
-            await getUserInfo();
-            goto('/dashboard');
-          } else {
-            alert('Login failed. Please try again!');
-          }
-        }
-      }
-      if(loginMode === 'account') {
-        const encryptedPwd = await md5(login.password)
-        let { error, result } = await API.login({ data: {
-          nickname: login.nickname,
+    } else if (tab === '#register') {
+      console.log('register: ', register);
+      const encryptedPwd = await md5(register.password);
+      user
+        .register({
+          ...register,
           password: encryptedPwd,
-        }});
-        if (error) {
-          alert(error.message);
-        } else {
-          if (result) {
-            $AuthToken = result.api_token;
-            await getUserInfo();
-            goto('/dashboard');
+        })
+        .then((res) => {
+          const { code, msg, data } = res;
+          console.log('data: ', data);
+          if (code === 0) {
+            // saveLoginToken(data);
+            // TODO: 跳转个人页面
           } else {
-            alert('Login failed. Please try again!');
+            alert(msg);
           }
-        }
-      }
-
-    } else {
-      const encryptedPwd = await md5(register.password)
-      let { error, result } = await API.register({ data: {
-        ...register,
-        password: encryptedPwd
-      }});
-      if (error) {
-        alert(error.message);
-      } else {
-        if (result) {
-          $AuthToken = result.api_token;
-          alert('Register successfully, go to login');
-          switchTab('#login')()
-        } else {
-          alert('Registe failed. Please try again!');
-        }
-      }
+        });
     }
-    */
   };
 
   const switchTab = (
@@ -129,18 +113,37 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
     setTab(name);
     location.hash = name;
   };
-  const handleSelectChange = (value: string) => {
-    console.log('value: ', value);
+  const handleSelectChange = (category: TCategory, value: API.TCountryCode) => {
+    if (category === 'login') {
+      setLogin({
+        ...login,
+        country_code: value,
+      });
+    } else if (category === 'register') {
+      setRegister({
+        ...register,
+        country_code: value,
+      });
+    }
   };
   const handleInputChange = (
     e: React.FormEvent<HTMLInputElement>,
     category: TCategory,
-    key: string,
+    key:
+      | keyof API.SendCodeReq
+      | keyof API.SmsLoginReq
+      | keyof API.LoginReq
+      | keyof API.RegisterReq,
   ) => {
     const { value } = e.currentTarget;
     if (category === 'login') {
       setLogin({
         ...login,
+        [key]: value,
+      });
+    } else if (category === 'register') {
+      setRegister({
+        ...register,
         [key]: value,
       });
     }
@@ -156,11 +159,11 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
     if (!login.mobile) {
       return;
     }
-    accounts
+    user
       .sendCode({
         mobile: login.mobile,
         category,
-        country_code: login.countryCode,
+        country_code: login.country_code,
       })
       .then((res) => {
         const { code, data } = res;
@@ -170,6 +173,12 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
         }
       });
   };
+  useEffect(() => {
+    const hash = (asPath as string).split('#')[1] as TCategory;
+    if (hash) {
+      setTab(`#${hash}`);
+    }
+  }, []);
   return (
     <div className={customClassName}>
       <div className={styles.form}>
@@ -232,8 +241,8 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                 <div className={styles.phoneInput}>
                   <Select
                     options={countryCodeList}
-                    value={login.countryCode}
-                    onChange={handleSelectChange}
+                    value={login.country_code}
+                    onChange={(value) => handleSelectChange('login', value)}
                   />
                   <input
                     type="tel"
@@ -247,8 +256,8 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                   <input
                     type="number"
                     placeholder={t('输入验证码')}
-                    defaultValue={login.code}
-                    onChange={(e) => handleInputChange(e, 'login', 'code')}
+                    defaultValue={login.sms_code}
+                    onChange={(e) => handleInputChange(e, 'login', 'sms_code')}
                     required
                   />
                   <ButtonSendCode onClick={() => handleCodeSend('login')}>
@@ -264,6 +273,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                     type="text"
                     placeholder={t('用户名 / 手机号 / 邮箱')}
                     defaultValue={login.nickname}
+                    onChange={(e) => handleInputChange(e, 'login', 'nickname')}
                     required
                   />
                 </div>
@@ -272,6 +282,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                     type="password"
                     placeholder={t('密码')}
                     defaultValue={login.password}
+                    onChange={(e) => handleInputChange(e, 'login', 'password')}
                     required
                   />
                 </div>
@@ -285,6 +296,9 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                     type="text"
                     id="nick"
                     required
+                    onChange={(e) =>
+                      handleInputChange(e, 'register', 'nickname')
+                    }
                     defaultValue={register.nickname}
                   />
                 </li>
@@ -294,6 +308,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                     type="email"
                     id="account"
                     required
+                    onChange={(e) => handleInputChange(e, 'register', 'email')}
                     defaultValue={register.email}
                   />
                 </li>
@@ -303,14 +318,26 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                     <Select
                       options={countryCodeList}
                       value={register.country_code}
-                      onChange={handleSelectChange}
+                      onChange={(value) =>
+                        handleSelectChange('register', value)
+                      }
                     />
-                    <input type="tel" defaultValue={register.mobile} required />
+                    <input
+                      type="tel"
+                      defaultValue={register.mobile}
+                      onChange={(e) =>
+                        handleInputChange(e, 'register', 'mobile')
+                      }
+                      required
+                    />
                   </div>
                   <div className={styles.pwdInput}>
                     <input
                       type="number"
                       placeholder={t('验证码')}
+                      onChange={(e) =>
+                        handleInputChange(e, 'register', 'sms_code')
+                      }
                       defaultValue={register.sms_code}
                       required
                     />
@@ -327,6 +354,9 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                     id="password"
                     required
                     autoComplete="new-password"
+                    onChange={(e) =>
+                      handleInputChange(e, 'register', 'password')
+                    }
                     defaultValue={register.password}
                   />
                 </li>

@@ -1,7 +1,7 @@
 import { data, get, post } from '@/utils/request';
 import type { TResponse } from '@/utils/request';
 
-export const accounts = {
+export const user = {
   /**
    * sendCode - 发送验证码
    */
@@ -16,14 +16,25 @@ export const accounts = {
     const path = '/user/smsLogin';
     return post<API.SmsLoginResp>(path, data);
   },
-};
-
-export const user = {
   /**
    * getUserInfo - 用户详情
    */
   getUserInfo() {
     const path = '/user/getUserInfo';
     return post(path, data);
+  },
+  /**
+   * login - 密码登录
+   */
+  login(data: API.LoginReq) {
+    const path = '/user/login';
+    return post<API.LoginResp>(path, data);
+  },
+  /**
+   * login - 注册
+   */
+  register(data: API.RegisterReq) {
+    const path = '/user/register';
+    return post<API.RegisterResp>(path, data);
   },
 };

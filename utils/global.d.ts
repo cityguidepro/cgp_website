@@ -14,10 +14,12 @@ declare namespace API {
     total: number;
   };
 
+  type TCountryCode = '+1' | '+86';
+
   type SendCodeReq = {
     category: string;
     mobile: string;
-    country_code: string;
+    country_code: TCountryCode;
   };
 
   type SmsLoginReq = {
@@ -30,4 +32,22 @@ declare namespace API {
     expires_in: number;
     token_type?: string;
   };
+
+  type LoginReq = {
+    nickname: string;
+    password: string;
+  };
+
+  type LoginResp = SmsLoginResp;
+
+  type RegisterReq = {
+    nickname: string;
+    email: string;
+    mobile: string;
+    password: string;
+    country_code: TCountryCode;
+    sms_code: string;
+  };
+
+  type RegisterResp = {};
 }
