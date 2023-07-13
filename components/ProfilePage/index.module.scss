@@ -1,0 +1,128 @@
+.wrapper {
+  display: flex;
+  width: 100%;
+  margin-top: 2.4rem;
+}
+
+.banner {
+  height: 160px;
+  background: var(--color-gray800);
+  border-radius: 8px 8px 0 0;
+}
+
+.main {
+  flex: 1;
+}
+
+.username {
+  font-size: 2.4rem;
+  font-weight: bold;
+  margin: 2.4rem 0 8px;
+}
+
+.profile {
+  background: var(--color-main-content-bg);
+  position: relative;
+  border-radius: 0 0 8px 8px;
+}
+
+.actions {
+  position: absolute;
+  right: 2.4rem;
+  top: 1.6rem;
+}
+
+.actions,
+.avatar,
+.nav,
+.profile header {
+  padding-left: 2.4rem;
+}
+
+.avatar img {
+  width: 72px;
+  height: 72px;
+  border-radius: 4px;
+  object-fit: cover;
+  margin-top: -2.4rem;
+}
+
+.aside {
+  margin-left: 2.4rem;
+}
+
+.relation {
+  display: flex;
+  color: var(--color-gray600);
+}
+
+.relation li + li {
+  margin-left: 1.6rem;
+}
+
+.profile hr {
+  height: 1px;
+  background: var(--color-gray200);
+  border: none;
+  margin-top: 2.4rem;
+}
+
+.relation strong {
+  color: var(--color-gray800);
+  font-weight: bold;
+  padding-right: 4px;
+}
+
+.nav ul {
+  display: flex;
+}
+
+.nav a {
+  display: block;
+  padding: 1.2rem;
+}
+
+.active {
+  background-repeat: no-repeat;
+  background-size: 100% 4px;
+  background-position: 0 100%;
+  background-image: linear-gradient(var(--color-blue600), var(--color-blue600));
+}
+
+.page {
+  margin-top: 2.4rem;
+  --container-border-radius: 8px;
+}
+
+@media screen and (max-width: 800px) {
+  .aside {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 32em) {
+  .wrapper {
+    margin-top: 0;
+    margin-left: -20px;
+    width: 100vw;
+  }
+  .profile {
+    border-radius: 0;
+  }
+  .page {
+    --container-border-radius: 0;
+  }
+
+  .banner {
+    border-radius: 0;
+  }
+  .actions,
+  .avatar,
+  .nav,
+  .profile header {
+    padding-left: 1.6rem;
+  }
+  .actions {
+    right: 1.6rem;
+  }
+}
