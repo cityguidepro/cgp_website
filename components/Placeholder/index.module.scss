@@ -1,0 +1,13 @@
+.box {
+  border: 2px dashed var(--color-gray300);
+  height: 40vh;
+  max-height: 400px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.svg {
+  max-width: 100%;
+  max-height: 100%;
+}
