@@ -27,7 +27,7 @@ const countryCodeList: { text: string; value: API.TCountryCode }[] = [
 
 const CardLogin: React.FC<Props> = ({ children, expand }) => {
   const { t } = useTranslation('common');
-  const { asPath } = useRouter();
+  const router = useRouter();
   const [tab, setTab] = useState<TTab>('#login');
   const [loginMode, setLoginMode] = useState<TLoginMode>('sms-code');
   const [login, setLogin] = useState({
@@ -61,7 +61,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
             console.log('data: ', data);
             if (code === 0) {
               saveLoginToken(data);
-              // TODO: 跳转个人页面
+              router.push('/dashboard');
             } else {
               alert('Login failed. Please try again!');
             }
@@ -78,7 +78,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
             console.log('data: ', data);
             if (code === 0) {
               saveLoginToken(data);
-              // TODO: 跳转个人页面
+              router.push('/dashboard');
             } else {
               alert(msg);
             }
@@ -96,8 +96,9 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
           const { code, msg, data } = res;
           console.log('data: ', data);
           if (code === 0) {
-            // saveLoginToken(data);
-            // TODO: 跳转个人页面
+            alert('Register successfully, go to login');
+            setTab('#login');
+            location.hash = '#login';
           } else {
             alert(msg);
           }
@@ -156,14 +157,18 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
     });
   };
   const handleCodeSend = (category: TCategory) => {
-    if (!login.mobile) {
+    const isLoginTab = tab === '#login';
+    if (isLoginTab && !login.mobile) {
+      return;
+    }
+    if (!isLoginTab && !register.mobile) {
       return;
     }
     user
       .sendCode({
-        mobile: login.mobile,
+        mobile: isLoginTab ? login.mobile : register.mobile,
         category,
-        country_code: login.country_code,
+        country_code: isLoginTab ? login.country_code : register.country_code,
       })
       .then((res) => {
         const { code, data } = res;
@@ -174,7 +179,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
       });
   };
   useEffect(() => {
-    const hash = (asPath as string).split('#')[1] as TCategory;
+    const hash = (router.asPath as string).split('#')[1] as TCategory;
     if (hash) {
       setTab(`#${hash}`);
     }
@@ -294,6 +299,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                   <label htmlFor="nick">{t('用户昵称')}</label>
                   <input
                     type="text"
+                    placeholder={t('用户昵称')}
                     id="nick"
                     required
                     onChange={(e) =>
@@ -306,6 +312,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                   <label htmlFor="account">{t('电子邮箱')}</label>
                   <input
                     type="email"
+                    placeholder={t('电子邮箱')}
                     id="account"
                     required
                     onChange={(e) => handleInputChange(e, 'register', 'email')}
@@ -324,6 +331,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                     />
                     <input
                       type="tel"
+                      placeholder={t('手机号码')}
                       defaultValue={register.mobile}
                       onChange={(e) =>
                         handleInputChange(e, 'register', 'mobile')
@@ -351,6 +359,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                   <input type="hidden" />
                   <input
                     type="password"
+                    placeholder={t('密码')}
                     id="password"
                     required
                     autoComplete="new-password"
