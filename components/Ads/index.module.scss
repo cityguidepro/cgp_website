@@ -1,0 +1,28 @@
+.box {
+  width: 328px;
+  height: 328px;
+  display: flex;
+  flex-direction: column;
+  background: #e3f0d2;
+  padding: 2.4rem;
+}
+.a {
+  background: #17494d;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 4px;
+}
+.h6 {
+  font-size: 1.6rem;
+  color: #012b30;
+  margin-bottom: 8px;
+}
+.a {
+  font-size: 1.6rem;
+  font-weight: bold;
+  height: 40px;
+  display: inline-block;
+}
+.footer {
+  margin-top: auto;
+}
