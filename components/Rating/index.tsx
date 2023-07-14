@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import styles from './index.module.scss';
-// import { Star } from '@phosphor-icons/react';
 import Star from '@phosphor-icons/react/dist/icons/Star';
 
 type Props = {

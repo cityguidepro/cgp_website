@@ -1,10 +1,5 @@
 import React from 'react';
 import Logo from '@/components/Logo';
-// import {
-//   InstagramLogo,
-//   TwitterLogo,
-//   FacebookLogo,
-// } from '@phosphor-icons/react';
 import InstagramLogo from '@phosphor-icons/react/dist/icons/InstagramLogo';
 import TwitterLogo from '@phosphor-icons/react/dist/icons/TwitterLogo';
 import FacebookLogo from '@phosphor-icons/react/dist/icons/FacebookLogo';

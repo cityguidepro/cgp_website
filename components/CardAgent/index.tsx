@@ -3,7 +3,6 @@ import { useTranslation } from 'next-i18next';
 import AgentBasicInfo from '@/components/AgentBasicInfo';
 import Button from '@/components/Button';
 import styles from './index.module.scss';
-// import { Buildings, PhoneCall } from '@phosphor-icons/react';
 import PhoneCall from '@phosphor-icons/react/dist/icons/PhoneCall';
 import Buildings from '@phosphor-icons/react/dist/icons/Buildings';
 
