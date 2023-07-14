@@ -50,4 +50,26 @@ declare namespace API {
   };
 
   type RegisterResp = {};
+
+  type UserInfo = {
+    id: number;
+    nickname: string;
+    password: string;
+    country_code: string;
+    mobile: string;
+    email: string;
+    gender: number;
+    domain: string;
+    avatar: string;
+    introduction: string;
+    location: string;
+    user_status: number;
+    is_pro: number;
+    create_time: number;
+    update_time: number;
+  };
+}
+
+declare namespace STORE {
+  type UserInfo = null | API.UserInfo;
 }

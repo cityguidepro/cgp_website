@@ -21,7 +21,7 @@ export const user = {
    */
   getUserInfo() {
     const path = '/user/getUserInfo';
-    return post(path, data);
+    return post<API.UserInfo>(path, data);
   },
   /**
    * login - 密码登录

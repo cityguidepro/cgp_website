@@ -3,8 +3,8 @@ import classnames from 'classnames';
 import { useRouter } from 'next/router';
 import { md5 } from 'hash-wasm';
 import styles from './index.module.scss';
-import { IdentificationCard, CircleWavyCheck } from '@phosphor-icons/react';
 import PageContent from '@/components/PageContent';
+import { useAtomValue } from 'jotai';
 import Ads from '@/components/Ads';
 import Home from '@/components/Home';
 import About from '@/components/About';
@@ -14,6 +14,7 @@ import Button from '@/components/Button';
 import { useTranslation } from 'next-i18next';
 import { user } from '@api';
 import { saveLoginToken } from '@util';
+import { userAtom } from '@/utils/store';
 
 type Props = {
   children?: React.ReactNode;
@@ -23,11 +24,6 @@ type Props = {
 type TTab = '#home' | '#activity' | '#fav' | '#about';
 
 const avatarAgent = '';
-const data = {
-  avatar: '',
-  nickname: 'xxx',
-  introduction: 'xxxxsd',
-};
 const tabList: { name: string; link: TTab }[] = [
   {
     name: '首页',
@@ -50,12 +46,18 @@ const tabList: { name: string; link: TTab }[] = [
 const ProfilePage: React.FC<Props> = ({ children, expand }) => {
   const { t } = useTranslation('common');
   const [tab, setTab] = useState<TTab>('#home');
+  const userInfo = useAtomValue(userAtom);
   const router = useRouter();
   // const customClassName = classnames(
   //   styles.wrapper,
   //   expand ? styles.expand : '',
   // );
-  useEffect(() => {}, []);
+  useEffect(() => {
+    console.log(71, 'userInfo: ', userInfo);
+  }, []);
+  if (!userInfo) {
+    return null;
+  }
   return (
     <PageContent>
       <div className={styles.wrapper}>
@@ -64,11 +66,11 @@ const ProfilePage: React.FC<Props> = ({ children, expand }) => {
 
           <div className={styles.profile}>
             <div className={styles.avatar}>
-              <img src={data.avatar || avatarAgent} />
+              <img src={userInfo.avatar || avatarAgent} />
             </div>
 
             <header>
-              <p className={styles.username}>{data.nickname}</p>
+              <p className={styles.username}>{userInfo.nickname}</p>
               <ul className={styles.relation}>
                 <li>
                   <strong>0</strong>
@@ -104,10 +106,10 @@ const ProfilePage: React.FC<Props> = ({ children, expand }) => {
             </nav>
           </div>
           <div className={styles.page}>
-            {tab === '#home' && <Home introduction={data.introduction} />}
+            {tab === '#home' && <Home introduction={userInfo.introduction} />}
             {tab === '#activity' && <Activity />}
             {tab === '#fav' && <Fav />}
-            {tab === '#about' && <About introduction={data.introduction} />}
+            {tab === '#about' && <About introduction={userInfo.introduction} />}
           </div>
         </div>
 
