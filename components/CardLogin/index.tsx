@@ -208,7 +208,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
             <>
               <h1>{t('登录')}</h1>
               <p>
-                {t('还没有账号')}{' '}
+                {t('还没有账号?')}{' '}
                 <a href="#register" onClick={(e) => switchTab(e, '#register')}>
                   {t('注册')}
                 </a>
