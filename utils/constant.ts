@@ -1,4 +1,5 @@
 export const TOKEN_NAME = 'Authorization';
+export const I18N_NAME = 'NEXT_LOCALE';
 
 export const LOGIN_PAGE_PATHNAME = '/auth';
 

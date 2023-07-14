@@ -27,7 +27,7 @@ const Header: React.FC<Props> = ({}) => {
   const router = useRouter();
   const [popoverLang, togglePopoverLang] = useState(false);
   const [openNavMobile, handleOpenNavMobile] = useState(false);
-  const { t } = useTranslation('common');
+  const { t } = useTranslation();
   const dark = checkDark(router);
   const tall = checkTall(router);
   const color = dark ? '#fff' : '#68737d';
@@ -75,17 +75,9 @@ const Header: React.FC<Props> = ({}) => {
       }
     };
   }
-  function switchLang(name: string) {
-    return () => {
-      // setLanguage(name);
-      console.log('name: ', name);
-      if (typeof location !== 'undefined') {
-        setTimeout(() => {
-          location.reload();
-        }, 200);
-      }
-    };
-  }
+  const switchLang = (name: string) => {
+    router.push(router.pathname, router.asPath, { locale: name });
+  };
   return (
     <div className={customClassName}>
       <PageContent>
@@ -126,13 +118,13 @@ const Header: React.FC<Props> = ({}) => {
                 <div className={styles.dropdown}>
                   <ul>
                     <li>
-                      <a onClick={switchLang('en')}>English</a>
+                      <a onClick={() => switchLang('en')}>English</a>
                     </li>
                     <li>
-                      <a onClick={switchLang('zh-cn')}>简体中文</a>
+                      <a onClick={() => switchLang('zh-cn')}>简体中文</a>
                     </li>
                     <li>
-                      <a onClick={switchLang('zh-tw')}>繁体中文</a>
+                      <a onClick={() => switchLang('zh')}>繁体中文</a>
                     </li>
                   </ul>
                 </div>
