@@ -44,7 +44,7 @@
   }
 }
 
-.more {
+.moreLink {
   margin-left: auto;
   font-size: 1.6rem;
   font-weight: bold;
@@ -52,16 +52,16 @@
   padding: 6px 12px;
   border-radius: 2px;
   transition: 0.2s;
-}
-.more:hover {
-  background: var(--color-blue100);
+  &:hover {
+    background: var(--color-blue100);
+  }
 }
 
 @media screen and (max-width: 47em) {
   .title {
     font-size: 1.8rem;
   }
-  .more {
+  .moreLink {
     font-size: 1.4rem;
   }
 }

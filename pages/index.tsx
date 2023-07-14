@@ -56,7 +56,7 @@ export default function Home() {
         <section className={styles.agents}>
           <h2 className={styles.title}>
             {t(`大温地区优质地产经纪`)}{' '}
-            <a href="/real-estate/agents" className={styles.more}>
+            <a href="/real-estate/agents" className={styles.moreLink}>
               {t(`查看更多`)}
             </a>
           </h2>
@@ -72,7 +72,7 @@ export default function Home() {
         <section className={styles.contractors}>
           <h2 className={styles.title}>
             {t('大温地区优质承包商')}{' '}
-            <a href="/local-service/contractors" className={styles.more}>
+            <a href="/local-service/contractors" className={styles.moreLink}>
               {t(`查看更多`)}
             </a>
           </h2>
