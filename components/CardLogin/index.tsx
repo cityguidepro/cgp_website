@@ -3,7 +3,6 @@ import classnames from 'classnames';
 import { useRouter } from 'next/router';
 import { md5 } from 'hash-wasm';
 import styles from './index.module.scss';
-import { IdentificationCard, CircleWavyCheck } from '@phosphor-icons/react';
 import ButtonSendCode from '@/components/ButtonSendCode';
 import Select from '@/components/Select';
 import Button from '@/components/Button';

@@ -8,7 +8,9 @@ import NavLink from '@/components/NavLink';
 import Button from '@/components/Button';
 import Popover from '@/components/Popover';
 import styles from './index.module.scss';
-import { Plus, Globe } from '@phosphor-icons/react';
+// import { Plus, Globe } from '@phosphor-icons/react';
+import Globe from '@phosphor-icons/react/dist/icons/Globe';
+import Plus from '@phosphor-icons/react/dist/icons/Plus';
 import { useTranslation } from 'next-i18next';
 
 type Props = {
