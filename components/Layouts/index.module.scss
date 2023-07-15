@@ -8,3 +8,21 @@
 .footer {
   margin-top: auto;
 }
+
+.nav {
+  min-width: var(--min-page-width);
+  position: sticky;
+  height: 48px;
+  bottom: 0;
+}
+@media screen and (min-width: 48em) {
+  .nav {
+    display: none;
+  }
+}
+
+.loading {
+  transform: translateY(45vh);
+  --spinner-size: 48px;
+  --spinner-color: var(--color-blue600);
+}
