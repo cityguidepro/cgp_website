@@ -30,7 +30,9 @@ MyApp.getInitialProps = async (context: AppContext) => {
     ...pageProps,
   };
 
+  console.log(110, 'props: ', props);
   const userInfo = await user.getUserInfo();
+  console.log(111, 'userInfo: ', userInfo);
   if (userInfo.code === 0) {
     props = {
       ...props,
