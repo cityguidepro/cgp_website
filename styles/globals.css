@@ -78,7 +78,7 @@ html {
 
 html,
 body,
-#app {
+#__next {
   height: 100%;
 }
 
