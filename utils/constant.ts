@@ -3,4 +3,4 @@ export const I18N_NAME = 'NEXT_LOCALE';
 
 export const LOGIN_PAGE_PATHNAME = '/auth';
 
-export const LOGIN_PATH_PROTECTED = [''];
+export const LOGIN_PATH_PROTECTED = ['/dashboard'];

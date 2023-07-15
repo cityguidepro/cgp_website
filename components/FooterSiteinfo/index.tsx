@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import Logo from '@/components/Logo';
 import InstagramLogo from '@phosphor-icons/react/dist/icons/InstagramLogo';
 import TwitterLogo from '@phosphor-icons/react/dist/icons/TwitterLogo';
@@ -17,19 +18,19 @@ const Header: React.FC<Props> = ({}) => {
       <p className={styles.copyright}>© 2021 cityguidepro, inc.</p>
       <ul className={styles.social}>
         <li>
-          <a title="Instagram" href="/">
+          <Link title="Instagram" href="/">
             <InstagramLogo size={24} />
-          </a>
+          </Link>
         </li>
         <li>
-          <a title="Twitter" href="/">
+          <Link title="Twitter" href="/">
             <TwitterLogo size={24} />
-          </a>
+          </Link>
         </li>
         <li>
-          <a title="Facebook" href="/">
+          <Link title="Facebook" href="/">
             <FacebookLogo size={24} />
-          </a>
+          </Link>
         </li>
       </ul>
     </div>

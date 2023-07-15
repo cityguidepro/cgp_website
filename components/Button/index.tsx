@@ -36,6 +36,12 @@ const Button: React.FC<Props> = ({
     danger ? styles.danger : '',
     light ? styles.light : '',
   );
+  const gotoLink = () => {
+    if (!href) {
+      return;
+    }
+    window.location.href = href;
+  };
   return (
     <button
       {...props}
@@ -49,9 +55,9 @@ const Button: React.FC<Props> = ({
       }
     >
       {href ? (
-        <a href={href} className={styles.link}>
+        <div onClick={gotoLink} className={styles.link}>
           <div className={styles.box}>{children}</div>
-        </a>
+        </div>
       ) : (
         <div className={styles.box}>{children}</div>
       )}

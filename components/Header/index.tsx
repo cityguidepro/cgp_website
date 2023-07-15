@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { NextRouter } from 'next/router';
 import classnames from 'classnames';
 import { useRouter } from 'next/router';
@@ -11,6 +12,7 @@ import styles from './index.module.scss';
 import Globe from '@phosphor-icons/react/dist/icons/Globe';
 import Plus from '@phosphor-icons/react/dist/icons/Plus';
 import { useTranslation } from 'next-i18next';
+import { isLogin } from '@util';
 
 type Props = {
   children?: React.ReactNode;
@@ -82,9 +84,9 @@ const Header: React.FC<Props> = ({}) => {
     <div className={customClassName}>
       <PageContent>
         <header className={styles.header}>
-          <a href="/">
+          <Link href="/">
             <Logo size={30} withTitle={true} color={color} />
-          </a>
+          </Link>
           <ul className={styles.nav}>
             {navs.map((nav) => (
               <li key={nav.text}>
@@ -93,12 +95,14 @@ const Header: React.FC<Props> = ({}) => {
             ))}
           </ul>
           <div className={styles.settings}>
-            <div className={styles.settings}>
-              <Button type="button" filled href="/dock/publications/">
-                <Plus />
-                {t('发布')}
-              </Button>
-            </div>
+            {isLogin() && (
+              <div className={styles.settings}>
+                <Button type="button" filled href="/dock/publications/">
+                  <Plus />
+                  {t('发布')}
+                </Button>
+              </div>
+            )}
             <div className={styles.language}>
               <button
                 className={styles.button}
@@ -131,7 +135,7 @@ const Header: React.FC<Props> = ({}) => {
               </Popover>
             </div>
             <div className={styles.login}>
-              <a href="/auth">{t('登录')}</a>
+              <Link href="/auth">{t('登录')}</Link>
             </div>
           </div>
           {/*
