@@ -9,7 +9,7 @@ import { useTranslation } from 'next-i18next';
 
 type Props = {};
 
-const Header: React.FC<Props> = ({}) => {
+const Footer: React.FC<Props> = ({}) => {
   const router = useRouter();
   const { t } = useTranslation('common');
   const isIntro = router.pathname.startsWith('/introduction');
@@ -64,4 +64,4 @@ const Header: React.FC<Props> = ({}) => {
   );
 };
 
-export default Header;
+export default Footer;
