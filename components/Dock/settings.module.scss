@@ -1,0 +1,42 @@
+.box {
+  display: flex;
+}
+.main {
+  flex: 1;
+}
+
+.nav {
+  padding: 2.4rem;
+  border-right: 1px solid var(--color-gray200);
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  min-width: 240px;
+}
+
+.nav a.active {
+  background: var(--color-gray100);
+}
+
+.icon {
+  display: inline-block;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-right: 1.6rem;
+  color: var(--color-gray600);
+}
+
+@media screen and (max-width: 860px) {
+  .nav a {
+    min-width: 180px;
+  }
+}
+
+@media screen and (max-width: 540px) {
+  .nav {
+    display: none;
+  }
+}

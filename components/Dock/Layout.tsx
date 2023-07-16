@@ -1,7 +1,7 @@
 import React from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import styles from './index.module.css';
+import styles from './layout.module.scss';
 import { useTranslation } from 'next-i18next';
 import Main from '@/components/Layouts/Main';
 import PenNib from '@phosphor-icons/react/dist/icons/PenNib';
