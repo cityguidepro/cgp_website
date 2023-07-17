@@ -6,7 +6,7 @@ import Placeholder from '@/components/Placeholder';
 
 type Props = {};
 
-export default function Home() {
+export default function Profile() {
   const { t } = useTranslation('common');
   return (
     <Layout>
