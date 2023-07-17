@@ -246,7 +246,9 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                   <Select
                     options={countryCodeList}
                     value={login.country_code}
-                    onChange={(value) => handleSelectChange('login', value)}
+                    onChange={(value) =>
+                      handleSelectChange('login', value as API.TCountryCode)
+                    }
                   />
                   <input
                     type="tel"
@@ -325,7 +327,10 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                       options={countryCodeList}
                       value={register.country_code}
                       onChange={(value) =>
-                        handleSelectChange('register', value)
+                        handleSelectChange(
+                          'register',
+                          value as API.TCountryCode,
+                        )
                       }
                     />
                     <input
