@@ -1,10 +1,13 @@
 import '@/styles/globals.css';
+import { useEffect, useState } from 'react';
 import App from 'next/app';
+import { useRouter } from 'next/router';
 import type { AppProps, AppContext } from 'next/app';
 import { appWithTranslation } from 'next-i18next';
 import { Provider } from 'jotai';
 import initialize from '@/utils/initialize';
 import { user } from '@api';
+import Loader from '@/components/Loader';
 import { store, userAtom } from '@/utils/store';
 
 type AppPropsCustom = AppProps & {
@@ -12,11 +15,33 @@ type AppPropsCustom = AppProps & {
 };
 
 const MyApp = ({ Component, pageProps, userInfo }: AppPropsCustom) => {
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
   if (userInfo) {
     store.set(userAtom, userInfo);
   }
+  useEffect(() => {
+    const handleStart = (url: string) => {
+      setIsLoading(true);
+    };
+
+    const handleStop = () => {
+      setIsLoading(false);
+    };
+
+    router.events.on('routeChangeStart', handleStart);
+    router.events.on('routeChangeComplete', handleStop);
+    router.events.on('routeChangeError', handleStop);
+
+    return () => {
+      router.events.off('routeChangeStart', handleStart);
+      router.events.off('routeChangeComplete', handleStop);
+      router.events.off('routeChangeError', handleStop);
+    };
+  }, [router]);
   return (
     <Provider store={store}>
+      {isLoading && <Loader />}
       <Component {...pageProps} />
     </Provider>
   );
