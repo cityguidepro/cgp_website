@@ -1,4 +1,4 @@
-import React, { HtmlHTMLAttributes } from 'react';
+import React from 'react';
 import classnames from 'classnames';
 import styles from './index.module.scss';
 
@@ -42,6 +42,7 @@ const Select: React.FC<Props> = ({
         id={id}
         onChange={handleChange}
         value={value}
+        {...props}
       >
         <option value="" disabled hidden>
           Please Choose...
