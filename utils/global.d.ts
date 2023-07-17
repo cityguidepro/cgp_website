@@ -65,6 +65,7 @@ declare namespace API {
     location: string;
     user_status: number;
     is_pro: number;
+    language: string;
     create_time: number;
     update_time: number;
   };
