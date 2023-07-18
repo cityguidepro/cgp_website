@@ -19,9 +19,9 @@ const MainNav: React.FC<Props> = ({ size = 18 }) => {
           </Link>
         </li>
         <li>
-          <a href="/dock/publications">
+          <Link href="/dock/publications">
             <PenNib size={size} />
-          </a>
+          </Link>
         </li>
         <li>
           <Link href="/dashboard">
