@@ -8,7 +8,6 @@ import Button from '@/components/Button';
 import HomeBanner from '@/components/HomeBanner';
 import CardAgent from '@/components/CardAgent';
 import CardContractor from '@/components/CardContractor';
-import Rating from '@/components/Rating';
 import styles from '@/styles/index.module.scss';
 
 type Props = {};
@@ -90,11 +89,12 @@ export default function Home() {
   );
 }
 
-// This gets called on every request
 export const getServerSideProps: GetServerSideProps<Props> = async ({
   locale,
-}) => ({
-  props: {
-    ...(await serverSideTranslations(locale ?? 'en', ['common'])),
-  },
-});
+}) => {
+  return {
+    props: {
+      ...(await serverSideTranslations(locale ?? 'en', ['common'])),
+    },
+  };
+};
