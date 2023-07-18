@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import Router from 'next/router';
 import { TOKEN_NAME, LOGIN_PAGE_PATHNAME } from '@/utils/constant';
-import { hasCookie, setCookie } from 'cookies-next';
+import { hasCookie, setCookie, deleteCookie } from 'cookies-next';
 
 export const isDev = process.env.NODE_ENV !== 'production';
 
@@ -13,6 +13,10 @@ export const saveLoginToken = (data: API.SmsLoginResp) => {
   setCookie(TOKEN_NAME, data.api_token, {
     maxAge: data.expires_in,
   });
+};
+
+export const handleLogout = () => {
+  deleteCookie(TOKEN_NAME);
 };
 
 export const useCountDown = (second: number) => {

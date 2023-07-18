@@ -10,10 +10,9 @@ import Button from '@/components/Button';
 import Select from '@/components/Select';
 import TextInput from '@/components/TextInput';
 import TextArea from '@/components/TextArea';
+import { AVATAR_URL } from '@/utils/constant';
 
 type Props = {};
-
-const avatarAgent = '/placeholder.svg';
 
 export default function Profile() {
   const { t } = useTranslation('common');
@@ -36,7 +35,7 @@ export default function Profile() {
                 alt="avatar"
                 width={46}
                 height={46}
-                src={userInfo.avatar || avatarAgent}
+                src={userInfo.avatar || AVATAR_URL}
                 onError={handleAvatarError}
               />
               {/* <input type="file" accept="image/*" id="upload-avatar" bind:this={file} name="avatar" onChange={handleUpload} /> */}

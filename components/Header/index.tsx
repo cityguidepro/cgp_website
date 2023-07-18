@@ -1,18 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { NextRouter } from 'next/router';
 import classnames from 'classnames';
+import { useAtomValue } from 'jotai';
+import { userAtom } from '@/utils/store';
 import { useRouter } from 'next/router';
 import PageContent from '@/components/PageContent';
 import Logo from '@/components/Logo';
 import NavLink from '@/components/NavLink';
 import Button from '@/components/Button';
 import Popover from '@/components/Popover';
+import { AVATAR_URL } from '@/utils/constant';
 import styles from './index.module.scss';
 import Globe from '@phosphor-icons/react/dist/icons/Globe';
 import Plus from '@phosphor-icons/react/dist/icons/Plus';
 import { useTranslation } from 'next-i18next';
-import { isLogin } from '@util';
+import { isLogin, handleLogout } from '@util';
 
 type Props = {
   children?: React.ReactNode;
@@ -27,8 +31,10 @@ const tallList = ['/agent', '/contractor'];
 
 const Header: React.FC<Props> = ({}) => {
   const router = useRouter();
+  const userInfo = useAtomValue(userAtom);
   const [hasLogin, setHasLogin] = useState(false);
   const [popoverLang, togglePopoverLang] = useState(false);
+  const [popoverUser, togglePopoverUser] = useState(false);
   const [openNavMobile, handleOpenNavMobile] = useState(false);
   const { t } = useTranslation();
   const dark = checkDark(router);
@@ -81,6 +87,7 @@ const Header: React.FC<Props> = ({}) => {
   const switchLang = (name: string) => {
     router.push(router.pathname, router.asPath, { locale: name });
   };
+  const handleAvatarError = () => {};
   useEffect(() => {
     setHasLogin(isLogin());
   }, []);
@@ -138,30 +145,68 @@ const Header: React.FC<Props> = ({}) => {
                 </div>
               </Popover>
             </div>
-            <div className={styles.login}>
-              <Link href="/auth">{t('登录')}</Link>
-            </div>
+            {hasLogin ? (
+              <div className={styles.loginedWrapper}>
+                <span
+                  className={classnames([styles.logined, styles.avatar])}
+                  onClick={() => togglePopoverUser(!popoverUser)}
+                >
+                  <Image
+                    alt="avatar"
+                    width={26}
+                    height={26}
+                    src={userInfo?.avatar || AVATAR_URL}
+                    onError={handleAvatarError}
+                  />
+                </span>
+                <Popover
+                  display={popoverUser}
+                  onChange={(value) => {
+                    togglePopoverUser(value);
+                  }}
+                >
+                  <div className={styles.dropdown}>
+                    <ul>
+                      <li>
+                        <Link
+                          href={`/${userInfo?.domain || userInfo?.nickname}`}
+                        >
+                          {t('个人主页')}
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/dashboard">{t('后台管理')}</Link>
+                      </li>
+                      <li>
+                        <Link href="/dock/settings/profile">
+                          {t('编辑个人资料')}
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/dock/settings/account">
+                          {t('账号与密码')}
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/dock/settings/help">{t('帮助中心')}</Link>
+                      </li>
+                      <li>
+                        <Link href="/" onClick={handleLogout}>
+                          {t('退出登录')}
+                        </Link>
+                      </li>
+                    </ul>
+                  </div>
+                </Popover>
+              </div>
+            ) : (
+              <div className={styles.login}>
+                <Link href="/auth">{t('登录')}</Link>
+              </div>
+            )}
           </div>
           {/*
           <div class="settings">
-            {#if isLogined}
-              <Button type="button" filled href="/dock/publications/">
-                <IconPlus />
-                {T`发布`}
-              </Button>
-            {/if}
-            <div class="language">
-              <button reset title="Language" on:click={togglePopoverLang}><IconGlobe size={24} {color} /></button>
-              <Popover bind:display={popoverLang} on:open={handlepopoverOpen}>
-                <div class="dropdown">
-                  <ul>
-                    <li><a on:click={switchLang('en')}>English</a></li>
-                    <li><a on:click={switchLang('zh-cn')}>简体中文</a></li>
-                    <li><a on:click={switchLang('zh-tw')}>繁体中文</a></li>
-                  </ul>
-                </div>
-              </Popover>
-            </div>
             {#if isLogined}
               <div class="logined-wrapper">
                 <span class="logined avatar" on:click={togglePopover}>

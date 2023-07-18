@@ -16,6 +16,7 @@ import { useTranslation } from 'next-i18next';
 import { user } from '@api';
 import { saveLoginToken } from '@util';
 import { userAtom } from '@/utils/store';
+import { AVATAR_URL } from '@/utils/constant';
 
 type Props = {
   children?: React.ReactNode;
@@ -24,7 +25,6 @@ type Props = {
 
 type TTab = '#home' | '#activity' | '#fav' | '#about';
 
-const avatarAgent = '/placeholder.svg';
 const tabList: { name: string; link: TTab }[] = [
   {
     name: '首页',
@@ -71,7 +71,7 @@ const ProfilePage: React.FC<Props> = ({ children, expand }) => {
                 alt="avatar"
                 width={72}
                 height={72}
-                src={userInfo.avatar || avatarAgent}
+                src={userInfo.avatar || AVATAR_URL}
               />
             </div>
 
