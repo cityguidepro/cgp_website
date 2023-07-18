@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import classnames from 'classnames';
+import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { md5 } from 'hash-wasm';
 import styles from './index.module.scss';
@@ -23,7 +24,7 @@ type Props = {
 
 type TTab = '#home' | '#activity' | '#fav' | '#about';
 
-const avatarAgent = '';
+const avatarAgent = '/placeholder.svg';
 const tabList: { name: string; link: TTab }[] = [
   {
     name: '首页',
@@ -66,7 +67,12 @@ const ProfilePage: React.FC<Props> = ({ children, expand }) => {
 
           <div className={styles.profile}>
             <div className={styles.avatar}>
-              <img src={userInfo.avatar || avatarAgent} />
+              <Image
+                alt="avatar"
+                width={72}
+                height={72}
+                src={userInfo.avatar || avatarAgent}
+              />
             </div>
 
             <header>
