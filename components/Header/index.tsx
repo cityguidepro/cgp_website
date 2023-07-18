@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { NextRouter } from 'next/router';
 import classnames from 'classnames';
@@ -27,6 +27,7 @@ const tallList = ['/agent', '/contractor'];
 
 const Header: React.FC<Props> = ({}) => {
   const router = useRouter();
+  const [hasLogin, setHasLogin] = useState(false);
   const [popoverLang, togglePopoverLang] = useState(false);
   const [openNavMobile, handleOpenNavMobile] = useState(false);
   const { t } = useTranslation();
@@ -80,6 +81,9 @@ const Header: React.FC<Props> = ({}) => {
   const switchLang = (name: string) => {
     router.push(router.pathname, router.asPath, { locale: name });
   };
+  useEffect(() => {
+    setHasLogin(isLogin());
+  }, []);
   return (
     <div className={customClassName}>
       <PageContent>
@@ -95,7 +99,7 @@ const Header: React.FC<Props> = ({}) => {
             ))}
           </ul>
           <div className={styles.settings}>
-            {isLogin() && (
+            {hasLogin && (
               <div className={styles.settings}>
                 <Button type="button" filled href="/dock/publications/">
                   <Plus />

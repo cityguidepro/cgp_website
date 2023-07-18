@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MainNav from '@/components/MainNav';
@@ -14,10 +14,14 @@ type Props = {
 
 const Layout: React.FC<Props> = ({
   children,
-  // title,
+  title,
   wrapClass = '',
   footer,
 }) => {
+  const [hasLogin, setHasLogin] = useState(false);
+  useEffect(() => {
+    setHasLogin(isLogin());
+  }, []);
   return (
     <>
       <div className={styles.main}>
@@ -29,7 +33,7 @@ const Layout: React.FC<Props> = ({
           <Footer />
         </div>
       </div>
-      {isLogin() && (
+      {hasLogin && (
         <div className={styles.nav}>
           <MainNav />
         </div>
