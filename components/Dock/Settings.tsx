@@ -17,29 +17,30 @@ type Props = {
 };
 
 const Dock: React.FC<Props> = ({ children, size = 24 }) => {
+  const router = useRouter();
   const { t } = useTranslation('common');
   const userInfo = useAtomValue(userAtom);
   const Nav = [
     {
-      link: '/dock/settings/profile/',
+      link: '/dock/settings/profile',
       icon: <Pen size={size} />,
       needPro: false,
       name: t('基本信息'),
     },
     {
-      link: '/dock/settings/profile/detail/',
+      link: '/dock/settings/profile/detail',
       icon: <IdentificationBadge size={size} />,
       needPro: true,
       name: t('详细信息'),
     },
     {
-      link: '/dock/settings/account/',
+      link: '/dock/settings/account',
       icon: <Lock size={size} />,
       needPro: false,
       name: t('账号与密码'),
     },
     {
-      link: '/dock/settings/help/',
+      link: '/dock/settings/help',
       icon: <BookOpen size={size} />,
       needPro: false,
       name: t('帮助中心'),
@@ -53,6 +54,9 @@ const Dock: React.FC<Props> = ({ children, size = 24 }) => {
       return true;
     }
   };
+  const isActive = (link: string): boolean => {
+    return router.pathname.startsWith(link);
+  };
   return (
     <Layout>
       <div className={styles.box}>
@@ -62,7 +66,10 @@ const Dock: React.FC<Props> = ({ children, size = 24 }) => {
               (item) =>
                 showItem(item.needPro) && (
                   <li key={item.link}>
-                    <Link href={item.link} className={styles.link}>
+                    <Link
+                      href={item.link}
+                      className={isActive(item.link) ? styles.active : ''}
+                    >
                       <span className={styles.icon}>{item.icon}</span>
                       {item.name}
                     </Link>
