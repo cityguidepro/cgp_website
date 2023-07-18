@@ -6,19 +6,21 @@ type Props = React.InputHTMLAttributes<HTMLInputElement> & {
   children?: React.ReactNode;
   label?: string;
   value: string;
-  onChange?: (text: string) => void;
+  onUpdate: (text: string) => void;
 };
 
 const TextInput: React.FC<Props> = ({
   children,
   label,
   value,
-  onChange,
+  onUpdate,
   ...props
 }) => {
-  const handleChange = (e: React.FormEvent<HTMLInputElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value } = e.currentTarget;
-    onChange?.(value);
+    if (value !== undefined || value !== null) {
+      onUpdate(value);
+    }
   };
   if (label) {
     return (
@@ -28,7 +30,7 @@ const TextInput: React.FC<Props> = ({
           className={styles.input}
           type="text"
           defaultValue={value}
-          onChange={handleChange}
+          onChange={(e) => handleChange(e)}
           {...props}
         />
       </div>

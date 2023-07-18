@@ -69,6 +69,14 @@ declare namespace API {
     create_time: number;
     update_time: number;
   };
+
+  type SetUserInfoReq = {
+    nickname: string;
+    location: string;
+    domain: string;
+    introduction: string;
+    language: string;
+  };
 }
 
 declare namespace STORE {

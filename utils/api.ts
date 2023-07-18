@@ -31,10 +31,17 @@ export const user = {
     return post<API.LoginResp>(path, data);
   },
   /**
-   * login - 注册
+   * register - 注册
    */
   register(data: API.RegisterReq) {
     const path = '/user/register';
     return post<API.RegisterResp>(path, data);
+  },
+  /**
+   * setUserInfo - 更新用户资料
+   */
+  setUserInfo(data: API.SetUserInfoReq) {
+    const path = '/user/setUserInfo';
+    return post(path, data);
   },
 };
