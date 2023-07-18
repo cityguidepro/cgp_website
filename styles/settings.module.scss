@@ -44,11 +44,10 @@
     border-radius: 50%;
     overflow: auto;
   }
-}
-
-.input[type='file'] {
-  position: absolute;
-  left: -100vw;
+  input[type='file'] {
+    position: absolute;
+    left: -100vw;
+  }
 }
 
 .actions {

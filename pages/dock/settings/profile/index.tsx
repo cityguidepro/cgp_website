@@ -12,13 +12,14 @@ import Select from '@/components/Select';
 import TextInput from '@/components/TextInput';
 import TextArea from '@/components/TextArea';
 import { AVATAR_URL } from '@/utils/constant';
-import { user } from '@api';
+import { user, img } from '@api';
 
 type Props = {};
 
 export default function Profile() {
   const { t } = useTranslation('common');
   const userInfo = useAtomValue(userAtom);
+  // const [currentFile, setCurrentFile] = useState<File>();
   const [form, setForm] = useState<API.SetUserInfoReq>({
     nickname: '',
     location: '',
@@ -33,7 +34,25 @@ export default function Profile() {
     });
   };
   const handleAvatarError = () => {};
-  const handleUpload = () => {};
+  const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const formData = new FormData();
+    if (e.currentTarget.files) {
+      const file = e.currentTarget.files[0];
+      formData.append('file', file);
+      formData.append('module', 'pic');
+      // setCurrentFile(file);
+      if (file) {
+        img.uploadImg(formData).then((res) => {
+          console.log('res: ', res);
+          if (res.code === 0) {
+            alert('上传成功');
+          } else {
+            alert(res.msg);
+          }
+        });
+      }
+    }
+  };
   const handleAvatarUpload = () => {};
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -70,10 +89,16 @@ export default function Profile() {
                 alt="avatar"
                 width={46}
                 height={46}
-                src={form.avatar || AVATAR_URL}
+                src={userInfo.avatar || AVATAR_URL}
                 onError={handleAvatarError}
               />
-              {/* <input type="file" accept="image/*" id="upload-avatar" bind:this={file} name="avatar" onChange={handleUpload} /> */}
+              <input
+                type="file"
+                accept="image/*"
+                id="upload-avatar"
+                name="avatar"
+                onChange={handleUpload}
+              />
             </label>
             <Button onClick={handleAvatarUpload}>{t('上传')}</Button>
           </div>

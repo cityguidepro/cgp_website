@@ -45,3 +45,13 @@ export const user = {
     return post(path, data);
   },
 };
+
+export const img = {
+  /**
+   * uploadImg - 上传图片
+   */
+  uploadImg(body: any) {
+    const path = '/img/uploadImg';
+    return post(path, {}, {}, body);
+  },
+};

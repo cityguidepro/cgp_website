@@ -40,6 +40,7 @@ export async function request<T>(
   path: string,
   params: API.Obj,
   headers: API.Obj,
+  body?: API.Obj,
 ): Promise<TResponse<T>> {
   let url = `${process.env.NEXT_PUBLIC_API_URL}${path}`;
   let options: any = {
@@ -48,6 +49,7 @@ export async function request<T>(
       ...addAuthTokenToHeader(),
       ...headers,
     },
+    body,
     mode: 'cors',
     credentials: 'same-origin',
   };
@@ -58,14 +60,21 @@ export async function request<T>(
       url = `${url}?${qs}`;
     }
   } else if (method === HttpProtocol.POST || method === HttpProtocol.PUT) {
-    const headers = {
-      ...options.headers,
-      'content-type': 'application/json',
-    };
+    let headers = {};
+    if (body) {
+      headers = {
+        ...options.headers,
+      };
+    } else {
+      headers = {
+        'content-type': 'application/json',
+        ...options.headers,
+      };
+    }
     options = {
       ...options,
       headers,
-      body: JSON.stringify(params),
+      body: body ? body : JSON.stringify(params),
     };
   }
   const resp = await fetch(url, options);
@@ -135,13 +144,14 @@ type TCustomRequest = <T = any>(
   path: string,
   params?: API.Obj,
   headers?: API.Obj,
+  body?: API.Obj,
 ) => Promise<TResponse<T>>;
 
 export const get: TCustomRequest = (path, params = {}, headers = {}) =>
   request(HttpProtocol.GET, path, params, headers);
 
-export const post: TCustomRequest = (path, params = {}, headers = {}) =>
-  request(HttpProtocol.POST, path, params, headers);
+export const post: TCustomRequest = (path, params = {}, headers = {}, body) =>
+  request(HttpProtocol.POST, path, params, headers, body);
 
 export const put: TCustomRequest = (path, params = {}, headers = {}) =>
   request(HttpProtocol.PUT, path, params, headers);

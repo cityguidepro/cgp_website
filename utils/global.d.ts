@@ -77,6 +77,11 @@ declare namespace API {
     introduction: string;
     language: string;
   };
+
+  type UploadImgReq = {
+    file: File;
+    module: 'pic';
+  };
 }
 
 declare namespace STORE {
