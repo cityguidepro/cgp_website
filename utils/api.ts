@@ -44,14 +44,21 @@ export const user = {
     const path = '/user/setUserInfo';
     return post(path, data);
   },
+  /**
+   * updateAvatar - 更新用户头像
+   */
+  updateAvatar(data: API.UpdateAvatarReq) {
+    const path = '/user/updateAvatar';
+    return post(path, data);
+  },
 };
 
 export const img = {
   /**
    * uploadImg - 上传图片
    */
-  uploadImg(body: any) {
+  uploadImg(body: API.UploadImgReq) {
     const path = '/img/uploadImg';
-    return post(path, {}, {}, body);
+    return post<API.UploadImgResp>(path, {}, {}, body);
   },
 };

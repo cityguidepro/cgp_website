@@ -5,6 +5,16 @@ const nextConfig = {
   i18n,
   reactStrictMode: true,
   trailingSlash: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'http',
+        hostname: 'img.cityguidepro.com',
+        port: '',
+        pathname: '/img/**',
+      },
+    ],
+  },
   async redirects() {
     return [
       {

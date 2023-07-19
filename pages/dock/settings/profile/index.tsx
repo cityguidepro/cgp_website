@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import type { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import Image from 'next/image';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import { useAtomValue } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { userAtom } from '@/utils/store';
 import { useTranslation } from 'next-i18next';
 import styles from '@/styles/settings.module.scss';
@@ -19,6 +19,7 @@ type Props = {};
 export default function Profile() {
   const { t } = useTranslation('common');
   const userInfo = useAtomValue(userAtom);
+  const setInfo = useSetAtom(userAtom);
   // const [currentFile, setCurrentFile] = useState<File>();
   const [form, setForm] = useState<API.SetUserInfoReq>({
     nickname: '',
@@ -43,9 +44,17 @@ export default function Profile() {
       // setCurrentFile(file);
       if (file) {
         img.uploadImg(formData).then((res) => {
-          console.log('res: ', res);
           if (res.code === 0) {
-            alert('上传成功');
+            user
+              .updateAvatar({
+                pic_id: res.data.ori_pic_id,
+              })
+              .then(() => {
+                setInfo({
+                  ...userInfo!,
+                  avatar: res.data.ori_url,
+                });
+              });
           } else {
             alert(res.msg);
           }
@@ -53,7 +62,13 @@ export default function Profile() {
       }
     }
   };
-  const handleAvatarUpload = () => {};
+  const handleAvatarUpload = (
+    e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
+  ) => {
+    e.preventDefault();
+    const input = document.getElementById('upload-avatar') as HTMLInputElement;
+    input.click();
+  };
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     user.setUserInfo(form).then((res) => {

@@ -78,9 +78,15 @@ declare namespace API {
     language: string;
   };
 
-  type UploadImgReq = {
-    file: File;
-    module: 'pic';
+  type UploadImgReq = FormData;
+
+  type UploadImgResp = {
+    ori_pic_id: string;
+    ori_url: string;
+  };
+
+  type UpdateAvatarReq = {
+    pic_id: string;
   };
 }
 
