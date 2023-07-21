@@ -3,12 +3,15 @@ import { useEffect, useState } from 'react';
 import App from 'next/app';
 import { useRouter } from 'next/router';
 import type { AppProps, AppContext } from 'next/app';
+import { deleteCookie } from 'cookies-next';
 import { appWithTranslation } from 'next-i18next';
 import { Provider } from 'jotai';
 import initialize from '@/utils/initialize';
 import { user } from '@api';
+import { TOKEN_NAME } from '@/utils/constant';
 import Loader from '@/components/Loader';
 import { store, userAtom } from '@/utils/store';
+import { isServer } from '@util';
 
 type AppPropsCustom = AppProps & {
   userInfo?: STORE.UserInfo;
@@ -63,6 +66,14 @@ MyApp.getInitialProps = async (context: AppContext) => {
       ...props,
       userInfo: userInfo.data,
     };
+  } else if (userInfo.code === 101) {
+    // token验证失败
+    if (isServer) {
+      context.ctx.res?.setHeader('Set-Cookie', [
+        `${TOKEN_NAME}=1; Path=/; Max-Age=0`,
+        `Authorization=deleted; Max-Age=0`,
+      ]);
+    }
   }
 
   return props;
