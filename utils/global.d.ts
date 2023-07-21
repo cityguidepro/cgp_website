@@ -88,6 +88,10 @@ declare namespace API {
   type UpdateAvatarReq = {
     pic_id: string;
   };
+
+  type UpdatePasswdReq = {
+    password: string;
+  };
 }
 
 declare namespace STORE {

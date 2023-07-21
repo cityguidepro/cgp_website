@@ -51,6 +51,13 @@ export const user = {
     const path = '/user/updateAvatar';
     return post(path, data);
   },
+  /**
+   * updatePasswd - 更新密码
+   */
+  updatePasswd(data: API.UpdatePasswdReq) {
+    const path = '/user/updatePasswd';
+    return post(path, data);
+  },
 };
 
 export const img = {
