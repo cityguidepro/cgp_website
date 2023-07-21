@@ -1,8 +1,8 @@
 /** @type {import('next-i18next').UserConfig} */
 module.exports = {
   i18n: {
-    // localeDetection: false,
+    localeDetection: false,
     defaultLocale: 'zh',
-    locales: ['zh', 'en', 'zh-cn'],
+    locales: ['zh', 'en', 'cn'],
   },
 };

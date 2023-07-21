@@ -36,7 +36,7 @@ const Header: React.FC<Props> = ({}) => {
   const [popoverLang, togglePopoverLang] = useState(false);
   const [popoverUser, togglePopoverUser] = useState(false);
   const [openNavMobile, handleOpenNavMobile] = useState(false);
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const dark = checkDark(router);
   const tall = checkTall(router);
   const color = dark ? '#fff' : '#68737d';
@@ -136,7 +136,7 @@ const Header: React.FC<Props> = ({}) => {
                       <a onClick={() => switchLang('en')}>English</a>
                     </li>
                     <li>
-                      <a onClick={() => switchLang('zh-cn')}>简体中文</a>
+                      <a onClick={() => switchLang('cn')}>简体中文</a>
                     </li>
                     <li>
                       <a onClick={() => switchLang('zh')}>繁体中文</a>
