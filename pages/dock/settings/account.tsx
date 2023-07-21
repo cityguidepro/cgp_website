@@ -31,21 +31,25 @@ export default function Account() {
             readOnly
             value={`${userInfo.country_code} ${userInfo.mobile}`}
           />
+          {/*
           <p className={styles.button}>
             <Button onClick={() => (flag.showPhone = true)}>
               {t('更改手机')}
             </Button>
           </p>
+          */}
         </section>
 
         <section>
           <h3 className={styles.title}>{t('电子邮箱')}</h3>
           <TextInput readOnly value={userInfo.email} />
+          {/*
           <p className={styles.button}>
             <Button onClick={() => (flag.showEmail = true)}>
               {t('更改邮箱')}
             </Button>
           </p>
+          */}
         </section>
 
         <section>
