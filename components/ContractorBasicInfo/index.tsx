@@ -16,7 +16,7 @@ type Props = {
   };
 };
 
-const AgentBasicInfo: React.FC<Props> = ({ data }) => {
+const ContractorBasicInfo: React.FC<Props> = ({ data }) => {
   const { t } = useTranslation('common');
   const router = useRouter();
   return (
@@ -47,4 +47,4 @@ const AgentBasicInfo: React.FC<Props> = ({ data }) => {
   );
 };
 
-export default AgentBasicInfo;
+export default ContractorBasicInfo;

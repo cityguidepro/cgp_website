@@ -9,7 +9,7 @@ type Props = {
   size?: number;
 };
 
-const AgentBasicInfo: React.FC<Props> = ({ children, size = 16, icon }) => {
+const Badge: React.FC<Props> = ({ children, size = 16, icon }) => {
   return (
     <span className={styles.badge}>
       {icon === 'license' && (
@@ -27,4 +27,4 @@ const AgentBasicInfo: React.FC<Props> = ({ children, size = 16, icon }) => {
   );
 };
 
-export default AgentBasicInfo;
+export default Badge;

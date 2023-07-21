@@ -16,7 +16,7 @@ type Props = {
   size?: number;
 };
 
-const Dock: React.FC<Props> = ({ children, size = 24 }) => {
+const Settings: React.FC<Props> = ({ children, size = 24 }) => {
   const router = useRouter();
   const { t } = useTranslation('common');
   const userInfo = useAtomValue(userAtom);
@@ -85,4 +85,4 @@ const Dock: React.FC<Props> = ({ children, size = 24 }) => {
   );
 };
 
-export default Dock;
+export default Settings;

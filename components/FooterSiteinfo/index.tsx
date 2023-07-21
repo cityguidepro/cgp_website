@@ -9,7 +9,7 @@ import { useTranslation } from 'next-i18next';
 
 type Props = {};
 
-const Header: React.FC<Props> = ({}) => {
+const FooterSiteInfo: React.FC<Props> = ({}) => {
   const { t } = useTranslation('common');
 
   return (
@@ -37,4 +37,4 @@ const Header: React.FC<Props> = ({}) => {
   );
 };
 
-export default Header;
+export default FooterSiteInfo;
