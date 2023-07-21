@@ -29,6 +29,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
   const router = useRouter();
   const [tab, setTab] = useState<TTab>('#login');
   const [loginMode, setLoginMode] = useState<TLoginMode>('sms-code');
+  const [countButtonDisabled, setCountButtonDisabled] = useState<boolean>(true);
   const [login, setLogin] = useState({
     country_code: '+1',
     mobile: '',
@@ -136,6 +137,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
       | keyof API.RegisterReq,
   ) => {
     const { value } = e.currentTarget;
+    setCountButtonDisabled(value === '' ? true : false);
     if (category === 'login') {
       setLogin({
         ...login,
@@ -266,7 +268,10 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                     onChange={(e) => handleInputChange(e, 'login', 'sms_code')}
                     required
                   />
-                  <ButtonSendCode onClick={() => handleCodeSend('login')}>
+                  <ButtonSendCode
+                    disabled={countButtonDisabled}
+                    onClick={() => handleCodeSend('login')}
+                  >
                     {t('获取验证码')}
                   </ButtonSendCode>
                 </div>
@@ -353,7 +358,10 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                       defaultValue={register.sms_code}
                       required
                     />
-                    <ButtonSendCode onClick={() => handleCodeSend('register')}>
+                    <ButtonSendCode
+                      disabled={countButtonDisabled}
+                      onClick={() => handleCodeSend('register')}
+                    >
                       {t('获取验证码')}
                     </ButtonSendCode>
                   </div>

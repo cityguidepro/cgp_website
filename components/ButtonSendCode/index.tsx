@@ -4,6 +4,7 @@ import { useTranslation } from 'next-i18next';
 
 type Props = {
   children?: React.ReactNode;
+  disabled?: boolean;
   onClick: () => void;
 };
 
@@ -20,11 +21,18 @@ const useCountDown = (second: number) => {
   return [seconds, setSeconds] as const;
 };
 
-const ButtonSendCode: React.FC<Props> = ({ children, onClick }) => {
+const ButtonSendCode: React.FC<Props> = ({
+  children,
+  disabled = false,
+  onClick,
+}) => {
   const { t } = useTranslation('common');
   const [seconds, setSeconds] = useCountDown(0);
 
   function handleClick() {
+    if (disabled) {
+      return;
+    }
     onClick();
     setSeconds(60);
   }
