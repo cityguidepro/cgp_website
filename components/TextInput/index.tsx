@@ -1,12 +1,11 @@
-import React, { HtmlHTMLAttributes } from 'react';
-import classnames from 'classnames';
+import React from 'react';
 import styles from './index.module.scss';
 
 type Props = React.InputHTMLAttributes<HTMLInputElement> & {
   children?: React.ReactNode;
   label?: string;
   value: string;
-  onUpdate: (text: string) => void;
+  onUpdate?: (text: string) => void;
 };
 
 const TextInput: React.FC<Props> = ({
@@ -19,7 +18,7 @@ const TextInput: React.FC<Props> = ({
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value } = e.currentTarget;
     if (value !== undefined || value !== null) {
-      onUpdate(value);
+      onUpdate?.(value);
     }
   };
   if (label) {
