@@ -3,6 +3,8 @@
  * Resp: 返回字段
  */
 
+type Modify<T, R> = Omit<T, keyof R> & R;
+
 declare namespace API {
   type Obj = { [key: string]: any };
   /** 分页结构 */
@@ -70,6 +72,19 @@ declare namespace API {
     update_time: number;
   };
 
+  type ProInfo = {
+    service_type: string;
+    service_area: string;
+    service_language: string;
+    persion_domain: string;
+    license_number: string;
+    license_legal_name: string;
+    facebook: string;
+    yelp: string;
+    houzz: string;
+    xiaohongshu: string;
+  };
+
   type SetUserInfoReq = {
     nickname: string;
     location: string;
@@ -92,8 +107,12 @@ declare namespace API {
   type UpdatePasswdReq = {
     password: string;
   };
+
+  type GetProInfoResp = ProInfo;
+  type SetProInfoReq = ProInfo;
 }
 
 declare namespace STORE {
   type UserInfo = null | API.UserInfo;
+  type ProInfo = null | API.ProInfo;
 }

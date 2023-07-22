@@ -164,3 +164,40 @@
     }
   }
 }
+
+// detail
+
+.detail {
+  margin-bottom: 56px;
+  h3 {
+    @apply font-semibold;
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+  }
+
+  form + form,
+  section + section {
+    margin-top: 1.6rem;
+  }
+  input[type='file'] {
+    position: absolute;
+    left: -100vw;
+  }
+}
+.detailActions {
+  --button-height: 40px;
+}
+
+@media screen and (max-width: 860px) {
+  .detail {
+    form {
+      max-width: 100%;
+    }
+  }
+}
+
+@media screen and (max-width: 580px) {
+  .detailActions {
+    --button-width: 100%;
+  }
+}

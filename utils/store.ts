@@ -4,8 +4,10 @@ import { user } from '@api';
 export const store = createStore();
 
 export const userAtom = atom<STORE.UserInfo>(null);
+export const proAtom = atom<STORE.ProInfo>(null);
 
 store.set(userAtom, null);
+store.set(proAtom, null);
 
 // export const handleSaveUserInfo = atom(null, (_, set, info: STORE.UserInfo) => {
 

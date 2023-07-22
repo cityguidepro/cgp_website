@@ -58,6 +58,20 @@ export const user = {
     const path = '/user/updatePasswd';
     return post(path, data);
   },
+  /**
+   * getProInfo - 获取 pro 资料
+   */
+  getProInfo() {
+    const path = '/user/getProInfo';
+    return post<API.GetProInfoResp>(path, data);
+  },
+  /**
+   * setProInfo - 更新 pro 资料
+   */
+  setProInfo(data: API.SetProInfoReq) {
+    const path = '/user/setProInfo';
+    return post(path, data);
+  },
 };
 
 export const img = {
