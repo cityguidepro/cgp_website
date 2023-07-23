@@ -8,7 +8,7 @@ import styles from '@/styles/auth.module.scss';
 
 type Props = {};
 
-export default function Home() {
+export default function Auth() {
   const { t } = useTranslation('common');
   return (
     <Main>

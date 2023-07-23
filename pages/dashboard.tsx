@@ -6,7 +6,7 @@ import ProfilePage from '@/components/ProfilePage';
 
 type Props = {};
 
-export default function Home() {
+export default function Dashboard() {
   return (
     <Main>
       <ProfilePage />
