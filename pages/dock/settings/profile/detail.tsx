@@ -54,7 +54,6 @@ export default function Detail() {
   };
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log('languageList: ', languageList);
     await user
       .setProInfo({
         ...form!,
@@ -62,6 +61,9 @@ export default function Detail() {
       })
       .then((res) => {
         console.log('res: ', res);
+        if (res.code === 0) {
+          alert('更新成功');
+        }
       });
   };
   useEffect(() => {
@@ -149,6 +151,7 @@ export default function Detail() {
                   <span className="text-red-500">*</span>
                 </h3>
                 <TextInput
+                  required
                   value={form.license_number}
                   onUpdate={(value) =>
                     handleInputChange(value, 'license_number')
@@ -161,6 +164,7 @@ export default function Detail() {
                   <span className="text-red-500">*</span>
                 </h3>
                 <TextInput
+                  required
                   value={form.license_legal_name}
                   onUpdate={(value) =>
                     handleInputChange(value, 'license_legal_name')
