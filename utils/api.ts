@@ -1,4 +1,4 @@
-import { data, get, post } from '@/utils/request';
+import { get, post } from '@/utils/request';
 import type { TResponse } from '@/utils/request';
 
 export const user = {
@@ -21,7 +21,7 @@ export const user = {
    */
   getUserInfo() {
     const path = '/user/getUserInfo';
-    return post<API.UserInfo>(path, data);
+    return post<API.UserInfo>(path);
   },
   /**
    * login - 密码登录
@@ -63,7 +63,7 @@ export const user = {
    */
   getProInfo() {
     const path = '/user/getProInfo';
-    return post<API.GetProInfoResp>(path, data);
+    return post<API.GetProInfoResp>(path);
   },
   /**
    * setProInfo - 更新 pro 资料
