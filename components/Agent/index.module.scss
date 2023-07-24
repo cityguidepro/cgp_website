@@ -1,0 +1,139 @@
+.wrapper {
+  display: flex;
+  margin-top: 2.4rem;
+  aside {
+    background: var(--color-main-content-bg);
+    padding: 2.4rem;
+    border-radius: 4px;
+    box-shadow:
+      0px 1px 1px rgba(47, 57, 65, 0.25),
+      0px 0px 1px rgba(47, 57, 65, 0.32);
+  }
+  aside {
+    width: 328px;
+    max-width: 100%;
+    margin-right: 2.4rem;
+  }
+  aside {
+    margin-top: -122px;
+  }
+
+  aside section {
+    padding: 2.4rem 0;
+  }
+
+  aside section + section {
+    border-top: 1px solid var(--color-gray300);
+  }
+
+  aside section:first-child {
+    padding-top: 0;
+  }
+
+  aside section:last-child {
+    padding-bottom: 0;
+  }
+}
+.actions {
+  margin-top: 1.6rem;
+  display: flex;
+}
+.actions :global(button) {
+  margin-right: 8px;
+}
+.main {
+  flex: 1;
+  height: 100%;
+}
+
+.profile h6 {
+  color: var(--color-gray600);
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+
+.profile p {
+  color: var(--color-gray800);
+}
+
+.profile li + li {
+  margin-top: 1.6rem;
+}
+
+.contact li,
+.social li {
+  display: flex;
+}
+.contact li :global(svg),
+.social li :global(svg) {
+  width: 24px;
+  height: 24px;
+  margin-right: 1.6rem;
+}
+.contact li + li,
+.social li + li {
+  margin-top: 1.6rem;
+}
+
+.social a {
+  color: var(--color-link);
+}
+
+.tags span {
+  display: inline-block;
+  border-radius: 4px;
+  background: var(--color-gray100);
+  padding: 4px 8px;
+}
+
+@media screen and (max-width: 48em) {
+  .wrapper {
+    display: block;
+    aside {
+      width: 100%;
+      margin-bottom: 2.4rem;
+      margin-right: 0;
+    }
+  }
+}
+
+// cases
+.cases {
+  margin-top: 2.4rem;
+  ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.4rem;
+  }
+
+  li {
+    background: var(--color-main-content-bg);
+    box-shadow:
+      0px 1px 1px rgba(47, 57, 65, 0.25),
+      0px 0px 1px rgba(47, 57, 65, 0.32);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  h3 {
+    font-size: 2rem;
+    font-weight: bold;
+  }
+
+  footer {
+    padding: 1.6rem;
+  }
+
+  footer p {
+    color: var(--color-gray400);
+    font-size: 1.2rem;
+  }
+}
+
+@media screen and (max-width: 40em) {
+  .cases {
+    ul {
+      grid-template-columns: 1fr;
+    }
+  }
+}

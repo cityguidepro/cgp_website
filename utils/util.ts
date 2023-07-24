@@ -181,3 +181,27 @@ export function getPaginationItems(
 
   return res;
 }
+
+export function timeDiff(current: Date, previous: Date) {
+  var msPerMinute = 60 * 1000;
+  var msPerHour = msPerMinute * 60;
+  var msPerDay = msPerHour * 24;
+  var msPerMonth = msPerDay * 30;
+  var msPerYear = msPerDay * 365;
+
+  var elapsed = current.getTime() - previous.getTime();
+
+  if (elapsed < msPerMinute) {
+    return '刚刚';
+  } else if (elapsed < msPerHour) {
+    return Math.round(elapsed / msPerMinute) + '分钟前';
+  } else if (elapsed < msPerDay) {
+    return Math.round(elapsed / msPerHour) + '小时前';
+  } else if (elapsed < msPerMonth) {
+    return '大约' + Math.round(elapsed / msPerDay) + '天前';
+  } else if (elapsed < msPerYear) {
+    return '大约' + Math.round(elapsed / msPerMonth) + '个月前';
+  } else {
+    return '大约' + Math.round(elapsed / msPerYear) + '年前';
+  }
+}

@@ -1,0 +1,24 @@
+.header {
+  white-space: nowrap;
+  overflow: auto;
+}
+
+.header :global(a) {
+  text-decoration: none;
+  padding: 0.5em 1em;
+  border-radius: 100px;
+  margin-right: 8px;
+  background: var(--color-main-content-bg);
+  display: inline-block;
+}
+
+.header :global(.active) {
+  position: relative;
+  background: var(--color-gray800);
+  color: var(--color-main-button-text);
+}
+
+.body {
+  padding: var(--size-pd-large);
+  min-height: 400px;
+}
