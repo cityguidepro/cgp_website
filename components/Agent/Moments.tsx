@@ -1,8 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'next-i18next';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { timeDiff } from '@util';
 import { userAtom } from '@/utils/store';
 import { useAtomValue } from 'jotai';
+import { article } from '@api';
 import ThumbsUp from '@phosphor-icons/react/dist/icons/ThumbsUp';
 import Chat from '@phosphor-icons/react/dist/icons/Chat';
 import BookmarkSimple from '@phosphor-icons/react/dist/icons/BookmarkSimple';
@@ -34,12 +37,42 @@ const Loading = () => {
 };
 
 const Moments: React.FC<Props> = () => {
-  const [articles, setArticles] = useState([]);
+  const [articles, setArticles] = useState<API.TArticle[]>([]);
   const [loading, setLoading] = useState(true);
   const userInfo = useAtomValue(userAtom);
+  const router = useRouter();
   const { t } = useTranslation('common');
-  const handleDeleteArticle = () => {};
-  const handleEditArticle = () => {};
+  const handleDeleteArticle = async (id: number) => {
+    let yes = window.confirm('确认删除?');
+    alert('功能开发中');
+    /*
+    if (yes) {
+      let { result, error } = await API.delArticle({
+        data: {
+          article_id: id,
+        },
+      });
+      if (result) {
+        fetchData();
+        Message.success(T`删除成功`);
+      }
+    }
+    */
+  };
+  const handleEditArticle = (id: number) => {};
+  const getArticleList = () => {
+    setLoading(true);
+    article.getUserArticleList().then((res) => {
+      if (res.code === 0) {
+        setArticles(res.data.article_list);
+        setLoading(false);
+      }
+      console.log('res: ', res);
+    });
+  };
+  useEffect(() => {
+    getArticleList();
+  }, []);
   if (!userInfo) {
     return null;
   }
@@ -49,7 +82,7 @@ const Moments: React.FC<Props> = () => {
   return (
     <div className="rounded-md bg-white mt-6 min-h-[300px]">
       {articles.map((item) => (
-        <div key={item} className="px-6 py-4 border-b border-gray-200 group">
+        <div key={item.id} className="px-6 py-4 border-b border-gray-200 group">
           <div className="flex gap-2 items-center mb-4">
             <img
               className="w-6 h-6 rounded-full"
@@ -61,9 +94,9 @@ const Moments: React.FC<Props> = () => {
               {timeDiff(new Date(), new Date(item.create_time * 1000))}
             </time>
           </div>
-          <a
+          <Link
             className="flex gap-6"
-            href="/{$page.params.user}/article/{item.id}"
+            href={`/${router.query.user}/article/${item.id}`}
           >
             {item.cover_pic_url && (
               <img
@@ -78,7 +111,7 @@ const Moments: React.FC<Props> = () => {
               </h2>
               <p className="">{item.article_desc}</p>
             </div>
-          </a>
+          </Link>
           <span className="bg-green-100 text-green-800 text-xs mr-2 px-3 py-1.5 rounded-full dark:bg-green-900 dark:text-green-300 inline-flex gap-1 font-normal mt-3">
             <svg
               className="inline-block align-middle"
@@ -139,14 +172,14 @@ const Moments: React.FC<Props> = () => {
               收藏
             </button>
             <button
-              onClick={handleDeleteArticle(item.id)}
+              onClick={() => handleDeleteArticle(item.id)}
               type="button"
               className="group-hover:block hidden text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
             >
               删除
             </button>
             <button
-              onClick={handleEditArticle(item.id)}
+              onClick={() => handleEditArticle(item.id)}
               type="button"
               className="group-hover:block hidden text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
             >

@@ -1,5 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
+import classNames from 'classnames';
+import { useRouter } from 'next/router';
 import styles from './index.module.scss';
 import { useAtomValue } from 'jotai';
 import { userAtom } from '@/utils/store';
@@ -16,6 +19,50 @@ import Comments from './Comments';
 
 type Props = {};
 type TTab = '#cases' | '#moments' | '#comments';
+
+const Tabs = () => {
+  const { t } = useTranslation('common');
+  const router = useRouter();
+  const [current, setCurrent] = useState('#moments');
+  const list = [
+    { href: '#moments', name: t('动态') },
+    { href: '#cases', name: t('项目案例') },
+    { href: '#comments', name: t('客户评论') },
+  ];
+  useEffect(() => {
+    setCurrent(`#${(router.asPath as string).split('#')[1]}`);
+  }, [router]);
+  return (
+    <div>
+      <div className="block">
+        <nav className="flex space-x-2" aria-label="Tabs">
+          {list.map((tab) => (
+            <Link
+              key={tab.name}
+              href={tab.href}
+              className={classNames(
+                'no-underline py-[0.5em] px-[1em]',
+                'rounded-[100px]',
+                'bg-[color:var(--color-main-content-bg)]',
+                current === tab.href
+                  ? 'bg-[color:var(--color-gray800)] text-[color:var(--color-main-button-text)]'
+                  : 'bg-[color:var(--color-main-content-bg)]',
+              )}
+              aria-current={current === tab.href ? 'page' : undefined}
+            >
+              {tab.name}
+            </Link>
+          ))}
+        </nav>
+        <div>
+          {current === '#cases' && <Cases />}
+          {current === '#moments' && <Moments />}
+          {current === '#comments' && <Comments />}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const Agent: React.FC<Props> = () => {
   const { t } = useTranslation('common');
@@ -232,22 +279,7 @@ const Agent: React.FC<Props> = () => {
       </aside>
 
       <div className={styles.main}>
-        <TabContainer
-          nav={
-            <nav>
-              <a href="#moments">{t('动态')}</a>
-              <a href="#cases">{t('项目案例')}</a>
-              <a href="#comments">{t('客户评论')}</a>
-            </nav>
-          }
-          body={
-            <div>
-              {tab === '#cases' && <Cases />}
-              {tab === '#moments' && <Moments />}
-              {tab === '#comments' && <Comments />}
-            </div>
-          }
-        ></TabContainer>
+        <Tabs />
       </div>
     </div>
   );

@@ -8,11 +8,11 @@ import styles from './index.module.scss';
 
 type Props = {
   data: {
-    avatar: string;
-    nickname: string;
-    rate: number;
-    comments: number;
-    is_pro: boolean;
+    avatar?: string;
+    nickname?: string;
+    rate?: number;
+    comments?: number;
+    is_pro?: boolean | number;
   };
 };
 

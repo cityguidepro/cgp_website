@@ -4,7 +4,7 @@ import Star from '@phosphor-icons/react/dist/icons/Star';
 
 type Props = {
   size?: number;
-  value: number;
+  value?: number;
 };
 
 function getRateList(value: number) {

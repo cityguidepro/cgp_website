@@ -110,6 +110,22 @@ declare namespace API {
 
   type GetProInfoResp = ProInfo;
   type SetProInfoReq = ProInfo;
+
+  type TArticle = {
+    article_desc: string;
+    article_title: string;
+    article_type: number;
+    cate_id: number;
+    cover_pic_id: string;
+    cover_pic_url: string;
+    create_time: number;
+    id: number;
+    published_time: number;
+    user_id: number;
+  };
+  type GetUserArticleResp = {
+    article_list: TArticle[];
+  };
 }
 
 declare namespace STORE {

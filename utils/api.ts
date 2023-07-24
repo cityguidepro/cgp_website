@@ -83,3 +83,13 @@ export const img = {
     return post<API.UploadImgResp>(path, {}, {}, body);
   },
 };
+
+export const article = {
+  /**
+   * getUserArticleList - 获取动态
+   */
+  getUserArticleList() {
+    const path = '/article/getUserArticleList';
+    return post<API.GetUserArticleResp>(path);
+  },
+};
