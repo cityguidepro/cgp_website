@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import classnames from 'classnames';
 import { useRouter } from 'next/router';
 import { md5 } from 'hash-wasm';
@@ -391,7 +392,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                   </button>
                   <p className={classnames([styles.help, 'flex'])}>
                     {t('忘记密码？')}
-                    <a href="/auth/password">{t('点击找回')}</a>
+                    <Link href="/auth/password">{t('点击找回')}</Link>
                     {loginMode === 'sms-code' ? (
                       <>
                         <button
@@ -408,7 +409,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
                         type="button"
                         onClick={() => setLoginMode('sms-code')}
                       >
-                        {t('帐号密码登录')}
+                        {t('验证码登录')}
                       </button>
                     )}
                   </p>
