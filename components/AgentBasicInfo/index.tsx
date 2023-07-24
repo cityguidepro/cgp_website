@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import Rating from '@/components/Rating';
@@ -20,9 +21,9 @@ const AgentBasicInfo: React.FC<Props> = ({ data }) => {
   const router = useRouter();
   return (
     <div className={styles.basic}>
-      <a href="/agent">
+      <Link href="/agent">
         <img className={styles.avatar} src={data.avatar} alt={data.nickname} />
-      </a>
+      </Link>
       <div className={styles.info}>
         <p className={styles.name}>
           <span onClick={() => router.push('/agent')}>{data.nickname}</span>
