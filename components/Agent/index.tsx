@@ -76,11 +76,13 @@ const Agent: React.FC<Props> = () => {
       <aside className={styles.aside}>
         <section className={styles.focused}>
           <AgentBasicInfo data={data} />
+          {/*
           <div className={styles.actions}>
             <Button filled>{t('预约看房')}</Button>
             <Button>{t('关注')}</Button>
             <Button>{t('分享')}</Button>
           </div>
+          */}
         </section>
 
         <section className={styles.profile}>
