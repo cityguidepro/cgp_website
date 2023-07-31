@@ -142,7 +142,9 @@ const Agent: React.FC<Props> = () => {
               <span>
                 <ArrowSquareOut />
               </span>
-              <a href="https://cityguide.pro">cityguide.pro</a>
+              <a href={`https://cityguidepro.com/${data.domain}`}>
+                cityguidepro.com/{data.domain}
+              </a>
             </li>
             {/*
             <li>
