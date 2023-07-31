@@ -153,7 +153,7 @@ const Agent: React.FC<Props> = () => {
               <span>
                 <TrafficSign />
               </span>
-              <span>2219 Oakland Rd Unit 10 San Jose, CA 95131</span>
+              <span>{userData.location}</span>
             </li>
             {/*
             <li>

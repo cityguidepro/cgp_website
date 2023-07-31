@@ -148,6 +148,14 @@ export default function Profile() {
           </section>
 
           <section>
+            <h3>{t('地址')}</h3>
+            <TextInput
+              onUpdate={(value) => handleInputChange(value, 'location')}
+              value={form.location}
+            />
+          </section>
+
+          <section>
             <h3>{t('语言')}</h3>
             <Select
               fullWidth
