@@ -30,7 +30,9 @@ const Tabs = () => {
     { href: '#comments', name: t('客户评论') },
   ];
   useEffect(() => {
-    setCurrent(`#${(router.asPath as string).split('#')[1]}`);
+    if (router.asPath.indexOf('#') > 0) {
+      setCurrent(`#${(router.asPath as string).split('#')[1]}`);
+    }
   }, [router]);
   return (
     <div>
