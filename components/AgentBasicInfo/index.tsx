@@ -28,12 +28,14 @@ const AgentBasicInfo: React.FC<Props> = ({ data }) => {
         <p className={styles.name}>
           <span onClick={() => router.push('/agent')}>{data.nickname}</span>
         </p>
+        {/*
         <div className={styles.rating}>
           <Rating value={data.rate} />
           <span className={styles.count}>
             {data.comments || 0} {t('条评论')}
           </span>
         </div>
+        */}
         <div className={styles.badges}>
           {data.is_pro ? (
             <Badge icon="license">{t('持牌经纪')}</Badge>

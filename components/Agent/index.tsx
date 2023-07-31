@@ -89,10 +89,12 @@ const Agent: React.FC<Props> = () => {
               <h6>{t('简介')}</h6>
               <p>{data.introduction}</p>
             </li>
+            {/*
             <li>
               <h6>{t('服务区域')}</h6>
               <p>San Francisco, San Rafael, Novato</p>
             </li>
+            */}
             <li>
               <h6>{t('服务类别')}</h6>
               <div className={styles.tags}>
@@ -120,12 +122,14 @@ const Agent: React.FC<Props> = () => {
               </span>
               <span>2219 Oakland Rd Unit 10 San Jose, CA 95131</span>
             </li>
+            {/*
             <li>
               <span>
                 <CircleWavyCheck />
               </span>
               <span>License Number 2705054089</span>
             </li>
+            */}
           </ul>
         </section>
 
@@ -137,6 +141,7 @@ const Agent: React.FC<Props> = () => {
               </span>
               <a href="https://cityguide.pro">cityguide.pro</a>
             </li>
+            {/*
             <li>
               <span>
                 <svg
@@ -274,6 +279,7 @@ const Agent: React.FC<Props> = () => {
               </span>
               <span>Yelp</span>
             </li>
+            */}
           </ul>
         </section>
       </aside>
