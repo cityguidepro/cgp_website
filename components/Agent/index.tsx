@@ -43,7 +43,6 @@ const Tabs = () => {
               className={classNames(
                 'no-underline py-[0.5em] px-[1em]',
                 'rounded-[100px]',
-                'bg-[color:var(--color-main-content-bg)]',
                 current === tab.href
                   ? 'bg-[color:var(--color-gray800)] text-[color:var(--color-main-button-text)]'
                   : 'bg-[color:var(--color-main-content-bg)]',
