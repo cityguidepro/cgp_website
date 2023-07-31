@@ -56,7 +56,7 @@ const Settings: React.FC<Props> = ({ children, size = 24 }) => {
     return true;
   };
   const isActive = (link: string): boolean => {
-    return router.pathname.startsWith(link);
+    return router.pathname === link;
   };
   return (
     <Layout>
