@@ -10,18 +10,22 @@ import initialize from '@/utils/initialize';
 import { user } from '@api';
 import { TOKEN_NAME } from '@/utils/constant';
 import Loader from '@/components/Loader';
-import { store, userAtom } from '@/utils/store';
+import { store, userAtom, proAtom } from '@/utils/store';
 import { isServer } from '@util';
 
 type AppPropsCustom = AppProps & {
   userInfo?: STORE.UserInfo;
+  proInfo?: STORE.ProInfo;
 };
 
-const MyApp = ({ Component, pageProps, userInfo }: AppPropsCustom) => {
+const MyApp = ({ Component, pageProps, userInfo, proInfo }: AppPropsCustom) => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   if (userInfo) {
     store.set(userAtom, userInfo);
+  }
+  if (proInfo) {
+    store.set(proAtom, proInfo);
   }
   useEffect(() => {
     const handleStart = (url: string) => {
@@ -66,6 +70,15 @@ MyApp.getInitialProps = async (context: AppContext) => {
       ...props,
       userInfo: userInfo.data,
     };
+    if (userInfo.data.is_pro) {
+      const proInfo = await user.getProInfo();
+      if (proInfo.code === 0) {
+        props = {
+          ...props,
+          proInfo: proInfo.data,
+        };
+      }
+    }
   } else if (userInfo.code === 101) {
     // token验证失败
     if (isServer) {

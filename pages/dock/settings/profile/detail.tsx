@@ -71,6 +71,7 @@ export default function Detail() {
       if (res.code === 0) {
         setInfo(res.data);
         setForm(res.data);
+        setLanguageList(res.data.service_language.split(','));
         console.log('res.data: ', res.data);
       }
     });

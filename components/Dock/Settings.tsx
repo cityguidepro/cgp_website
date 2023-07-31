@@ -53,6 +53,7 @@ const Settings: React.FC<Props> = ({ children, size = 24 }) => {
     if (needPro && userInfo?.is_pro) {
       return true;
     }
+    return true;
   };
   const isActive = (link: string): boolean => {
     return router.pathname.startsWith(link);

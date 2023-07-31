@@ -5,7 +5,7 @@ import classNames from 'classnames';
 import { useRouter } from 'next/router';
 import styles from './index.module.scss';
 import { useAtomValue } from 'jotai';
-import { userAtom } from '@/utils/store';
+import { proAtom, userAtom } from '@/utils/store';
 import PhoneCall from '@phosphor-icons/react/dist/icons/PhoneCall';
 import TrafficSign from '@phosphor-icons/react/dist/icons/TrafficSign';
 import ArrowSquareOut from '@phosphor-icons/react/dist/icons/ArrowSquareOut';
@@ -67,16 +67,16 @@ const Tabs = () => {
 
 const Agent: React.FC<Props> = () => {
   const { t } = useTranslation('common');
-  const [tab, setTab] = useState<TTab>('#cases');
-  const data = useAtomValue(userAtom);
-  if (!data) {
+  const userData = useAtomValue(userAtom);
+  const proData = useAtomValue(proAtom);
+  if (!userData) {
     return;
   }
   return (
     <div className={styles.wrapper}>
       <aside className={styles.aside}>
         <section className={styles.focused}>
-          <AgentBasicInfo data={data} />
+          <AgentBasicInfo data={userData} />
           {/*
           <div className={styles.actions}>
             <Button filled>{t('预约看房')}</Button>
@@ -90,7 +90,7 @@ const Agent: React.FC<Props> = () => {
           <ul>
             <li>
               <h6>{t('简介')}</h6>
-              <p>{data.introduction}</p>
+              <p>{userData.introduction}</p>
             </li>
             {/*
             <li>
@@ -98,14 +98,44 @@ const Agent: React.FC<Props> = () => {
               <p>San Francisco, San Rafael, Novato</p>
             </li>
             */}
-            <li>
-              <h6>{t('服务类别')}</h6>
-              <div className={styles.tags}>
-                <span>{t('租房')}</span>
-                <span>{t('买房')}</span>
-                <span>{t('卖房')}</span>
-              </div>
-            </li>
+            {userData.is_pro && (
+              <li>
+                <h6>{t('服务类别')}</h6>
+                <div className={styles.tags}>
+                  <span>{t('租房')}</span>
+                  <span>{t('买房')}</span>
+                  <span>{t('卖房')}</span>
+                </div>
+              </li>
+            )}
+            {userData.is_pro && (
+              <li>
+                <h6>{t('服务语言')}</h6>
+                <div className={styles.tags}>
+                  {proData?.service_language.includes('en') && (
+                    <span>{t('英文')}</span>
+                  )}
+                  {proData?.service_language.includes('chinese') && (
+                    <span>{t('普通话')}</span>
+                  )}
+                  {proData?.service_language.includes('cantonese') && (
+                    <span>{t('广东话')}</span>
+                  )}
+                </div>
+              </li>
+            )}
+            {userData.is_pro && (
+              <li>
+                <h6>{t("Licensee's Number")}</h6>
+                <p>{proData?.license_number}</p>
+              </li>
+            )}
+            {userData.is_pro && (
+              <li>
+                <h6>{t("Licensee's Legal Name")}</h6>
+                <p>{proData?.license_legal_name}</p>
+              </li>
+            )}
           </ul>
         </section>
 
@@ -116,7 +146,7 @@ const Agent: React.FC<Props> = () => {
                 <PhoneCall />
               </span>
               <span>
-                {data.country_code} {data.mobile}
+                {userData.country_code} {userData.mobile}
               </span>
             </li>
             <li>
@@ -142,8 +172,8 @@ const Agent: React.FC<Props> = () => {
               <span>
                 <ArrowSquareOut />
               </span>
-              <a href={`https://cityguidepro.com/${data.domain}`}>
-                cityguidepro.com/{data.domain}
+              <a href={`https://cityguidepro.com/${userData.domain}`}>
+                cityguidepro.com/{userData.domain}
               </a>
             </li>
             {/*
