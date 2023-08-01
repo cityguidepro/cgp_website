@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import type { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useTranslation } from 'next-i18next';
@@ -55,9 +56,9 @@ export default function Home() {
         <section className={styles.agents}>
           <h2 className={styles.title}>
             {t(`大温地区优质地产经纪`)}{' '}
-            <a href="/real-estate/agents" className={styles.moreLink}>
+            <Link href="/real-estate/agents" className={styles.moreLink}>
               {t(`查看更多`)}
-            </a>
+            </Link>
           </h2>
           <div className={styles.grid}>
             <CardAgent />
@@ -71,9 +72,9 @@ export default function Home() {
         <section className={styles.contractors}>
           <h2 className={styles.title}>
             {t('大温地区优质承包商')}{' '}
-            <a href="/local-service/contractors" className={styles.moreLink}>
+            <Link href="/local-service/contractors" className={styles.moreLink}>
               {t(`查看更多`)}
-            </a>
+            </Link>
           </h2>
           <div className={styles.grid}>
             <CardContractor />

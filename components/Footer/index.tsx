@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import classnames from 'classnames';
 import { useRouter } from 'next/router';
 
@@ -25,37 +26,37 @@ const Footer: React.FC<Props> = ({}) => {
 
           <ul className={styles.links}>
             <li>
-              <a href="/about">{t('关于「城市指南」')}</a>
+              <Link href="/about">{t('关于「城市指南」')}</Link>
             </li>
             <li>
-              <a href="/about/contact">{t('联系我们')}</a>
+              <Link href="/about/contact">{t('联系我们')}</Link>
             </li>
             <li>
-              <a href="/terms">{t('服务协议')}</a>
+              <Link href="/terms">{t('服务协议')}</Link>
             </li>
             <li>
-              <a href="/terms/privacy">{t('隐私政策')}</a>
+              <Link href="/terms/privacy">{t('隐私政策')}</Link>
             </li>
           </ul>
 
           <ul className={styles.links}>
             <li>
-              <a href="/real-estate">{t('地产')}</a>
+              <Link href="/real-estate">{t('地产')}</Link>
             </li>
             <li>
-              <a href="/real-estate/agents">{t('地产经纪')}</a>
+              <Link href="/real-estate/agents">{t('地产经纪')}</Link>
             </li>
             <li>
-              <a href="/news">{t('资讯')}</a>
+              <Link href="/news">{t('资讯')}</Link>
             </li>
           </ul>
 
           <ul className="links">
             <li>
-              <a href="/local-service">{t('本地服务')} </a>
+              <Link href="/local-service">{t('本地服务')} </Link>
             </li>
             <li>
-              <a href="/local-service/contractors">{t('承包商')}</a>
+              <Link href="/local-service/contractors">{t('承包商')}</Link>
             </li>
           </ul>
         </div>

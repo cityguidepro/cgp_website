@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import avatarContractor from '@/public/demo-avatar-contractor.png';
@@ -21,13 +22,13 @@ const ContractorBasicInfo: React.FC<Props> = ({ data }) => {
   const router = useRouter();
   return (
     <div className={styles.basic}>
-      <a href="/agent">
+      <Link href="/agent">
         <Image
           className={styles.avatar}
           src={avatarContractor}
           alt={data.name}
         />
-      </a>
+      </Link>
       <div className={styles.info}>
         <p className={styles.name}>
           <span onClick={() => router.push('/agent')}>{data.name}</span>
