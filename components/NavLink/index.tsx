@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 
 type Props = {
   children?: React.ReactNode;
@@ -11,9 +12,9 @@ function compare(a: string, b: string) {
 
 const NavLink: React.FC<Props> = ({ children, ...props }) => {
   return (
-    <a href="/404" {...props}>
+    <Link href="/404" {...props}>
       {children}
-    </a>
+    </Link>
   );
 };
 
