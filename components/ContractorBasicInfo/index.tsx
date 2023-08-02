@@ -1,12 +1,12 @@
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
-import avatarContractor from '@/public/demo-avatar-contractor.png';
 import Rating from '@/components/Rating';
 import Badge from '@/components/Badge';
 import styles from './index.module.scss';
+
+const avatarContractor = '/demo-avatar-contractor.png';
 
 type Props = {
   data: {
@@ -23,11 +23,7 @@ const ContractorBasicInfo: React.FC<Props> = ({ data }) => {
   return (
     <div className={styles.basic}>
       <Link href="/agent">
-        <Image
-          className={styles.avatar}
-          src={avatarContractor}
-          alt={data.name}
-        />
+        <img className={styles.avatar} src={avatarContractor} alt={data.name} />
       </Link>
       <div className={styles.info}>
         <p className={styles.name}>

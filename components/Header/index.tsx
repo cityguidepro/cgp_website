@@ -151,7 +151,7 @@ const Header: React.FC<Props> = ({}) => {
                   className={classnames([styles.logined, styles.avatar])}
                   onClick={() => togglePopoverUser(!popoverUser)}
                 >
-                  <Image
+                  <img
                     alt="avatar"
                     width={26}
                     height={26}

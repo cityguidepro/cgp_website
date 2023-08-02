@@ -104,7 +104,7 @@ export default function Profile() {
           <h3>{t('头像')}</h3>
           <div className={styles.avatar}>
             <label htmlFor="upload-avatar">
-              <Image
+              <img
                 alt="avatar"
                 width={46}
                 height={46}

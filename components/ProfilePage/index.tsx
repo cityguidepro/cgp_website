@@ -67,7 +67,7 @@ const ProfilePage: React.FC<Props> = ({ children, expand }) => {
 
           <div className={styles.profile}>
             <div className={styles.avatar}>
-              <Image
+              <img
                 alt="avatar"
                 width={72}
                 height={72}

@@ -1,8 +1,8 @@
 import React from 'react';
-import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
-import demo3 from '@/public/demo3.png';
 import styles from './index.module.scss';
+
+const demo3 = '/demo3.png';
 
 type Props = {};
 
@@ -13,7 +13,7 @@ const ProjectGallery: React.FC<Props> = ({}) => {
     <div className={styles.contractor}>
       <div className={styles.gallery}>
         {list.map((img, index) => (
-          <Image src={img} key={index} alt="gallery" />
+          <img src={img} key={index} alt="gallery" />
         ))}
       </div>
       <footer className={styles.footer}>
