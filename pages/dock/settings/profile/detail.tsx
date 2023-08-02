@@ -190,6 +190,7 @@ export default function Detail() {
               </section>
             </div>
           </div>
+          {/*
           <div className="border-b-gray-300 border-b ">
             <div className="p-6 max-w-[80%]">
               <h2 className="font-semibold mb-4">{t('社交账号')}</h2>
@@ -223,8 +224,7 @@ export default function Detail() {
               </section>
             </div>
           </div>
-
-          {/* <button>aaa1</button> */}
+          */}
           <section className={classNames([styles.detailActions, 'p-6'])}>
             <Button filled type="submit">
               {t('确认更新')}
