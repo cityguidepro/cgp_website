@@ -83,6 +83,7 @@ export default function Detail() {
         <form onSubmit={handleSubmit}>
           <div className="border-b-gray-300 border-b ">
             <div className="pb-4 p-6 max-w-[80%]">
+              {/*
               <section>
                 <h3 className="font-semibold">{t('服务区域')}</h3>
                 <Select
@@ -95,6 +96,7 @@ export default function Detail() {
                   onChange={(value) => handleInputChange(value, 'service_area')}
                 />
               </section>
+              */}
               <section>
                 <h3 className="font-bold">{t('服务类别')}</h3>
                 <Select
