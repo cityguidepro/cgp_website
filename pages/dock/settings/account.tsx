@@ -108,6 +108,7 @@ export default function Account() {
           </p>
         </section>
 
+        {/*
         <section>
           <h3 className={styles.title}>{t('绑定微信密码')}</h3>
           <TextInput value="cityguidepro@qq.com" readOnly />
@@ -115,6 +116,7 @@ export default function Account() {
             <Button>{t('解绑微信')}</Button>
           </p>
         </section>
+        */}
       </form>
       <div id="pwdModalRoot" />
       <Modal
