@@ -76,6 +76,8 @@ declare namespace API {
     service_type: string;
     service_area: string;
     service_language: string;
+    contact_address: string;
+    contact_number: string;
     persion_domain: string;
     license_number: string;
     license_legal_name: string;

@@ -33,10 +33,8 @@ export default function Detail() {
   const { t } = useTranslation('common');
   const proInfo = useAtomValue(proAtom);
   const setInfo = useSetAtom(proAtom);
-  console.log(333, 'proInfo: ', proInfo);
   const [form, setForm] = useState<STORE.ProInfo>(null);
   const [languageList, setLanguageList] = useState<string[]>([]);
-  // const [form, setForm] = useState<API.ProInfo>(proInfo!);
   const handleInputChange = (value: string, key: keyof API.SetProInfoReq) => {
     setForm({
       ...form!,
@@ -54,17 +52,17 @@ export default function Detail() {
   };
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
-    await user
-      .setProInfo({
-        ...form!,
-        service_language: languageList.join(','),
-      })
-      .then((res) => {
-        console.log('res: ', res);
-        if (res.code === 0) {
-          alert('更新成功');
-        }
-      });
+    const data = {
+      ...form!,
+      service_language: languageList.join(','),
+    };
+    await user.setProInfo(data).then((res) => {
+      console.log('res: ', res);
+      if (res.code === 0) {
+        alert('更新成功');
+        setInfo(data);
+      }
+    });
   };
   useEffect(() => {
     user.getProInfo().then((res) => {
@@ -139,6 +137,24 @@ export default function Detail() {
                   value={form.persion_domain}
                   onUpdate={(value) =>
                     handleInputChange(value, 'persion_domain')
+                  }
+                />
+              </section>
+              <section>
+                <h3>{t('联系电话')}</h3>
+                <TextInput
+                  value={form.contact_number}
+                  onUpdate={(value) =>
+                    handleInputChange(value, 'contact_number')
+                  }
+                />
+              </section>
+              <section>
+                <h3>{t('联系地址')}</h3>
+                <TextInput
+                  value={form.contact_address}
+                  onUpdate={(value) =>
+                    handleInputChange(value, 'contact_address')
                   }
                 />
               </section>

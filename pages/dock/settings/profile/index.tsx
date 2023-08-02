@@ -74,6 +74,10 @@ export default function Profile() {
     user.setUserInfo(form).then((res) => {
       if (res.code === 0) {
         alert('更新成功');
+        setInfo({
+          ...userInfo!,
+          ...form,
+        });
       } else {
         alert(res.msg);
       }

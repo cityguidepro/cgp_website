@@ -98,7 +98,7 @@ const Agent: React.FC<Props> = () => {
               <p>San Francisco, San Rafael, Novato</p>
             </li>
             */}
-            {userData.is_pro && (
+            {userData.is_pro > 0 && (
               <li>
                 <h6>{t('服务类别')}</h6>
                 <div className={styles.tags}>
@@ -108,7 +108,7 @@ const Agent: React.FC<Props> = () => {
                 </div>
               </li>
             )}
-            {userData.is_pro && (
+            {userData.is_pro > 0 && (
               <li>
                 <h6>{t('服务语言')}</h6>
                 <div className={styles.tags}>
@@ -124,13 +124,13 @@ const Agent: React.FC<Props> = () => {
                 </div>
               </li>
             )}
-            {userData.is_pro && (
+            {userData.is_pro > 0 && (
               <li>
                 <h6>{t("Licensee's Number")}</h6>
                 <p>{proData?.license_number}</p>
               </li>
             )}
-            {userData.is_pro && (
+            {userData.is_pro > 0 && (
               <li>
                 <h6>{t("Licensee's Legal Name")}</h6>
                 <p>{proData?.license_legal_name}</p>
@@ -139,32 +139,32 @@ const Agent: React.FC<Props> = () => {
           </ul>
         </section>
 
-        <section className={styles.contact}>
-          <ul>
+        {userData.is_pro > 0 && (
+          <section className={styles.contact}>
+            <ul>
+              <li>
+                <span>
+                  <PhoneCall />
+                </span>
+                <span>{proData?.contact_number}</span>
+              </li>
+              <li>
+                <span>
+                  <TrafficSign />
+                </span>
+                <span>{proData?.contact_address}</span>
+              </li>
+              {/*
             <li>
-              <span>
-                <PhoneCall />
-              </span>
-              <span>
-                {userData.country_code} {userData.mobile}
-              </span>
-            </li>
-            <li>
-              <span>
-                <TrafficSign />
-              </span>
-              <span>{userData.location}</span>
-            </li>
-            {/*
-            <li>
-              <span>
+            <span>
                 <CircleWavyCheck />
               </span>
               <span>License Number 2705054089</span>
-            </li>
+              </li>
             */}
-          </ul>
-        </section>
+            </ul>
+          </section>
+        )}
 
         <section className={styles.social}>
           <ul>
