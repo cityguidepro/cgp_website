@@ -6,6 +6,8 @@ const nextConfig = {
   reactStrictMode: true,
   trailingSlash: true,
   images: {
+    unoptimized: true,
+    /*
     remotePatterns: [
       {
         protocol: 'http',
@@ -14,6 +16,7 @@ const nextConfig = {
         pathname: '/img/**',
       },
     ],
+    */
   },
   async redirects() {
     return [
