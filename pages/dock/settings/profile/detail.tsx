@@ -33,7 +33,7 @@ export default function Detail() {
   const { t } = useTranslation('common');
   const proInfo = useAtomValue(proAtom);
   const setInfo = useSetAtom(proAtom);
-  const [form, setForm] = useState<STORE.ProInfo>(null);
+  const [form, setForm] = useState<STORE.ProInfo>(proInfo);
   const [languageList, setLanguageList] = useState<string[]>([]);
   const handleInputChange = (value: string, key: keyof API.SetProInfoReq) => {
     setForm({
@@ -65,6 +65,7 @@ export default function Detail() {
     });
   };
   useEffect(() => {
+    /*
     user.getProInfo().then((res) => {
       if (res.code === 0) {
         setInfo(res.data);
@@ -73,6 +74,7 @@ export default function Detail() {
         console.log('res.data: ', res.data);
       }
     });
+    */
   }, []);
   if (!form) {
     return null;
