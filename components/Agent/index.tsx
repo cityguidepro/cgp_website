@@ -166,17 +166,16 @@ const Agent: React.FC<Props> = () => {
           </section>
         )}
 
-        <section className={styles.social}>
-          <ul>
-            <li>
-              <span>
-                <ArrowSquareOut />
-              </span>
-              <a href={`https://cityguidepro.com/${userData.domain}`}>
-                cityguidepro.com/{userData.domain}
-              </a>
-            </li>
-            {/*
+        {userData.is_pro > 0 && (
+          <section className={styles.social}>
+            <ul>
+              <li>
+                <span>
+                  <ArrowSquareOut />
+                </span>
+                <a href={proData?.persion_domain}>{proData?.persion_domain}</a>
+              </li>
+              {/*
             <li>
               <span>
                 <svg
@@ -315,8 +314,9 @@ const Agent: React.FC<Props> = () => {
               <span>Yelp</span>
             </li>
             */}
-          </ul>
-        </section>
+            </ul>
+          </section>
+        )}
       </aside>
 
       <div className={styles.main}>
