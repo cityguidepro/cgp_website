@@ -151,6 +151,7 @@ export default function Profile() {
             />
           </section>
 
+          {/*
           <section>
             <h3>{t('语言')}</h3>
             <Select
@@ -163,7 +164,7 @@ export default function Profile() {
               ]}
             />
           </section>
-
+          */}
           <section className={styles.actions}>
             <Button filled type="submit">
               {t('确认更新')}
