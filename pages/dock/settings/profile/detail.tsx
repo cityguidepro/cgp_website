@@ -44,11 +44,13 @@ export default function Detail() {
   const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     console.log('e: ', e.currentTarget.value);
     const { value, checked } = e.currentTarget;
+    let list = [...languageList];
     if (checked) {
-      setLanguageList([...languageList, value]);
+      list = [...list, value];
     } else {
-      setLanguageList(languageList.filter((item) => item !== value));
+      list = list.filter((item) => item !== value);
     }
+    setLanguageList(list);
   };
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -65,6 +67,9 @@ export default function Detail() {
     });
   };
   useEffect(() => {
+    if (proInfo) {
+      setLanguageList(proInfo.service_language.split(','));
+    }
     /*
     user.getProInfo().then((res) => {
       if (res.code === 0) {
