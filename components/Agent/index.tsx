@@ -173,7 +173,9 @@ const Agent: React.FC<Props> = () => {
                 <span>
                   <ArrowSquareOut />
                 </span>
-                <a href={proData?.persion_domain}>{proData?.persion_domain}</a>
+                <a target="_blank" href={proData?.persion_domain}>
+                  {proData?.persion_domain}
+                </a>
               </li>
               {/*
             <li>
