@@ -54,6 +54,10 @@ export default function Detail() {
   };
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (form?.persion_domain.indexOf('http') !== 0) {
+      alert('个人网站格式错误，请以 http:// 或 https:// 开头');
+      return;
+    }
     const data = {
       ...form!,
       service_language: languageList.join(','),
