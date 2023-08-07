@@ -2,7 +2,7 @@
 module.exports = {
   i18n: {
     localeDetection: false,
-    defaultLocale: 'zh',
-    locales: ['zh', 'en', 'cn'],
+    defaultLocale: 'cn',
+    locales: ['tc', 'en', 'cn'],
   },
 };

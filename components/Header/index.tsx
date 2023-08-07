@@ -139,7 +139,7 @@ const Header: React.FC<Props> = ({}) => {
                       <a onClick={() => switchLang('cn')}>简体中文</a>
                     </li>
                     <li>
-                      <a onClick={() => switchLang('zh')}>繁体中文</a>
+                      <a onClick={() => switchLang('tc')}>繁体中文</a>
                     </li>
                   </ul>
                 </div>
