@@ -1,6 +1,10 @@
 export const TOKEN_NAME = 'Authorization';
 export const I18N_NAME = 'NEXT_LOCALE';
 
+export const DARK_LIST = ['/introduction', '/auth', '/agent', '/contractor'];
+
+export const TALL_LIST = ['/agent', '/contractor'];
+
 export const LOGIN_PAGE_PATHNAME = '/auth';
 
 export const LOGIN_PATH_PROTECTED = [
