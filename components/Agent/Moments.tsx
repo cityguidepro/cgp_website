@@ -6,9 +6,7 @@ import { timeDiff } from '@util';
 import { userAtom } from '@/utils/store';
 import { useAtomValue } from 'jotai';
 import { article } from '@api';
-import ThumbsUp from '@phosphor-icons/react/dist/icons/ThumbsUp';
-import Chat from '@phosphor-icons/react/dist/icons/Chat';
-import BookmarkSimple from '@phosphor-icons/react/dist/icons/BookmarkSimple';
+import Tool from '@/components/Article/Tool';
 
 type Props = {};
 
@@ -152,40 +150,11 @@ const Moments: React.FC<Props> = () => {
             </svg>
             标签
           </span>
-          <div className="flex gap-2 font-bold mt-4 items-center">
-            <button className="flex items-center gap-1 text-blue-600 bg-blue-100 py-1 px-3 rounded leading-none">
-              <ThumbsUp weight="bold" />
-              点赞
-            </button>
-            <button
-              // reset
-              className="flex items-center gap-1 text-gray-600 py-1 px-3 leading-none"
-            >
-              <Chat weight="bold" />
-              评论
-            </button>
-            <button
-              // reset
-              className="flex items-center gap-1 text-gray-600 py-1 px-3 leading-none"
-            >
-              <BookmarkSimple weight="bold" />
-              收藏
-            </button>
-            <button
-              onClick={() => handleDeleteArticle(item.id)}
-              type="button"
-              className="group-hover:block hidden text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
-            >
-              删除
-            </button>
-            <button
-              onClick={() => handleEditArticle(item.id)}
-              type="button"
-              className="group-hover:block hidden text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
-            >
-              编辑
-            </button>
-          </div>
+          <Tool
+            item={item}
+            onDelete={handleDeleteArticle}
+            onEdit={handleEditArticle}
+          />
         </div>
       ))}
     </div>
