@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 type Props = {
-  userId: string;
+  userId: string | number;
   item: API.TArticle;
 };
 
