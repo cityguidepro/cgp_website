@@ -16,7 +16,13 @@ const Article: React.FC<Props> = ({ detail }) => {
     <Main>
       <PageContent>
         <div className="bg-white mt-6 p-6 rounded-md">
-          <h1 className="font-semibold text-2xl">{detail.article_title}</h1>
+          <h1 className="font-semibold text-2xl mb-6">
+            {detail.article_title}
+          </h1>
+          <div
+            className="rtf_note"
+            dangerouslySetInnerHTML={{ __html: detail.article_content || '' }}
+          />
           <Tool item={detail} />
         </div>
       </PageContent>

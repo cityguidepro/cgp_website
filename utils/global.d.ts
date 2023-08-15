@@ -117,6 +117,7 @@ declare namespace API {
     article_desc: string;
     article_title: string;
     article_type: number;
+    article_content: string;
     cate_id: number;
     cover_pic_id: string;
     cover_pic_url: string;
