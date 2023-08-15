@@ -128,6 +128,12 @@ declare namespace API {
   type GetUserArticleResp = {
     article_list: TArticle[];
   };
+  type GetUserArticleDetailResp = {
+    article_info: TArticle;
+  };
+  type GetUserArticleDetailReq = {
+    article_id: number;
+  };
 }
 
 declare namespace STORE {
