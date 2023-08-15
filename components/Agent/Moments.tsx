@@ -7,6 +7,7 @@ import { userAtom } from '@/utils/store';
 import { useAtomValue } from 'jotai';
 import { article } from '@api';
 import Tool from '@/components/Article/Tool';
+import Item from '@/components/Article/Item';
 
 type Props = {};
 
@@ -92,24 +93,7 @@ const Moments: React.FC<Props> = () => {
               {timeDiff(new Date(), new Date(item.create_time * 1000))}
             </time>
           </div>
-          <Link
-            className="flex gap-6"
-            href={`/${router.query.user}/article/${item.id}`}
-          >
-            {item.cover_pic_url && (
-              <img
-                className="object-cover rounded-lg w-32 h-24"
-                src={item.cover_pic_url}
-                alt="cover pic"
-              />
-            )}
-            <div>
-              <h2 className="text-lg font-semibold mb-1">
-                {item.article_title}
-              </h2>
-              <p className="">{item.article_desc}</p>
-            </div>
-          </Link>
+          <Item userId={router.query.user as string} item={item} />
           <span className="bg-green-100 text-green-800 text-xs mr-2 px-3 py-1.5 rounded-full dark:bg-green-900 dark:text-green-300 inline-flex gap-1 font-normal mt-3">
             <svg
               className="inline-block align-middle"
