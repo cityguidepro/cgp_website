@@ -1,15 +1,17 @@
 import React from 'react';
+import classNames from 'classnames';
 import ThumbsUp from '@phosphor-icons/react/dist/icons/ThumbsUp';
 import Chat from '@phosphor-icons/react/dist/icons/Chat';
 import BookmarkSimple from '@phosphor-icons/react/dist/icons/BookmarkSimple';
 
 type Props = {
   item: API.TArticle;
+  canEdit?: boolean;
   onDelete?: (id: number) => void;
   onEdit?: (id: number) => void;
 };
 
-const Tool: React.FC<Props> = ({ item, onDelete, onEdit }) => {
+const Tool: React.FC<Props> = ({ item, canEdit, onDelete, onEdit }) => {
   const handleDeleteArticle = async (id: number) => {
     let yes = window.confirm('确认删除?');
     alert('功能开发中');
@@ -54,14 +56,20 @@ const Tool: React.FC<Props> = ({ item, onDelete, onEdit }) => {
       <button
         onClick={() => handleDeleteArticle(item.id)}
         type="button"
-        className="group-hover:block hidden text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
+        className={classNames([
+          'group-hover:block text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900',
+          canEdit ? 'block' : 'hidden',
+        ])}
       >
         删除
       </button>
       <button
         onClick={() => handleEditArticle(item.id)}
         type="button"
-        className="group-hover:block hidden text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
+        className={classNames([
+          'group-hover:block hidden text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900',
+          canEdit ? 'block' : 'hidden',
+        ])}
       >
         编辑
       </button>
