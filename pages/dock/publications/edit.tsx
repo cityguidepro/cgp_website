@@ -53,7 +53,7 @@ const Edit: React.FC = () => {
         </div>
         <div className="mt-6 p-6 bg-white rounded-md">
           <label htmlFor="dropzone-file">
-            <div className="bg-gray-100 rounded-md h-44 w-60 mb-6 flex items-center justify-center flex-col overflow-hidden cursor-pointer">
+            <div className="bg-gray-100 rounded-md h-44 w-60 mb-6 flex items-center justify-center flex-col overflow-hidden cursor-pointer text-gray-600">
               {file ? (
                 <img src={file} className="h-full w-full" />
               ) : (
@@ -83,9 +83,9 @@ const Edit: React.FC = () => {
             language={i18n.language}
             onUpdate={handleEdit}
           />
-          <div>
+          <div className="flex">
             {categoryList?.category_list.map((item) => (
-              <p className="mb-2" key={item.category_id}>
+              <p className="mr-2" key={item.category_id}>
                 {item.cate_name}
               </p>
             ))}
