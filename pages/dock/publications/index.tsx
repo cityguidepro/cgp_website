@@ -35,7 +35,7 @@ export default function Home() {
     <Layout>
       <header className="p-6 flex justify-between">
         <h1 className="font-semibold text-lg">{t('草稿箱')}</h1>
-        <Button type="button" filled href="/article">
+        <Button type="button" filled href="edit">
           <Plus />
           {t('新建文章')}
         </Button>
