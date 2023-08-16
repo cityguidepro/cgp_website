@@ -64,7 +64,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
             console.log('data: ', data);
             if (code === 0) {
               saveLoginToken(data);
-              router.push(redirectUri);
+              router.replace(redirectUri);
             } else {
               alert('Login failed. Please try again!');
             }
@@ -81,7 +81,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
             console.log('data: ', data);
             if (code === 0) {
               saveLoginToken(data);
-              router.push(redirectUri);
+              router.replace(redirectUri);
             } else {
               alert(msg);
             }
