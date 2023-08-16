@@ -100,3 +100,12 @@ export const article = {
     return post<API.GetUserArticleDetailResp>(path, data);
   },
 };
+export const category = {
+  /**
+   * getArticleCateories - 获取分类
+   */
+  getArticleCateories() {
+    const path = '/category/getArticleCateories';
+    return post<API.GetArticleCategoryResp>(path);
+  },
+};

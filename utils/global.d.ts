@@ -135,6 +135,16 @@ declare namespace API {
   type GetUserArticleDetailReq = {
     article_id: number;
   };
+
+  type TCategory = {
+    category_id: number;
+    cate_name: string;
+  };
+  type GetArticleCategoryResp = {
+    category_list: (TCategory & {
+      sub_cate_list?: TCategory;
+    })[];
+  };
 }
 
 declare namespace STORE {
