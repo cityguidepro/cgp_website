@@ -23,6 +23,8 @@ export const LOGIN_PATH_PROTECTED = [
   '/dock/settings/profile/detail',
   '/dock/settings/account',
   '/dock/settings/help',
+  '/dock/publications',
+  '/dock/publications/edit',
 ];
 
 export const AVATAR_URL = '/placeholder.svg';
