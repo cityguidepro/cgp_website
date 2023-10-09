@@ -14,6 +14,7 @@ import { saveLoginToken } from '@util';
 type Props = {
   children?: React.ReactNode;
   expand?: boolean;
+  next?: string;
 };
 
 type TCategory = 'login' | 'register';
@@ -25,7 +26,7 @@ const countryCodeList: { text: string; value: API.TCountryCode }[] = [
   { text: 'China(+86)', value: '+86' },
 ];
 
-const CardLogin: React.FC<Props> = ({ children, expand }) => {
+const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
   const { t } = useTranslation('common');
   const router = useRouter();
   const [tab, setTab] = useState<TTab>('#login');
@@ -50,6 +51,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log(22, 'handleSubmit');
+    const redirectUri = next ? decodeURIComponent(next) : '/dashboard';
     if (tab === '#login') {
       if (loginMode === 'sms-code') {
         user
@@ -62,7 +64,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
             console.log('data: ', data);
             if (code === 0) {
               saveLoginToken(data);
-              router.push('/dashboard');
+              router.replace(redirectUri);
             } else {
               alert('Login failed. Please try again!');
             }
@@ -79,7 +81,7 @@ const CardLogin: React.FC<Props> = ({ children, expand }) => {
             console.log('data: ', data);
             if (code === 0) {
               saveLoginToken(data);
-              router.push('/dashboard');
+              router.replace(redirectUri);
             } else {
               alert(msg);
             }

@@ -11,7 +11,11 @@ import Logo from '@/components/Logo';
 import NavLink from '@/components/NavLink';
 import Button from '@/components/Button';
 import Popover from '@/components/Popover';
-import { AVATAR_URL } from '@/utils/constant';
+import {
+  AVATAR_URL,
+  DARK_HEADER_PAGE,
+  TALL_HEADER_PAGE,
+} from '@/utils/constant';
 import styles from './index.module.scss';
 import Globe from '@phosphor-icons/react/dist/icons/Globe';
 import Plus from '@phosphor-icons/react/dist/icons/Plus';
@@ -24,10 +28,6 @@ type Props = {
   wrapClass?: string;
   footer?: React.ReactNode;
 };
-
-const darkList = ['/introduction', '/auth', '/agent', '/contractor'];
-
-const tallList = ['/agent', '/contractor'];
 
 const Header: React.FC<Props> = ({}) => {
   const router = useRouter();
@@ -55,22 +55,36 @@ const Header: React.FC<Props> = ({}) => {
   ];
   function checkDark(router: NextRouter) {
     const { query } = router;
+    /*
     if (query && query.user) {
       return true;
     }
+    */
     const { pathname } = router;
-    for (let i = 0; i < darkList.length; ++i) {
-      if (pathname.startsWith(darkList[i])) return true;
+    /*
+    for (let i = 0; i < DARK_LIST.length; ++i) {
+      if (pathname.startsWith(DARK_LIST[i])) return true;
+    }
+    */
+    if (DARK_HEADER_PAGE.includes(pathname)) {
+      return true;
     }
   }
   function checkTall(router: NextRouter) {
     const { query } = router;
+    /*
     if (query && query.user) {
       return true;
     }
+    */
     const { pathname } = router;
-    for (let i = 0; i < tallList.length; ++i) {
-      if (pathname.startsWith(tallList[i])) return true;
+    /*
+    for (let i = 0; i < TALL_LIST.length; ++i) {
+      if (pathname.startsWith(TALL_LIST[i])) return true;
+    }
+    */
+    if (TALL_HEADER_PAGE.includes(pathname)) {
+      return true;
     }
   }
 

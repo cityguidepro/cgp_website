@@ -92,4 +92,20 @@ export const article = {
     const path = '/article/getUserArticleList';
     return post<API.GetUserArticleResp>(path);
   },
+  /**
+   * getUserArticleDetail - 获取详情
+   */
+  getUserArticleDetail(data: API.GetUserArticleDetailReq) {
+    const path = '/article/articleDetail';
+    return post<API.GetUserArticleDetailResp>(path, data);
+  },
+};
+export const category = {
+  /**
+   * getArticleCateories - 获取分类
+   */
+  getArticleCateories() {
+    const path = '/category/getArticleCateories';
+    return post<API.GetArticleCategoryResp>(path);
+  },
 };

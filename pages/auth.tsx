@@ -6,9 +6,11 @@ import PageContent from '@/components/PageContent';
 import CardLogin from '@/components/CardLogin';
 import styles from '@/styles/auth.module.scss';
 
-type Props = {};
+type Props = {
+  next: string;
+};
 
-export default function Auth() {
+const Auth: React.FC<Props> = ({ next }) => {
   const { t } = useTranslation('common');
   return (
     <Main>
@@ -19,18 +21,24 @@ export default function Auth() {
       `}</style>
       <PageContent>
         <div className={styles.login}>
-          <CardLogin expand={true} />
+          <CardLogin expand={true} next={next} />
         </div>
       </PageContent>
     </Main>
   );
-}
+};
 
 // This gets called on every request
 export const getServerSideProps: GetServerSideProps<Props> = async ({
   locale,
-}) => ({
-  props: {
-    ...(await serverSideTranslations(locale ?? 'en', ['common'])),
-  },
-});
+  query,
+}) => {
+  const { next } = query;
+  return {
+    props: {
+      ...(await serverSideTranslations(locale ?? 'en', ['common'])),
+      next: (next as string) || '/',
+    },
+  };
+};
+export default Auth;

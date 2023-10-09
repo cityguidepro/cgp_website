@@ -95,8 +95,7 @@ async function checkResponseStatus(response: Response) {
   */
   if (status === 200 || status === 400 || status === 422 || status === 429) {
     const resp: TResponse = await response.json();
-    /*
-    if (resp.code === 1004) {
+    if (resp.code === 101) {
       // 登录过期
       console.error('登录过期');
       deleteCookie(TOKEN_NAME);
@@ -111,7 +110,6 @@ async function checkResponseStatus(response: Response) {
       }
     }
     // TODO: 未登录
-    */
     return resp;
   }
   if (status === 401) {

@@ -4,6 +4,7 @@ import styles from './index.module.scss';
 
 type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   children?: React.ReactNode;
+  className?: string;
   href?: string;
   filled?: boolean;
   loading?: boolean;
@@ -17,6 +18,7 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const Button: React.FC<Props> = ({
   children,
+  className,
   href,
   filled,
   loading,
@@ -30,6 +32,7 @@ const Button: React.FC<Props> = ({
 }) => {
   const customClassName = classnames(
     styles.button,
+    className ? className : '',
     filled ? styles.filled : '',
     loading ? styles.loading : '',
     noBorder ? styles.noBorder : '',

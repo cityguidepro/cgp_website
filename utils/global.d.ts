@@ -117,6 +117,7 @@ declare namespace API {
     article_desc: string;
     article_title: string;
     article_type: number;
+    article_content: string;
     cate_id: number;
     cover_pic_id: string;
     cover_pic_url: string;
@@ -127,6 +128,22 @@ declare namespace API {
   };
   type GetUserArticleResp = {
     article_list: TArticle[];
+  };
+  type GetUserArticleDetailResp = {
+    article_info: TArticle;
+  };
+  type GetUserArticleDetailReq = {
+    article_id: number;
+  };
+
+  type TCategory = {
+    category_id: number;
+    cate_name: string;
+  };
+  type GetArticleCategoryResp = {
+    category_list: (TCategory & {
+      sub_cate_list?: TCategory;
+    })[];
   };
 }
 
