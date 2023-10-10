@@ -99,6 +99,13 @@ export const article = {
     const path = '/article/articleDetail';
     return post<API.GetUserArticleDetailResp>(path, data);
   },
+  /**
+   * addArticle - 发布文章
+   */
+  addArticle(data: API.AddArticleReq) {
+    const path = '/article/addArticle';
+    return post<API.AddArticleResp>(path, data);
+  },
 };
 export const category = {
   /**

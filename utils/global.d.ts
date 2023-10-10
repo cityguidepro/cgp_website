@@ -145,6 +145,15 @@ declare namespace API {
       sub_cate_list?: TCategory;
     })[];
   };
+  type AddArticleReq = {
+    article_type: '1' | '2';
+    cover_pic_id?: string;
+    article_title: string;
+    article_content: string;
+    cate_id: number;
+    is_publish?: number;
+  };
+  type AddArticleResp = {};
 }
 
 declare namespace STORE {
