@@ -28,7 +28,7 @@ const RadioGroup: React.FC<Props> = ({ label, list = [], onChange }) => {
       */}
       <fieldset className="pr-10">
         {/* <legend className="sr-only">Notification method</legend> */}
-        <div className="space-y-4 pl-10 sm:flex sm:items-center sm:space-y-0 flex-wrap">
+        <div className="space-y-2 pl-10 sm:flex sm:items-center sm:space-y-0 flex-wrap">
           {list.map((item) => (
             <div key={item.id} className="flex items-center mr-10 mb-2">
               <input
