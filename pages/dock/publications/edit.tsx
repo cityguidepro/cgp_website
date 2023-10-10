@@ -22,7 +22,7 @@ const CustomEditor = dynamic(
 
 const Edit: React.FC = () => {
   const router = useRouter();
-  const { i18n } = useTranslation('home');
+  const { i18n, t } = useTranslation('common');
   const [categoryList, setCategoryList] = useState<RadioItem[]>([]);
   const [text, setText] = useState('');
   const [cover, setCover] = useState('');
@@ -96,7 +96,7 @@ const Edit: React.FC = () => {
       <PageContent>
         <div className="mt-6 flex justify-end">
           <Button filled onClick={handleSubmit}>
-            立即发布
+            {t('立即发布')}
           </Button>
         </div>
         <div className="mt-6 p-6 bg-white rounded-md">
@@ -107,8 +107,8 @@ const Edit: React.FC = () => {
               ) : (
                 <>
                   <Plus size={24} className="mb-4" />
-                  <p className="mb-1">请上传文章头图</p>
-                  <p>建议尺寸 960*720</p>
+                  <p className="mb-1">{t('请上传文章头图')}</p>
+                  <p>{t('建议尺寸')} 960*720</p>
                 </>
               )}
             </div>
@@ -121,7 +121,7 @@ const Edit: React.FC = () => {
           </label>
           <input
             type="text"
-            placeholder="请输入标题"
+            placeholder={t('请输入标题')}
             value={title}
             className="flex mb-6 border-none !text-2xl focus:ring-0 focus:ring-offset-0 w-full rounded-md"
             onChange={handleTitleChange}
@@ -132,7 +132,7 @@ const Edit: React.FC = () => {
             onUpdate={handleEdit}
           />
           <RadioGroup
-            label="选择标签"
+            label={t('选择标签')}
             list={categoryList}
             onChange={handleCategoryChange}
           />

@@ -1,4 +1,5 @@
 import { Editor } from '@tinymce/tinymce-react';
+import { useTranslation } from 'next-i18next';
 import { Editor as TinyMCEEditor } from 'tinymce';
 import { useState, useEffect, useRef } from 'react';
 
@@ -24,11 +25,12 @@ const setLanguageUrl = (name?: string) => {
 };
 
 const CustomEditor: React.FC<Props> = ({ value = '', language, onUpdate }) => {
+  const { t } = useTranslation('common');
   const editorRef = useRef<TinyMCEEditor | null>(null);
   const initFullProps = {
     menubar: '',
     // menubar: 'file edit insert view format table tools help',
-    placeholder: '写点什么吧……',
+    placeholder: t('写点什么吧'),
     formats: {
       tindent_format: { selector: 'p', styles: { 'text-indent': '40mm' } },
     },
