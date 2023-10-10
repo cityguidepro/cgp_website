@@ -34,6 +34,7 @@ const CustomEditor: React.FC<Props> = ({ value = '', language, onUpdate }) => {
     formats: {
       tindent_format: { selector: 'p', styles: { 'text-indent': '40mm' } },
     },
+    /*
     toolbar:
       'undo redo | h1 h2 h3 | bold italic backcolor |  \
       align | image | numlist bullist table',
@@ -44,6 +45,13 @@ const CustomEditor: React.FC<Props> = ({ value = '', language, onUpdate }) => {
       // 'mybutton'
       // plugins: 'link image table',
     ],
+    */
+    plugins:
+      'print preview searchreplace autolink directionality visualblocks visualchars fullscreen image link media template code codesample table charmap hr pagebreak nonbreaking anchor insertdatetime advlist lists wordcount imagetools textpattern help emoticons autosave bdmap indent2em autoresize formatpainter axupimgs',
+    toolbar:
+      'code undo redo restoredraft | cut copy paste pastetext | forecolor backcolor bold italic underline strikethrough link anchor | alignleft aligncenter alignright alignjustify outdent indent | \
+    styleselect formatselect fontselect fontsizeselect | bullist numlist | blockquote subscript superscript removeformat | \
+    table image media charmap emoticons hr pagebreak insertdatetime print preview | fullscreen | bdmap indent2em lineheight formatpainter axupimgs',
     fontsize_formats: '8pt 10pt 12pt 14pt 18pt 24pt',
     contextmenu: 'copy  wordcount',
     browser_spellcheck: true,
