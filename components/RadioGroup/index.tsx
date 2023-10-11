@@ -11,11 +11,12 @@ export type RadioItem = {
 
 type Props = {
   label: string;
+  value?: number;
   list: RadioItem[];
   onChange?: (id: RadioItem['id']) => void;
 };
 
-const RadioGroup: React.FC<Props> = ({ label, list = [], onChange }) => {
+const RadioGroup: React.FC<Props> = ({ label, value, list = [], onChange }) => {
   return (
     <div className="flex items-start mt-4">
       <label className="shrink-0 block text-base font-semibold text-gray-900">
@@ -36,7 +37,7 @@ const RadioGroup: React.FC<Props> = ({ label, list = [], onChange }) => {
                 name="notification-method"
                 type="radio"
                 onChange={() => onChange?.(item.id)}
-                // defaultChecked={item.id === 'email'}
+                defaultChecked={item.id === value}
                 className="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600"
               />
               <label

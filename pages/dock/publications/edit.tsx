@@ -20,10 +20,15 @@ const CustomEditor = dynamic(
   },
 );
 
-const Edit: React.FC = () => {
+type Props = {
+  detail: API.ArticleDetailResp | null;
+};
+
+const Edit: React.FC<Props> = ({ detail }) => {
   const router = useRouter();
   const { i18n, t } = useTranslation('common');
   const [categoryList, setCategoryList] = useState<RadioItem[]>([]);
+  const [id, setId] = useState<number>();
   const [text, setText] = useState('');
   const [cover, setCover] = useState('');
   const [file, setFile] = useState('');
@@ -72,12 +77,20 @@ const Edit: React.FC = () => {
       return;
     }
     const params: API.AddArticleReq = {
-      article_type: '1',
+      article_type: 1,
       cover_pic_id: cover,
       article_title: title,
       article_content: text,
       cate_id: selectedCategory,
     };
+    if (id) {
+      const data = await article.editArticle({ ...params, article_id: id });
+      if (data.code === 0) {
+        alert('编辑成功');
+        router.push('/dock/publications');
+      }
+      return;
+    }
     const data = await article.addArticle(params);
     if (data.code === 0) {
       alert('发布成功');
@@ -91,6 +104,26 @@ const Edit: React.FC = () => {
   useEffect(() => {
     getCategoryList();
   }, []);
+  useEffect(() => {
+    if (!detail) {
+      return;
+    }
+    console.log('detail: ', detail);
+    const {
+      article_info: {
+        id,
+        article_content,
+        article_title,
+        cover_pic_url,
+        cate_id,
+      },
+    } = detail;
+    setId(id);
+    setTitle(article_title);
+    setText(article_content);
+    setFile(cover_pic_url);
+    setSelectedCategory(cate_id);
+  }, [detail]);
   return (
     <Main>
       <PageContent>
@@ -127,13 +160,14 @@ const Edit: React.FC = () => {
             onChange={handleTitleChange}
           />
           <CustomEditor
-            value=""
+            value={text}
             language={i18n.language}
             onUpdate={handleEdit}
           />
           <RadioGroup
             label={t('选择标签')}
             list={categoryList}
+            value={selectedCategory}
             onChange={handleCategoryChange}
           />
         </div>
@@ -143,10 +177,26 @@ const Edit: React.FC = () => {
 };
 
 // This gets called on every request
-export const getServerSideProps: GetServerSideProps = async ({ locale }) => ({
-  props: {
-    ...(await serverSideTranslations(locale ?? 'en', ['common'])),
-  },
-});
+export const getServerSideProps: GetServerSideProps = async ({
+  locale,
+  query,
+}) => {
+  if (query?.id) {
+    const detail = await article.articleDetail({
+      article_id: Number(query.id),
+    });
+    return {
+      props: {
+        ...(await serverSideTranslations(locale ?? 'en', ['common'])),
+        detail: detail.data,
+      },
+    };
+  }
+  return {
+    props: {
+      ...(await serverSideTranslations(locale ?? 'en', ['common'])),
+    },
+  };
+};
 
 export default Edit;
