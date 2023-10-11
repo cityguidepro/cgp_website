@@ -106,6 +106,13 @@ export const article = {
     const path = '/article/addArticle';
     return post<API.AddArticleResp>(path, data);
   },
+  /**
+   * delArticle - 删除文章
+   */
+  delArticle(data: API.DelArticleReq) {
+    const path = '/article/delArticle';
+    return post<API.DelArticleResp>(path, data);
+  },
 };
 export const category = {
   /**

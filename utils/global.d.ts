@@ -154,6 +154,10 @@ declare namespace API {
     is_publish?: number;
   };
   type AddArticleResp = {};
+  type DelArticleReq = {
+    article_id: number;
+  };
+  type DelArticleResp = {};
 }
 
 declare namespace STORE {
