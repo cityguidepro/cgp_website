@@ -13,22 +13,7 @@ type Props = {
 
 const Tool: React.FC<Props> = ({ item, canEdit, onDelete, onEdit }) => {
   const handleDeleteArticle = async (id: number) => {
-    let yes = window.confirm('确认删除?');
-    alert('功能开发中');
     onDelete?.(id);
-    /*
-    if (yes) {
-      let { result, error } = await API.delArticle({
-        data: {
-          article_id: id,
-        },
-      });
-      if (result) {
-        fetchData();
-        Message.success(T`删除成功`);
-      }
-    }
-    */
   };
   const handleEditArticle = (id: number) => {
     onEdit?.(id);

@@ -145,6 +145,41 @@ declare namespace API {
       sub_cate_list?: TCategory;
     })[];
   };
+  type AddArticleReq = {
+    article_type: 1 | 2;
+    cover_pic_id?: string;
+    article_title: string;
+    article_content: string;
+    cate_id: number;
+    is_publish?: number;
+  };
+  type ArticleInfo = {
+    article_id: number;
+  };
+  type AddArticleResp = {};
+  type DelArticleReq = ArticleInfo;
+  type DelArticleResp = {};
+  type ArticleDetailReq = ArticleInfo;
+  type ArticleDetailResp = {
+    article_info: {
+      id: number;
+      user_id: number;
+      article_type: number;
+      cover_pic_id: string;
+      article_title: string;
+      article_desc: string;
+      article_content: string;
+      cate_id: number;
+      post_status: number;
+      create_time: number;
+      update_time: number;
+      published_time: number;
+      delete_time: number;
+      cover_pic_url: string;
+    };
+  };
+  type editArticleReq = AddArticleReq & ArticleInfo;
+  type editArticleResp = {};
 }
 
 declare namespace STORE {

@@ -99,6 +99,34 @@ export const article = {
     const path = '/article/articleDetail';
     return post<API.GetUserArticleDetailResp>(path, data);
   },
+  /**
+   * addArticle - 发布文章
+   */
+  addArticle(data: API.AddArticleReq) {
+    const path = '/article/addArticle';
+    return post<API.AddArticleResp>(path, data);
+  },
+  /**
+   * editArticle - 编辑文章
+   */
+  editArticle(data: API.editArticleReq) {
+    const path = '/article/editArticle';
+    return post<API.editArticleResp>(path, data);
+  },
+  /**
+   * delArticle - 删除文章
+   */
+  delArticle(data: API.DelArticleReq) {
+    const path = '/article/delArticle';
+    return post<API.DelArticleResp>(path, data);
+  },
+  /**
+   * articleDetail - 文章详情
+   */
+  articleDetail(data: API.ArticleDetailReq) {
+    const path = '/article/articleDetail';
+    return post<API.ArticleDetailResp>(path, data);
+  },
 };
 export const category = {
   /**

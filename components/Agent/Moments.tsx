@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 import { timeDiff } from '@util';
 import { userAtom } from '@/utils/store';
 import { useAtomValue } from 'jotai';
-import { article } from '@api';
+import { article, category } from '@api';
 import Tool from '@/components/Article/Tool';
 import Item from '@/components/Article/Item';
 import Loading from '@/components/Loading';
@@ -20,22 +20,24 @@ const Moments: React.FC<Props> = () => {
   const { t } = useTranslation('common');
   const handleDeleteArticle = async (id: number) => {
     let yes = window.confirm('确认删除?');
-    alert('功能开发中');
-    /*
     if (yes) {
-      let { result, error } = await API.delArticle({
-        data: {
-          article_id: id,
-        },
+      let { code } = await article.delArticle({
+        article_id: id,
       });
-      if (result) {
-        fetchData();
-        Message.success(T`删除成功`);
+      if (code === 0) {
+        getArticleList();
+        alert(t('删除成功'));
       }
     }
-    */
   };
-  const handleEditArticle = (id: number) => {};
+  const handleEditArticle = (id: number) => {
+    router.push({
+      pathname: '/dock/publications/edit',
+      query: {
+        id,
+      },
+    });
+  };
   const getArticleList = () => {
     setLoading(true);
     article.getUserArticleList().then((res) => {

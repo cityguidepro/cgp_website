@@ -1,5 +1,7 @@
 import { Editor } from '@tinymce/tinymce-react';
-import { useState, useEffect } from 'react';
+import { useTranslation } from 'next-i18next';
+import { Editor as TinyMCEEditor } from 'tinymce';
+import { useState, useEffect, useRef } from 'react';
 
 type Props = {
   value?: string;
@@ -23,27 +25,75 @@ const setLanguageUrl = (name?: string) => {
 };
 
 const CustomEditor: React.FC<Props> = ({ value = '', language, onUpdate }) => {
+  const { t } = useTranslation('common');
+  const editorRef = useRef<TinyMCEEditor | null>(null);
   const initFullProps = {
-    menubar: 'edit view format tools table help',
+    menubar: '',
+    // menubar: 'file edit insert view format table tools help',
+    placeholder: t('写点什么吧'),
     formats: {
-      h1: { block: 'h1', classes: 'heading' },
-      // tindent_format: { selector: 'p', styles: { 'text-indent': '40mm' } },
+      tindent_format: { selector: 'p', styles: { 'text-indent': '40mm' } },
     },
+    /*
     toolbar:
-      'undo redo | sizeselect | fontselect |  fontsizeselect| bold italic backcolor |  \
-    alignleft aligncenter alignright alignjustify tindent_bttn | tfecha_bttn | \
-    bullist numlist | checklist',
+      'undo redo | h1 h2 h3 | bold italic backcolor |  \
+      align | image | numlist bullist table',
+    plugins: [
+      'table',
+      'lists',
+      'image',
+      // 'mybutton'
+      // plugins: 'link image table',
+    ],
+    */
+    plugins: [
+      'print',
+      'preview',
+      'searchreplace',
+      'autolink',
+      'directionality',
+      'visualblocks',
+      'visualchars',
+      'fullscreen',
+      'image',
+      'link',
+      'media',
+      'template',
+      'code',
+      'codesample',
+      'table',
+      'charmap',
+      'hr',
+      'pagebreak',
+      'nonbreaking',
+      'anchor',
+      'insertdatetime',
+      'advlist',
+      'lists',
+      'wordcount',
+      'imagetools',
+      'textpattern',
+      'help',
+      'emoticons',
+      'autosave',
+      'bdmap',
+      'indent2em',
+      'autoresize',
+      'axupimgs',
+    ],
+    toolbar:
+      'code undo redo restoredraft | cut copy paste pastetext | forecolor backcolor bold italic underline strikethrough link anchor | alignleft aligncenter alignright alignjustify outdent indent | \
+    styleselect formatselect fontselect fontsizeselect | bullist numlist | blockquote subscript superscript removeformat | \
+    table image media charmap emoticons hr pagebreak insertdatetime print preview | fullscreen | bdmap indent2em lineheight axupimgs',
     fontsize_formats: '8pt 10pt 12pt 14pt 18pt 24pt',
     contextmenu: 'copy  wordcount',
     browser_spellcheck: true,
-    language: setLanguage(language),
-    language_url: setLanguageUrl(language),
+    language: 'zh_CN',
     paste_data_images: false,
     force_p_newlines: false,
     branding: false,
     forced_root_block: '',
     height: '800px',
-    placeholder: '编辑文章……',
   };
   const [text, setText] = useState<string>(value);
   const [init, setInit] = useState(initFullProps);
@@ -53,14 +103,15 @@ const CustomEditor: React.FC<Props> = ({ value = '', language, onUpdate }) => {
   };
 
   useEffect(() => {
-    // setInit({
-    //   ...init,
-    //   language: setLanguage(language),
-    // });
+    setInit({
+      ...init,
+      language: setLanguage(language),
+    });
   }, [language]);
   return (
     <>
       <Editor
+        onInit={(evt, editor) => (editorRef.current = editor)}
         id="Editor"
         // tinymceScriptSrc={`https://cdn.tiny.cloud/1/${process.env.NEXT_PUBLIC_TINY_MCE_API_KEY}/tinymce/6/tinymce.min.js`}
         // value={contenido}
