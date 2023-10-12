@@ -24,6 +24,8 @@
   "密码": "Password",
   "忘记密码？": "Forget password?",
   "点击找回": "Click to retrieve",
+  "帐号密码登录": "Login with account and password",
+  "验证码登录": "Verification code login",
   "使用 Facebook 登录": "Continue with Facebook",
   "使用谷歌登录": "Continue with Google",
   "使用微信登录": "Continue with WeChat",
