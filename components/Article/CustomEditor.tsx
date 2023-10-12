@@ -46,8 +46,41 @@ const CustomEditor: React.FC<Props> = ({ value = '', language, onUpdate }) => {
       // plugins: 'link image table',
     ],
     */
-    plugins:
-      'print preview searchreplace autolink directionality visualblocks visualchars fullscreen image link media template code codesample table charmap hr pagebreak nonbreaking anchor insertdatetime advlist lists wordcount imagetools textpattern help emoticons autosave bdmap indent2em autoresize axupimgs',
+    plugins: [
+      'print',
+      'preview',
+      'searchreplace',
+      'autolink',
+      'directionality',
+      'visualblocks',
+      'visualchars',
+      'fullscreen',
+      'image',
+      'link',
+      'media',
+      'template',
+      'code',
+      'codesample',
+      'table',
+      'charmap',
+      'hr',
+      'pagebreak',
+      'nonbreaking',
+      'anchor',
+      'insertdatetime',
+      'advlist',
+      'lists',
+      'wordcount',
+      'imagetools',
+      'textpattern',
+      'help',
+      'emoticons',
+      'autosave',
+      'bdmap',
+      'indent2em',
+      'autoresize',
+      'axupimgs',
+    ],
     toolbar:
       'code undo redo restoredraft | cut copy paste pastetext | forecolor backcolor bold italic underline strikethrough link anchor | alignleft aligncenter alignright alignjustify outdent indent | \
     styleselect formatselect fontselect fontsizeselect | bullist numlist | blockquote subscript superscript removeformat | \
@@ -60,7 +93,7 @@ const CustomEditor: React.FC<Props> = ({ value = '', language, onUpdate }) => {
     force_p_newlines: false,
     branding: false,
     forced_root_block: '',
-    height: '400px',
+    height: '800px',
   };
   const [text, setText] = useState<string>(value);
   const [init, setInit] = useState(initFullProps);
