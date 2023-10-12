@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 import { timeDiff } from '@util';
 import { userAtom } from '@/utils/store';
 import { useAtomValue } from 'jotai';
-import { article } from '@api';
+import { article, category } from '@api';
 import Tool from '@/components/Article/Tool';
 import Item from '@/components/Article/Item';
 import Loading from '@/components/Loading';
@@ -30,7 +30,14 @@ const Moments: React.FC<Props> = () => {
       }
     }
   };
-  const handleEditArticle = (id: number) => {};
+  const handleEditArticle = (id: number) => {
+    router.push({
+      pathname: '/dock/publications/edit',
+      query: {
+        id,
+      },
+    });
+  };
   const getArticleList = () => {
     setLoading(true);
     article.getUserArticleList().then((res) => {

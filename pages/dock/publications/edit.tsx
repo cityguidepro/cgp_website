@@ -22,9 +22,10 @@ const CustomEditor = dynamic(
 
 type Props = {
   detail: API.ArticleDetailResp | null;
+  categoryData: API.GetArticleCategoryResp['category_list'];
 };
 
-const Edit: React.FC<Props> = ({ detail }) => {
+const Edit: React.FC<Props> = ({ detail, categoryData }) => {
   const router = useRouter();
   const { i18n, t } = useTranslation('common');
   const [categoryList, setCategoryList] = useState<RadioItem[]>([]);
@@ -60,15 +61,10 @@ const Edit: React.FC<Props> = ({ detail }) => {
     setTitle(e.currentTarget.value);
   };
   const getCategoryList = () => {
-    category.getArticleCateories().then((res) => {
-      if (res.code === 0) {
-        const list: RadioItem[] = res.data.category_list.map((item) => {
-          return { id: item.category_id, title: item.cate_name };
-        });
-        setCategoryList(list);
-      }
-      console.log('res: ', res);
+    const list: RadioItem[] = categoryData.map((item) => {
+      return { id: item.category_id, title: item.cate_name };
     });
+    setCategoryList(list);
   };
   const handleSubmit = async () => {
     console.log('handleSubmit');
@@ -103,7 +99,7 @@ const Edit: React.FC<Props> = ({ detail }) => {
   const handleSave = () => {};
   useEffect(() => {
     getCategoryList();
-  }, []);
+  }, [categoryData]);
   useEffect(() => {
     if (!detail) {
       return;
@@ -181,21 +177,24 @@ export const getServerSideProps: GetServerSideProps = async ({
   locale,
   query,
 }) => {
+  const categoryList = await category.getArticleCateories();
+  const props = {
+    ...(await serverSideTranslations(locale ?? 'en', ['common'])),
+    categoryData: categoryList.data.category_list,
+  };
   if (query?.id) {
     const detail = await article.articleDetail({
       article_id: Number(query.id),
     });
     return {
       props: {
-        ...(await serverSideTranslations(locale ?? 'en', ['common'])),
+        ...props,
         detail: detail.data,
       },
     };
   }
   return {
-    props: {
-      ...(await serverSideTranslations(locale ?? 'en', ['common'])),
-    },
+    props,
   };
 };
 
