@@ -13,6 +13,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
+      - name: Replace env
+        uses: skiddph/actions-env@v1.0.2
+        with:
+          file: .env.production.local
+          prefix: 'ENV_'
+        env:
+          ENV_NEXT_PUBLIC_API_URL: http://api.cityguidepro.com
+
       - name: Setup nodejs
         uses: actions/setup-node@v3
         with:
