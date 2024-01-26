@@ -53,7 +53,7 @@ jobs:
           username: ${{ secrets.HOST_USERNAME }}
           port: 22
           key: ${{ secrets.HOST_PRIVATE_KEY }}
-          source: 'temp,scripts/deploy-with-cd.sh,ecosystem.config.js,package.json,package-lock.json,next-i18next.config.js'
+          source: 'temp,public,scripts/deploy-with-cd.sh,ecosystem.config.js,package.json,package-lock.json,next-i18next.config.js'
           target: '/data/wwwroot/toronto'
 
       - name: Deploy using ssh
