@@ -4,15 +4,17 @@ ENV=$1
 
 echo "ENV is: " $ENV
 
+echo "Pull code..."
+
+git pull
+
 echo "Install dependencies..."
 
 npm ci
 
 echo "Deploy starting..."
 
-rm -rf .next
-
-mv temp .next
+npm run build
 
 pm2 reload toronto-$ENV --update-env
 
