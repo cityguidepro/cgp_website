@@ -42,7 +42,7 @@ export const gotoLoginPage = () => {
     return;
   }
   const { pathname, search } = window.location;
-  if (pathname === LOGIN_PAGE_PATHNAME) {
+  if (pathname.includes(LOGIN_PAGE_PATHNAME)) {
     return;
   }
   let nextUrl = `${pathname}${search}`;
