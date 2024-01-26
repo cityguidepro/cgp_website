@@ -11,6 +11,7 @@ module.exports = {
       watch: false,
       max_memory_restart: '1G',
     },
+    /*
     {
       name: 'toronto-test',
       script: 'npm run start -- -p 3201',
@@ -22,5 +23,6 @@ module.exports = {
       watch: false,
       max_memory_restart: '1G',
     },
+    */
   ],
 };
