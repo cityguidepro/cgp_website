@@ -2,7 +2,7 @@ module.exports = {
   apps: [
     {
       name: 'toronto-prod',
-      script: 'npm run start -- -p 3002',
+      script: 'npm run start -- -p 3000',
 
       // Options reference: https://pm2.io/doc/en/runtime/reference/ecosystem-file/
       // args: 'one two',

@@ -5,6 +5,7 @@ const nextConfig = {
   i18n,
   reactStrictMode: true,
   trailingSlash: true,
+  distDir: process.env.BUILD_DIR || '.next',
   images: {
     unoptimized: true,
     /*
