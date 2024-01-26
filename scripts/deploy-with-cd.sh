@@ -6,7 +6,7 @@ echo "ENV is: " $ENV
 
 echo "Install dependencies..."
 
-pnpm install
+npm ci
 
 echo "Deploy starting..."
 
