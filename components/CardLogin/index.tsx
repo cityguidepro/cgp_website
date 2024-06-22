@@ -245,42 +245,45 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
             </a>
           </p>
           <section className={styles.formFields}>
-            {tab === '#login' && loginMode === 'sms-code' && (
-              <>
-                <div className={styles.phoneInput}>
-                  <Select
-                    options={countryCodeList}
-                    value={login.country_code}
-                    onChange={(value) =>
-                      handleSelectChange('login', value as API.TCountryCode)
-                    }
-                  />
-                  <input
-                    type="tel"
-                    defaultValue={login.mobile}
-                    onChange={(e) => handleInputChange(e, 'login', 'mobile')}
-                    placeholder={t('请输入手机号码')}
-                    required
-                  />
-                </div>
-                <div className={styles.pwdInput}>
-                  <input
-                    type="number"
-                    placeholder={t('输入验证码')}
-                    defaultValue={login.sms_code}
-                    onChange={(e) => handleInputChange(e, 'login', 'sms_code')}
-                    required
-                  />
-                  <ButtonSendCode
-                    disabled={countButtonDisabled}
-                    onClick={() => handleCodeSend('login')}
-                  >
-                    {t('获取验证码')}
-                  </ButtonSendCode>
-                </div>
-              </>
-            )}
-            {tab === '#login' && loginMode === 'account' && (
+            {/*{tab === '#login' && loginMode === 'sms-code' && (*/}
+            {/*  <>*/}
+            {/*    <div className={styles.phoneInput}>*/}
+            {/*      <Select*/}
+            {/*        options={countryCodeList}*/}
+            {/*        value={login.country_code}*/}
+            {/*        onChange={(value) =>*/}
+            {/*          handleSelectChange('login', value as API.TCountryCode)*/}
+            {/*        }*/}
+            {/*      />*/}
+            {/*      <input*/}
+            {/*        type="tel"*/}
+            {/*        defaultValue={login.mobile}*/}
+            {/*        onChange={(e) => handleInputChange(e, 'login', 'mobile')}*/}
+            {/*        placeholder={t('请输入手机号码')}*/}
+            {/*        required*/}
+            {/*      />*/}
+            {/*    </div>*/}
+            {/*    <div className={styles.pwdInput}>*/}
+            {/*      <input*/}
+            {/*        type="number"*/}
+            {/*        placeholder={t('输入验证码')}*/}
+            {/*        defaultValue={login.sms_code}*/}
+            {/*        onChange={(e) => handleInputChange(e, 'login', 'sms_code')}*/}
+            {/*        required*/}
+            {/*      />*/}
+            {/*      <ButtonSendCode*/}
+            {/*        disabled={countButtonDisabled}*/}
+            {/*        onClick={() => handleCodeSend('login')}*/}
+            {/*      >*/}
+            {/*        {t('获取验证码')}*/}
+            {/*      </ButtonSendCode>*/}
+            {/*    </div>*/}
+            {/*  </>*/}
+            {/*)}*/}
+            {
+              // tab === '#login' && loginMode === 'account'
+              // &&
+              (
               <>
                 <div className={styles.accountInput}>
                   <input
@@ -395,25 +398,25 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
                   <p className={classnames([styles.help, 'flex'])}>
                     {t('忘记密码？')}
                     <Link href="/auth/password">{t('点击找回')}</Link>
-                    {loginMode === 'sms-code' ? (
-                      <>
-                        <button
-                          className="ml-auto text-blue-600"
-                          type="button"
-                          onClick={() => setLoginMode('account')}
-                        >
-                          {t('帐号密码登录')}
-                        </button>
-                      </>
-                    ) : (
-                      <button
-                        className="ml-auto text-blue-600"
-                        type="button"
-                        onClick={() => setLoginMode('sms-code')}
-                      >
-                        {t('验证码登录')}
-                      </button>
-                    )}
+                    {/*{loginMode === 'sms-code' ? (*/}
+                    {/*  <>*/}
+                    {/*    <button*/}
+                    {/*      className="ml-auto text-blue-600"*/}
+                    {/*      type="button"*/}
+                    {/*      onClick={() => setLoginMode('account')}*/}
+                    {/*    >*/}
+                    {/*      {t('帐号密码登录')}*/}
+                    {/*    </button>*/}
+                    {/*  </>*/}
+                    {/*) : (*/}
+                    {/*  <button*/}
+                    {/*    className="ml-auto text-blue-600"*/}
+                    {/*    type="button"*/}
+                    {/*    onClick={() => setLoginMode('sms-code')}*/}
+                    {/*  >*/}
+                    {/*    {t('验证码登录')}*/}
+                    {/*  </button>*/}
+                    {/*)}*/}
                   </p>
                 </>
               ) : (
