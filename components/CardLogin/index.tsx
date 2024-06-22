@@ -53,23 +53,23 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
     console.log(22, 'handleSubmit');
     const redirectUri = next ? decodeURIComponent(next) : '/dashboard';
     if (tab === '#login') {
-      if (loginMode === 'sms-code') {
-        user
-          .smsLogin({
-            mobile: login.mobile,
-            sms_code: login.sms_code,
-          })
-          .then((res) => {
-            const { code, data } = res;
-            console.log('data: ', data);
-            if (code === 0) {
-              saveLoginToken(data);
-              router.replace(redirectUri);
-            } else {
-              alert('Login failed. Please try again!');
-            }
-          });
-      } else if (loginMode === 'account') {
+      // if (loginMode === 'sms-code') {
+      //   user
+      //     .smsLogin({
+      //       mobile: login.mobile,
+      //       sms_code: login.sms_code,
+      //     })
+      //     .then((res) => {
+      //       const { code, data } = res;
+      //       console.log('data: ', data);
+      //       if (code === 0) {
+      //         saveLoginToken(data);
+      //         router.replace(redirectUri);
+      //       } else {
+      //         alert('Login failed. Please try again!');
+      //       }
+      //     });
+      // } else if (loginMode === 'account') {
         const encryptedPwd = await md5(login.password);
         user
           .login({
@@ -86,7 +86,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
               alert(msg);
             }
           });
-      }
+      // }
     } else if (tab === '#register') {
       console.log('register: ', register);
       const encryptedPwd = await md5(register.password);
