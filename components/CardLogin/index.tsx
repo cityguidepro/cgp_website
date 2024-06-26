@@ -354,7 +354,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
                       required
                     />
                   </div>
-                  <div className={styles.pwdInput}>
+                  {/* <div className={styles.pwdInput}>
                     <input
                       type="number"
                       placeholder={t('验证码')}
@@ -370,7 +370,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
                     >
                       {t('获取验证码')}
                     </ButtonSendCode>
-                  </div>
+                  </div> */}
                 </li>
                 <li>
                   <label htmlFor="password">{t('密码')}</label>
