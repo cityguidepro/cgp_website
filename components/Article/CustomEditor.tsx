@@ -82,9 +82,9 @@ const CustomEditor: React.FC<Props> = ({ value = '', language, onUpdate }) => {
       'axupimgs',
     ],
     toolbar:
-      'code undo redo restoredraft | cut copy paste pastetext | forecolor backcolor bold italic underline strikethrough link anchor | alignleft aligncenter alignright alignjustify outdent indent | \
-    styleselect formatselect fontselect fontsizeselect | bullist numlist | blockquote subscript superscript removeformat | \
-    table image media charmap emoticons hr pagebreak insertdatetime print preview | fullscreen | bdmap indent2em lineheight axupimgs',
+      'undo redo bold italic underline strikethrough link anchor |  forecolor backcolor | alignleft aligncenter alignright alignjustify outdent indent bullist numlist | table image media charmap blockquote | \
+    styleselect formatselect fontselect fontsizeselect  | subscript superscript removeformat | \
+    emoticons hr pagebreak insertdatetime print preview | fullscreen | bdmap indent2em lineheight axupimgs code restoredraft | cut copy paste pastetext',
     fontsize_formats: '8pt 10pt 12pt 14pt 18pt 24pt',
     contextmenu: 'copy  wordcount',
     browser_spellcheck: true,
