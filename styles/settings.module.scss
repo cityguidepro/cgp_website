@@ -15,11 +15,12 @@
     line-height: 1.6;
   }
 }
+.helpLinks { margin-top: 36px; }.helpLinks > h2 { margin-bottom: 14px; font-size: 2rem; }.helpLinks > div { display: flex; flex-direction: column; gap: 8px; }.helpLinks a { padding: 14px 16px; display: grid; grid-template-columns: 24px 1fr 18px; align-items: center; gap: 12px; border: 1px solid var(--color-gray200); border-radius: 8px; color: var(--color-gray700); }.helpLinks a:hover { border-color: var(--color-blue600); background: var(--color-gray100); }.helpLinks span { display: flex; flex-direction: column; }.helpLinks strong { font-size: 1.5rem; }.helpLinks small { margin-top: 3px; color: var(--color-gray500); font-size: 1.2rem; }
 
 // profile
 .forms {
   padding: 2.4rem;
-  max-width: 80%;
+  width: min(560px, 100%);
   margin-bottom: 56px;
   h3 {
     font-size: 1.4rem;
@@ -58,6 +59,7 @@
 .actions {
   --button-height: 40px;
 }
+.status { margin-top: 12px; color: var(--color-blue600); font-size: 1.4rem; }
 
 @media screen and (max-width: 860px) {
   .form {
@@ -66,6 +68,14 @@
 }
 
 @media screen and (max-width: 580px) {
+  .help {
+    min-height: auto;
+    padding: 2.4rem 1.6rem;
+  }
+  .forms {
+    max-width: 100%;
+    padding: 1.6rem;
+  }
   .actions {
     --button-width: 100%;
   }
@@ -73,7 +83,7 @@
 
 // account
 .account {
-  max-width: 80%;
+  width: min(560px, 100%);
   margin-bottom: 56px;
 
   section {
@@ -164,9 +174,20 @@
 
 @media screen and (max-width: 580px) {
   .account {
+    width: 100%;
     section {
+      padding: 1.6rem;
       --button-width: 100%;
     }
+  }
+
+  .controls {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .controls :global(button + button) {
+    margin-left: 0;
+    margin-bottom: 0.8rem;
   }
 }
 

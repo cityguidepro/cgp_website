@@ -93,7 +93,7 @@ export default function Detail() {
       <div className={styles.detail}>
         <form onSubmit={handleSubmit}>
           <div className="border-b-gray-300 border-b ">
-            <div className="pb-4 p-6 max-w-[80%]">
+            <div className="max-w-full p-4 pb-4 sm:p-6 md:max-w-[80%]">
               {/*
               <section>
                 <h3 className="font-semibold">{t('服务区域')}</h3>
@@ -119,7 +119,7 @@ export default function Detail() {
               </section>
               <section>
                 <h3 className="font-bold">{t('服务语言')}</h3>
-                <div className="flex gap-5">
+                <div className="flex flex-wrap gap-4 sm:gap-5">
                   {languageOption.map((item) => (
                     <div key={item.value} className="flex items-center">
                       <input
@@ -174,7 +174,7 @@ export default function Detail() {
             </div>
           </div>
           <div className="border-b-gray-300 border-b ">
-            <div className="p-6 max-w-[80%]">
+            <div className="max-w-full p-4 sm:p-6 md:max-w-[80%]">
               <section>
                 <h3>
                   {t("Licensee's Number")}
@@ -238,7 +238,7 @@ export default function Detail() {
             </div>
           </div>
           */}
-          <section className={classNames([styles.detailActions, 'p-6'])}>
+          <section className={classNames([styles.detailActions, 'p-4 sm:p-6'])}>
             <Button filled type="submit">
               {t('确认更新')}
             </Button>

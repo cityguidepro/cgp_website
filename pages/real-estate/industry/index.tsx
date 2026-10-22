@@ -1,0 +1,1 @@
+import type{GetServerSideProps}from'next';import{serverSideTranslations}from'next-i18next/serverSideTranslations';import RealEstateIndustry from '@/components/RealEstateIndustry';export default RealEstateIndustry;export const getServerSideProps:GetServerSideProps=async({locale})=>({props:{...(await serverSideTranslations(locale??'en',['common']))}});

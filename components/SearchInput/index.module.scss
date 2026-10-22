@@ -1,0 +1,66 @@
+.search {
+  width: 100%;
+  min-height: var(--control-height-md);
+  padding: 0 var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  border: 1px solid var(--color-gray300);
+  border-radius: var(--radius-md);
+  background: var(--color-main-content-bg);
+  color: var(--color-gray500);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.search:hover {
+  border-color: var(--color-gray400);
+}
+.search:focus-within {
+  border-color: var(--color-blue600);
+  box-shadow: var(--focus-ring);
+  color: var(--color-blue600);
+}
+.search input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--color-gray800);
+}
+.search > svg {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+}
+.search button {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-gray500);
+  cursor: pointer;
+}
+.search button:hover {
+  background: var(--color-gray100);
+  color: var(--color-gray800);
+}
+.spin {
+  animation: searchSpin 0.8s linear infinite;
+}
+@keyframes searchSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

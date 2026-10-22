@@ -6,7 +6,7 @@ import { userAtom } from '@/utils/store';
 import { useAtomValue } from 'jotai';
 import Layout from '@/components/Dock/Layout';
 import Button from '@/components/Button';
-import Plus from '@phosphor-icons/react/dist/icons/Plus';
+import { Plus } from '@phosphor-icons/react';
 import Item from '@/components/Article/Item';
 import Loading from '@/components/Loading';
 import { article } from '@api';
@@ -33,7 +33,7 @@ export default function Home() {
   }, []);
   return (
     <Layout>
-      <header className="p-6 flex justify-between">
+      <header className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <h1 className="font-semibold text-lg">{t('草稿箱')}</h1>
         <Button type="button" filled href="edit">
           <Plus />
@@ -43,7 +43,7 @@ export default function Home() {
       <div className="mb-6">
         {loading && <Loading />}
         {articles.map((item) => (
-          <div key={item.id} className="p-6 border-t">
+          <div key={item.id} className="border-t p-4 sm:p-6">
             <Item item={item} userId={userInfo?.domain!} />
           </div>
         ))}

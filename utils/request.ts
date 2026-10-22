@@ -1,7 +1,6 @@
 import queryString from 'query-string';
-import Router from 'next/router';
-import { deleteCookie, setCookie, getCookie } from 'cookies-next';
-import { TOKEN_NAME, LOGIN_PAGE_PATHNAME } from '@/utils/constant';
+import { deleteCookie, getCookie } from 'cookies-next';
+import { TOKEN_NAME } from '@/utils/constant';
 import { isBrowser, gotoLoginPage } from '@/utils/util';
 
 enum HttpProtocol {
@@ -77,65 +76,54 @@ export async function request<T>(
       body: body ? body : JSON.stringify(params),
     };
   }
-  const resp = await fetch(url, options);
-  return await checkResponseStatus(resp);
+  try {
+    const resp = await fetch(url, options);
+    return await checkResponseStatus(resp);
+  } catch {
+    return {
+      code: -1,
+      msg: '网络连接失败，请稍后重试',
+      data: {} as T,
+    };
+  }
 }
 
-async function checkResponseStatus(response: Response) {
-  const { status, headers } = response;
-  console.log(991, 'status: ', status);
-  /*
-  // get token from headers
-  const token = headers.get(TOKEN_NAME);
-  if (token) {
-    setCookie(TOKEN_NAME, token, {
-      maxAge: 60 * 60 * 24, // 1天
-    });
+async function checkResponseStatus<T>(response: Response): Promise<TResponse<T>> {
+  if (response.status === 204) {
+    return { code: 0, msg: '', data: {} as T };
   }
-  */
-  if (status === 200 || status === 400 || status === 422 || status === 429) {
-    const resp: TResponse = await response.json();
-    if (resp.code === 101) {
-      // 登录过期
-      console.error('登录过期');
-      deleteCookie(TOKEN_NAME);
-      if (isBrowser) {
-        gotoLoginPage();
-      }
-      // TODO: 服务器渲染时，跳转登录
-      return 401;
-    } else if (resp.code !== 0) {
-      if (isBrowser) {
-        alert(resp.msg);
-      }
-    }
-    // TODO: 未登录
-    return resp;
+
+  let payload: Partial<TResponse<T>> = {};
+  try {
+    payload = await response.json();
+  } catch {
+    payload = {};
   }
-  if (status === 401) {
-    /*
-    deleteCookie(TOKEN_NAME);
-    if (isBrowser) {
-      const { pathname } = window.location;
-      if (pathname === LOGIN_PAGE_PATHNAME) {
-        return;
-      }
-      Router.push(LOGIN_PAGE_PATHNAME);
-    } else {
-      return 401;
-    }
-    return false;
-    */
+
+  const unauthorized = response.status === 401 || payload.code === 101;
+  if (unauthorized) {
+    deleteCookie(TOKEN_NAME, { path: '/' });
+    if (isBrowser) gotoLoginPage();
+    return {
+      code: 101,
+      msg: payload.msg || '登录已过期，请重新登录',
+      data: (payload.data || {}) as T,
+    };
   }
-  if (status === 500) {
-    // TODO: 处理错误
-    return response.json();
+
+  if (!response.ok) {
+    return {
+      code: payload.code || response.status || -1,
+      msg: payload.msg || '请求失败，请稍后重试',
+      data: (payload.data || {}) as T,
+    };
   }
-  if (status === 502) {
-    // TODO: 处理错误
-    return false;
-  }
-  return false;
+
+  return {
+    code: payload.code ?? 0,
+    msg: payload.msg || '',
+    data: (payload.data || {}) as T,
+  };
 }
 
 type TCustomRequest = <T = any>(

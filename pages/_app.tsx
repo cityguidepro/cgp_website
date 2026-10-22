@@ -8,7 +8,11 @@ import { appWithTranslation } from 'next-i18next';
 import { Provider } from 'jotai';
 import initialize from '@/utils/initialize';
 import { user } from '@api';
-import { TOKEN_NAME } from '@/utils/constant';
+import {
+  LOGIN_PAGE_PATHNAME,
+  LOGIN_PATH_PROTECTED,
+  TOKEN_NAME,
+} from '@/utils/constant';
 import Loader from '@/components/Loader';
 import { store, userAtom, proAtom } from '@/utils/store';
 import { isServer } from '@util';
@@ -62,31 +66,43 @@ MyApp.getInitialProps = async (context: AppContext) => {
     ...pageProps,
   };
 
-  console.log(110, 'props: ', props);
-  const userInfo = await user.getUserInfo();
-  console.log(111, 'userInfo: ', userInfo);
-  if (userInfo.code === 0) {
-    props = {
-      ...props,
-      userInfo: userInfo.data,
-    };
-    if (userInfo.data.is_pro) {
-      const proInfo = await user.getProInfo();
-      if (proInfo.code === 0) {
-        props = {
-          ...props,
-          proInfo: proInfo.data,
-        };
+  try {
+    const userInfo = await user.getUserInfo();
+    if (userInfo.code === 0) {
+      props = {
+        ...props,
+        userInfo: userInfo.data,
+      };
+      if (userInfo.data.is_pro) {
+        const proInfo = await user.getProInfo();
+        if (proInfo.code === 0) {
+          props = {
+            ...props,
+            proInfo: proInfo.data,
+          };
+        }
+      }
+    } else if (userInfo.code === 101) {
+      // token验证失败
+      if (isServer) {
+        context.ctx.res?.setHeader('Set-Cookie', [
+          `${TOKEN_NAME}=deleted; Path=/; Max-Age=0; SameSite=Lax`,
+        ]);
+        if (
+          LOGIN_PATH_PROTECTED.includes(context.ctx.pathname) &&
+          !context.ctx.res?.headersSent
+        ) {
+          const next = encodeURIComponent(context.ctx.req?.url || context.ctx.pathname);
+          context.ctx.res?.writeHead(302, {
+            Location: `${LOGIN_PAGE_PATHNAME}?next=${next}`,
+          });
+          context.ctx.res?.end();
+        }
       }
     }
-  } else if (userInfo.code === 101) {
-    // token验证失败
-    if (isServer) {
-      context.ctx.res?.setHeader('Set-Cookie', [
-        `${TOKEN_NAME}=1; Path=/; Max-Age=0`,
-        `Authorization=deleted; Max-Age=0`,
-      ]);
-    }
+  } catch (error) {
+    // Keep public pages available when the API is temporarily unreachable.
+    console.error('Unable to load the current user:', error);
   }
 
   return props;

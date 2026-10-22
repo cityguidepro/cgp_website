@@ -15,16 +15,16 @@ const Article: React.FC<Props> = ({ detail }) => {
   return (
     <Main>
       <PageContent>
-        <div className="bg-white mt-6 p-6 rounded-md">
-          <h1 className="font-semibold text-2xl mb-6">
+        <article className="mt-4 overflow-hidden rounded-md bg-white p-4 sm:mt-6 sm:p-6">
+          <h1 className="mb-4 break-words text-xl font-semibold sm:mb-6 sm:text-2xl">
             {detail.article_title}
           </h1>
           <div
-            className="rtf_note"
+            className="rtf_note max-w-full overflow-x-auto break-words"
             dangerouslySetInnerHTML={{ __html: detail.article_content || '' }}
           />
           <Tool item={detail} />
-        </div>
+        </article>
       </PageContent>
     </Main>
   );

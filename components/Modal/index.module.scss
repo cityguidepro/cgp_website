@@ -32,7 +32,7 @@
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.35);
   animation: scale-up 0.4s cubic-bezier(0.19, 1, 0.22, 1);
   will-change: transform;
-  background: #fff;
+  background: var(--color-main-content-bg);
   border-radius: 3px;
   overflow: auto;
   max-height: 100vh;

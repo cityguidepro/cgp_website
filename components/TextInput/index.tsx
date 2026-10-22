@@ -28,7 +28,7 @@ const TextInput: React.FC<Props> = ({
         <input
           className={styles.input}
           type="text"
-          defaultValue={value}
+          value={value}
           onChange={(e) => handleChange(e)}
           {...props}
         />
@@ -39,7 +39,7 @@ const TextInput: React.FC<Props> = ({
     <input
       className={styles.input}
       type="text"
-      defaultValue={value}
+      value={value}
       onChange={handleChange}
       {...props}
     />

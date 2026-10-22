@@ -1,11 +1,13 @@
 .box,
 .input {
+  min-height: var(--control-height-md);
   padding: 8px 12px;
-  border: 2px solid var(--color-gray300);
-  border-radius: 4px;
+  border: 1px solid var(--color-gray300);
+  border-radius: var(--radius-md);
   width: 100%;
   min-width: 0;
 }
+.input{background:var(--color-main-content-bg);color:var(--color-gray800);transition:border-color 150ms ease,box-shadow 150ms ease}.input:hover{border-color:var(--color-gray400)}.input:focus{border-color:var(--color-blue600);outline:0;box-shadow:var(--focus-ring)}.input:disabled{background:var(--color-gray100);color:var(--color-gray500);cursor:not-allowed}
 .input::placeholder {
   color: var(--color-gray400);
 }
@@ -31,6 +33,6 @@
     width: auto;
     border: none;
     border-radius: 0;
-    border-left: 2px solid var(--color-gray300);
+    border-left: 1px solid var(--color-gray300);
   }
 }

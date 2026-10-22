@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import type { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import Image from 'next/image';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import { useAtomValue, useSetAtom } from 'jotai';
+import { useSetAtom } from 'jotai';
 import { userAtom } from '@/utils/store';
 import { useTranslation } from 'next-i18next';
 import styles from '@/styles/settings.module.scss';
@@ -13,12 +13,14 @@ import TextInput from '@/components/TextInput';
 import TextArea from '@/components/TextArea';
 import { AVATAR_URL } from '@/utils/constant';
 import { user, img } from '@api';
+import useCurrentUser from '@/hooks/useCurrentUser';
+import SettingsUserState from '@/components/SettingsUserState';
 
 type Props = {};
 
 export default function Profile() {
   const { t } = useTranslation('common');
-  const userInfo = useAtomValue(userAtom);
+  const { userInfo, loading, error, reload } = useCurrentUser();
   const setInfo = useSetAtom(userAtom);
   // const [currentFile, setCurrentFile] = useState<File>();
   const [form, setForm] = useState<API.SetUserInfoReq>({
@@ -28,6 +30,7 @@ export default function Profile() {
     introduction: '',
     language: '',
   });
+  const [status, setStatus] = useState('');
   const handleInputChange = (value: string, key: keyof API.SetUserInfoReq) => {
     setForm({
       ...form,
@@ -39,6 +42,10 @@ export default function Profile() {
     const formData = new FormData();
     if (e.currentTarget.files) {
       const file = e.currentTarget.files[0];
+      if (!file?.type.startsWith('image/') || file.size > 5 * 1024 * 1024) {
+        setStatus(t('请选择小于 5MB 的图片'));
+        return;
+      }
       formData.append('file', file);
       formData.append('module', 'pic');
       // setCurrentFile(file);
@@ -54,6 +61,7 @@ export default function Profile() {
                   ...userInfo!,
                   avatar: res.data.ori_url,
                 });
+                setStatus(t('头像更新成功'));
               });
           } else {
             alert(res.msg);
@@ -71,15 +79,19 @@ export default function Profile() {
   };
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!form.nickname.trim()) return setStatus(t('用户名不能为空'));
+    if (form.domain && !/^[a-zA-Z0-9_-]+$/.test(form.domain))
+      return setStatus(t('特别域名只能包含字母、数字、连字符和下划线'));
+    setStatus(t('保存中…'));
     user.setUserInfo(form).then((res) => {
       if (res.code === 0) {
-        alert('更新成功');
+        setStatus(t('资料更新成功'));
         setInfo({
           ...userInfo!,
           ...form,
         });
       } else {
-        alert(res.msg);
+        setStatus(res.msg);
       }
     });
   };
@@ -93,9 +105,9 @@ export default function Profile() {
         language: userInfo.language,
       });
     }
-  }, []);
+  }, [userInfo]);
   if (!userInfo) {
-    return null;
+    return <SettingsUserState loading={loading} error={error} retry={reload} />;
   }
   return (
     <Layout>
@@ -170,6 +182,7 @@ export default function Profile() {
               {t('确认更新')}
             </Button>
           </section>
+          {status && <p className={styles.status}>{status}</p>}
         </form>
       </div>
     </Layout>

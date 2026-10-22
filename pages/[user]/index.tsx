@@ -1,20 +1,89 @@
-import type { GetServerSideProps, InferGetServerSidePropsType } from 'next';
+import type { GetServerSideProps } from 'next';
+import Link from 'next/link';
+import { useState } from 'react';
+import { useAtomValue } from 'jotai';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useTranslation } from 'next-i18next';
-import Main from '@/components/Layouts/Main';
+import {
+  Bell,
+  Buildings,
+  CaretLeft,
+  CaretRight,
+  GameController,
+  HouseLine,
+  PlusCircle,
+  ShoppingBag,
+  Sliders,
+  UserSquare,
+  Wrench,
+} from '@phosphor-icons/react';
 import PageContent from '@/components/PageContent';
 import Agent from '@/components/Agent';
+import Logo from '@/components/Logo';
+import TopbarActions from '@/components/TopbarActions';
+import { userAtom } from '@/utils/store';
+import styles from './index.module.scss';
 
 type Props = {};
 
 export default function User() {
   const { t } = useTranslation('common');
+  const currentUser = useAtomValue(userAtom);
+  const [sidebarExpanded, setSidebarExpanded] = useState(true);
   return (
-    <Main>
-      <PageContent>
-        <Agent />
-      </PageContent>
-    </Main>
+    <div className={styles.page}>
+      <header className={styles.topbar}>
+        <Link href="/explore"><Logo size={30} withTitle color="#173c3d" /></Link>
+        <TopbarActions />
+      </header>
+      <aside
+        className={`${styles.sidebar} ${
+          !sidebarExpanded ? styles.sidebarCollapsed : ''
+        }`}
+      >
+        <nav>
+          <Link href="/explore">
+            <HouseLine size={22} />
+            <span>{t('首页')}</span>
+          </Link>
+        </nav>
+        <Link href="/dock/publications/edit" className={styles.create}>
+          <PlusCircle size={22} />
+          <span>{t('创建帖子')}</span>
+        </Link>
+        <nav className={styles.accountNav}>
+          <Link href="/dock/notifications">
+            <Bell size={22} />
+            <span>{t('通知')}</span>
+          </Link>
+          <Link href="/dock/settings/profile">
+            <Sliders size={22} />
+            <span>{t('设置')}</span>
+          </Link>
+          <Link href={`/${currentUser?.domain || currentUser?.nickname || 'vincent'}`} className={styles.active}>
+            <UserSquare size={22} />
+            <span>{t('个人主页')}</span>
+          </Link>
+        </nav>
+        <button
+          type="button"
+          className={styles.sidebarToggle}
+          onClick={() => setSidebarExpanded((value) => !value)}
+          aria-label={sidebarExpanded ? '折叠侧边栏' : '展开侧边栏'}
+        >
+          {sidebarExpanded ? <CaretLeft size={16} /> : <CaretRight size={16} />}
+        </button>
+      </aside>
+      <div
+        className={`${styles.content} ${
+          !sidebarExpanded ? styles.contentCollapsed : ''
+        }`}
+      >
+        <PageContent>
+          <Agent />
+        </PageContent>
+      </div>
+    </div>
   );
 }
 

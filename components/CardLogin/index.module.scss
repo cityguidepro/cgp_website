@@ -121,6 +121,16 @@
   font-size: 1.4rem;
 }
 
+.formError {
+  margin-bottom: 1.2rem;
+  color: #b42318;
+  font-size: 1.4rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
 .phoneInput {
   display: flex;
   border: 2px solid var(--color-gray300);
@@ -220,5 +230,23 @@
   }
   .expand .nav {
     display: none;
+  }
+  .registerOnly .form {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 39.9375em) {
+  .card {
+    padding: 1.6rem;
+  }
+
+  .phoneInput :global(select) {
+    max-width: 10rem;
+  }
+
+  .pwdInput,
+  .accountInput {
+    align-items: stretch;
   }
 }

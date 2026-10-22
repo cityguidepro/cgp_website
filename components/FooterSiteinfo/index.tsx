@@ -1,9 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
 import Logo from '@/components/Logo';
-import InstagramLogo from '@phosphor-icons/react/dist/icons/InstagramLogo';
-import TwitterLogo from '@phosphor-icons/react/dist/icons/TwitterLogo';
-import FacebookLogo from '@phosphor-icons/react/dist/icons/FacebookLogo';
+import {
+  FacebookLogo,
+  InstagramLogo,
+  TwitterLogo,
+} from '@phosphor-icons/react';
 import styles from './index.module.css';
 import { useTranslation } from 'next-i18next';
 

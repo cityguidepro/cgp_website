@@ -1,4 +1,5 @@
-import React, { HtmlHTMLAttributes } from 'react';
+import React from 'react';
+import Link from 'next/link';
 import classnames from 'classnames';
 import styles from './index.module.scss';
 
@@ -14,6 +15,8 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   bg?: string;
   color?: string;
   border?: string;
+  size?: 'small' | 'medium' | 'large';
+  fullWidth?: boolean;
 };
 
 const Button: React.FC<Props> = ({
@@ -28,6 +31,8 @@ const Button: React.FC<Props> = ({
   bg,
   color,
   border,
+  size = 'medium',
+  fullWidth,
   ...props
 }) => {
   const customClassName = classnames(
@@ -38,34 +43,17 @@ const Button: React.FC<Props> = ({
     noBorder ? styles.noBorder : '',
     danger ? styles.danger : '',
     light ? styles.light : '',
+    styles[size],
+    fullWidth ? styles.fullWidth : '',
   );
-  const gotoLink = () => {
-    if (!href) {
-      return;
-    }
-    window.location.href = href;
-  };
-  return (
-    <button
-      {...props}
-      className={customClassName}
-      style={
-        {
-          '--button-color': color ? color : 'inherit',
-          '--button-bg': bg ? bg : 'inherit',
-          '--button-border': border ? border : 'inherit',
-        } as React.CSSProperties
-      }
-    >
-      {href ? (
-        <div onClick={gotoLink} className={styles.link}>
-          <div className={styles.box}>{children}</div>
-        </div>
-      ) : (
-        <div className={styles.box}>{children}</div>
-      )}
-    </button>
-  );
+  const style = {
+    '--button-color': color || undefined,
+    '--button-bg': bg || undefined,
+    '--button-border': border || undefined,
+  } as React.CSSProperties;
+  const content = <span className={styles.box}>{loading && <span className={styles.spinner} aria-hidden="true" />}{children}</span>;
+  if (href) return <Link href={href} className={customClassName} style={style}>{content}</Link>;
+  return <button {...props} disabled={props.disabled || loading} aria-busy={loading || undefined} className={customClassName} style={style}>{content}</button>;
 };
 
 export default Button;

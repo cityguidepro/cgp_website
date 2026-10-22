@@ -1,9 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import type { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import { md5 } from 'hash-wasm';
-import { useAtomValue } from 'jotai';
-import { userAtom } from '@/utils/store';
 import { useTranslation } from 'next-i18next';
 import styles from '@/styles/settings.module.scss';
 import Layout from '@/components/Dock/Settings';
@@ -11,6 +8,8 @@ import TextInput from '@/components/TextInput';
 import Button from '@/components/Button';
 import { Modal } from 'flowbite-react';
 import { user } from '@api';
+import useCurrentUser from '@/hooks/useCurrentUser';
+import SettingsUserState from '@/components/SettingsUserState';
 
 type Props = {};
 
@@ -25,8 +24,13 @@ export default function Account() {
     new: '',
     confirm: '',
   });
+  const [mobile, setMobile] = useState('');
+  const [email, setEmail] = useState('');
+  const [saving, setSaving] = useState<'mobile' | 'email' | 'password' | null>(
+    null,
+  );
   const { t } = useTranslation('common');
-  const userInfo = useAtomValue(userAtom);
+  const { userInfo, loading, error, reload } = useCurrentUser();
   const handleChangePwd = () => {
     setFlag({
       ...flag,
@@ -53,10 +57,15 @@ export default function Account() {
       alert(t('两次输入的密码不一致'));
       return;
     }
-    const encryptedPwd = await md5(pwd.new);
-    user.updatePasswd({ password: encryptedPwd }).then((res) => {
+    if (pwd.new.length < 8) {
+      alert(t('密码至少需要 8 个字符'));
+      return;
+    }
+    setSaving('password');
+    user.updatePasswd({ password: pwd.new }).then((res) => {
+      setSaving(null);
       if (res.code === 0) {
-        alert('更新成功');
+        alert('密码更新成功，请重新登录');
       } else {
         alert(res.msg);
       }
@@ -64,9 +73,28 @@ export default function Account() {
   };
   useEffect(() => {
     ref.current = document.body;
-  }, []);
+    if (userInfo) {
+      setMobile(userInfo.mobile || '');
+      setEmail(userInfo.email || '');
+    }
+  }, [userInfo]);
+  const saveMobile = async () => {
+    if (!/^\+?[0-9 ()-]{7,20}$/.test(mobile))
+      return alert(t('请输入有效手机号'));
+    setSaving('mobile');
+    const res = await user.updateMobile({ mobile });
+    setSaving(null);
+    alert(res.code === 0 ? t('手机号码更新成功') : res.msg);
+  };
+  const saveEmail = async () => {
+    if (!/^\S+@\S+\.\S+$/.test(email)) return alert(t('请输入有效邮箱'));
+    setSaving('email');
+    const res = await user.updateEmail({ email });
+    setSaving(null);
+    alert(res.code === 0 ? t('电子邮箱更新成功') : res.msg);
+  };
   if (!userInfo) {
-    return null;
+    return <SettingsUserState loading={loading} error={error} retry={reload} />;
   }
   return (
     <Layout>
@@ -74,28 +102,29 @@ export default function Account() {
         <section>
           <h3 className={styles.title}>{t('手机号码')}</h3>
           <TextInput
-            readOnly
-            value={`${userInfo.country_code} ${userInfo.mobile}`}
+            value={mobile}
+            onUpdate={setMobile}
+            placeholder={t('输入手机号码')}
           />
-          {/*
           <p className={styles.button}>
-            <Button onClick={() => (flag.showPhone = true)}>
-              {t('更改手机')}
+            <Button type="button" onClick={saveMobile}>
+              {saving === 'mobile' ? t('保存中…') : t('绑定或更改手机')}
             </Button>
           </p>
-          */}
         </section>
 
         <section>
           <h3 className={styles.title}>{t('电子邮箱')}</h3>
-          <TextInput readOnly value={userInfo.email} />
-          {/*
+          <TextInput
+            value={email}
+            onUpdate={setEmail}
+            placeholder="name@example.com"
+          />
           <p className={styles.button}>
-            <Button onClick={() => (flag.showEmail = true)}>
-              {t('更改邮箱')}
+            <Button type="button" onClick={saveEmail}>
+              {saving === 'email' ? t('保存中…') : t('绑定或更改邮箱')}
             </Button>
           </p>
-          */}
         </section>
 
         <section>
@@ -144,7 +173,7 @@ export default function Account() {
           <div className={styles.controls}>
             <Button onClick={handleChangePwdHide}>取消</Button>
             <Button filled onClick={submitModifyPwd}>
-              确定
+              {saving === 'password' ? t('保存中…') : t('确定')}
             </Button>
           </div>
         </Modal.Body>

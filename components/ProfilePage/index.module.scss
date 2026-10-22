@@ -123,6 +123,17 @@
     padding-left: 1.6rem;
   }
   .actions {
-    right: 1.6rem;
+    position: static;
+    padding: 1.6rem;
+  }
+  .profile header {
+    padding-right: 1.6rem;
+  }
+  .nav {
+    overflow-x: auto;
+    padding-right: 1.6rem;
+  }
+  .nav ul {
+    width: max-content;
   }
 }

@@ -1,6 +1,5 @@
-import type { GetServerSideProps, InferGetServerSidePropsType } from 'next';
+import type { GetServerSideProps } from 'next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import { useTranslation } from 'next-i18next';
 import Main from '@/components/Layouts/Main';
 import ProfilePage from '@/components/ProfilePage';
 

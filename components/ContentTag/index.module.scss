@@ -1,0 +1,26 @@
+.tag {
+  min-height: 26px;
+  max-width: 100%;
+  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid var(--color-gray200);
+  border-radius: 999px;
+  background: var(--color-badge-bg);
+  color: var(--color-badge-main);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  vertical-align: middle;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:global(.dark-theme) .tag {
+  border-color: var(--color-gray300);
+}

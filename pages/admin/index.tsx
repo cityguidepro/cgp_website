@@ -1,0 +1,690 @@
+import type { GetServerSideProps } from 'next';
+import Head from 'next/head';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
+import {
+  Article,
+  Bell,
+  Buildings,
+  ChatCircle,
+  ChartLineUp,
+  Flag,
+  LinkSimple,
+  Plus,
+  ShieldCheck,
+  SignOut,
+  UsersThree,
+} from '@phosphor-icons/react';
+import ThemeToggle from '@/components/ThemeToggle';
+import styles from '@/styles/admin.module.scss';
+type View =
+  | 'overview'
+  | 'users'
+  | 'posts'
+  | 'properties'
+  | 'industry'
+  | 'comments'
+  | 'reports'
+  | 'notifications';
+type Props = { authenticated: boolean };
+type Data = {
+  counts: Record<string, number>;
+  users: any[];
+  posts: any[];
+  comments: any[];
+  reports: any[];
+};
+export default function Admin({ authenticated }: Props) {
+  const router = useRouter();
+  const [auth, setAuth] = useState(authenticated);
+  const [credentials, setCredentials] = useState({
+    username: '',
+    password: '',
+  });
+  const [error, setError] = useState('');
+  const [view, setView] = useState<View>('overview');
+  const [data, setData] = useState<Data | null>(null);
+  const [notice, setNotice] = useState({
+    title: '',
+    content: '',
+    link: '',
+    user_id: '',
+  });
+  const [noticeState, setNoticeState] = useState('');
+  const [industry, setIndustry] = useState({
+    title: '',
+    summary: '',
+    content: '',
+    tag: '市场动态',
+  });
+  const [industryState, setIndustryState] = useState('');
+  const [propertyUrl, setPropertyUrl] = useState('');
+  const [property, setProperty] = useState<any>(null);
+  const [propertyState, setPropertyState] = useState('');
+  const load = async () => {
+    const r = await fetch('/api/admin/backend');
+    if (r.ok) {
+      const j = await r.json();
+      setData(j.data);
+    }
+  };
+  useEffect(() => {
+    if (auth) load();
+  }, [auth]);
+  const login = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const r = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(credentials),
+    });
+    if (r.ok) {
+      setAuth(true);
+      router.replace('/admin');
+    } else setError('管理员账号或密码不正确');
+  };
+  const act = async (
+    type: string,
+    id: number,
+    status: string | number,
+    note = '',
+  ) => {
+    await fetch('/api/admin/backend', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type, id, status, note }),
+    });
+    await load();
+  };
+  if (!auth)
+    return (
+      <main className={styles.loginPage}>
+        <Link href="/auth" className={styles.backLink}>
+          ← 返回用户登录
+        </Link>
+        <ThemeToggle className={styles.adminLoginTheme} />
+        <section className={styles.loginCard}>
+          <div className={styles.adminMark}>
+            <ShieldCheck size={28} />
+          </div>
+          <h1>管理后台</h1>
+          <p className={styles.loginIntro}>
+            使用生产环境配置的管理员凭据登录。
+          </p>
+          <form onSubmit={login}>
+            <label>
+              管理员账号
+              <input
+                required
+                value={credentials.username}
+                onChange={(e) =>
+                  setCredentials({ ...credentials, username: e.target.value })
+                }
+              />
+            </label>
+            <label>
+              密码
+              <input
+                required
+                type="password"
+                value={credentials.password}
+                onChange={(e) =>
+                  setCredentials({ ...credentials, password: e.target.value })
+                }
+              />
+            </label>
+            {error && <p className={styles.loginError}>{error}</p>}
+            <button>登录管理后台</button>
+          </form>
+        </section>
+      </main>
+    );
+  const sendNotice = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setNoticeState('正在发送…');
+    const response = await fetch('/api/admin/backend', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        type: 'system_notification',
+        ...notice,
+        user_id: notice.user_id ? Number(notice.user_id) : 0,
+      }),
+    });
+    const result = await response.json();
+    if (response.ok && result.code === 0) {
+      setNoticeState(`已发送给 ${result.data.sent} 名用户`);
+      setNotice({ title: '', content: '', link: '', user_id: '' });
+    } else setNoticeState(result.msg || '发送失败');
+  };
+  const importProperty = async () => {
+    setPropertyState('正在读取来源页面…');
+    const response = await fetch('/api/admin/property-import', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: propertyUrl }),
+    });
+    const result = await response.json();
+    if (response.ok) {
+      setProperty(result.data);
+      setPropertyState('已读取，请确认信息后新增');
+    } else setPropertyState(result.message || '读取失败');
+  };
+  const createProperty = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!property) return;
+    setPropertyState('正在写入数据库…');
+    const response = await fetch('/api/admin/backend', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        type: 'property_create',
+        title: property.title,
+        address: property.address,
+        price: property.price,
+        description: property.description,
+        mls: property.mls,
+        property_details: property,
+      }),
+    });
+    const result = await response.json();
+    if (response.ok && result.code === 0) {
+      setPropertyState(`新增成功，房源 ID：${result.data.article_id}`);
+      setProperty(null);
+      setPropertyUrl('');
+      await load();
+    } else setPropertyState(result.msg || '新增失败');
+  };
+  const publishIndustry = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIndustryState('正在发布…');
+    const response = await fetch('/api/admin/backend', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'industry_create', ...industry }),
+    });
+    const result = await response.json();
+    if (response.ok && result.code === 0) {
+      setIndustryState(`发布成功，文章 ID：${result.data.article_id}`);
+      setIndustry({ title: '', summary: '', content: '', tag: '市场动态' });
+      await load();
+    } else setIndustryState(result.msg || '发布失败');
+  };
+  const nav = [
+    ['overview', '数据概览', <ChartLineUp key="overview" />],
+    ['users', '用户管理', <UsersThree key="users" />],
+    ['posts', '帖子管理', <Article key="posts" />],
+    ['properties', '房源管理', <Buildings key="properties" />],
+    ['industry', '地产行业', <Article key="industry" />],
+    ['comments', '评论管理', <ChatCircle key="comments" />],
+    ['reports', '举报审核', <Flag key="reports" />],
+    ['notifications', '系统通知', <Bell key="notifications" />],
+  ] as const;
+  const posts =
+    view === 'properties'
+      ? data?.posts.filter((p) => p.content_kind === 'property')
+      : data?.posts;
+  return (
+    <div className={styles.adminShell}>
+      <Head>
+        <title>管理后台 · CityGuidePro</title>
+      </Head>
+      <aside className={styles.sidebar}>
+        <Link href="/explore" className={styles.brand}>
+          <span>CGP</span>
+          <strong>管理后台</strong>
+        </Link>
+        <nav>
+          {nav.map(([id, label, icon]) => (
+            <button
+              key={id}
+              className={view === id ? styles.activeNav : ''}
+              onClick={() => setView(id)}
+            >
+              {icon}
+              {label}
+            </button>
+          ))}
+        </nav>
+        <div className={styles.sidebarFooter}>
+          <Link href="/explore">返回网站</Link>
+          <button
+            onClick={async () => {
+              await fetch('/api/admin/logout', { method: 'POST' });
+              setAuth(false);
+            }}
+          >
+            <SignOut />
+            退出
+          </button>
+        </div>
+      </aside>
+      <main className={styles.workspace}>
+        <header className={styles.topbar}>
+          <div>
+            <p>CityGuidePro Admin</p>
+            <h1>{nav.find((n) => n[0] === view)?.[1]}</h1>
+          </div>
+          <ThemeToggle />
+        </header>
+        <section className={styles.content}>
+          {!data ? (
+            <p>正在读取数据库…</p>
+          ) : view === 'overview' ? (
+            <div className={styles.stats}>
+              {Object.entries(data.counts).map(([k, v]) => (
+                <article key={k}>
+                  <span>
+                    <ChartLineUp />
+                  </span>
+                  <p>
+                    {{
+                      users: '用户',
+                      posts: '帖子',
+                      comments: '评论',
+                      reports: '待处理举报',
+                      properties: '房源',
+                    }[k as keyof typeof data.counts] || k}
+                  </p>
+                  <strong>{v}</strong>
+                </article>
+              ))}
+            </div>
+          ) : view === 'industry' ? (
+            <div className={styles.panel}>
+              <div className={styles.panelHeading}><div><h2>发布地产行业文章</h2><p>内容将以管理员身份发布到地产行业频道</p></div></div>
+              <form className={styles.noticeForm} onSubmit={publishIndustry}>
+                <label>文章标题<input required maxLength={200} value={industry.title} onChange={(e) => setIndustry({...industry,title:e.target.value})}/></label>
+                <label>摘要<textarea rows={3} maxLength={500} value={industry.summary} onChange={(e) => setIndustry({...industry,summary:e.target.value})}/></label>
+                <label>正文<textarea required rows={12} value={industry.content} onChange={(e) => setIndustry({...industry,content:e.target.value})}/></label>
+                <label>栏目<select value={industry.tag} onChange={(e) => setIndustry({...industry,tag:e.target.value})}><option>市场动态</option><option>政策法规</option><option>交易数据</option><option>行业观点</option></select></label>
+                <footer><span>{industryState}</span><button type="submit"><Article/>发布文章</button></footer>
+              </form>
+            </div>
+          ) : view === 'notifications' ? (
+            <div className={styles.panel}>
+              <div className={styles.panelHeading}>
+                <div>
+                  <h2>发布系统通知</h2>
+                  <p>留空用户 ID 将发送给所有正常用户</p>
+                </div>
+              </div>
+              <form className={styles.noticeForm} onSubmit={sendNotice}>
+                <label>
+                  通知标题
+                  <input
+                    required
+                    maxLength={160}
+                    value={notice.title}
+                    onChange={(e) =>
+                      setNotice({ ...notice, title: e.target.value })
+                    }
+                    placeholder="例如：社区功能更新"
+                  />
+                </label>
+                <label>
+                  通知内容
+                  <textarea
+                    required
+                    maxLength={500}
+                    rows={5}
+                    value={notice.content}
+                    onChange={(e) =>
+                      setNotice({ ...notice, content: e.target.value })
+                    }
+                    placeholder="说明更新、审核结果或系统维护信息"
+                  />
+                </label>
+                <div>
+                  <label>
+                    跳转链接（可选）
+                    <input
+                      maxLength={255}
+                      value={notice.link}
+                      onChange={(e) =>
+                        setNotice({ ...notice, link: e.target.value })
+                      }
+                      placeholder="/explore"
+                    />
+                  </label>
+                  <label>
+                    指定用户 ID（可选）
+                    <input
+                      type="number"
+                      min="1"
+                      value={notice.user_id}
+                      onChange={(e) =>
+                        setNotice({ ...notice, user_id: e.target.value })
+                      }
+                      placeholder="全部用户"
+                    />
+                  </label>
+                </div>
+                <footer>
+                  <span>{noticeState}</span>
+                  <button type="submit">
+                    <Bell />
+                    发送通知
+                  </button>
+                </footer>
+              </form>
+            </div>
+          ) : view === 'properties' ? (
+            <div className={styles.propertyWorkspace}>
+              <div className={styles.panel}>
+                <div className={styles.panelHeading}>
+                  <div>
+                    <h2>新增房产</h2>
+                    <p>从 Realtylink 链接读取公开信息，确认后写入房源数据库</p>
+                  </div>
+                </div>
+                <div className={styles.importBar}>
+                  <label>
+                    房源链接
+                    <input
+                      type="url"
+                      value={propertyUrl}
+                      onChange={(e) => setPropertyUrl(e.target.value)}
+                      placeholder="https://realtylink.org/en/house…"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={importProperty}
+                    disabled={!propertyUrl}
+                  >
+                    <LinkSimple />
+                    读取并填充
+                  </button>
+                </div>
+                {property && (
+                  <form
+                    className={styles.propertyForm}
+                    onSubmit={createProperty}
+                  >
+                    <div className={styles.propertyPreview}>
+                      {property.images?.[0] && (
+                        <img src={property.images[0]} alt="房源预览" />
+                      )}
+                      <span>
+                        {property.images?.length || 0} 张来源图片 ·{' '}
+                        {property.source_name}
+                      </span>
+                    </div>
+                    <div className={styles.propertyFields}>
+                      <label>
+                        标题
+                        <input
+                          required
+                          value={property.title}
+                          onChange={(e) =>
+                            setProperty({ ...property, title: e.target.value })
+                          }
+                        />
+                      </label>
+                      <label>
+                        地址
+                        <input
+                          required
+                          value={property.address}
+                          onChange={(e) =>
+                            setProperty({
+                              ...property,
+                              address: e.target.value,
+                            })
+                          }
+                        />
+                      </label>
+                      <div>
+                        <label>
+                          售价（CAD）
+                          <input
+                            required
+                            value={property.price}
+                            onChange={(e) =>
+                              setProperty({
+                                ...property,
+                                price: e.target.value,
+                              })
+                            }
+                          />
+                        </label>
+                        <label>
+                          MLS 编号
+                          <input
+                            value={property.mls}
+                            onChange={(e) =>
+                              setProperty({ ...property, mls: e.target.value })
+                            }
+                          />
+                        </label>
+                      </div>
+                      <label>
+                        房源描述
+                        <textarea
+                          rows={6}
+                          value={property.description}
+                          onChange={(e) =>
+                            setProperty({
+                              ...property,
+                              description: e.target.value,
+                            })
+                          }
+                        />
+                      </label>
+                      <div className={styles.factGrid}>
+                        {[
+                          ['卧室', property.bedrooms],
+                          ['浴室', property.bathrooms],
+                          ['建造年份', property.year_built],
+                          ['室内面积', property.floor_area],
+                          ['土地面积', property.lot_size],
+                          ['停车位', property.parking_spaces],
+                        ].map(([label, value]) => (
+                          <span key={label}>
+                            <small>{label}</small>
+                            <strong>{value || '—'}</strong>
+                          </span>
+                        ))}
+                      </div>
+                      <button type="submit" className={styles.createProperty}>
+                        <Plus />
+                        确认新增房产
+                      </button>
+                    </div>
+                  </form>
+                )}
+                <p className={styles.propertyState}>{propertyState}</p>
+              </div>
+              <div className={styles.panel}>
+                <div className={styles.panelHeading}>
+                  <div>
+                    <h2>现有房源</h2>
+                    <p>共 {posts?.length || 0} 条</p>
+                  </div>
+                </div>
+                <div className={styles.tableWrap}>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>内容</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {posts?.map((p) => (
+                        <tr key={p.id}>
+                          <td>{p.id}</td>
+                          <td>
+                            <strong>{p.article_title}</strong>
+                            <br />#{p.tag}
+                          </td>
+                          <td>{p.post_status === 1 ? '展示中' : '已下架'}</td>
+                          <td>
+                            <button
+                              className={styles.tableAction}
+                              onClick={() =>
+                                act(
+                                  'article',
+                                  p.id,
+                                  p.post_status === 1 ? 0 : 1,
+                                )
+                              }
+                            >
+                              {p.post_status === 1 ? '下架' : '恢复'}
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className={styles.panel}>
+              <div className={styles.panelHeading}>
+                <div>
+                  <h2>{nav.find((n) => n[0] === view)?.[1]}</h2>
+                  <p>操作将直接写入 Laravel 数据库</p>
+                </div>
+              </div>
+              <div className={styles.tableWrap}>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>内容</th>
+                      <th>状态</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {view === 'users' &&
+                      data.users.map((u) => (
+                        <tr key={u.id}>
+                          <td>{u.id}</td>
+                          <td>
+                            <strong>{u.nickname}</strong>
+                            <br />/{u.domain || '-'} ·{' '}
+                            {u.email || u.mobile || '-'}
+                          </td>
+                          <td>{u.user_status === 1 ? '正常' : '停用'}</td>
+                          <td>
+                            <button
+                              className={styles.tableAction}
+                              onClick={() =>
+                                act('user', u.id, u.user_status === 1 ? 9 : 1)
+                              }
+                            >
+                              {u.user_status === 1 ? '停用' : '恢复'}
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    {view === 'posts' &&
+                      posts?.map((p) => (
+                        <tr key={p.id}>
+                          <td>{p.id}</td>
+                          <td>
+                            <strong>{p.article_title}</strong>
+                            <br />
+                            {p.content_kind} · #{p.tag}
+                          </td>
+                          <td>{p.post_status === 1 ? '展示中' : '已下架'}</td>
+                          <td>
+                            <button
+                              className={styles.tableAction}
+                              onClick={() =>
+                                act(
+                                  'article',
+                                  p.id,
+                                  p.post_status === 1 ? 0 : 1,
+                                )
+                              }
+                            >
+                              {p.post_status === 1 ? '下架' : '恢复'}
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    {view === 'comments' &&
+                      data.comments.map((c) => (
+                        <tr key={c.id}>
+                          <td>{c.id}</td>
+                          <td>
+                            {c.content}
+                            <br />
+                            帖子 #{c.article_id} · 用户 #{c.user_id}
+                          </td>
+                          <td>{c.status === 1 ? '展示中' : '已删除'}</td>
+                          <td>
+                            <button
+                              className={styles.tableAction}
+                              onClick={() =>
+                                act('comment', c.id, c.status === 1 ? 9 : 1)
+                              }
+                            >
+                              {c.status === 1 ? '删除' : '恢复'}
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    {view === 'reports' &&
+                      data.reports.map((r) => (
+                        <tr key={r.id}>
+                          <td>{r.id}</td>
+                          <td>
+                            {r.target_type} #{r.target_id}
+                            <br />
+                            {r.reason} · {r.details}
+                          </td>
+                          <td>{r.status}</td>
+                          <td>
+                            {r.status === 'pending' ? (
+                              <>
+                                <button
+                                  className={styles.tableAction}
+                                  onClick={() =>
+                                    act('report', r.id, 'resolved', '已处理')
+                                  }
+                                >
+                                  通过处理
+                                </button>{' '}
+                                <button
+                                  className={styles.tableAction}
+                                  onClick={() =>
+                                    act('report', r.id, 'rejected', '不成立')
+                                  }
+                                >
+                                  驳回
+                                </button>
+                              </>
+                            ) : (
+                              '已审核'
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </section>
+      </main>
+    </div>
+  );
+}
+export const getServerSideProps: GetServerSideProps<Props> = async ({
+  req,
+}) => ({
+  props: {
+    authenticated:
+      Boolean(process.env.ADMIN_SESSION_TOKEN) &&
+      req.cookies['cgp-admin-session'] === process.env.ADMIN_SESSION_TOKEN,
+  },
+});

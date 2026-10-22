@@ -32,31 +32,19 @@ const Footer: React.FC<Props> = ({}) => {
               <Link href="/about/contact">{t('联系我们')}</Link>
             </li>
             <li>
-              <Link href="/terms">{t('服务协议')}</Link>
+              <Link href="/legal/terms">{t('用户协议')}</Link>
             </li>
             <li>
-              <Link href="/terms/privacy">{t('隐私政策')}</Link>
+              <Link href="/legal/privacy">{t('隐私政策')}</Link>
             </li>
+            <li><Link href="/legal/cookies">{t('Cookie/追踪说明')}</Link></li>
+            <li><Link href="/design-system">CGP Design System</Link></li>
           </ul>
 
           <ul className={styles.links}>
-            <li>
-              <Link href="/real-estate">{t('地产')}</Link>
-            </li>
-            <li>
-              <Link href="/real-estate/agents">{t('地产经纪')}</Link>
-            </li>
+            <li><Link href="/legal/content-guidelines">{t('内容发布规范')}</Link></li>
             <li>
               <Link href="/news">{t('资讯')}</Link>
-            </li>
-          </ul>
-
-          <ul className="links">
-            <li>
-              <Link href="/local-service">{t('本地服务')} </Link>
-            </li>
-            <li>
-              <Link href="/local-service/contractors">{t('承包商')}</Link>
             </li>
           </ul>
         </div>

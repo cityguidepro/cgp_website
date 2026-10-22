@@ -1,0 +1,82 @@
+export const palActivities = [
+  {
+    id: 'ux-founder-coffee',
+    category: '咖啡',
+    title: '有没有 UX 设计师自己创业做产品的？',
+    description:
+      '产品设计师或者开发者自己开始创业做产品的。想约个 coffee chat，和已经在路上的朋友聊聊心得和挑战。',
+    date: 'Monday, May 26',
+    location: '800 Robson St',
+    authorDomain: 'kathleen',
+    authorName: 'Kathleen',
+  },
+  {
+    id: 'bowen-island',
+    category: '露营',
+    title: '无聊生活逃离计划｜二刷 Bowen Island',
+    description:
+      '平平无奇的周六，但幸好还有花、岛和走走停停的时光。一起去完成一场轻松的小旅行。',
+    date: 'Tuesday, May 27',
+    location: 'Bowen Island',
+    authorDomain: 'alex',
+    authorName: 'Alex',
+  },
+  {
+    id: 'vancouver-restaurants',
+    category: '咖啡',
+    title: '温哥华会反复去吃的 13 家店',
+    description:
+      '分享自己反复去吃、综合体验不错的几家店。想找几位朋友一起探店，人均预算约 $20–40。',
+    date: 'Tuesday, May 20',
+    location: 'Coffee Bar',
+    authorDomain: 'kathleen',
+    authorName: 'Kathleen',
+  },
+  {
+    id: 'friday-movie',
+    category: '电影',
+    title: '周五晚一起看一部轻松的电影',
+    description: '下班后看电影再吃点东西，片单和影院可以由参与者一起决定。',
+    date: 'Friday, May 30',
+    location: 'Downtown Vancouver',
+    authorDomain: 'alex',
+    authorName: 'Alex',
+  },
+  {
+    id: 'weekend-badminton',
+    category: '运动',
+    title: '寻找周末羽毛球搭子',
+    description: '休闲局为主，新手友好，自带球拍即可参加。',
+    date: 'Sunday, June 1',
+    location: 'Richmond Oval',
+    authorDomain: 'kathleen',
+    authorName: 'Kathleen',
+  },
+] as const;
+
+export const marketProducts = [
+  {
+    id: 1,
+    category: '手机通讯',
+    subcategory: 'iPhone',
+    price: 1680,
+    oldPrice: 1980,
+    condition: '轻微使用痕迹',
+    title: '全新苹果 iPhone 16 Pro Max 256G 金色',
+    description: '全网最低价，全新未开封，苹果店税后 1960+',
+    authorDomain: 'kathleen',
+    authorName: 'Kathleen',
+  },
+  {
+    id: 2,
+    category: '手机通讯',
+    subcategory: 'iPhone',
+    price: 1520,
+    oldPrice: 1880,
+    condition: '包装完整',
+    title: 'iPhone 16 Pro Max 256G 本地自取',
+    description: '成色很好，配件与包装齐全，可在温哥华市中心交收',
+    authorDomain: 'alex',
+    authorName: 'Alex',
+  },
+] as const;

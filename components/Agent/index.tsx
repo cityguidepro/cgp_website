@@ -1,21 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
-import classNames from 'classnames';
 import { useRouter } from 'next/router';
 import styles from './index.module.scss';
 import { useAtomValue } from 'jotai';
 import { proAtom, userAtom } from '@/utils/store';
-import PhoneCall from '@phosphor-icons/react/dist/icons/PhoneCall';
-import TrafficSign from '@phosphor-icons/react/dist/icons/TrafficSign';
-import ArrowSquareOut from '@phosphor-icons/react/dist/icons/ArrowSquareOut';
-import CircleWavyCheck from '@phosphor-icons/react/dist/icons/SealCheck';
+import { getDemoProfile } from '@/utils/demo-users';
+import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
+import { user } from '@api';
+import {
+  ArrowSquareOut,
+  PhoneCall,
+  SealCheck as CircleWavyCheck,
+  TrafficSign,
+} from '@phosphor-icons/react';
 import AgentBasicInfo from '@/components/AgentBasicInfo';
 import Button from '@/components/Button';
 import TabContainer from '@/components/TabContainer';
 import Cases from './Cases';
 import Moments from './Moments';
 import Comments from './Comments';
+import { PillTab, PillTabs } from '@/components/PillTabs';
 
 type Props = {};
 type TTab = '#cases' | '#moments' | '#comments';
@@ -37,24 +42,18 @@ const Tabs = () => {
   return (
     <div>
       <div className="block">
-        <nav className="flex space-x-2" aria-label="Tabs">
+        <PillTabs label={t('个人主页内容')}>
           {list.map((tab) => (
-            <Link
+            <PillTab
               key={tab.name}
               href={tab.href}
-              className={classNames(
-                'no-underline py-[0.5em] px-[1em]',
-                'rounded-[100px]',
-                current === tab.href
-                  ? 'bg-[color:var(--color-gray800)] text-[color:var(--color-main-button-text)]'
-                  : 'bg-[color:var(--color-main-content-bg)]',
-              )}
-              aria-current={current === tab.href ? 'page' : undefined}
+              active={current === tab.href}
+              onClick={() => setCurrent(tab.href)}
             >
               {tab.name}
-            </Link>
+            </PillTab>
           ))}
-        </nav>
+        </PillTabs>
         <div>
           {current === '#cases' && <Cases />}
           {current === '#moments' && <Moments />}
@@ -69,14 +68,36 @@ const Agent: React.FC<Props> = () => {
   const { t } = useTranslation('common');
   const userData = useAtomValue(userAtom);
   const proData = useAtomValue(proAtom);
-  if (!userData) {
-    return;
-  }
+  const router = useRouter();
+  const routeDomain = String(router.query.user || 'vincent');
+  const isOwnProfile =
+    (userData?.domain || userData?.nickname || '').toLowerCase() === routeDomain.toLowerCase();
+  const [publicProfile, setPublicProfile] = useState<API.PublicProfileResp | null>(null);
+  const [profileLoading, setProfileLoading] = useState(true);
+  useEffect(() => {
+    if (!router.isReady) return;
+    if (isOwnProfile && userData) {
+      setPublicProfile({ user: userData, pro: proData || {} });
+      setProfileLoading(false);
+      return;
+    }
+    setProfileLoading(true);
+    user.getPublicProfile(routeDomain).then((response) => {
+      if (response.code === 0) setPublicProfile(response.data);
+      else if (DEMO_CONTENT_ENABLED) setPublicProfile({ user: getDemoProfile(routeDomain) as API.PublicUserInfo, pro: {} });
+      else setPublicProfile(null);
+      setProfileLoading(false);
+    });
+  }, [isOwnProfile, proData, routeDomain, router.isReady, userData]);
+  if (profileLoading) return <div className={styles.profileState}>正在读取个人资料…</div>;
+  if (!publicProfile) return <div className={styles.profileState}><strong>用户不存在</strong><p>该个人域名尚未被注册或账号已停用。</p><Link href="/explore">返回首页</Link></div>;
+  const displayUser = publicProfile.user;
+  const displayPro = publicProfile.pro;
   return (
     <div className={styles.wrapper}>
       <aside className={styles.aside}>
         <section className={styles.focused}>
-          <AgentBasicInfo data={userData} />
+          <AgentBasicInfo data={displayUser} />
           {/*
           <div className={styles.actions}>
             <Button filled>{t('预约看房')}</Button>
@@ -90,7 +111,7 @@ const Agent: React.FC<Props> = () => {
           <ul>
             <li>
               <h6>{t('简介')}</h6>
-              <p>{userData.introduction}</p>
+              <p>{displayUser.introduction}</p>
             </li>
             {/*
             <li>
@@ -98,7 +119,7 @@ const Agent: React.FC<Props> = () => {
               <p>San Francisco, San Rafael, Novato</p>
             </li>
             */}
-            {userData.is_pro > 0 && (
+            {displayUser.is_pro > 0 && (
               <li>
                 <h6>{t('服务类别')}</h6>
                 <div className={styles.tags}>
@@ -108,51 +129,51 @@ const Agent: React.FC<Props> = () => {
                 </div>
               </li>
             )}
-            {userData.is_pro > 0 && (
+            {displayUser.is_pro > 0 && (
               <li>
                 <h6>{t('服务语言')}</h6>
                 <div className={styles.tags}>
-                  {proData?.service_language.includes('en') && (
+                  {displayPro?.service_language?.includes('en') && (
                     <span>{t('英文')}</span>
                   )}
-                  {proData?.service_language.includes('chinese') && (
+                  {displayPro?.service_language?.includes('chinese') && (
                     <span>{t('普通话')}</span>
                   )}
-                  {proData?.service_language.includes('cantonese') && (
+                  {displayPro?.service_language?.includes('cantonese') && (
                     <span>{t('广东话')}</span>
                   )}
                 </div>
               </li>
             )}
-            {userData.is_pro > 0 && (
+            {displayUser.is_pro > 0 && (
               <li>
                 <h6>{t("Licensee's Number")}</h6>
-                <p>{proData?.license_number}</p>
+                <p>{displayPro?.license_number}</p>
               </li>
             )}
-            {userData.is_pro > 0 && (
+            {displayUser.is_pro > 0 && (
               <li>
                 <h6>{t("Licensee's Legal Name")}</h6>
-                <p>{proData?.license_legal_name}</p>
+                <p>{displayPro?.license_legal_name}</p>
               </li>
             )}
           </ul>
         </section>
 
-        {userData.is_pro > 0 && (
+        {displayUser.is_pro > 0 && (
           <section className={styles.contact}>
             <ul>
               <li>
                 <span>
                   <PhoneCall />
                 </span>
-                <span>{proData?.contact_number}</span>
+                <span>{displayPro?.contact_number}</span>
               </li>
               <li>
                 <span>
                   <TrafficSign />
                 </span>
-                <span>{proData?.contact_address}</span>
+                <span>{displayPro?.contact_address}</span>
               </li>
               {/*
             <li>
@@ -166,15 +187,15 @@ const Agent: React.FC<Props> = () => {
           </section>
         )}
 
-        {userData.is_pro > 0 && (
+        {displayUser.is_pro > 0 && (
           <section className={styles.social}>
             <ul>
               <li>
                 <span>
                   <ArrowSquareOut />
                 </span>
-                <a target="_blank" href={proData?.persion_domain}>
-                  {proData?.persion_domain}
+                <a target="_blank" rel="noreferrer" href={displayPro?.persion_domain}>
+                  {displayPro?.persion_domain}
                 </a>
               </li>
               {/*

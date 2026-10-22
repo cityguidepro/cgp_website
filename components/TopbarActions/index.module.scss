@@ -1,0 +1,116 @@
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.publish {
+  height: 36px;
+  padding: 0 var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--color-blue600);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+.publish:hover {
+  background: #155d96;
+}
+.menuWrap {
+  position: relative;
+}
+.iconButton,
+.avatarButton {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-gray600);
+  cursor: pointer;
+}
+.iconButton {
+  width: 36px;
+}
+.iconButton:hover,
+.avatarButton:hover {
+  background: var(--color-gray100);
+  color: var(--color-gray800);
+}
+.avatarButton {
+  padding: 4px 7px 4px 4px;
+  gap: 5px;
+}
+.avatarButton img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-gray200);
+  object-fit: cover;
+}
+.dropdown {
+  position: absolute;
+  z-index: 50;
+  top: 42px;
+  right: 0;
+  min-width: 150px;
+  padding: var(--space-1);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-gray200);
+  border-radius: 6px;
+  background: var(--color-main-content-bg);
+  box-shadow: var(--shadow-md);
+}
+.dropdown button,
+.dropdown a {
+  width: 100%;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-gray800);
+  font-size: 1.4rem;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dropdown button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.dropdown .languageSelected {
+  color: var(--color-blue600);
+  font-weight: 600;
+}
+.dropdown button:hover,
+.dropdown a:hover {
+  background: var(--color-blue100);
+  color: var(--color-blue600);
+}
+.userMenu {
+  min-width: 180px;
+}
+@media (max-width: 520px) {
+  .actions {
+    gap: 4px;
+  }
+  .publish {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+  }
+  .avatarButton {
+    padding-right: 4px;
+  }
+  .avatarButton svg {
+    display: none;
+  }
+}

@@ -2,7 +2,7 @@ import React from 'react';
 import classnames from 'classnames';
 import styles from './index.module.scss';
 
-type Props = {
+type Props = Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'value'|'onChange'> & {
   children?: React.ReactNode;
   id?: string;
   fullWidth?: boolean;
@@ -45,7 +45,7 @@ const Select: React.FC<Props> = ({
         {...props}
       >
         <option value="" disabled hidden>
-          Please Choose...
+          请选择…
         </option>
         {options.map((item) => (
           <option key={item.text} value={item.value || item.text}>

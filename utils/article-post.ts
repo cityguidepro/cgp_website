@@ -1,0 +1,57 @@
+import { DemoPost } from '@/utils/demo-posts';
+
+const plainText = (value = '') =>
+  value
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/p>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .trim();
+
+export const articleToDemoPost = (article: API.TArticle): DemoPost => {
+  const contentText = plainText(article.article_content);
+  const isVideo = article.cover_mime?.startsWith('video/') ?? false;
+  const propertyImages = article.property_details?.images;
+  const importedImages = Array.isArray(propertyImages)
+    ? propertyImages.filter((item): item is string => typeof item === 'string')
+    : [];
+  const primaryImage = article.cover_pic_url || importedImages[0] || '';
+
+  return {
+    id: String(article.id),
+    type: primaryImage
+      ? importedImages.length > 1
+        ? 'gallery'
+        : isVideo
+        ? 'video'
+        : 'image'
+      : 'text',
+    image: primaryImage || undefined,
+    mediaType: primaryImage ? (isVideo ? 'video' : 'image') : undefined,
+    publicationKind: article.content_kind || 'post',
+    primaryCategory: article.primary_category || undefined,
+    secondaryCategory: article.secondary_category || undefined,
+    media: (article.media || [])
+      .map((item) => ({
+        url: item.url,
+        type: (item.mime_type.startsWith('video/') ? 'video' : 'image') as
+          | 'video'
+          | 'image',
+      }))
+      .concat(importedImages.map((url) => ({ url, type: 'image' as const }))),
+    createTime: article.published_time || article.create_time,
+    authorDomain: article.author_domain || 'user',
+    authorId: article.user_id,
+    authorName: article.author_name || 'CityGuidePro User',
+    authorAvatar: article.author_avatar_url || '/placeholder.svg',
+    title: article.article_title || '未命名帖子',
+    description: article.article_desc || contentText.slice(0, 180),
+    tag: article.tag || article.cate_name || '社区',
+    content: contentText.split(/\n+/).filter(Boolean),
+    price: Number(article.price || 0),
+    propertyDetails: article.property_details || {},
+  };
+};

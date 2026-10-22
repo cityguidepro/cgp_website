@@ -5,6 +5,7 @@ import { useTranslation } from 'next-i18next';
 import Rating from '@/components/Rating';
 import Badge from '@/components/Badge';
 import styles from './index.module.scss';
+import { AVATAR_URL } from '@/utils/constant';
 
 type Props = {
   data: {
@@ -21,12 +22,12 @@ const AgentBasicInfo: React.FC<Props> = ({ data }) => {
   const router = useRouter();
   return (
     <div className={styles.basic}>
-      <Link href="/agent">
-        <img className={styles.avatar} src={data.avatar} alt={data.nickname} />
+      <Link href={router.asPath}>
+        <img className={styles.avatar} src={data.avatar || AVATAR_URL} alt={data.nickname} />
       </Link>
       <div className={styles.info}>
         <p className={styles.name}>
-          <span onClick={() => router.push('/agent')}>{data.nickname}</span>
+          <span>{data.nickname}</span>
         </p>
         {/*
         <div className={styles.rating}>

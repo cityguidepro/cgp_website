@@ -44,11 +44,11 @@ declare namespace API {
 
   type RegisterReq = {
     nickname: string;
-    email: string;
-    mobile: string;
     password: string;
-    country_code: TCountryCode;
-    sms_code: string;
+    email?: string;
+    mobile?: string;
+    country_code?: TCountryCode;
+    sms_code?: string;
   };
 
   type RegisterResp = {};
@@ -56,7 +56,7 @@ declare namespace API {
   type UserInfo = {
     id: number;
     nickname: string;
-    password: string;
+    password?: never;
     country_code: string;
     mobile: string;
     email: string;
@@ -71,6 +71,9 @@ declare namespace API {
     create_time: number;
     update_time: number;
   };
+
+  type PublicUserInfo = Pick<UserInfo, 'id'|'nickname'|'domain'|'avatar'|'introduction'|'location'|'language'|'is_pro'|'create_time'>;
+  type PublicProfileResp = { user: PublicUserInfo; pro: Partial<ProInfo> };
 
   type ProInfo = {
     service_type: string;
@@ -109,6 +112,8 @@ declare namespace API {
   type UpdatePasswdReq = {
     password: string;
   };
+  type UpdateMobileReq = { mobile: string; country_code?: string };
+  type UpdateEmailReq = { email: string };
 
   type GetProInfoResp = ProInfo;
   type SetProInfoReq = ProInfo;
@@ -125,6 +130,29 @@ declare namespace API {
     id: number;
     published_time: number;
     user_id: number;
+    content_kind?: 'post' | 'pal' | 'market' | 'property';
+    tag?: string;
+    cate_name?: string;
+    cover_mime?: string;
+    author_name?: string;
+    author_domain?: string;
+    author_avatar?: string;
+    author_avatar_url?: string;
+    primary_category?: string;
+    secondary_category?: string;
+    price?: string;
+    item_condition?: string;
+    address?: string;
+    contact_name?: string;
+    contact_phone?: string;
+    contact_email?: string;
+    contact_wechat?: string;
+    contact_languages?: string[];
+    property_details?: Record<string, string | string[]>;
+    media?: { id: string; url: string; mime_type: string }[];
+  };
+  type GetArticleListResp = {
+    article_list: TArticle[];
   };
   type GetUserArticleResp = {
     article_list: TArticle[];
@@ -152,34 +180,69 @@ declare namespace API {
     article_content: string;
     cate_id: number;
     is_publish?: number;
+    content_kind?: 'post' | 'pal' | 'market' | 'property';
+    tag?: string;
+    primary_category?: string;
+    secondary_category?: string;
+    media_ids?: string[];
+    price?: number;
+    item_condition?: string;
+    address?: string;
+    contact_name?: string;
+    contact_phone?: string;
+    contact_email?: string;
+    contact_wechat?: string;
+    contact_languages?: string[];
+    property_details?: Record<string, string | string[]>;
   };
   type ArticleInfo = {
     article_id: number;
   };
-  type AddArticleResp = {};
+  type AddArticleResp = { article_id: number };
   type DelArticleReq = ArticleInfo;
   type DelArticleResp = {};
   type ArticleDetailReq = ArticleInfo;
-  type ArticleDetailResp = {
-    article_info: {
-      id: number;
-      user_id: number;
-      article_type: number;
-      cover_pic_id: string;
-      article_title: string;
-      article_desc: string;
-      article_content: string;
-      cate_id: number;
-      post_status: number;
-      create_time: number;
-      update_time: number;
-      published_time: number;
-      delete_time: number;
-      cover_pic_url: string;
-    };
-  };
+  type ArticleDetailResp = { article_info: TArticle };
   type editArticleReq = AddArticleReq & ArticleInfo;
   type editArticleResp = {};
+
+  type ToggleLikeResp = { liked: boolean; count: number };
+  type ToggleFavoriteResp = { favorited: boolean; count: number };
+  type ToggleFollowResp = { following: boolean; follower_count: number };
+  type AddCommentReq = {
+    article_id: number;
+    content: string;
+    parent_id?: number;
+  };
+  type CommentItem = {
+    id: number;
+    article_id: number;
+    user_id: number;
+    parent_id?: number;
+    content: string;
+    create_time: number;
+    author_name: string;
+    author_domain: string;
+    author_avatar_url: string;
+  };
+  type CommentListResp = { comment_list: CommentItem[] };
+  type InteractionStatus = {
+    liked: boolean;
+    favorited: boolean;
+    following: boolean;
+  };
+  type ArticleInteractionSummary = {
+    like_count: number;
+    favorite_count: number;
+    comment_count: number;
+  };
+  type FollowSummary = {
+    follower_count: number;
+    following_count: number;
+  };
+  type ReportReq = { target_type: 'article'|'comment'|'user'; target_id:number; reason:string; details?:string };
+  type NotificationItem = { id:number; actor_id?:number; actor_name?:string; actor_domain?:string; actor_avatar_url?:string; type:string; target_type?:string; target_id?:number; title:string; content:string; link:string; is_read:number; create_time:number };
+  type NotificationListResp = { notifications: NotificationItem[]; unread_count:number };
 }
 
 declare namespace STORE {

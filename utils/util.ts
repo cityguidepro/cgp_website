@@ -12,11 +12,13 @@ export const isBrowser = typeof window !== 'undefined';
 export const saveLoginToken = (data: API.SmsLoginResp) => {
   setCookie(TOKEN_NAME, data.api_token, {
     maxAge: data.expires_in,
+    path: '/',
+    sameSite: 'lax',
   });
 };
 
 export const handleLogout = () => {
-  deleteCookie(TOKEN_NAME);
+  deleteCookie(TOKEN_NAME, { path: '/' });
 };
 
 export const useCountDown = (second: number) => {
@@ -49,6 +51,17 @@ export const gotoLoginPage = () => {
   nextUrl = encodeURIComponent(nextUrl || '/');
   const loginRedirect = `${LOGIN_PAGE_PATHNAME}?next=${nextUrl}`;
   Router.push(loginRedirect);
+};
+
+export const safeInternalRedirect = (value?: string, fallback = '/explore') => {
+  if (!value) return fallback;
+  try {
+    const decoded = decodeURIComponent(value);
+    if (!decoded.startsWith('/') || decoded.startsWith('//')) return fallback;
+    return decoded;
+  } catch {
+    return fallback;
+  }
 };
 
 export function toJson(data: unknown) {

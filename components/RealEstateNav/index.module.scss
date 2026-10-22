@@ -1,0 +1,5 @@
+.nav { height:48px; padding:0 24px; display:flex; align-items:stretch; gap:20px; overflow-x:auto; border-bottom:1px solid var(--color-gray300); background:var(--color-gray200); }
+.nav a { padding:0 0; display:flex; align-items:center; flex:none; border-bottom:4px solid transparent; color:var(--color-gray800); font-size:1.4rem; }
+.nav a:hover { color:var(--color-blue600); }
+.nav .active { border-bottom-color:var(--color-gray800); font-weight:600; }
+@media(max-width:720px){.nav{padding:0 16px;gap:16px}}

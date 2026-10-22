@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import classnames from 'classnames';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import { md5 } from 'hash-wasm';
 import styles from './index.module.scss';
 import PageContent from '@/components/PageContent';
 import { useAtomValue } from 'jotai';
@@ -13,8 +12,6 @@ import Fav from '@/components/Fav';
 import Activity from '@/components/Activity';
 import Button from '@/components/Button';
 import { useTranslation } from 'next-i18next';
-import { user } from '@api';
-import { saveLoginToken } from '@util';
 import { userAtom } from '@/utils/store';
 import { AVATAR_URL } from '@/utils/constant';
 

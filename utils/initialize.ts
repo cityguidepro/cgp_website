@@ -14,7 +14,7 @@ import { data } from '@/utils/request';
  * @param {Object} ctx
  */
 const initialize = (ctx: NextPageContext) => {
-  const { pathname, res, req } = ctx;
+  const { pathname, res, req, locale } = ctx;
   const allCookies = getCookies(ctx);
   let token = '';
   if (allCookies[TOKEN_NAME]) {
@@ -27,7 +27,7 @@ const initialize = (ctx: NextPageContext) => {
   } else {
     if (isServer) {
       // 清除 server cookie
-      deleteCookie(TOKEN_NAME);
+      deleteCookie(TOKEN_NAME, { path: '/', req, res });
       res?.setHeader('Set-Cookie', `${TOKEN_NAME}=1; Max-Age=0`);
     }
   }
@@ -36,13 +36,23 @@ const initialize = (ctx: NextPageContext) => {
     ? `${window.location.pathname}${window.location.search}`
     : req?.url;
   nextUrl = encodeURIComponent(nextUrl || '/');
-  let loginRedirect = `${LOGIN_PAGE_PATHNAME}?next=${nextUrl}`;
+  const localePrefix = !isBrowser && locale && ['en', 'tc', 'cn'].includes(locale)
+    ? locale
+    : undefined;
+  const localizedLoginPath = localePrefix
+    ? `/${localePrefix}${LOGIN_PAGE_PATHNAME}`
+    : LOGIN_PAGE_PATHNAME;
+  let loginRedirect = `${localizedLoginPath}?next=${nextUrl}`;
   if (!token && LOGIN_PATH_PROTECTED.includes(pathname)) {
     // 未登录时，访问受限路由，进行重定向
     if (isBrowser) {
       Router.push(loginRedirect);
     } else {
-      loginRedirect = `${LOGIN_PAGE_PATHNAME}?next=${pathname}`;
+      const rawRequestedPath = req?.url || pathname;
+      const requestedPath = localePrefix
+        ? `/${localePrefix}${rawRequestedPath.startsWith('/') ? rawRequestedPath : `/${rawRequestedPath}`}`
+        : rawRequestedPath;
+      loginRedirect = `${localizedLoginPath}?next=${encodeURIComponent(requestedPath)}`;
       /*
       return {
         redirect: {

@@ -6,6 +6,22 @@
   height: var(--main-nav-height);
 }
 
+.header > a :global(svg) {
+  fill: var(--color-gray800);
+}
+
+.header > a :global(span) {
+  color: var(--color-gray800) !important;
+}
+
+.dark .header > a :global(svg) {
+  fill: #fff;
+}
+
+.dark .header > a :global(span) {
+  color: #fff !important;
+}
+
 .header,
 .nav,
 .settings,
@@ -36,6 +52,14 @@
   margin-left: 10px;
 }
 
+.themeOnDarkHeader {
+  color: #fff !important;
+}
+
+.themeOnDarkHeader:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
 .login a {
   color: var(--color-blue600);
 }
@@ -61,7 +85,7 @@
   display: none;
 }
 
-.nav-mobile a {
+.navMobile a {
   font-size: 1.6rem;
   padding: 1.6rem 20px;
   position: relative;
@@ -76,7 +100,7 @@
     20px bottom / calc(100% - 40px) 1px no-repeat;
 }
 
-.nav-mobile a :global(svg) {
+.navMobile a :global(svg) {
   margin-left: auto;
 }
 
@@ -85,7 +109,7 @@
   box-shadow: 0 0 0 8px #f8f9f9;
 }
 
-.nav-mobile {
+.navMobile {
   position: fixed;
   left: 0;
   top: var(--main-nav-height);
@@ -111,6 +135,15 @@
   left: 0;
   width: 100%;
   height: 100%;
+}
+
+.menuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.6rem;
 }
 
 .dark {
@@ -210,12 +243,19 @@
   .header {
     padding: 0;
   }
-}
-@media screen and (max-width: 48em) {
   .nav {
     display: none;
   }
   .menu {
     display: block;
+  }
+  .settings > * + * {
+    margin-left: 0.6rem;
+  }
+}
+
+@media screen and (max-width: 24em) {
+  .language {
+    display: none;
   }
 }

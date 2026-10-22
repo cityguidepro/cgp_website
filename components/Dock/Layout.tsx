@@ -1,62 +1,52 @@
-import React from 'react';
-import { useRouter } from 'next/router';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import styles from './layout.module.scss';
+import { useRouter } from 'next/router';
+import { useAtomValue } from 'jotai';
 import { useTranslation } from 'next-i18next';
-import Main from '@/components/Layouts/Main';
-import PenNib from '@phosphor-icons/react/dist/icons/PenNib';
-import Bell from '@phosphor-icons/react/dist/icons/Bell';
-import Gear from '@phosphor-icons/react/dist/icons/Gear';
+import { Bell, Buildings, CaretLeft, CaretRight, GameController, HouseLine, PlusCircle, ShoppingBag, Sliders, UserSquare, Wrench } from '@phosphor-icons/react';
+import Logo from '@/components/Logo';
+import TopbarActions from '@/components/TopbarActions';
+import { userAtom } from '@/utils/store';
+import styles from './layout.module.scss';
+import LegalFooterLinks from '@/components/LegalFooterLinks';
+import { notifications } from '@api';
 
-type Props = {
-  children?: React.ReactNode;
-  size?: number;
-};
+type Props = { children?: React.ReactNode; size?: number };
 
-const Dock: React.FC<Props> = ({ children, size = 24 }) => {
+export default function DockLayout({ children }: Props) {
   const router = useRouter();
-
-  const Nav = [
-    {
-      link: '/dock/publications',
-      icon: <PenNib size={size} />,
-    },
-    {
-      link: '/dock/notifications',
-      icon: <Bell size={size} />,
-    },
-    {
-      link: '/dock/settings',
-      icon: <Gear size={size} />,
-    },
-  ];
-
-  const isActive = (link: string): boolean => {
-    return router.pathname.startsWith(link);
-  };
-
+  const { t } = useTranslation('common');
+  const user = useAtomValue(userAtom);
+  const [expanded, setExpanded] = useState(true);
+  const [unread, setUnread] = useState(0);
+  useEffect(() => { const load=()=>notifications.unread().then(r=>r.code===0&&setUnread(r.data.unread_count)).catch(()=>undefined);load();const timer=window.setInterval(load,30000);return()=>window.clearInterval(timer); }, []);
+  const profileHref = `/${user?.domain || user?.nickname || 'vincent'}`;
+  // Social-only launch mode: retain the other modules in code while hiding
+  // their public navigation until they are ready to be re-enabled.
+  const nav = [['/explore', '首页', HouseLine]] as const;
   return (
-    <Main>
-      <div className={styles.box}>
-        <nav className={styles.nav}>
-          <ul>
-            {Nav.map((item) => (
-              <li key={item.link}>
-                <Link
-                  href={item.link}
-                  className={isActive(item.link) ? styles.active : ''}
-                >
-                  {item.icon}
-                </Link>
-              </li>
-            ))}
-          </ul>
+    <div className={styles.shell}>
+      <header className={styles.topbar}>
+        <Link href="/explore"><Logo size={30} withTitle color="#173c3d" /></Link>
+        <TopbarActions />
+      </header>
+      <aside className={`${styles.sidebar} ${!expanded ? styles.collapsed : ''}`}>
+        <nav>{nav.map(([href, label, Icon]) => (
+          <Link href={href} key={label} className={router.asPath.startsWith(href) ? styles.active : ''}>
+            <Icon size={22} /><span>{t(label)}</span>
+          </Link>
+        ))}</nav>
+        <Link href="/dock/publications/edit" className={styles.create}><PlusCircle size={22} /><span>{t('创建帖子')}</span></Link>
+        <nav className={styles.accountNav}>
+          <Link href="/dock/notifications" className={router.asPath.startsWith('/dock/notifications') ? styles.active : ''}><Bell size={22} /><span>{t('通知')}</span>{unread>0&&<b className={styles.badge}>{unread>99?'99+':unread}</b>}</Link>
+          <Link href="/dock/settings/profile" className={router.asPath.startsWith('/dock/settings') ? styles.active : ''}><Sliders size={22} /><span>{t('设置')}</span></Link>
+          <Link href={profileHref}><UserSquare size={22} /><span>{t('个人主页')}</span></Link>
         </nav>
-
-        <div className={styles.main}>{children}</div>
-      </div>
-    </Main>
+        <button type="button" className={styles.toggle} onClick={() => setExpanded((value) => !value)} aria-label={t(expanded ? '折叠侧边栏' : '展开侧边栏')}>
+          {expanded ? <CaretLeft size={16} /> : <CaretRight size={16} />}
+        </button>
+      </aside>
+      <main className={`${styles.main} ${!expanded ? styles.mainCollapsed : ''}`}>{children}<LegalFooterLinks /></main>
+    </div>
   );
-};
-
-export default Dock;
+}

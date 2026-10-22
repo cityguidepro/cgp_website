@@ -10,7 +10,13 @@ export default function Document(props: Props) {
     props.__NEXT_DATA__.locale ?? i18nextConfig.i18n.defaultLocale;
   return (
     <Html lang={currentLocale}>
-      <Head />
+      <Head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('cgp-theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d){document.documentElement.classList.add('dark-theme');document.documentElement.style.colorScheme='dark'}}catch(e){}})();`,
+          }}
+        />
+      </Head>
       <body>
         <Main />
         <NextScript />

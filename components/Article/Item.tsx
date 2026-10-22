@@ -8,20 +8,22 @@ type Props = {
 const Article: React.FC<Props> = ({ userId, item }) => {
   return (
     <Link
-      className="flex gap-6"
+      className="flex flex-col gap-4 sm:flex-row sm:gap-6"
       target="_blank"
       href={`/${userId}/article/${item.id}`}
     >
       {item.cover_pic_url && (
         <img
-          className="object-cover rounded-lg w-32 h-24"
+          className="h-44 w-full rounded-lg object-cover sm:h-24 sm:w-32 sm:shrink-0"
           src={item.cover_pic_url}
           alt="cover pic"
         />
       )}
-      <div>
-        <h2 className="text-lg font-semibold mb-1">{item.article_title}</h2>
-        <p className="">{item.article_desc}</p>
+      <div className="min-w-0">
+        <h2 className="mb-1 break-words text-lg font-semibold">
+          {item.article_title}
+        </h2>
+        <p className="break-words">{item.article_desc}</p>
       </div>
     </Link>
   );

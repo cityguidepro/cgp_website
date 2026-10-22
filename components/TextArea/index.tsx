@@ -15,7 +15,7 @@ const TextArea: React.FC<Props> = ({ children, value, onUpdate, ...props }) => {
   return (
     <textarea
       className={styles.textarea}
-      defaultValue={value}
+      value={value}
       onChange={handleChange}
       {...props}
     />

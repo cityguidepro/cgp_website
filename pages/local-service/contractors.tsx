@@ -1,0 +1,1 @@
+import type{GetServerSideProps}from'next';import{serverSideTranslations}from'next-i18next/serverSideTranslations';import ContractorsPage from '@/components/ContractorsPage';export default ContractorsPage;export const getServerSideProps:GetServerSideProps=async({locale})=>({props:{...(await serverSideTranslations(locale??'en',['common']))}});

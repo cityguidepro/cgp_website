@@ -23,6 +23,9 @@ export const user = {
     const path = '/user/getUserInfo';
     return post<API.UserInfo>(path);
   },
+  getPublicProfile(domain: string) {
+    return get<API.PublicProfileResp>('/user/publicProfile', { domain });
+  },
   /**
    * login - 密码登录
    */
@@ -58,6 +61,12 @@ export const user = {
     const path = '/user/updatePasswd';
     return post(path, data);
   },
+  updateMobile(data: API.UpdateMobileReq) {
+    return post('/user/updateMobile', data);
+  },
+  updateEmail(data: API.UpdateEmailReq) {
+    return post('/user/updateEmail', data);
+  },
   /**
    * getProInfo - 获取 pro 资料
    */
@@ -85,6 +94,11 @@ export const img = {
 };
 
 export const article = {
+  /** Explore 公开帖子列表 */
+  getArticleList(params: { limit?: number; content_kind?: string; author_domain?: string; keyword?: string } = {}) {
+    const path = '/article/getArticleList';
+    return get<API.GetArticleListResp>(path, params);
+  },
   /**
    * getUserArticleList - 获取动态
    */
@@ -136,4 +150,57 @@ export const category = {
     const path = '/category/getArticleCateories';
     return post<API.GetArticleCategoryResp>(path);
   },
+};
+
+export const interaction = {
+  toggleLike(article_id: number) {
+    return post<API.ToggleLikeResp>('/interaction/like/toggle', { article_id });
+  },
+  toggleFavorite(article_id: number) {
+    return post<API.ToggleFavoriteResp>('/interaction/favorite/toggle', { article_id });
+  },
+  addComment(data: API.AddCommentReq) {
+    return post<{ comment_id: number }>('/interaction/comment/add', data);
+  },
+  deleteComment(comment_id: number) {
+    return post('/interaction/comment/delete', { comment_id });
+  },
+  getComments(article_id: number, limit = 30) {
+    return get<API.CommentListResp>('/interaction/comments', {
+      article_id,
+      limit,
+    });
+  },
+  toggleFollow(user_id: number) {
+    return post<API.ToggleFollowResp>('/interaction/follow/toggle', { user_id });
+  },
+  getStatus(article_id?: number, author_id?: number) {
+    return get<API.InteractionStatus>('/interaction/status', {
+      article_id,
+      author_id,
+    });
+  },
+  getArticleSummary(article_id: number) {
+    return get<API.ArticleInteractionSummary>(
+      '/interaction/article-summary',
+      { article_id },
+    );
+  },
+  getFollowSummary(user_id: number) {
+    return get<API.FollowSummary>('/interaction/follow-summary', { user_id });
+  },
+};
+
+export const moderation = {
+  report(data: API.ReportReq) { return post<{report_id:number}>('/moderation/report', data); },
+  toggleBlock(user_id:number) { return post<{blocked:boolean}>('/moderation/block/toggle',{user_id}); },
+  blocked() { return get<{users:API.UserInfo[]}>('/moderation/blocked',{}); },
+};
+export const notifications = {
+  list(category = 'all') { return get<API.NotificationListResp>('/notifications', { category }); },
+  unread() { return get<{unread_count:number}>('/notifications/unread', {}); },
+  read(id:number) { return post('/notifications/read', { id }); },
+  readAll() { return post('/notifications/read-all', {}); },
+  delete(id:number) { return post('/notifications/delete', { id }); },
+  clear() { return post('/notifications/clear', {}); },
 };

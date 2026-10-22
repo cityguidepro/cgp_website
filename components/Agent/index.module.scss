@@ -15,7 +15,7 @@
     margin-right: 2.4rem;
   }
   aside {
-    margin-top: -122px;
+    margin-top: 0;
   }
 
   aside section {
@@ -94,6 +94,7 @@
       width: 100%;
       margin-bottom: 2.4rem;
       margin-right: 0;
+      margin-top: 0;
     }
   }
 }
@@ -137,3 +138,4 @@
     }
   }
 }
+.profileState{min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--color-gray600)}.profileState strong{font-size:2rem;color:var(--color-gray800)}.profileState a{margin-top:8px;color:var(--color-blue600);font-weight:700}

@@ -1,0 +1,341 @@
+.shell {
+  min-height: 100vh;
+  background: var(--color-gray200);
+  color: var(--color-gray800);
+}
+.topbar {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  height: 64px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-main-content-bg);
+}
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-blue600);
+  font-weight: 600;
+}
+.sidebar {
+  position: fixed;
+  z-index: 10;
+  top: 64px;
+  bottom: 0;
+  left: 0;
+  width: 264px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-gray100);
+  border-right: 1px solid var(--color-gray200);
+}
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sidebar a {
+  min-height: 40px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 4px;
+  color: var(--color-gray600);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.sidebar a:hover,
+.sidebar .active {
+  background: var(--color-gray200);
+  color: var(--color-gray800);
+}
+.sidebar .create {
+  margin: 24px -16px 0;
+  padding-left: 24px;
+  border-top: 1px solid var(--color-gray200);
+  border-radius: 0;
+}
+.accountNav {
+  margin-top: auto;
+}
+.sidebarToggle {
+  position: absolute;
+  top: 50%;
+  right: -13px;
+  width: 26px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-gray300);
+  border-radius: 13px;
+  background: var(--color-main-content-bg);
+  color: var(--color-gray600);
+  box-shadow: 0 2px 6px rgb(47 57 65 / 12%);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.sidebarCollapsed {
+  width: 72px;
+  padding-inline: 16px;
+}
+.sidebarCollapsed a {
+  width: 40px;
+  justify-content: center;
+  font-size: 0;
+}
+.sidebarCollapsed .create {
+  margin-inline: -16px;
+  padding-left: 24px;
+}
+.mainCollapsed {
+  margin-left: 72px;
+}
+.main {
+  margin-left: 264px;
+  padding: 88px 24px 48px;
+}
+.categoryIcons {
+  width: min(1032px, 100%);
+  display: grid;
+  grid-template-columns: repeat(10, minmax(72px, 1fr));
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.categoryIcons::-webkit-scrollbar { display: none; }
+.categoryIcons button {
+  min-height: 64px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--color-gray600);
+  cursor: pointer;
+  border-radius: 8px;
+}
+.categoryIcons button:hover { background: var(--color-gray100); }
+.categoryIcons .categoryActive {
+  color: #ef3f28;
+  background: var(--color-main-content-bg);
+}
+.filters {
+  width: min(1032px, 100%);
+  margin: 20px 0 24px;
+}
+.filterControls {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.filterControls > :first-child {
+  width: min(360px, 100%);
+}
+.filterControls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-gray600);
+  font-size: 1.4rem;
+  white-space: nowrap;
+}
+.products {
+  width: min(680px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.empty {
+  min-height: 180px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px dashed var(--color-gray300);
+  border-radius: 8px;
+  background: var(--color-main-content-bg);
+  color: var(--color-gray500);
+  text-align: center;
+}
+.empty strong {
+  margin-top: 6px;
+  color: var(--color-gray800);
+}
+.card {
+  padding: 16px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--color-gray100);
+}
+.priceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.priceRow div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.priceRow strong {
+  color: #d92d20;
+  font-size: 2rem;
+}
+.priceRow del {
+  color: var(--color-gray400);
+  font-weight: 700;
+}
+.priceRow span {
+  color: var(--color-gray600);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.priceRow mark {
+  padding: 0 3px;
+  background: linear-gradient(transparent 52%, #cff9fe 52%);
+  color: #088ab2;
+  font-size: 1.6rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.productLink {
+  display: block;
+  color: var(--color-gray800);
+}
+.card h2 {
+  margin-top: 2px;
+  font-size: 2rem;
+  line-height: 28px;
+}
+.productLink > p {
+  font-size: 1.6rem;
+  line-height: 24px;
+}
+.productImage {
+  width: 320px;
+  height: 320px;
+  margin-top: 16px;
+  display: block;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.author {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.authorProfile {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-gray800);
+}
+.authorProfile:hover strong {
+  color: var(--color-blue600);
+}
+.author img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.author span {
+  color: var(--color-gray600);
+  font-size: 1.2rem;
+}
+.actions {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.actions button {
+  min-height: 36px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-gray600);
+  font-size: 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease, transform 120ms ease;
+}
+.actions button:hover {
+  background: var(--color-blue100);
+  color: var(--color-blue600);
+  transform: translateY(-1px);
+}
+.actions button:active {
+  transform: scale(0.94);
+}
+.actions button:first-child {
+  background: var(--color-gray200);
+  color: var(--color-gray800);
+}
+.actions .actionSelected {
+  color: var(--color-blue600);
+  animation: action-pop 260ms ease;
+}
+@keyframes action-pop {
+  0% {
+    transform: scale(0.9);
+  }
+  55% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (max-width: 800px) {
+  .topbar {
+    height: 56px;
+    padding: 0 16px;
+  }
+  .sidebar {
+    display: none;
+  }
+  .main {
+    margin-left: 0;
+    padding: 76px 16px 32px;
+  }
+  .categoryIcons {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .account span {
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .productImage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .priceRow {
+    align-items: flex-start;
+  }
+  .priceRow mark {
+    font-size: 1.3rem;
+  }
+}

@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import styles from './index.module.scss';
-import IdentificationCard from '@phosphor-icons/react/dist/icons/IdentificationCard';
-import CircleWavyCheck from '@phosphor-icons/react/dist/icons/SealCheck';
+import {
+  IdentificationCard,
+  SealCheck as CircleWavyCheck,
+} from '@phosphor-icons/react';
 
 type Props = {
   children?: React.ReactNode;

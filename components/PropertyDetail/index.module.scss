@@ -1,0 +1,63 @@
+.realEstateNav { position: sticky; z-index: 6; top: 64px; width: min(1032px, 100%); height: 42px; margin-top: -24px; display: flex; align-items: center; gap: 22px; border-bottom: 1px solid var(--color-gray300); background: transparent; }
+.realEstateNav a { height: 42px; display: flex; align-items: center; color: var(--color-gray600); font-size: 1.4rem; }
+.realEstateNav .navActive { border-bottom: 3px solid var(--color-gray800); color: var(--color-gray800); font-weight: 600; }
+.breadcrumb { width: min(1032px, 100%); margin: 16px 0; display: flex; align-items: center; gap: 8px; color: var(--color-gray500); font-size: 1.3rem; }
+.breadcrumb a { display: inline-flex; align-items: center; gap: 5px; color: var(--color-gray600); }
+.layout { width: min(1032px, 100%); display: grid; grid-template-columns: minmax(0, 680px) 328px; gap: 24px; align-items: start; }
+.primary { display: flex; flex-direction: column; gap: 24px; }
+.gallery { overflow: hidden; border-radius: 8px; background: var(--color-gray300); }
+.hero { width: 100%; height: 382px; display: block; object-fit: cover; }
+.thumbnails { height: 90px; display: flex; gap: 2px; overflow-x: auto; }
+.thumbnails button { width: 120px; min-width: 120px; padding: 0; border: 0; opacity: .7; cursor: pointer; }
+.thumbnails img { width: 100%; height: 90px; display: block; object-fit: cover; }
+.thumbnails .thumbnailActive { opacity: 1; box-shadow: inset 0 0 0 3px var(--color-blue600); }
+.card, .contactCard { padding: 24px; border-radius: 8px; background: var(--color-main-content-bg); }
+.card h2, .similar h2 { margin-bottom: 16px; color: var(--color-gray800); font-size: 2.4rem; line-height: 32px; }
+.headingCard { display: grid; grid-template-columns: 1fr auto; gap: 16px; }
+.headingCard h1 { font-size: 2.8rem; line-height: 36px; }
+.headingCard p { margin-top: 5px; color: var(--color-gray600); font-size: 1.4rem; }
+.headingCard .mls { color: var(--color-gray800); font-size: 1.6rem; }
+.headingCard .publisher { margin-top: 10px; color: var(--color-gray500); font-size: 1.3rem; }
+.publisher a { color: var(--color-blue600); font-weight: 700; }
+.mls button { margin-left: 8px; padding: 3px 7px; display: inline-flex; gap: 4px; border: 1px solid var(--color-gray300); border-radius: 4px; background: transparent; color: var(--color-gray600); }
+.price { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.price div { display: flex; gap: 8px; }
+.price span { padding: 3px 8px; border-radius: 4px; background: #1f73b7; color: white; font-size: 1.3rem; }
+.price span + span { background: #038153; }
+.price strong { font-size: 2.8rem; }
+.features { grid-column: 1 / -1; display: flex; gap: 0; }
+.features span { min-width: 80px; padding-right: 16px; display: flex; flex-direction: column; gap: 2px; color: var(--color-gray600); font-size: 1.6rem; }
+.features span + span { padding-left: 16px; border-left: 1px solid var(--color-gray300); }
+.summary { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+.summary p { display: grid; grid-template-columns: minmax(135px, auto) 1fr; gap: 8px; font-size: 1.6rem; line-height: 24px; }
+.summary span { color: var(--color-gray500); }.summary strong { font-weight: 400; }
+.equipment { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.equipment div { padding: 14px 16px; display: grid; gap: 5px; border: 1px solid var(--color-gray200); border-radius: 8px; }
+.equipment span, .verification span { color: var(--color-gray500); font-size: 1.3rem; }
+.equipment strong { font-size: 1.5rem; font-weight: 500; }
+.priceHistory { overflow: hidden; border: 1px solid var(--color-gray200); border-radius: 8px; }
+.priceHistory > div { min-height: 48px; padding: 0 16px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; border-top: 1px solid var(--color-gray200); }
+.priceHistory > div:first-child { min-height: 40px; border-top: 0; background: var(--color-gray100); color: var(--color-gray500); font-size: 1.2rem; }
+.priceHistory > div strong:last-child { text-align: right; }
+.missingData { color: var(--color-gray500); }
+.description { font-size: 1.6rem; line-height: 24px; }.translate { margin-top: 16px; padding: 5px 12px; border: 1px solid var(--color-gray300); border-radius: 8px; background: transparent; color: var(--color-gray600); }
+.tabs { display: flex; overflow-x: auto; border-bottom: 1px solid var(--color-gray300); }.tabs button { padding: 12px 16px; border: 0; background: var(--color-gray100); color: var(--color-gray800); }.tabs .tabActive { border-bottom: 4px solid #1f73b7; background: white; }
+.neighbourhood > div { min-height: 57px; padding: 14px 16px; display: grid; grid-template-columns: 24px 1fr auto 16px; align-items: center; gap: 16px; border-bottom: 1px solid var(--color-gray300); font-size: 1.6rem; }
+.neighbourhood mark { padding: 3px 8px; border-radius: 4px; }.high { background: #e7f7f1; color: #038153; }.medium { background: #fff7ed; color: #ed8f1c; }.low { background: #fff0f1; color: #cc3340; }
+.map { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 6px; background: linear-gradient(135deg,#e4eaeb,#d0dcdb); color: var(--color-gray600); }.map strong { margin-top: 8px; color: var(--color-gray800); font-size: 1.7rem; }
+.map a { margin-top: 12px; color: var(--color-blue600); font-weight: 700; }
+.verification { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+.verification h2, .verification p, .verification > a { grid-column: 1 / -1; }
+.verification div { display: grid; gap: 4px; }
+.verification p { padding-top: 14px; border-top: 1px solid var(--color-gray200); color: var(--color-gray600); line-height: 1.65; }
+.verification > a { color: var(--color-blue600); font-weight: 700; }
+.contactCard { position: sticky; top: 130px; }.agent { display: flex; align-items: center; gap: 16px; }.agent div { display: flex; flex-direction: column; }.agent strong { font-size: 1.7rem; }.agent span { margin-top: 3px; color: var(--color-gray600); }
+.agent > img { width: 56px; height: 64px; border-radius: 8px; object-fit: cover; }
+.realtorLabel { margin: 0 0 14px !important; color: var(--color-gray500) !important; font-size: 1.25rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+.contactActions { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }.contactActions a,.contactActions button { padding: 10px; border: 0; border-radius: 8px; text-align: center; }.contactActions a { background: #1f73b7; color: white; }.contactActions button { background: var(--color-gray100); color: var(--color-gray600); }
+.contactCard hr { margin: 24px 0; border: 0; border-top: 1px solid var(--color-gray300); }.contactCard > strong { font-size: 1.7rem; }.contactCard > p { margin-top: 12px; color: var(--color-gray600); line-height: 24px; }.contactCard > a { display: block; margin-top: 12px; color: var(--color-blue600); }
+.utility { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }.utility button { padding: 9px; display: flex; justify-content: center; align-items: center; gap: 6px; border: 1px solid var(--color-gray300); border-radius: 6px; background: transparent; color: var(--color-gray600); }
+.similar { width: min(1032px,100%); margin-top: 24px; }.similar > div { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }.similar a { overflow: hidden; border-radius: 8px; background: var(--color-main-content-bg); color: var(--color-gray800); }.similar img { width: 100%; height: 244px; object-fit: cover; }.similar section { padding: 18px 24px; }.similar strong { font-size: 2.4rem; }.similar p,.similar span { display: block; margin-top: 8px; color: var(--color-gray600); font-size: 1.3rem; }
+@media (max-width: 1050px) { .layout { grid-template-columns: minmax(0,680px); }.contactCard { position: static; }.similar > div { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 720px) { .realEstateNav { top: 56px; gap: 14px; overflow-x: auto; }.layout { display: block; }.primary { gap: 16px; }.hero { height: 56vw; max-height: 382px; }.headingCard { grid-template-columns: 1fr; }.price { align-items: flex-start; }.features { overflow-x: auto; }.summary,.equipment,.verification { grid-template-columns: 1fr; }.contactCard { margin-top: 16px; }.similar > div { grid-template-columns: 1fr; }.card,.contactCard { padding: 18px; } }
+.detailNav { margin:-24px 0 18px; }

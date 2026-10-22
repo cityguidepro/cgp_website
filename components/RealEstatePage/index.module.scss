@@ -1,0 +1,737 @@
+.shell {
+  min-height: 100vh;
+  background: var(--color-gray100);
+  color: var(--color-gray800);
+}
+.topbar {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  height: 64px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-gray200);
+  background: var(--color-main-content-bg);
+}
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-blue600);
+  font-weight: 600;
+}
+.collapsed {
+  position: fixed;
+  z-index: 20;
+  top: 64px;
+  bottom: 0;
+  left: 0;
+  width: 72px;
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-right: 1px solid var(--color-gray200);
+  background: var(--color-gray100);
+  transition: width 0.2s ease;
+}
+.collapsed nav {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.collapsed a {
+  width: 40px;
+  min-height: 40px;
+  padding: var(--space-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: var(--color-gray600);
+}
+.collapsed a:hover,
+.collapsed .active {
+  background: var(--color-gray200);
+  color: var(--color-gray800);
+}
+.collapsed .create {
+  margin: var(--space-3) -16px 0;
+  padding-left: var(--space-3);
+  border-top: 1px solid var(--color-gray200);
+  border-radius: 0;
+}
+.collapsed .accountNav {
+  margin-top: auto;
+}
+.expanded {
+  width: 264px;
+  padding: var(--space-2);
+  align-items: stretch;
+}
+.expanded nav {
+  align-items: stretch;
+}
+.expanded a {
+  width: 100%;
+  padding: var(--space-1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-1);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.expanded .create {
+  width: auto;
+  margin: 24px -16px 0;
+  padding-left: 24px;
+  border-top: 1px solid var(--color-gray200);
+  border-radius: 0;
+}
+.sidebarToggle {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: -13px;
+  width: 26px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-gray300);
+  border-radius: 13px;
+  background: var(--color-main-content-bg);
+  color: var(--color-gray600);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.sidebarToggle:hover {
+  color: var(--color-gray800);
+  border-color: var(--color-gray400);
+}
+.secondaryNav {
+  position: fixed;
+  z-index: 15;
+  top: 64px;
+  right: 0;
+  left: 72px;
+  height: 48px;
+  padding-left: max(24px, calc((100vw - 1104px) / 2));
+  padding-right: 24px;
+  display: flex;
+  gap: 16px;
+  background: transparent;
+  border-bottom: 1px solid var(--color-gray300);
+}
+.secondaryNav > nav {
+  width: min(1032px, 100%);
+}
+.secondaryNav button {
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: transparent;
+  color: var(--color-gray800);
+  cursor: pointer;
+}
+.secondaryNav .tabActive {
+  border-bottom-color: var(--color-gray800);
+}
+.secondaryNavExpanded {
+  left: 264px;
+  padding-left: max(24px, calc((100vw - 1296px) / 2));
+}
+.main {
+  width: min(1032px, calc(100% - 120px));
+  margin-left: max(96px, calc((100% - 1032px + 72px) / 2));
+  padding: 136px 0 48px;
+}
+.mainExpanded {
+  width: min(1032px, calc(100% - 312px));
+  margin-left: max(288px, calc((100% - 1032px + 264px) / 2));
+}
+.searchSection h1 {
+  margin-bottom: 24px;
+  text-align: center;
+  font-size: 2.4rem;
+}
+.searchBox {
+  padding: 24px;
+  border-radius: 8px;
+  background: var(--color-main-content-bg);
+}
+.searchRow {
+  display: flex;
+  gap: 8px;
+}
+.searchRow > div {
+  flex: 1;
+  min-width: 0;
+}
+.searchRow > button {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-blue600);
+  color: #fff;
+  font-weight: 600;
+}
+@media (max-width: 520px) {
+  .searchRow {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .searchRow > button {
+    width: 100%;
+  }
+  .searchFilters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .searchFilters .filterDropdown > button {
+    width: 100%;
+  }
+}
+.searchFilters {
+  margin-top: var(--space-2);
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+.searchFilters .filterDropdown > button {
+  min-width: 72px;
+  height: 40px;
+  padding: 0 var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  border: 1px solid var(--color-gray300);
+  border-radius: var(--radius-md);
+  background: var(--color-main-content-bg);
+  color: var(--color-gray800);
+}
+.listings,
+.citySection,
+.allCities {
+  margin-top: 32px;
+}
+.publishedGrid {
+  margin-bottom: var(--space-3);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.publishedProperty {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-gray200);
+  border-radius: 6px;
+  background: var(--color-main-content-bg);
+  color: var(--color-gray800);
+}
+.publishedProperty > a {
+  min-width: 0;
+  color: inherit;
+}
+.publishedProperty img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  display: block;
+  object-fit: cover;
+}
+.publishedProperty > a > div {
+  padding: var(--space-2);
+  min-width: 0;
+}
+.publishedProperty strong {
+  font-size: 1.7rem;
+}
+.publishedProperty p {
+  margin: var(--space-1) 0;
+  color: var(--color-gray600);
+  font-size: 1.4rem;
+}
+.publishedProperty p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.publishedProperty span {
+  color: var(--color-blue600);
+  font-size: 1.3rem;
+}
+.listings h2,
+.citySection h2,
+.allCities h2 {
+  margin-bottom: var(--space-3);
+  font-size: 2.4rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.property {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--color-main-content-bg);
+}
+.propertyDetailLink {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+}
+.propertyPrice button {
+  position: relative;
+  z-index: 2;
+}
+.propertyImage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+
+  span {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    color: rgb(255 255 255 / 80%);
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    transform: translateX(-50%);
+  }
+}
+.propertyImage img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.propertyBody {
+  padding: var(--space-2);
+}
+.propertyPrice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.propertyPrice strong {
+  font-size: 2rem;
+}
+.propertyPrice button {
+  padding: 3px 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--color-gray200);
+  border-radius: 6px;
+  background: var(--color-main-content-bg);
+  color: var(--color-gray600);
+}
+.propertyBody p {
+  margin-top: var(--space-1);
+  font-size: 1.2rem;
+}
+.propertyBody > p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.propertyBody span {
+  margin-top: var(--space-1);
+  display: block;
+  color: var(--color-gray600);
+  font-size: 1.1rem;
+}
+.propertyBody span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mlsMain {
+  padding-top: 112px;
+}
+.mlsToolbar {
+  margin: 0 -24px;
+  padding: var(--space-2) var(--space-3);
+}
+.mlsPrimaryFilters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mlsPrimaryFilters > button,
+.filterDropdown > button {
+  height: 40px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--color-main-content-bg);
+  color: var(--color-gray800);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.filterDropdown {
+  position: relative;
+}
+.dropdownMenu {
+  position: absolute;
+  z-index: 25;
+  top: 46px;
+  left: 0;
+  width: max-content;
+  min-width: 150px;
+  padding: var(--space-1);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-gray200);
+  border-radius: var(--radius-md);
+  background: var(--color-main-content-bg);
+  box-shadow: var(--shadow-md);
+}
+.dropdownMenu button {
+  padding: var(--space-1);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-gray800);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dropdownMenu button:hover {
+  background: var(--color-blue100);
+  color: var(--color-blue600);
+}
+.mlsSearch {
+  width: 320px;
+  flex: 0 1 320px;
+}
+.locationMenu {
+  left: 0;
+  width: 440px;
+  max-height: 420px;
+  padding: var(--space-1);
+  flex-direction: row;
+  overflow: hidden;
+}
+.provinceColumn,
+.cityColumn {
+  width: 50%;
+  max-height: 406px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.provinceColumn {
+  border-right: 1px solid var(--color-gray200);
+}
+.locationMenu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.locationMenu small {
+  color: var(--color-gray600);
+  font-size: 1.1rem;
+}
+.locationMenu .menuActive {
+  background: var(--color-blue100);
+  color: var(--color-blue600);
+  font-weight: 600;
+}
+.mlsPrimaryFilters .mapButton {
+  margin-left: auto;
+}
+.checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--color-gray400);
+  border-radius: 2px;
+}
+.mlsPrimaryFilters .filterSelected {
+  border-color: var(--color-blue600);
+  color: var(--color-blue600);
+}
+.filterSelected .checkbox {
+  border: 4px solid var(--color-blue600);
+}
+.resultCount {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+}
+.resultCount strong {
+  color: var(--color-blue600);
+  font-weight: 400;
+}
+.mlsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.mapView {
+  position: relative;
+  height: 620px;
+  overflow: hidden;
+  border: 1px solid var(--color-gray300);
+  border-radius: 8px;
+  background-color: #e8eee7;
+  background-image: linear-gradient(
+      28deg,
+      transparent 47%,
+      #fff 48%,
+      #fff 51%,
+      transparent 52%
+    ),
+    linear-gradient(
+      102deg,
+      transparent 45%,
+      #fff 46%,
+      #fff 49%,
+      transparent 50%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 54px,
+      rgb(255 255 255 / 55%) 55px 57px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 68px,
+      rgb(255 255 255 / 50%) 69px 71px
+    );
+}
+.mapRoadOne,
+.mapRoadTwo {
+  position: absolute;
+  width: 130%;
+  height: 12px;
+  left: -15%;
+  background: #f8d68b;
+  border: 2px solid #fff;
+  transform: rotate(-13deg);
+}
+.mapRoadOne {
+  top: 36%;
+}
+.mapRoadTwo {
+  top: 68%;
+  transform: rotate(9deg);
+}
+.mapWater {
+  position: absolute;
+  right: -8%;
+  bottom: 10%;
+  width: 50%;
+  padding: var(--space-4);
+  border-radius: 50%;
+  background: #b8dce8;
+  color: #5c8997;
+  font-size: 1.3rem;
+  font-style: italic;
+  text-align: center;
+  transform: rotate(-12deg);
+}
+.mapMarker {
+  position: absolute;
+  z-index: 3;
+  padding: 6px 9px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--color-blue600);
+  box-shadow: 0 3px 8px rgb(47 57 65 / 25%);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+.cityHero {
+  position: relative;
+  height: 168px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.cityHero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cityHero div {
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(transparent, rgb(0 0 0 / 70%));
+  color: #fff;
+}
+.cityHero strong {
+  font-size: 2rem;
+}
+.provinces {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  background: var(--color-main-content-bg);
+  border-bottom: 1px solid var(--color-gray200);
+}
+.provinces button {
+  padding: var(--space-2) var(--space-1);
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: var(--color-main-content-bg);
+  text-align: left;
+  white-space: nowrap;
+}
+.provinces button:hover {
+  color: var(--color-blue600);
+  background: var(--color-blue100);
+}
+.provinces .provinceActive {
+  border-bottom-color: var(--color-blue600);
+}
+.cities {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  background: var(--color-main-content-bg);
+}
+.cities button,
+.cities a {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.cities span {
+  color: var(--color-gray600);
+  font-size: 1.2rem;
+}
+.cities a:hover strong {
+  color: var(--color-blue600);
+}
+.allLocation {
+  grid-column: 1/-1;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-gray200) !important;
+}
+.disclaimer {
+  margin-top: 32px;
+  padding: 24px;
+  background: var(--color-gray200);
+}
+.disclaimer h2 {
+  font-size: 1.8rem;
+}
+.disclaimer p {
+  margin-top: 8px;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .main {
+    width: calc(100% - 104px);
+    margin-left: 88px;
+  }
+  .mainExpanded {
+    width: calc(100% - 296px);
+    margin-left: 280px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mlsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mlsPrimaryFilters {
+    overflow-x: auto;
+  }
+}
+@media (max-width: 800px) {
+  .topbar {
+    height: 56px;
+    padding: 0 16px;
+  }
+  .collapsed {
+    top: 56px;
+    display: none;
+  }
+  .expanded {
+    display: none;
+  }
+  .expanded span {
+    display: none;
+  }
+  .expanded a {
+    width: 40px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+  }
+  .sidebarToggle {
+    display: none;
+  }
+  .secondaryNav {
+    top: 56px;
+    left: 0;
+    padding: 0 16px;
+    overflow-x: auto;
+  }
+  .secondaryNavExpanded {
+    left: 0;
+    padding-left: 16px;
+  }
+  .main {
+    width: auto;
+    margin: 0 16px;
+    padding-top: 128px;
+  }
+  .mainExpanded {
+    width: auto;
+    margin: 0 16px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .mlsGrid {
+    grid-template-columns: 1fr;
+  }
+  .mlsToolbar {
+    margin-inline: -8px;
+    padding-inline: 8px;
+  }
+  .mlsSearch {
+    min-width: 220px;
+  }
+  .cities {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .searchFilters {
+    overflow-x: auto;
+  }
+  .account span {
+    display: none;
+  }
+}

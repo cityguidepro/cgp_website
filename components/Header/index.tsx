@@ -17,10 +17,12 @@ import {
   TALL_HEADER_PAGE,
 } from '@/utils/constant';
 import styles from './index.module.scss';
-import Globe from '@phosphor-icons/react/dist/icons/Globe';
-import Plus from '@phosphor-icons/react/dist/icons/Plus';
+import { CaretRight, Globe, List, Plus, X } from '@phosphor-icons/react';
 import { useTranslation } from 'next-i18next';
 import { isLogin, handleLogout } from '@util';
+import { setCookie } from 'cookies-next';
+import { I18N_NAME } from '@/utils/constant';
+import ThemeToggle from '@/components/ThemeToggle';
 
 type Props = {
   children?: React.ReactNode;
@@ -46,13 +48,7 @@ const Header: React.FC<Props> = ({}) => {
     tall ? styles.tall : '',
   );
 
-  const navs = [
-    { text: t('地产频道'), href: '/real-estate' },
-    { text: t('本地服务'), href: '/local-service' },
-    { text: t('移民'), href: '/immigrate' },
-    { text: t('报税'), href: '/taxes' },
-    { text: t('新闻咨询'), href: '/news' },
-  ];
+  const navs: { text: string; href: string }[] = [];
   function checkDark(router: NextRouter) {
     const { query } = router;
     /*
@@ -89,27 +85,30 @@ const Header: React.FC<Props> = ({}) => {
   }
 
   function toggleNav(value: boolean) {
-    return () => {
-      handleOpenNavMobile(value);
-      if (openNavMobile) {
-        document.body.classList.add('noscroll');
-      } else {
-        document.body.classList.remove('noscroll');
-      }
-    };
+    return () => handleOpenNavMobile(value);
   }
   const switchLang = (name: string) => {
+    setCookie(I18N_NAME, name, { maxAge: 60 * 60 * 24 * 365, path: '/' });
     router.push(router.pathname, router.asPath, { locale: name });
   };
   const handleAvatarError = () => {};
   useEffect(() => {
     setHasLogin(isLogin());
   }, []);
+  useEffect(() => {
+    document.body.classList.toggle('noscroll', openNavMobile);
+    return () => document.body.classList.remove('noscroll');
+  }, [openNavMobile]);
+  useEffect(() => {
+    const closeMenu = () => handleOpenNavMobile(false);
+    router.events.on('routeChangeStart', closeMenu);
+    return () => router.events.off('routeChangeStart', closeMenu);
+  }, [router.events]);
   return (
     <div className={customClassName}>
       <PageContent>
         <header className={styles.header}>
-          <Link href="/">
+          <Link href={hasLogin ? '/explore' : '/'}>
             <Logo size={30} withTitle={true} color={color} />
           </Link>
           <ul className={styles.nav}>
@@ -122,12 +121,13 @@ const Header: React.FC<Props> = ({}) => {
           <div className={styles.settings}>
             {hasLogin && (
               <div className={styles.settings}>
-                <Button type="button" filled href="/dock/publications/">
+                <Button type="button" filled href="/dock/publications/edit">
                   <Plus />
                   {t('发布')}
                 </Button>
               </div>
             )}
+            <ThemeToggle className={dark ? styles.themeOnDarkHeader : ''} />
             <div className={styles.language}>
               <button
                 className={styles.button}
@@ -218,7 +218,50 @@ const Header: React.FC<Props> = ({}) => {
                 <Link href="/auth">{t('登录')}</Link>
               </div>
             )}
+            <div className={styles.menu}>
+              <button
+                type="button"
+                className={classnames(styles.menuButton, {
+                  [styles.cross]: openNavMobile,
+                })}
+                aria-label={openNavMobile ? t('关闭菜单') : t('打开菜单')}
+                aria-expanded={openNavMobile}
+                onClick={toggleNav(!openNavMobile)}
+              >
+                {openNavMobile ? (
+                  <X size={24} color={color} />
+                ) : (
+                  <List size={24} color={color} />
+                )}
+              </button>
+            </div>
           </div>
+          {openNavMobile && (
+            <>
+              <nav className={styles.navMobile} aria-label={t('移动端导航')}>
+                <ul>
+                  <li>
+                    <Link href="/">
+                      {t('首页')} <CaretRight size={16} />
+                    </Link>
+                  </li>
+                  {navs.map((nav) => (
+                    <li key={nav.href}>
+                      <Link href={nav.href}>
+                        {nav.text} <CaretRight size={16} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <button
+                type="button"
+                className={styles.overlay}
+                aria-label={t('关闭菜单')}
+                onClick={toggleNav(false)}
+              />
+            </>
+          )}
           {/*
           <div class="settings">
             {#if isLogined}
