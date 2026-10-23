@@ -984,6 +984,40 @@
   background: var(--color-blue600);
   color: #fff;
 }
+.imageUploadField {
+  padding: 12px;
+  display: grid;
+  gap: 7px;
+  border: 1px dashed var(--color-gray300);
+  border-radius: 8px;
+  background: var(--color-gray50);
+  cursor: pointer;
+}
+.imageUploadField span {
+  font-weight: 700;
+  color: var(--color-gray700);
+}
+.imageUploadField input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--color-gray300);
+  border-radius: 6px;
+  background: var(--color-main-content-bg);
+}
+.imageUploadField small,
+.imageOr {
+  color: var(--color-gray500);
+  font-size: 1.2rem;
+}
+.imageOr {
+  display: block;
+  text-align: center;
+}
+.imageError {
+  margin: 0;
+  color: var(--color-red600, #dc2626);
+  font-size: 1.25rem;
+}
 .editorLoading {
   min-height: 500px;
   padding: 24px;

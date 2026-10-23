@@ -18,6 +18,9 @@ export default function TiptapEditor({ content, onChange }: Props) {
   const [imageOpen, setImageOpen] = useState(false);
   const [imageUrl, setImageUrl] = useState('');
   const [imageAlt, setImageAlt] = useState('');
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imageUploading, setImageUploading] = useState(false);
+  const [imageError, setImageError] = useState('');
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -291,8 +294,20 @@ export default function TiptapEditor({ content, onChange }: Props) {
           aria-label="插入图片"
         >
           <strong>插入图片</strong>
+          <label className={styles.imageUploadField}>
+            <span>从电脑上传</span>
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/gif,image/webp"
+              onChange={(event) => {
+                setImageFile(event.target.files?.[0] || null);
+                setImageError('');
+              }}
+            />
+            <small>{imageFile ? imageFile.name : 'JPG、PNG、WebP 或 GIF，最大 10MB'}</small>
+          </label>
+          <span className={styles.imageOr}>或者使用图片 URL</span>
           <input
-            autoFocus
             value={imageUrl}
             onChange={(event) => setImageUrl(event.target.value)}
             placeholder="图片 URL"
@@ -302,25 +317,52 @@ export default function TiptapEditor({ content, onChange }: Props) {
             onChange={(event) => setImageAlt(event.target.value)}
             placeholder="图片说明（可选）"
           />
+          {imageError && <p className={styles.imageError}>{imageError}</p>}
           <div>
-            <button type="button" onClick={() => setImageOpen(false)}>
+            <button type="button" onClick={() => setImageOpen(false)} disabled={imageUploading}>
               取消
             </button>
             <button
               type="button"
-              onClick={() => {
-                if (imageUrl.trim())
-                  editor
-                    .chain()
-                    .focus()
-                    .setImage({ src: imageUrl.trim(), alt: imageAlt.trim() })
-                    .run();
+              disabled={imageUploading || (!imageFile && !imageUrl.trim())}
+              onClick={async () => {
+                setImageError('');
+                let source = imageUrl.trim();
+                if (imageFile) {
+                  if (imageFile.size > 10 * 1024 * 1024) {
+                    setImageError('图片不能超过 10MB');
+                    return;
+                  }
+                  setImageUploading(true);
+                  try {
+                    const body = new FormData();
+                    body.append('file', imageFile);
+                    const response = await fetch('/api/admin/document-image', {
+                      method: 'POST',
+                      body,
+                    });
+                    const payload = await response.json();
+                    if (!response.ok || payload.code !== 0)
+                      throw new Error(payload.msg || payload.message || '图片上传失败');
+                    source = payload.data.url;
+                  } catch (error) {
+                    setImageError(
+                      error instanceof Error ? error.message : '图片上传失败',
+                    );
+                    setImageUploading(false);
+                    return;
+                  }
+                  setImageUploading(false);
+                }
+                if (source)
+                  editor.chain().focus().setImage({ src: source, alt: imageAlt.trim() }).run();
                 setImageOpen(false);
                 setImageUrl('');
                 setImageAlt('');
+                setImageFile(null);
               }}
             >
-              插入图片
+              {imageUploading ? '上传中…' : imageFile ? '上传并插入' : '插入图片'}
             </button>
           </div>
         </div>

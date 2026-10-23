@@ -70,11 +70,7 @@ export default function Documentation() {
           setSections(j.data.sections);
           setDocuments(j.data.documents);
           setSettings((s) => ({ ...s, ...j.data.settings }));
-          setOpen(
-            Object.fromEntries(
-              j.data.sections.map((s: Section) => [s.id, true]),
-            ),
-          );
+          setOpen({});
           if (
             (!slug || !j.data.documents.some((d: Doc) => d.slug === slug)) &&
             j.data.documents[0]
@@ -129,7 +125,7 @@ export default function Documentation() {
     const ownDocs = filtered.filter((d) => d.section_id === section.id);
     const nested = children(section.id);
     if (query && !sectionHasMatch(section.id)) return null;
-    const expanded = query ? true : open[section.id] !== false;
+    const expanded = query ? true : Boolean(open[section.id]);
     const RootIcon = depth === 0 ? BookOpen : Folder;
     return (
       <section
