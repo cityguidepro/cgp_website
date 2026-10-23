@@ -19,11 +19,6 @@ export const LOGIN_PAGE_PATHNAME = '/auth';
 
 export const LOGIN_PATH_PROTECTED = [
   '/dashboard',
-  '/pal',
-  '/pal/[id]',
-  '/market',
-  '/market/[id]',
-  '/post/[id]',
   '/dock/settings/profile',
   '/dock/settings/profile/detail',
   '/dock/settings/account',

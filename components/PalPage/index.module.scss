@@ -116,35 +116,62 @@
   gap: 24px;
 }
 .card {
-  padding: 16px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  border-radius: 6px;
-  background: var(--color-gray100);
+  border: 1px solid var(--color-gray200);
+  border-radius: 8px;
+  background: var(--color-main-content-bg);
 }
 .cardContent {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   color: var(--color-gray800);
 }
+.categoryTag {
+  align-self: flex-start;
+}
 .card h2 {
-  font-size: 1.8rem;
+  font-size: 2.2rem;
   font-weight: 600;
-  line-height: 28px;
+  line-height: 1.4;
 }
 .card p {
-  margin-top: -14px;
   font-size: 1.6rem;
-  line-height: 24px;
+  line-height: 1.65;
 }
-.meta {
+.authorRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.authorRow img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.authorRow span {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-gray600);
+  font-size: 1.2rem;
+}
+.authorRow strong {
+  color: var(--color-gray800);
+  font-size: 1.4rem;
+}
+.infoBox {
+  padding: 16px;
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
+  border-radius: 8px;
+  background: var(--color-gray100);
 }
-.meta span {
+.infoBox span {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -164,11 +191,9 @@
 }
 .people a {
   display: block;
-  transition: transform 140ms ease;
 }
 .people a:hover {
   z-index: 2;
-  transform: translateY(-2px);
 }
 .people a img {
   width: 100%;
@@ -214,5 +239,8 @@
   }
   .card p {
     font-size: 1.5rem;
+  }
+  .card {
+    padding: 16px;
   }
 }

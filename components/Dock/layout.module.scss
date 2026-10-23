@@ -1,4 +1,4 @@
-.shell { min-height: 100vh; background: var(--color-gray100); color: var(--color-gray800); }
+.shell { min-height: 100vh; background: var(--color-gray200); color: var(--color-gray800); }
 .topbar { position: fixed; z-index: 20; inset: 0 0 auto; height: 64px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--color-gray200); background: var(--color-main-content-bg); }
 .sidebar { position: fixed; z-index: 10; top: 64px; bottom: 0; left: 0; width: 264px; padding: 16px; display: flex; flex-direction: column; border-right: 1px solid var(--color-gray200); background: var(--color-gray100); transition: width .2s ease; }
 .sidebar nav { display: flex; flex-direction: column; gap: 2px; }

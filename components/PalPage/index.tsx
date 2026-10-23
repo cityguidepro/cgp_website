@@ -37,6 +37,7 @@ import styles from './index.module.scss';
 import LegalFooterLinks from '@/components/LegalFooterLinks';
 import EmptyState from '@/components/EmptyState';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
+import ContentTag from '@/components/ContentTag';
 
 type Category = '全部' | PalTheme;
 
@@ -159,9 +160,16 @@ export default function PalPage() {
           {visiblePublished.map((activity) => (
             <article className={styles.card} key={`published-${activity.id}`}>
               <Link href={`/post/${activity.id}`} className={styles.cardContent}>
+                <ContentTag className={styles.categoryTag}>
+                  {activity.primaryCategory || t('找搭子')}
+                </ContentTag>
                 <h2>{activity.title}</h2>
+                <div className={styles.authorRow}>
+                  <img src={activity.authorAvatar || '/placeholder.svg'} alt="" />
+                  <span><strong>{activity.authorName || t('用户')}</strong>{t('刚刚发布')}</span>
+                </div>
                 <p>{activity.description}</p>
-                <div className={styles.meta}>
+                <div className={styles.infoBox}>
                   <span><CalendarBlank size={16} />{t('刚刚发布')}</span>
                   <span><MapPin size={16} />{activity.primaryCategory || t('找搭子')}</span>
                 </div>
@@ -177,9 +185,17 @@ export default function PalPage() {
           {visibleActivities.map((activity) => (
             <article className={styles.card} key={activity.title}>
               <Link href={`/pal/${activity.id}`} className={styles.cardContent}>
+                <ContentTag className={styles.categoryTag}>{t(activity.category)}</ContentTag>
                 <h2>{activity.title}</h2>
+                <div className={styles.authorRow}>
+                  <img
+                    src={activity.authorDomain === 'alex' ? '/figma/pal/avatar-2.png' : '/figma/pal/avatar-1.png'}
+                    alt=""
+                  />
+                  <span><strong>{activity.authorName}</strong>{t('1小时前')}</span>
+                </div>
                 <p>{activity.description}</p>
-                <div className={styles.meta}>
+                <div className={styles.infoBox}>
                   <span>
                     <CalendarBlank size={16} />
                     {activity.date}
