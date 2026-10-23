@@ -1,6 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-
-const ADMIN_COOKIE = 'cgp-admin-session';
+import { ADMIN_COOKIE, adminPassword, adminSessionToken, adminUsername } from '@/utils/admin-auth';
 
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') {
@@ -8,9 +7,9 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
     return res.status(405).json({ message: 'Method not allowed' });
   }
 
-  const username = process.env.ADMIN_USERNAME;
-  const password = process.env.ADMIN_PASSWORD;
-  const sessionToken = process.env.ADMIN_SESSION_TOKEN;
+  const username = adminUsername();
+  const password = adminPassword();
+  const sessionToken = adminSessionToken();
   if (!username || !password || !sessionToken) {
     return res.status(503).json({ message: '管理员环境变量尚未配置' });
   }

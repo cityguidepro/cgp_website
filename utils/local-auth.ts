@@ -79,3 +79,22 @@ export const saveLocalSession = (user: API.UserInfo) => {
 };
 
 export const getLocalUser = () => getLocalAccount()?.user ?? null;
+
+const TEST_PASSWORDS: Record<string, string[]> = {
+  test: ['Test2026!', 'User2026!'],
+  user: ['User2026!', 'Test2026!'],
+  vincent: ['Vincent2026!', 'User2026!', 'Test2026!'],
+  kathleen: ['Kathleen2026!', 'User2026!', 'Test2026!'],
+  alex: ['Alex2026!', 'User2026!', 'Test2026!'],
+};
+
+export const loginTestAccount = (nickname: string, password: string) => {
+  const key = nickname.trim().toLowerCase();
+  if (!TEST_PASSWORDS[key]?.includes(password)) return null;
+  const user = createLocalAccount(key, password);
+  if (key === 'test' || key === 'user') user.domain = 'vincent';
+  if (key === 'kathleen') user.avatar = '/figma/home/avatar.png';
+  if (key === 'alex') user.avatar = '/figma/pal/avatar-2.png';
+  localStorage.setItem(LOCAL_ACCOUNT_KEY, JSON.stringify({ passwordHash: password, user }));
+  return user;
+};

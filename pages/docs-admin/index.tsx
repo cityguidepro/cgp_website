@@ -16,6 +16,7 @@ import {
 import ThemeToggle from '@/components/ThemeToggle';
 import TiptapEditor from '@/components/docs/TiptapEditor';
 import styles from '@/styles/docs-admin.module.scss';
+import { adminSessionToken } from '@/utils/admin-auth';
 
 type Props = { authenticated: boolean };
 type Section = {
@@ -956,7 +957,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
 }) => ({
   props: {
     authenticated:
-      Boolean(process.env.ADMIN_SESSION_TOKEN) &&
-      req.cookies['cgp-admin-session'] === process.env.ADMIN_SESSION_TOKEN,
+      Boolean(adminSessionToken()) &&
+      req.cookies['cgp-admin-session'] === adminSessionToken(),
   },
 });

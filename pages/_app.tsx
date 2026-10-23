@@ -17,6 +17,7 @@ import Loader from '@/components/Loader';
 import { store, userAtom, proAtom } from '@/utils/store';
 import { isServer } from '@util';
 import Router from 'next/router';
+import { getLocalUser } from '@/utils/local-auth';
 
 type AppPropsCustom = AppProps & {
   userInfo?: STORE.UserInfo;
@@ -32,6 +33,12 @@ const MyApp = ({ Component, pageProps, userInfo, proInfo }: AppPropsCustom) => {
   if (proInfo) {
     store.set(proAtom, proInfo);
   }
+  useEffect(() => {
+    if (!userInfo) {
+      const localUser = getLocalUser();
+      if (localUser) store.set(userAtom, localUser);
+    }
+  }, [userInfo]);
   useEffect(() => {
     const handleStart = (url: string) => {
       setIsLoading(true);

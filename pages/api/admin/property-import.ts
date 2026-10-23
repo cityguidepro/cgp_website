@@ -1,7 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-
-const authorized = (req: NextApiRequest) =>
-  req.cookies['cgp-admin-session'] === process.env.ADMIN_SESSION_TOKEN;
+import { isAdminRequest } from '@/utils/admin-auth';
 
 const decode = (value = '') => value
   .replace(/&#x2B;/gi, '+').replace(/&amp;/gi, '&').replace(/&quot;/gi, '"')
@@ -22,7 +20,7 @@ const feature = (html: string, label: string) => {
 };
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (!authorized(req)) return res.status(401).json({ message: 'Unauthorized' });
+  if (!isAdminRequest(req)) return res.status(401).json({ message: 'Unauthorized' });
   if (req.method !== 'POST') return res.status(405).json({ message: 'Method not allowed' });
   try {
     const url = new URL(String(req.body?.url || ''));
