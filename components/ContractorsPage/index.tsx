@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
+import { useTranslation } from 'next-i18next';
 import DockLayout from '@/components/Dock/Layout';
 import LocalServiceNav from '@/components/LocalServiceNav';
 import Select from '@/components/Select';
@@ -44,6 +45,7 @@ const pros = [
 ];
 export default function ContractorsPage() {
   const router = useRouter();
+  const { t } = useTranslation('common');
   const initialService =
     typeof router.query.service === 'string'
       ? router.query.service
@@ -72,8 +74,8 @@ export default function ContractorsPage() {
           <LocalServiceNav />
         </div>
         <section className={styles.panel}>
-          <p className={styles.subtle}>本地服务 › 承包商列表</p>
-          <h1 className={styles.title}>大温地区优质承包商</h1>
+          <p className={styles.subtle}>{t('本地服务 › 承包商列表')}</p>
+          <h1 className={styles.title}>{t('大温地区优质承包商')}</h1>
           <div className={styles.filters}>
             <Select
               value={service}
@@ -86,7 +88,7 @@ export default function ContractorsPage() {
                 '新屋建造',
                 '暖气空调',
                 '油漆粉刷',
-              ].map((item) => ({ value: item, text: item }))}
+              ].map((item) => ({ value: item, text: t(item) }))}
             />
             <Select
               value={area}
@@ -98,20 +100,20 @@ export default function ContractorsPage() {
                 'Richmond',
                 'North Vancouver',
                 'Coquitlam',
-              ].map((item) => ({ value: item, text: item }))}
+              ].map((item) => ({ value: item, text: t(item) }))}
             />
             <Select
               value={language}
               onChange={setLanguage}
               options={['全部语言', '中文', 'English'].map((item) => ({
                 value: item,
-                text: item,
+                text: t(item),
               }))}
             />
           </div>
         </section>
         <p className={styles.subtle} style={{ marginTop: 24 }}>
-          找到 {filtered.length} 位服务商
+          {t('找到')} {filtered.length} {t('位服务商')}
         </p>
         <section className={styles.contractors}>
           {filtered.map((pro, i) => (
@@ -128,7 +130,7 @@ export default function ContractorsPage() {
                 <div>
                   <h2>{pro.name}</h2>
                   <p className={styles.rating}>
-                    ★★★★☆ <span className={styles.subtle}>{8 + i} 条评论</span>
+                    ★★★★☆ <span className={styles.subtle}>{8 + i} {t('条评论')}</span>
                   </p>
                   <small>
                     {pro.service} · {pro.area} · {pro.language}
@@ -139,7 +141,7 @@ export default function ContractorsPage() {
                 <img src="/figma/home/bathroom.jpg" alt="浴室翻新" />
                 <img src="/figma/home/house.jpg" alt="房屋项目" />
               </div>
-              <button className={styles.primary}>获取报价</button>
+              <button className={styles.primary}>{t('获取报价')}</button>
             </article>
           ))}
         </section>

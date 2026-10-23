@@ -378,12 +378,24 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  border: 1px solid transparent;
-  border-radius: 4px;
+  border: 1px solid var(--color-gray300);
+  border-radius: var(--radius-md);
   background: var(--color-main-content-bg);
   color: var(--color-gray800);
   white-space: nowrap;
   cursor: pointer;
+  transition: border-color 150ms ease, box-shadow 150ms ease,
+    color 150ms ease;
+}
+.mlsPrimaryFilters > button:hover,
+.filterDropdown > button:hover {
+  border-color: var(--color-gray400);
+}
+.mlsPrimaryFilters > button:focus-visible,
+.filterDropdown > button:focus-visible {
+  border-color: var(--color-blue600);
+  outline: 0;
+  box-shadow: var(--focus-ring);
 }
 .filterDropdown {
   position: relative;
@@ -404,6 +416,7 @@
   box-shadow: var(--shadow-md);
 }
 .dropdownMenu button {
+  min-height: 36px;
   padding: var(--space-1);
   border: 0;
   border-radius: 4px;
@@ -416,6 +429,11 @@
 .dropdownMenu button:hover {
   background: var(--color-blue100);
   color: var(--color-blue600);
+}
+.dropdownMenu .menuActive {
+  background: var(--color-blue100);
+  color: var(--color-blue600);
+  font-weight: 600;
 }
 .mlsSearch {
   width: 320px;

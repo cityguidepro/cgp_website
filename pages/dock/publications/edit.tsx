@@ -7,6 +7,7 @@ import { useTranslation } from 'next-i18next';
 import {
   ArrowLeft,
   Bell,
+  BookOpen,
   Buildings,
   CaretLeft,
   CaretRight,
@@ -40,6 +41,9 @@ type PublicationKind = 'post' | 'pal' | 'market' | 'property';
 
 const publicationTypes: { value: PublicationKind; label: string }[] = [
   { value: 'post', label: 'Post' },
+  { value: 'pal', label: '找搭子' },
+  { value: 'market', label: '二手物品' },
+  { value: 'property', label: '房屋信息' },
 ];
 
 export default function CreatePost() {
@@ -196,6 +200,23 @@ export default function CreatePost() {
             <HouseLine size={22} />
             {t('首页')}
           </Link>
+          <Link href="/pal">
+            <GameController size={22} />
+            {t('找搭子')}
+          </Link>
+          <Link href="/market">
+            <ShoppingBag size={22} />
+            {t('二手好物')}
+          </Link>
+          <Link href="/real-estate">
+            <Buildings size={22} />
+            {t('地产')}
+          </Link>
+          <Link href="/local-service">
+            <Wrench size={22} />
+            {t('本地服务')}
+          </Link>
+          <Link href="/docs"><BookOpen size={22} />{t('文档')}</Link>
         </nav>
         <Link
           href="/dock/publications/edit"

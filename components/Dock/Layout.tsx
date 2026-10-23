@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'next-i18next';
-import { Bell, Buildings, CaretLeft, CaretRight, GameController, HouseLine, PlusCircle, ShoppingBag, Sliders, UserSquare, Wrench } from '@phosphor-icons/react';
+import { Bell, BookOpen, Buildings, CaretLeft, CaretRight, GameController, HouseLine, PlusCircle, ShoppingBag, Sliders, UserSquare, Wrench } from '@phosphor-icons/react';
 import Logo from '@/components/Logo';
 import TopbarActions from '@/components/TopbarActions';
 import { userAtom } from '@/utils/store';
@@ -21,9 +21,14 @@ export default function DockLayout({ children }: Props) {
   const [unread, setUnread] = useState(0);
   useEffect(() => { const load=()=>notifications.unread().then(r=>r.code===0&&setUnread(r.data.unread_count)).catch(()=>undefined);load();const timer=window.setInterval(load,30000);return()=>window.clearInterval(timer); }, []);
   const profileHref = `/${user?.domain || user?.nickname || 'vincent'}`;
-  // Social-only launch mode: retain the other modules in code while hiding
-  // their public navigation until they are ready to be re-enabled.
-  const nav = [['/explore', '首页', HouseLine]] as const;
+  const nav = [
+    ['/explore', '首页', HouseLine],
+    ['/pal', '找搭子', GameController],
+    ['/market', '二手好物', ShoppingBag],
+    ['/real-estate', '地产', Buildings],
+    ['/local-service', '本地服务', Wrench],
+    ['/docs', '文档', BookOpen],
+  ] as const;
   return (
     <div className={styles.shell}>
       <header className={styles.topbar}>

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'next-i18next';
 import DockLayout from '@/components/Dock/Layout';
 import RealEstateNav from '@/components/RealEstateNav';
 import SearchInput from '@/components/SearchInput';
@@ -55,6 +56,7 @@ const agents = [
   },
 ];
 export default function RealEstateAgents() {
+  const { t } = useTranslation('common');
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState('全部地区');
   const [business, setBusiness] = useState('全部业务');
@@ -80,22 +82,22 @@ export default function RealEstateAgents() {
           <RealEstateNav />
         </div>
         <section className={styles.panel}>
-          <h1 className={styles.title}>寻找专业地产经纪</h1>
+          <h1 className={styles.title}>{t('寻找专业地产经纪')}</h1>
           <p className={styles.subtle}>
-            按服务地区、业务类型和沟通语言寻找适合你的 REALTOR®。
+            {t('按服务地区、业务类型和沟通语言寻找适合你的 REALTOR®。')}
           </p>
           <div className={styles.filters}>
             <SearchInput
               value={query}
               onChange={setQuery}
-              placeholder="搜索经纪姓名或公司"
+              placeholder={t('搜索经纪姓名或公司')}
             />
             <Select
               value={region}
               onChange={setRegion}
               options={['全部地区', '大温地区', '大多地区'].map((item) => ({
                 value: item,
-                text: item,
+                text: t(item),
               }))}
             />
             <Select
@@ -103,7 +105,7 @@ export default function RealEstateAgents() {
               onChange={setBusiness}
               options={['全部业务', '买房', '卖房', '租赁'].map((item) => ({
                 value: item,
-                text: item,
+                text: t(item),
               }))}
             />
             <Select
@@ -111,7 +113,7 @@ export default function RealEstateAgents() {
               onChange={setLanguage}
               options={['全部语言', '中文', 'English'].map((item) => ({
                 value: item,
-                text: item,
+                text: t(item),
               }))}
             />
           </div>
@@ -135,13 +137,13 @@ export default function RealEstateAgents() {
               </div>
               <p>{agent.company}</p>
               <div className={styles.agentMeta}>
-                <span>持牌经纪</span>
-                <span>实名认证</span>
+                <span>{t('持牌经纪')}</span>
+                <span>{t('实名认证')}</span>
               </div>
               <p>
                 {agent.specialty} · {agent.business} · {agent.language}
               </p>
-              <button>联系经纪</button>
+              <button>{t('联系经纪')}</button>
             </article>
           ))}
         </section>

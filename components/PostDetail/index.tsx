@@ -7,6 +7,7 @@ import {
   BookmarkSimple,
   ArrowLeft,
   Bell,
+  BookOpen,
   Buildings,
   CaretLeft,
   CaretRight,
@@ -35,12 +36,30 @@ import { articleToDemoPost } from '@/utils/article-post';
 import styles from './index.module.scss';
 import PostComments from '@/components/PostComments';
 import LegalFooterLinks from '@/components/LegalFooterLinks';
+import Skeleton from '@/components/Skeleton';
+
+const primaryNav = [
+  { label: '首页', href: '/explore', icon: HouseLine },
+  { label: '找搭子', href: '/pal', icon: GameController },
+  { label: '二手好物', href: '/market', icon: ShoppingBag },
+  { label: '地产', href: '/real-estate', icon: Buildings },
+  { label: '本地服务', href: '/local-service', icon: Wrench },
+  { label: '文档', href: '/docs', icon: BookOpen },
+];
+
+const accountNav = [
+  { label: '通知', href: '/dock/notifications', icon: Bell },
+  { label: '设置', href: '/dock/settings/profile', icon: Sliders },
+  { label: '个人主页', href: '/__profile__', icon: UserSquare },
+];
 
 export default function PostDetail() {
   const router = useRouter();
   const user = useAtomValue(userAtom);
   const { t } = useTranslation('common');
   const [post, setPost] = useState<DemoPost>(() => getDemoPost());
+  const [isLoadingPost, setIsLoadingPost] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [isServerPost, setIsServerPost] = useState(false);
   const [serverArticleId, setServerArticleId] = useState<number | null>(null);
   const [votes, setVotes] = useState(120);
@@ -71,9 +90,21 @@ export default function PostDetail() {
         : post.publicationKind === 'property'
           ? '/real-estate'
           : '/explore');
+  const activeNavHref = post.publicationKind === 'pal'
+    ? '/pal'
+    : post.publicationKind === 'market'
+      ? '/market'
+      : post.publicationKind === 'property'
+        ? '/real-estate'
+        : '/explore';
 
   useEffect(() => {
     if (!router.isReady) return;
+    let active = true;
+    setIsLoadingPost(true);
+    setLoadError(false);
+    setIsServerPost(false);
+    setServerArticleId(null);
     const id = Array.isArray(router.query.id)
       ? router.query.id[0]
       : router.query.id;
@@ -81,21 +112,30 @@ export default function PostDetail() {
       article
         .articleDetail({ article_id: Number(id) })
         .then((response) => {
+          if (!active) return;
           if (response.code === 0) {
             setPost(articleToDemoPost(response.data.article_info));
             setIsServerPost(true);
             setServerArticleId(Number(id));
+          } else {
+            setLoadError(true);
           }
         })
         .catch(() => {
+          if (!active) return;
           setIsServerPost(false);
           setServerArticleId(null);
+          setLoadError(true);
+        })
+        .finally(() => {
+          if (active) setIsLoadingPost(false);
         });
-      return;
+      return () => { active = false; };
     }
-    setIsServerPost(false);
-    setServerArticleId(null);
-    setPost(getLocalPosts().find((item) => item.id === id) ?? getDemoPost(id));
+    const localPost = getLocalPosts().find((item) => item.id === id) ?? getDemoPost(id);
+    setPost(localPost);
+    setIsLoadingPost(false);
+    return () => { active = false; };
   }, [router.isReady, router.query.id]);
 
   useEffect(() => {
@@ -164,29 +204,32 @@ export default function PostDetail() {
           !sidebarExpanded ? styles.sidebarCollapsed : ''
         }`}
       >
-        <nav>
-          <Link href="/explore" className={styles.active}>
-            <HouseLine size={22} />
-            {t('首页')}
-          </Link>
+        <nav aria-label={t('主要导航')}>
+          {primaryNav.map(({ label, href, icon: Icon }) => (
+            <Link
+              href={href}
+              key={label}
+              className={href === activeNavHref ? styles.active : ''}
+            >
+              <Icon size={22} />
+              <span>{t(label)}</span>
+            </Link>
+          ))}
         </nav>
         <Link href="/dock/publications/edit" className={styles.create}>
           <PlusCircle size={22} />
-          {t('创建帖子')}
+          <span>{t('创建帖子')}</span>
         </Link>
-        <nav className={styles.accountNav}>
-          <Link href="/dock/notifications">
-            <Bell size={22} />
-            {t('通知')}
-          </Link>
-          <Link href="/dock/settings/profile">
-            <Sliders size={22} />
-            {t('设置')}
-          </Link>
-          <Link href={`/${user?.domain || user?.nickname || 'vincent'}`}>
-            <UserSquare size={22} />
-            {t('个人主页')}
-          </Link>
+        <nav className={styles.accountNav} aria-label={t('账户导航')}>
+          {accountNav.map(({ label, href, icon: Icon }) => (
+            <Link
+              href={href === '/__profile__' ? `/${user?.domain || user?.nickname || 'vincent'}` : href}
+              key={label}
+            >
+              <Icon size={22} />
+              <span>{t(label)}</span>
+            </Link>
+          ))}
         </nav>
         <button
           type="button"
@@ -206,6 +249,19 @@ export default function PostDetail() {
         <Link href={backHref} className={styles.backButton}>
           <ArrowLeft size={18} /> {t('返回')}
         </Link>
+        {isLoadingPost ? (
+          <div className={styles.loadingCard} aria-label={t('正在加载帖子')}>
+            <Skeleton width="62%" height={30} />
+            <div className={styles.loadingAuthor}><Skeleton width={32} height={32} radius={16} /><Skeleton width={130} /></div>
+            <Skeleton width="100%" height={320} radius={8} />
+            <Skeleton width="94%" /><Skeleton width="78%" />
+          </div>
+        ) : loadError ? (
+          <div className={styles.loadingCard} role="status">
+            <h1>{t('帖子暂时无法加载')}</h1>
+            <p>{t('请稍后重试，或返回上一页。')}</p>
+          </div>
+        ) : (
         <div className={styles.detailCard}>
         <h1>{post.title}</h1>
         <div className={styles.author}>
@@ -324,6 +380,7 @@ export default function PostDetail() {
         )}
         <LegalFooterLinks />
         </div>
+        )}
       </main>
     </div>
   );

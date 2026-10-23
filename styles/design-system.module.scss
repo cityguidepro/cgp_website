@@ -9,7 +9,7 @@
   top: 0;
   z-index: 20;
   height: 64px;
-  padding: 0 clamp(18px, 4vw, 56px);
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -17,21 +17,69 @@
   background: color-mix(in srgb, var(--color-main-content-bg) 92%, transparent);
   backdrop-filter: blur(14px);
 }
-.topbar nav {
+.brandArea,
+.topActions {
   display: flex;
-  gap: 24px;
+  align-items: center;
+  gap: 12px;
 }
-.topbar nav a {
-  color: var(--color-gray600);
-  font-weight: 650;
+.brandArea > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.topbar nav a:hover {
+.brandArea small {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--color-blue100);
   color: var(--color-blue600);
+  font-weight: 700;
 }
-.page main {
-  width: min(1120px, calc(100% - 32px));
-  margin: 0 auto;
+.divider { width: 1px; height: 24px; background: var(--color-divider); }
+.topActions a { color: var(--color-gray600); font-weight: 650; }
+.topActions a:hover { color: var(--color-blue600); }
+.mobileMenu { display: none; }
+.docSearch {
+  width: min(360px, 32vw);
+  height: 40px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--color-gray300);
+  border-radius: var(--radius-md);
+  background: var(--color-main-content-bg);
+  color: var(--color-gray500);
 }
+.docSearch input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--color-gray800); }
+.docSearch button { display: grid; place-items: center; border: 0; background: transparent; color: var(--color-gray500); cursor: pointer; }
+.docsShell { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: calc(100vh - 64px); }
+.docsSidebar {
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--color-divider);
+  background: var(--color-main-content-bg);
+  overflow-y: auto;
+}
+.docsSidebar > header { display: none; }
+.docsSidebar nav { display: grid; gap: 24px; }
+.docsSidebar nav section { display: grid; gap: 3px; }
+.docsSidebar nav button { min-height: 36px; padding: 7px 10px; border: 0; border-radius: 7px; background: transparent; color: var(--color-gray600); text-align: left; cursor: pointer; }
+.docsSidebar nav button:hover { background: var(--color-gray100); color: var(--color-gray800); }
+.docsSidebar nav .groupToggle { min-height: 30px; padding-block: 4px; display: flex; align-items: center; justify-content: space-between; color: var(--color-gray500); font-size: 1.1rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.groupToggle svg { transition: transform .18s ease; }
+.groupToggle[aria-expanded='false'] svg { transform: rotate(-90deg); }
+.docsSidebar nav .activeDocLink { background: var(--color-blue100); color: var(--color-blue600); font-weight: 750; }
+.docsSidebar > footer { margin-top: auto; padding: 20px 10px 0; display: grid; gap: 3px; border-top: 1px solid var(--color-divider); color: var(--color-gray500); font-size: 1.15rem; }
+.docsSidebar > footer strong { color: var(--color-gray700); }
+.noResults { padding: 10px; color: var(--color-gray500); }
+.content { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+.docAnchor { position: relative; width: 0; height: 0; grid-column: 1 / -1; scroll-margin-top: 96px; }
+.scrim { display: none; }
 .hero {
   padding: 90px 0 74px;
 }
@@ -63,7 +111,7 @@
 .section {
   padding: 68px 0;
   border-top: 1px solid var(--color-divider);
-  scroll-margin-top: 64px;
+  scroll-margin-top: 88px;
 }
 .section > header {
   display: flex;
@@ -333,10 +381,31 @@
   bottom: 24px;
   z-index: 30;
 }
-@media (max-width: 800px) {
-  .topbar nav {
-    display: none;
+@media (max-width: 900px) {
+  .topbar { padding: 0 16px; }
+  .mobileMenu { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--color-gray700); }
+  .mobileMenu:hover { background: var(--color-gray100); }
+  .brandArea .divider,
+  .brandArea > div,
+  .topActions > a { display: none; }
+  .docSearch { width: min(360px, 48vw); }
+  .docsShell { grid-template-columns: minmax(0, 1fr); }
+  .docsSidebar {
+    position: fixed;
+    z-index: 50;
+    top: 0;
+    left: 0;
+    width: min(320px, 86vw);
+    height: 100vh;
+    transform: translateX(-102%);
+    transition: transform .2s ease;
+    box-shadow: var(--shadow-lg);
   }
+  .docsSidebar.sidebarOpen { transform: translateX(0); }
+  .docsSidebar > header { margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; }
+  .docsSidebar > header button { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 8px; background: var(--color-gray100); color: var(--color-gray700); }
+  .scrim { position: fixed; z-index: 40; inset: 0; display: block; border: 0; background: rgb(16 24 40 / 42%); }
+  .content { width: min(100% - 32px, 720px); }
   .hero {
     padding: 64px 0 48px;
   }
@@ -348,6 +417,10 @@
   }
 }
 @media (max-width: 520px) {
+  .docSearch { display: none; }
+  .hero h1 { font-size: 4rem; }
+  .formDemo { grid-template-columns: 1fr; }
+  .formDemo label:last-child { grid-column: auto; }
   .spacingScale {
     grid-template-columns: repeat(2, 1fr);
   }

@@ -26,6 +26,9 @@ const Footer: React.FC<Props> = ({}) => {
 
           <ul className={styles.links}>
             <li>
+              <Link href="/platform">{t('平台介绍')}</Link>
+            </li>
+            <li>
               <Link href="/about">{t('关于「城市指南」')}</Link>
             </li>
             <li>
@@ -39,6 +42,7 @@ const Footer: React.FC<Props> = ({}) => {
             </li>
             <li><Link href="/legal/cookies">{t('Cookie/追踪说明')}</Link></li>
             <li><Link href="/design-system">CGP Design System</Link></li>
+            <li><Link href="/docs">{t('文档中心')}</Link></li>
           </ul>
 
           <ul className={styles.links}>

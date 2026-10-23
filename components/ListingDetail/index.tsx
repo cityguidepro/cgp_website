@@ -6,6 +6,7 @@ import { useTranslation } from 'next-i18next';
 import {
   ArrowLeft,
   Bell,
+  BookOpen,
   BookmarkSimple,
   Buildings,
   CaretLeft,
@@ -82,6 +83,7 @@ export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
             <Wrench size={22} />
             {t('本地服务')}
           </Link>
+          <Link href="/docs"><BookOpen size={22} />{t('文档')}</Link>
         </nav>
         <Link href="/dock/publications/edit" className={styles.create}>
           <PlusCircle size={22} />

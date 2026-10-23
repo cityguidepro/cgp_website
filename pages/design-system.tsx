@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import {
@@ -6,10 +6,13 @@ import {
   CaretDown,
   Check,
   HouseLine,
+  List,
+  MagnifyingGlass,
   Palette,
   Plus,
   Trash,
   Wrench,
+  X,
 } from '@phosphor-icons/react';
 import Logo from '@/components/Logo';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -36,6 +39,59 @@ export default function DesignSystem() {
   const [category, setCategory] = useState('');
   const [description, setDescription] = useState('');
   const [search, setSearch] = useState('');
+  const [docSearch, setDocSearch] = useState('');
+  const [activeSection, setActiveSection] = useState('overview');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
+  const navigation = useMemo(
+    () => [
+      { group: '开始使用', items: [{ id: 'overview', label: '概览' }] },
+      { group: 'Foundations', items: [
+        { id: 'foundations', label: '基础规范' },
+        { id: 'colors', label: '颜色 Colors' },
+        { id: 'spacing', label: '间距 Spacing' },
+        { id: 'typography', label: '字体 Typography' },
+      ] },
+      { group: 'Components', items: [
+        { id: 'components', label: '组件总览' },
+        { id: 'buttons', label: '按钮 Buttons' },
+        { id: 'tags', label: '标签与状态' },
+        { id: 'navigation', label: '导航与 Tabs' },
+        { id: 'forms', label: '表单与菜单' },
+        { id: 'feedback', label: '反馈与加载' },
+      ] },
+      { group: 'Patterns', items: [
+        { id: 'patterns', label: '组合模式' },
+        { id: 'callouts', label: '信息提示 Callouts' },
+        { id: 'empty-states', label: '空状态 Empty states' },
+      ] },
+    ],
+    [],
+  );
+  const filteredNavigation = useMemo(() => {
+    const keyword = docSearch.trim().toLowerCase();
+    if (!keyword) return navigation;
+    return navigation
+      .map((group) => ({ ...group, items: group.items.filter((item) => `${group.group} ${item.label}`.toLowerCase().includes(keyword)) }))
+      .filter((group) => group.items.length);
+  }, [docSearch, navigation]);
+  useEffect(() => {
+    const ids = navigation.flatMap((group) => group.items.map((item) => item.id));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (visible?.target.id) setActiveSection(visible.target.id);
+      },
+      { rootMargin: '-96px 0px -70% 0px' },
+    );
+    ids.forEach((id) => { const element = document.getElementById(id); if (element) observer.observe(element); });
+    return () => observer.disconnect();
+  }, [navigation]);
+  const goToSection = (id: string) => {
+    setActiveSection(id);
+    setSidebarOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   return (
     <div className={styles.page}>
       <Head>
@@ -43,25 +99,51 @@ export default function DesignSystem() {
         <meta name="description" content="CityGuidePro UI Kit 与设计规范" />
       </Head>
       <header className={styles.topbar}>
-        <Link href="/explore">
-          <Logo size={30} withTitle color="var(--color-logo-text)" />
-        </Link>
-        <nav>
-          <a href="#foundations">Foundations</a>
-          <a href="#components">Components</a>
-          <a href="#patterns">Patterns</a>
-        </nav>
-        <ThemeToggle />
+        <div className={styles.brandArea}>
+          <button type="button" className={styles.mobileMenu} onClick={() => setSidebarOpen(true)} aria-label="打开文档目录" aria-expanded={sidebarOpen}><List /></button>
+          <Link href="/explore"><Logo size={30} withTitle color="var(--color-logo-text)" /></Link>
+          <span className={styles.divider} />
+          <div><strong>Design System</strong><small>v1.1</small></div>
+        </div>
+        <label className={styles.docSearch}>
+          <MagnifyingGlass />
+          <input value={docSearch} onChange={(event) => setDocSearch(event.target.value)} placeholder="搜索文档" aria-label="搜索文档" />
+          {docSearch && <button type="button" onClick={() => setDocSearch('')} aria-label="清除搜索"><X /></button>}
+        </label>
+        <div className={styles.topActions}><Link href="/explore">返回网站</Link><ThemeToggle /></div>
       </header>
-      <main>
-        <section className={styles.hero}>
+      <div className={styles.docsShell}>
+        {sidebarOpen && <button type="button" className={styles.scrim} aria-label="关闭文档目录" onClick={() => setSidebarOpen(false)} />}
+        <aside className={`${styles.docsSidebar} ${sidebarOpen ? styles.sidebarOpen : ''}`}>
+          <header><strong>CGP Design System</strong><button type="button" onClick={() => setSidebarOpen(false)} aria-label="关闭文档目录"><X /></button></header>
+          <nav aria-label="设计系统文档目录">
+            {filteredNavigation.map((group) => {
+              const collapsed = !docSearch && collapsedGroups[group.group];
+              return <section key={group.group}>
+                <button
+                  type="button"
+                  className={styles.groupToggle}
+                  aria-expanded={!collapsed}
+                  onClick={() => setCollapsedGroups((value) => ({ ...value, [group.group]: !value[group.group] }))}
+                >
+                  <span>{group.group}</span><CaretDown size={14} />
+                </button>
+                {!collapsed && group.items.map((item) => <button type="button" key={item.id} className={activeSection === item.id ? styles.activeDocLink : ''} aria-current={activeSection === item.id ? 'page' : undefined} onClick={() => goToSection(item.id)}>{item.label}</button>)}
+              </section>;
+            })}
+            {!filteredNavigation.length && <p className={styles.noResults}>没有匹配的文档</p>}
+          </nav>
+          <footer><span>最后更新</span><strong>2026-10-22</strong></footer>
+        </aside>
+      <main className={styles.content}>
+        <section id="overview" className={styles.hero}>
           <span>
             <Palette />
             设计系统
           </span>
           <h1>CGP Design System</h1>
           <p>CityGuidePro 的视觉语言、UI Kit、交互状态与可访问性规范。</p>
-          <small>Version 1.0 · 2026</small>
+          <small>Version 1.1 · 2026 · 约 8 分钟阅读</small>
         </section>
         <section id="foundations" className={styles.section}>
           <header>
@@ -71,6 +153,7 @@ export default function DesignSystem() {
               <p>颜色、字号、间距、圆角和阴影的全站基础。</p>
             </div>
           </header>
+          <span id="colors" className={styles.docAnchor} />
           <div className={styles.colorGrid}>
             {[
               ['Primary', '--color-blue600'],
@@ -87,6 +170,7 @@ export default function DesignSystem() {
               </article>
             ))}
           </div>
+          <span id="spacing" className={styles.docAnchor} />
           <div className={styles.spacingScale} aria-label="间距标尺">
             {[
               ['Space 1', '--space-1', '8px'],
@@ -103,6 +187,7 @@ export default function DesignSystem() {
               </article>
             ))}
           </div>
+          <span id="typography" className={styles.docAnchor} />
           <div className={styles.typeScale}>
             <p className={styles.display}>Display 社区与生活</p>
             <h1>Heading 1 页面标题</h1>
@@ -120,6 +205,7 @@ export default function DesignSystem() {
             </div>
           </header>
           <div className={styles.componentGrid}>
+            <span id="buttons" className={styles.docAnchor} />
             <Demo
               title="Buttons"
               description="默认、主要、危险、加载与尺寸状态"
@@ -139,6 +225,7 @@ export default function DesignSystem() {
                 <Button disabled>已禁用</Button>
               </div>
             </Demo>
+            <span id="tags" className={styles.docAnchor} />
             <Demo
               title="Tags & Status"
               description="内容分类与系统状态需使用不同语义"
@@ -156,6 +243,7 @@ export default function DesignSystem() {
                 <StatusBadge tone="danger">已下架</StatusBadge>
               </div>
             </Demo>
+            <span id="navigation" className={styles.docAnchor} />
             <Demo title="Tabs" description="一级与二级内容切换">
               <PillTabs label="内容分类">
                 {[
@@ -215,6 +303,7 @@ export default function DesignSystem() {
                 <Avatar name="Kathleen" size="large" status="offline" />
               </div>
             </Demo>
+            <span id="forms" className={styles.docAnchor} />
             <Demo
               title="Form controls"
               description="输入、搜索、下拉菜单和多行文本使用统一高度、圆角与焦点状态"
@@ -276,6 +365,7 @@ export default function DesignSystem() {
                 </div>
               </div>
             </Demo>
+            <span id="feedback" className={styles.docAnchor} />
             <Demo title="Skeleton" description="数据读取时保持页面结构稳定">
               <div className={styles.skeletonDemo}>
                 <Skeleton width={46} height={46} radius={23} />
@@ -297,6 +387,7 @@ export default function DesignSystem() {
             </div>
           </header>
           <div className={styles.stack}>
+            <span id="callouts" className={styles.docAnchor} />
             <Callout title="信息提示">说明不会阻塞用户的上下文信息。</Callout>
             <Callout tone="success" title="发布成功">
               内容已经保存到个人主页。
@@ -307,6 +398,7 @@ export default function DesignSystem() {
             <Callout tone="danger" title="上传失败">
               请检查文件大小和格式。
             </Callout>
+            <span id="empty-states" className={styles.docAnchor} />
             <EmptyState
               compact
               title="暂时没有内容"
@@ -317,6 +409,7 @@ export default function DesignSystem() {
           </div>
         </section>
       </main>
+      </div>
       <footer className={styles.footer}>
         <span>© 2026 CityGuidePro</span>
         <Link href="/explore">返回网站</Link>

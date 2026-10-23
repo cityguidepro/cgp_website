@@ -5,6 +5,7 @@ import { useAtomValue } from 'jotai';
 import { useTranslation } from 'next-i18next';
 import {
   Bell,
+  BookOpen,
   Buildings,
   CaretDown,
   CaretLeft,
@@ -76,6 +77,7 @@ export default function RealEstatePage({
   const router = useRouter();
   const user = useAtomValue(userAtom);
   const { t } = useTranslation('common');
+  const isEnglish = router.locale === 'en';
   const [saved, setSaved] = useState<number[]>([]);
   const [activeSection] = useState<Section>(initialSection);
   const [query, setQuery] = useState('');
@@ -304,6 +306,7 @@ export default function RealEstatePage({
             <Wrench size={22} />
             {sidebarExpanded && <span>{t('本地服务')}</span>}
           </Link>
+          <Link href="/docs" title="文档"><BookOpen size={22} />{sidebarExpanded && <span>{t('文档')}</span>}</Link>
         </nav>
         <Link
           href="/dock/publications/edit"
@@ -362,7 +365,9 @@ export default function RealEstatePage({
                 onChange={setQuery}
                 loading={searching}
                 placeholder={
-                  activeSection === 'rent' ? t('输入社区或地址') : t('输入文字')
+                  activeSection === 'rent'
+                    ? t('输入社区或地址')
+                    : t('城市、地址、邮编或 MLS® #')
                 }
                 aria-label={t('搜索房源')}
               />
@@ -374,7 +379,10 @@ export default function RealEstatePage({
                     setActiveDropdown(activeDropdown === '位置' ? null : '位置')
                   }
                 >
-                  {locationCity || locationProvince?.zh || '位置'}{' '}
+                  {locationCity ||
+                    (locationProvince &&
+                      (isEnglish ? locationProvince.en : locationProvince.zh)) ||
+                    t('位置')}{' '}
                   <CaretDown size={15} />
                 </button>
                 {activeDropdown === '位置' && (
@@ -393,7 +401,7 @@ export default function RealEstatePage({
                           });
                         }}
                       >
-                        加拿大全部地区
+                        {t('加拿大全部地区')}
                       </button>
                       {CANADA_LOCATIONS.map((province) => (
                         <button
@@ -406,8 +414,8 @@ export default function RealEstatePage({
                           }
                           onClick={() => setLocationProvinceCode(province.code)}
                         >
-                          {province.en}
-                          <small>{province.zh}</small>
+                          {isEnglish ? province.en : province.zh}
+                          {!isEnglish && <small>{province.en}</small>}
                         </button>
                       ))}
                     </div>
@@ -430,7 +438,7 @@ export default function RealEstatePage({
                                 });
                               }}
                             >
-                              {province.zh}全部房源
+                              {isEnglish ? province.en : province.zh} {t('全部房源')}
                             </button>
                             {province.cities.map((city) => (
                               <button
@@ -446,8 +454,8 @@ export default function RealEstatePage({
                                   });
                                 }}
                               >
-                                {city.en}
-                                <small>{city.zh}</small>
+                                {isEnglish ? city.en : city.zh}
+                                {!isEnglish && <small>{city.en}</small>}
                               </button>
                             ))}
                           </>
@@ -594,11 +602,11 @@ export default function RealEstatePage({
                   value={query}
                   onChange={setQuery}
                   loading={searching}
-                  placeholder="搜索城市、社区、地址或 MLS 编号"
-                  aria-label="搜索地产房源"
+                  placeholder={t('城市、地址、邮编或 MLS® #')}
+                  aria-label={t('搜索房源')}
                 />
                 <button type="button" onClick={() => setActiveDropdown(null)}>
-                  搜索
+                  {t('搜索')}
                 </button>
               </div>
               <div className={styles.searchFilters}>

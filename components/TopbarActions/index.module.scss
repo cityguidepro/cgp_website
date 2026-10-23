@@ -3,6 +3,10 @@
   align-items: center;
   gap: var(--space-1);
 }
+.mobileMenuButton,
+.mobileNavLayer {
+  display: none;
+}
 .publish {
   height: 36px;
   padding: 0 var(--space-2);
@@ -16,10 +20,35 @@
   font-weight: 600;
 }
 .publish:hover {
-  background: #155d96;
+  background: var(--color-blue700);
+}
+.publish:active {
+  background: var(--color-blue800);
+}
+.login {
+  height: 36px;
+  padding: 0 var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  color: var(--color-blue600);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+.login:hover {
+  background: var(--color-blue100);
+  color: var(--color-blue700);
 }
 .menuWrap {
   position: relative;
+}
+.menuWrap::after {
+  content: '';
+  position: absolute;
+  top: 36px;
+  right: 0;
+  width: 100%;
+  height: 8px;
 }
 .iconButton,
 .avatarButton {
@@ -97,7 +126,80 @@
 .userMenu {
   min-width: 180px;
 }
-@media (max-width: 520px) {
+@media (max-width: 800px) {
+  :global(header):has(.mobileMenuButton) > a:first-child {
+    margin-left: 40px;
+  }
+  :global(header):has(.mobileMenuButton) > a:first-child span {
+    display: none;
+  }
+  .mobileMenuButton {
+    position: fixed;
+    z-index: 82;
+    top: 10px;
+    left: 12px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-gray800);
+    cursor: pointer;
+  }
+  .mobileMenuButton:hover {
+    background: var(--color-gray100);
+  }
+  .mobileNavLayer {
+    position: fixed;
+    z-index: 80;
+    inset: 56px 0 0;
+    display: block;
+  }
+  .mobileNavBackdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: 0;
+    background: rgb(15 53 84 / 28%);
+  }
+  .mobileNav {
+    position: relative;
+    width: min(84vw, 320px);
+    height: 100%;
+    padding: var(--space-2);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-right: 1px solid var(--color-gray200);
+    background: var(--color-main-content-bg);
+    box-shadow: var(--shadow-md);
+    overflow-y: auto;
+  }
+  .mobileNav a {
+    min-height: 44px;
+    padding: 0 var(--space-2);
+    display: flex;
+    align-items: center;
+    border-radius: var(--radius-md);
+    color: var(--color-gray800);
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+  .mobileNav a:hover {
+    background: var(--color-blue100);
+    color: var(--color-blue600);
+  }
+  .mobileAccountNav {
+    margin-top: var(--space-2);
+    padding-top: var(--space-2);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-top: 1px solid var(--color-gray200);
+  }
   .actions {
     gap: 4px;
   }

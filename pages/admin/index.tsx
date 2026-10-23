@@ -34,6 +34,7 @@ type Data = {
   posts: any[];
   comments: any[];
   reports: any[];
+  notifications: any[];
 };
 export default function Admin({ authenticated }: Props) {
   const router = useRouter();
@@ -62,6 +63,9 @@ export default function Admin({ authenticated }: Props) {
   const [propertyUrl, setPropertyUrl] = useState('');
   const [property, setProperty] = useState<any>(null);
   const [propertyState, setPropertyState] = useState('');
+  const [query, setQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [actionState, setActionState] = useState('');
   const load = async () => {
     const r = await fetch('/api/admin/backend');
     if (r.ok) {
@@ -72,6 +76,11 @@ export default function Admin({ authenticated }: Props) {
   useEffect(() => {
     if (auth) load();
   }, [auth]);
+  useEffect(() => {
+    setQuery('');
+    setStatusFilter('all');
+    setActionState('');
+  }, [view]);
   const login = async (e: React.FormEvent) => {
     e.preventDefault();
     const r = await fetch('/api/admin/login', {
@@ -89,12 +98,20 @@ export default function Admin({ authenticated }: Props) {
     id: number,
     status: string | number,
     note = '',
+    extra: Record<string, unknown> = {},
   ) => {
-    await fetch('/api/admin/backend', {
+    setActionState('正在处理…');
+    const response = await fetch('/api/admin/backend', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type, id, status, note }),
+      body: JSON.stringify({ type, id, status, note, ...extra }),
     });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || result?.code !== 0) {
+      setActionState(result?.msg || '操作失败，请稍后重试');
+      return;
+    }
+    setActionState('操作成功');
     await load();
   };
   if (!auth)
@@ -156,6 +173,7 @@ export default function Admin({ authenticated }: Props) {
     if (response.ok && result.code === 0) {
       setNoticeState(`已发送给 ${result.data.sent} 名用户`);
       setNotice({ title: '', content: '', link: '', user_id: '' });
+      await load();
     } else setNoticeState(result.msg || '发送失败');
   };
   const importProperty = async () => {
@@ -225,6 +243,43 @@ export default function Admin({ authenticated }: Props) {
     view === 'properties'
       ? data?.posts.filter((p) => p.content_kind === 'property')
       : data?.posts;
+  const matchesQuery = (item: any) =>
+    !query.trim() ||
+    JSON.stringify(item).toLowerCase().includes(query.trim().toLowerCase());
+  const visibleUsers = data?.users.filter(
+    (u) =>
+      matchesQuery(u) &&
+      (statusFilter === 'all' ||
+        (statusFilter === 'active' ? u.user_status === 1 : u.user_status !== 1)),
+  );
+  const visiblePosts = posts?.filter(
+    (p) =>
+      matchesQuery(p) &&
+      (statusFilter === 'all' ||
+        (statusFilter === 'active' ? p.post_status === 1 : p.post_status !== 1)),
+  );
+  const visibleComments = data?.comments.filter(
+    (c) =>
+      matchesQuery(c) &&
+      (statusFilter === 'all' ||
+        (statusFilter === 'active' ? c.status === 1 : c.status !== 1)),
+  );
+  const visibleReports = data?.reports.filter(
+    (r) =>
+      matchesQuery(r) &&
+      (statusFilter === 'all' || r.status === statusFilter),
+  );
+  const postHref = (post: any) => {
+    if (post.content_kind === 'property') return `/real-estate/${post.id}`;
+    if (post.content_kind === 'pal') return `/pal/${post.id}`;
+    if (post.content_kind === 'market') return `/market/${post.id}`;
+    if (post.content_kind === 'industry') return `/real-estate/industry/${post.id}`;
+    return `/post/${post.id}`;
+  };
+  const formatDate = (timestamp: number) =>
+    timestamp
+      ? new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(timestamp * 1000))
+      : '—';
   return (
     <div className={styles.adminShell}>
       <Head>
@@ -285,6 +340,7 @@ export default function Admin({ authenticated }: Props) {
                       comments: '评论',
                       reports: '待处理举报',
                       properties: '房源',
+                      notifications: '系统通知',
                     }[k as keyof typeof data.counts] || k}
                   </p>
                   <strong>{v}</strong>
@@ -303,6 +359,7 @@ export default function Admin({ authenticated }: Props) {
               </form>
             </div>
           ) : view === 'notifications' ? (
+            <div className={styles.propertyWorkspace}>
             <div className={styles.panel}>
               <div className={styles.panelHeading}>
                 <div>
@@ -369,6 +426,20 @@ export default function Admin({ authenticated }: Props) {
                   </button>
                 </footer>
               </form>
+            </div>
+            <div className={styles.panel}>
+              <div className={styles.panelHeading}>
+                <div><h2>发送记录</h2><p>最近 100 条系统通知及阅读状态</p></div>
+              </div>
+              <div className={styles.tableWrap}>
+                <table><thead><tr><th>ID</th><th>通知</th><th>接收用户</th><th>状态</th></tr></thead><tbody>
+                  {data.notifications?.map((n) => (
+                    <tr key={n.id}><td>{n.id}</td><td><strong>{n.title}</strong><br />{n.content}</td><td>{n.nickname || `用户 #${n.user_id}`}</td><td>{n.is_read ? '已读' : '未读'}</td></tr>
+                  ))}
+                  {!data.notifications?.length && <tr><td colSpan={4} className={styles.emptyCell}>暂无通知记录</td></tr>}
+                </tbody></table>
+              </div>
+            </div>
             </div>
           ) : view === 'properties' ? (
             <div className={styles.propertyWorkspace}>
@@ -551,7 +622,16 @@ export default function Admin({ authenticated }: Props) {
                   <h2>{nav.find((n) => n[0] === view)?.[1]}</h2>
                   <p>操作将直接写入 Laravel 数据库</p>
                 </div>
+                <div className={styles.adminFilters}>
+                  <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索 ID、标题、用户或内容" />
+                  <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+                    <option value="all">全部状态</option>
+                    {view === 'reports' ? <><option value="pending">待审核</option><option value="resolved">已处理</option><option value="rejected">已驳回</option></> : <><option value="active">正常 / 展示中</option><option value="inactive">停用 / 已下架</option></>}
+                  </select>
+                  <button type="button" onClick={load}>刷新</button>
+                </div>
               </div>
+              {actionState && <p className={styles.actionState}>{actionState}</p>}
               <div className={styles.tableWrap}>
                 <table>
                   <thead>
@@ -564,7 +644,7 @@ export default function Admin({ authenticated }: Props) {
                   </thead>
                   <tbody>
                     {view === 'users' &&
-                      data.users.map((u) => (
+                      visibleUsers?.map((u) => (
                         <tr key={u.id}>
                           <td>{u.id}</td>
                           <td>
@@ -586,16 +666,28 @@ export default function Admin({ authenticated }: Props) {
                         </tr>
                       ))}
                     {view === 'posts' &&
-                      posts?.map((p) => (
+                      visiblePosts?.map((p) => (
                         <tr key={p.id}>
                           <td>{p.id}</td>
-                          <td>
-                            <strong>{p.article_title}</strong>
-                            <br />
-                            {p.content_kind} · #{p.tag}
+                          <td className={styles.postContentCell}>
+                            <strong>{p.article_title || '无标题帖子'}</strong>
+                            <p>{p.article_desc || String(p.article_content || '').replace(/<[^>]*>/g, '').slice(0, 180) || '暂无正文内容'}</p>
+                            <div className={styles.postMeta}>
+                              <span>发布人：{p.nickname || `用户 #${p.user_id}`}</span>
+                              <span>{p.primary_category || p.content_kind || '帖子'}{p.secondary_category ? ` / ${p.secondary_category}` : ''}</span>
+                              {p.tag && <span>#{p.tag}</span>}
+                              <span>{formatDate(p.published_time || p.create_time)}</span>
+                            </div>
+                            {p.article_content && (
+                              <details className={styles.contentDetails}>
+                                <summary>展开正文</summary>
+                                <div>{String(p.article_content).replace(/<[^>]*>/g, '')}</div>
+                              </details>
+                            )}
                           </td>
                           <td>{p.post_status === 1 ? '展示中' : '已下架'}</td>
                           <td>
+                            <Link className={styles.tableAction} href={postHref(p)} target="_blank">查看</Link>{' '}
                             <button
                               className={styles.tableAction}
                               onClick={() =>
@@ -612,7 +704,7 @@ export default function Admin({ authenticated }: Props) {
                         </tr>
                       ))}
                     {view === 'comments' &&
-                      data.comments.map((c) => (
+                      visibleComments?.map((c) => (
                         <tr key={c.id}>
                           <td>{c.id}</td>
                           <td>
@@ -634,7 +726,7 @@ export default function Admin({ authenticated }: Props) {
                         </tr>
                       ))}
                     {view === 'reports' &&
-                      data.reports.map((r) => (
+                      visibleReports?.map((r) => (
                         <tr key={r.id}>
                           <td>{r.id}</td>
                           <td>
@@ -649,11 +741,12 @@ export default function Admin({ authenticated }: Props) {
                                 <button
                                   className={styles.tableAction}
                                   onClick={() =>
-                                    act('report', r.id, 'resolved', '已处理')
+                                    act('report', r.id, 'resolved', '违规内容已处理并下架', { enforce: true })
                                   }
                                 >
-                                  通过处理
+                                  处理并下架
                                 </button>{' '}
+                                <button className={styles.tableAction} onClick={() => act('report', r.id, 'resolved', '举报已审核处理')}>仅标记处理</button>{' '}
                                 <button
                                   className={styles.tableAction}
                                   onClick={() =>

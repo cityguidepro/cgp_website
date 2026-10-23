@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import classnames from 'classnames';
+import { CaretDown, Check } from '@phosphor-icons/react';
 import styles from './index.module.scss';
 
 type Props = Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'value'|'onChange'> & {
@@ -21,38 +22,72 @@ const Select: React.FC<Props> = ({
   value,
   onChange,
   options,
+  disabled,
+  placeholder = '请选择…',
   ...props
 }) => {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
   const customClassName = classnames(
     styles.custom,
     fullWidth ? styles.full : '',
   );
-  function getText(value: string) {
-    if (value === undefined) return '';
-    if (value === null) return '';
-    return value;
-  }
-  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    onChange(e.target.value);
-  };
+  const selected = options.find((item) => (item.value || item.text) === value);
+
+  useEffect(() => {
+    const close = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, []);
+
   return (
-    <div className={customClassName}>
-      <select
-        className={styles.select}
+    <div className={customClassName} ref={rootRef}>
+      <button
+        type="button"
+        className={`${styles.trigger} ${open ? styles.open : ''}`}
         id={id}
-        onChange={handleChange}
-        value={value}
-        {...props}
+        disabled={disabled}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={props['aria-label']}
+        onClick={() => setOpen((current) => !current)}
       >
-        <option value="" disabled hidden>
-          请选择…
-        </option>
-        {options.map((item) => (
-          <option key={item.text} value={item.value || item.text}>
-            {getText(item.text)}
-          </option>
-        ))}
-      </select>
+        <span>{selected?.text || placeholder}</span>
+        <CaretDown size={15} aria-hidden="true" />
+      </button>
+      {open && !disabled && (
+        <div className={styles.menu} role="listbox">
+          {options.map((item) => {
+            const itemValue = item.value || item.text;
+            const isSelected = itemValue === value;
+            return (
+              <button
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                className={isSelected ? styles.selected : ''}
+                key={`${itemValue}-${item.text}`}
+                onClick={() => {
+                  onChange(itemValue);
+                  setOpen(false);
+                }}
+              >
+                <span>{item.text}</span>
+                {isSelected && <Check size={15} weight="bold" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 };

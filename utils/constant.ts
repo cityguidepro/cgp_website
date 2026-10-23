@@ -24,7 +24,6 @@ export const LOGIN_PATH_PROTECTED = [
   '/pal/[id]',
   '/market',
   '/market/[id]',
-  '/real-estate',
   '/post/[id]',
   '/dock/settings/profile',
   '/dock/settings/profile/detail',

@@ -4,6 +4,7 @@ import { useAtomValue } from 'jotai';
 import { useTranslation } from 'next-i18next';
 import {
   Bell,
+  BookOpen,
   Buildings,
   Car,
   CaretLeft,
@@ -112,6 +113,7 @@ export default function MarketPage() {
             <Wrench size={22} />
             {t('本地服务')}
           </Link>
+          <Link href="/docs"><BookOpen size={22} />{t('文档')}</Link>
         </nav>
         <Link href="/dock/publications/edit" className={styles.create}>
           <PlusCircle size={22} />

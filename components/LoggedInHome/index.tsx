@@ -4,6 +4,7 @@ import { useAtomValue } from 'jotai';
 import { useTranslation } from 'next-i18next';
 import {
   Bell,
+  BookOpen,
   Buildings,
   CaretLeft,
   CaretRight,
@@ -29,9 +30,15 @@ import LegalFooterLinks from '@/components/LegalFooterLinks';
 import EmptyState from '@/components/EmptyState';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import ArticleActions from '@/components/ArticleActions';
+import Skeleton from '@/components/Skeleton';
 
 const primaryNav = [
   { label: '首页', href: '/explore', icon: HouseLine },
+  { label: '找搭子', href: '/pal', icon: GameController },
+  { label: '二手好物', href: '/market', icon: ShoppingBag },
+  { label: '地产', href: '/real-estate', icon: Buildings },
+  { label: '本地服务', href: '/local-service', icon: Wrench },
+  { label: '文档', href: '/docs', icon: BookOpen },
 ];
 
 const accountNav = [
@@ -132,6 +139,7 @@ export default function LoggedInHome() {
   );
   const [localPosts, setLocalPosts] = useState<DemoPost[]>([]);
   const [serverPosts, setServerPosts] = useState<DemoPost[]>([]);
+  const [isFeedLoading, setIsFeedLoading] = useState(true);
   const [sidebarExpanded, setSidebarExpanded] = useState(true);
 
   useEffect(() => {
@@ -145,7 +153,8 @@ export default function LoggedInHome() {
       })
       .catch(() => {
         // 模拟内容继续作为后端暂时不可用时的兜底。
-      });
+      })
+      .finally(() => setIsFeedLoading(false));
   }, []);
 
   const discoverColumns: DemoPost[][] = DEMO_CONTENT_ENABLED ? demoPostColumns.map((column) => [...column]) : [[], [], [], []];
@@ -225,7 +234,18 @@ export default function LoggedInHome() {
           </PillTab>
         </PillTabs>
 
-        {activeFeed === 'discover' ? (
+        <div className={styles.feedContent}>{isFeedLoading && serverPosts.length === 0 ? (
+          <div className={styles.feedSkeleton} aria-label={t('正在加载帖子')}>
+            {Array.from({ length: 8 }).map((_, index) => (
+              <div className={styles.skeletonCard} key={index}>
+                <Skeleton width="100%" height={150} radius={8} />
+                <Skeleton width="76%" />
+                <Skeleton width="94%" />
+                <Skeleton width="42%" />
+              </div>
+            ))}
+          </div>
+        ) : activeFeed === 'discover' ? (
           discoverColumns.every(column => column.length === 0) ? <EmptyState title={t('暂时没有帖子')} description={t('成为第一个分享本地生活的人。')} actionLabel={t('创建帖子')} actionHref="/dock/publications/edit" /> : <div className={styles.feed}>
             {discoverColumns.map((column, columnIndex) => (
               <div className={styles.column} key={columnIndex}>
@@ -241,7 +261,7 @@ export default function LoggedInHome() {
               <FollowCard post={post} key={post.id} />
             ))}
           </div>
-        )}
+        )}</div>
         <LegalFooterLinks />
       </main>
     </div>

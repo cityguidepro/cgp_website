@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'next-i18next';
 import { setCookie } from 'cookies-next';
-import { CaretDown, Check, Globe, Plus } from '@phosphor-icons/react';
+import { CaretDown, Check, Globe, List, Plus, X } from '@phosphor-icons/react';
 import { AVATAR_URL, I18N_NAME } from '@/utils/constant';
 import { userAtom } from '@/utils/store';
-import { handleLogout } from '@/utils/util';
+import { handleLogout, isLogin } from '@/utils/util';
 import styles from './index.module.scss';
 import ThemeToggle from '@/components/ThemeToggle';
 
@@ -17,6 +17,26 @@ export default function TopbarActions() {
   const { t } = useTranslation('common');
   const [languageOpen, setLanguageOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [hasLogin, setHasLogin] = useState(Boolean(user?.id));
+
+  useEffect(() => {
+    setHasLogin(isLogin());
+    setMobileNavOpen(false);
+  }, [router.asPath]);
+
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileNavOpen(false);
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape);
+      document.body.style.overflow = '';
+    };
+  }, [mobileNavOpen]);
 
   const switchLanguage = (locale: 'en' | 'cn' | 'tc') => {
     setLanguageOpen(false);
@@ -31,7 +51,46 @@ export default function TopbarActions() {
   ];
 
   return (
-    <div className={styles.actions}>
+    <>
+      <button
+        type="button"
+        className={styles.mobileMenuButton}
+        aria-label={t(mobileNavOpen ? '关闭菜单' : '打开菜单')}
+        aria-expanded={mobileNavOpen}
+        onClick={() => setMobileNavOpen((open) => !open)}
+      >
+        {mobileNavOpen ? <X size={24} /> : <List size={24} />}
+      </button>
+
+      {mobileNavOpen && (
+        <div className={styles.mobileNavLayer}>
+          <button
+            type="button"
+            className={styles.mobileNavBackdrop}
+            aria-label={t('关闭菜单')}
+            onClick={() => setMobileNavOpen(false)}
+          />
+          <nav className={styles.mobileNav} aria-label={t('移动端导航')}>
+            <Link href="/explore">{t('首页')}</Link>
+            <Link href="/pal">{t('找搭子')}</Link>
+            <Link href="/market">{t('二手好物')}</Link>
+            <Link href="/real-estate">{t('地产')}</Link>
+            <Link href="/local-service">{t('本地服务')}</Link>
+            <Link href="/dock/publications/edit">{t('创建帖子')}</Link>
+            {hasLogin && (
+              <div className={styles.mobileAccountNav}>
+                <Link href="/dock/notifications">{t('通知')}</Link>
+                <Link href="/dock/settings/profile">{t('设置')}</Link>
+                <Link href={`/${user?.domain || user?.nickname || 'vincent'}`}>
+                  {t('个人主页')}
+                </Link>
+              </div>
+            )}
+          </nav>
+        </div>
+      )}
+
+      <div className={styles.actions}>
       <Link href="/dock/publications/edit" className={styles.publish}>
         <Plus size={18} weight="bold" />
         {t('发布')}
@@ -39,7 +98,14 @@ export default function TopbarActions() {
 
       <ThemeToggle />
 
-      <div className={styles.menuWrap}>
+      <div
+        className={styles.menuWrap}
+        onMouseEnter={() => {
+          setLanguageOpen(true);
+          setUserOpen(false);
+        }}
+        onMouseLeave={() => setLanguageOpen(false)}
+      >
         <button
           type="button"
           className={styles.iconButton}
@@ -75,35 +141,49 @@ export default function TopbarActions() {
         )}
       </div>
 
-      <div className={styles.menuWrap}>
-        <button
-          type="button"
-          className={styles.avatarButton}
-          aria-label="用户菜单"
-          aria-expanded={userOpen}
-          onClick={() => {
-            setUserOpen((value) => !value);
+      {hasLogin ? (
+        <div
+          className={styles.menuWrap}
+          onMouseEnter={() => {
+            setUserOpen(true);
             setLanguageOpen(false);
           }}
+          onMouseLeave={() => setUserOpen(false)}
         >
-          <img src={user?.avatar || AVATAR_URL} alt="用户头像" />
-          <CaretDown size={13} />
-        </button>
-        {userOpen && (
-          <div className={`${styles.dropdown} ${styles.userMenu}`}>
-            <Link href={`/${user?.domain || user?.nickname || 'vincent'}`}>
-              {t('个人主页')}
-            </Link>
-            <Link href="/dashboard">{t('后台管理')}</Link>
-            <Link href="/dock/settings/profile">{t('编辑个人资料')}</Link>
-            <Link href="/dock/settings/account">{t('账号与密码')}</Link>
-            <Link href="/dock/settings/help">{t('帮助中心')}</Link>
-            <Link href="/" onClick={handleLogout}>
-              {t('退出登录')}
-            </Link>
-          </div>
-        )}
+          <button
+            type="button"
+            className={styles.avatarButton}
+            aria-label={t('用户菜单')}
+            aria-expanded={userOpen}
+            onClick={() => {
+              setUserOpen((value) => !value);
+              setLanguageOpen(false);
+            }}
+          >
+            <img src={user?.avatar || AVATAR_URL} alt={t('用户头像')} />
+            <CaretDown size={13} />
+          </button>
+          {userOpen && (
+            <div className={`${styles.dropdown} ${styles.userMenu}`}>
+              <Link href={`/${user?.domain || user?.nickname || 'vincent'}`}>
+                {t('个人主页')}
+              </Link>
+              <Link href="/dashboard">{t('后台管理')}</Link>
+              <Link href="/dock/settings/profile">{t('编辑个人资料')}</Link>
+              <Link href="/dock/settings/account">{t('账号与密码')}</Link>
+              <Link href="/dock/settings/help">{t('帮助中心')}</Link>
+              <Link href="/" onClick={handleLogout}>
+                {t('退出登录')}
+              </Link>
+            </div>
+          )}
+        </div>
+      ) : (
+        <Link href="/auth" className={styles.login}>
+          {t('登录')}
+        </Link>
+      )}
       </div>
-    </div>
+    </>
   );
 }

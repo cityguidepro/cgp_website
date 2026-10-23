@@ -16,6 +16,7 @@ import {
 import Loader from '@/components/Loader';
 import { store, userAtom, proAtom } from '@/utils/store';
 import { isServer } from '@util';
+import Router from 'next/router';
 
 type AppPropsCustom = AppProps & {
   userInfo?: STORE.UserInfo;
@@ -98,6 +99,9 @@ MyApp.getInitialProps = async (context: AppContext) => {
           });
           context.ctx.res?.end();
         }
+      } else if (LOGIN_PATH_PROTECTED.includes(context.ctx.pathname)) {
+        const next = encodeURIComponent(context.ctx.asPath || context.ctx.pathname);
+        await Router.replace(`${LOGIN_PAGE_PATHNAME}?next=${next}`);
       }
     }
   } catch (error) {

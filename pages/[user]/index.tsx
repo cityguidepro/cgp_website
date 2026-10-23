@@ -6,6 +6,7 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useTranslation } from 'next-i18next';
 import {
   Bell,
+  BookOpen,
   Buildings,
   CaretLeft,
   CaretRight,
@@ -46,6 +47,11 @@ export default function User() {
             <HouseLine size={22} />
             <span>{t('首页')}</span>
           </Link>
+          <Link href="/pal"><GameController size={22}/><span>{t('找搭子')}</span></Link>
+          <Link href="/market"><ShoppingBag size={22}/><span>{t('二手好物')}</span></Link>
+          <Link href="/real-estate"><Buildings size={22}/><span>{t('地产')}</span></Link>
+          <Link href="/local-service"><Wrench size={22}/><span>{t('本地服务')}</span></Link>
+          <Link href="/docs"><BookOpen size={22}/><span>{t('文档')}</span></Link>
         </nav>
         <Link href="/dock/publications/edit" className={styles.create}>
           <PlusCircle size={22} />

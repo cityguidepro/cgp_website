@@ -1,7 +1,6 @@
 import queryString from 'query-string';
 import { deleteCookie, getCookie } from 'cookies-next';
 import { TOKEN_NAME } from '@/utils/constant';
-import { isBrowser, gotoLoginPage } from '@/utils/util';
 
 enum HttpProtocol {
   POST = 'POST',
@@ -103,7 +102,6 @@ async function checkResponseStatus<T>(response: Response): Promise<TResponse<T>>
   const unauthorized = response.status === 401 || payload.code === 101;
   if (unauthorized) {
     deleteCookie(TOKEN_NAME, { path: '/' });
-    if (isBrowser) gotoLoginPage();
     return {
       code: 101,
       msg: payload.msg || '登录已过期，请重新登录',

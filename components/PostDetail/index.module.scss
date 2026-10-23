@@ -35,6 +35,8 @@
   color: var(--color-gray600);
   font-size: 1.6rem;
   font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .sidebar a:hover,
@@ -75,8 +77,11 @@
 }
 .sidebarCollapsed a {
   width: 40px;
+  padding: 8px;
   justify-content: center;
-  font-size: 0;
+}
+.sidebarCollapsed a span {
+  display: none;
 }
 .sidebarCollapsed .create {
   margin-inline: -16px;
@@ -122,6 +127,15 @@
   border-radius: 8px;
   background: var(--color-main-content-bg);
 }
+.loadingCard {
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+  border-radius: 8px;
+  background: var(--color-main-content-bg);
+}
+.loadingCard p { color: var(--color-gray600); }
+.loadingAuthor { display: flex; align-items: center; gap: 12px; }
 
 .article h1 {
   margin-bottom: 8px;
