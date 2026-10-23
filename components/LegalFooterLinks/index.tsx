@@ -12,6 +12,7 @@ export default function LegalFooterLinks() {
       <Link href="/legal/cookies">{t('Cookie/追踪说明')}</Link><Link href="/legal/content-guidelines">{t('内容发布规范')}</Link>
       <Link href="/design-system">CGP Design System</Link>
       <Link href="/docs">{t('文档中心')}</Link>
+      <Link href="/docs-admin">{t('文档管理后台')}</Link>
     </nav>
   </footer>;
 }

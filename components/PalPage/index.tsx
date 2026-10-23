@@ -38,6 +38,7 @@ import LegalFooterLinks from '@/components/LegalFooterLinks';
 import EmptyState from '@/components/EmptyState';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import ContentTag from '@/components/ContentTag';
+import { accountLink } from '@/utils/account-navigation';
 
 type Category = '全部' | PalTheme;
 
@@ -55,6 +56,7 @@ export default function PalPage() {
   const [active, setActive] = useState<Category>('全部');
   const [sidebarExpanded, setSidebarExpanded] = useState(true);
   const [publishedActivities, setPublishedActivities] = useState<DemoPost[]>([]);
+  const loggedIn = Boolean(user?.id);
   useEffect(() => {
     article.getArticleList({ limit: 40, content_kind: 'pal' })
       .then((response) => {
@@ -111,15 +113,15 @@ export default function PalPage() {
           {t('创建帖子')}
         </Link>
         <nav className={styles.accountNav}>
-          <Link href="/dock/notifications">
+          <Link href={accountLink(loggedIn, '/dock/notifications')}>
             <Bell size={22} />
             {t('通知')}
           </Link>
-          <Link href="/dock/settings/profile">
+          <Link href={accountLink(loggedIn, '/dock/settings/profile')}>
             <Sliders size={22} />
             {t('设置')}
           </Link>
-          <Link href={`/${user?.domain || user?.nickname || 'vincent'}`}>
+          <Link href={accountLink(loggedIn, `/${user?.domain || user?.nickname || 'vincent'}`)}>
             <UserSquare size={22} />
             {t('个人主页')}
           </Link>

@@ -28,6 +28,7 @@ import styles from './edit.module.scss';
 import { PillTab, PillTabs } from '@/components/PillTabs';
 import { useAtomValue } from 'jotai';
 import { userAtom } from '@/utils/store';
+import { accountLink } from '@/utils/account-navigation';
 import LegalFooterLinks from '@/components/LegalFooterLinks';
 import {
   MARKET_CATEGORIES,
@@ -50,6 +51,7 @@ export default function CreatePost() {
   const router = useRouter();
   const { t } = useTranslation('common');
   const currentUser = useAtomValue(userAtom);
+  const loggedIn = Boolean(currentUser?.id);
   const [publicationKind, setPublicationKind] =
     useState<PublicationKind>('post');
   const [title, setTitle] = useState('');
@@ -226,15 +228,15 @@ export default function CreatePost() {
           {t('创建帖子')}
         </Link>
         <nav className={styles.accountNav}>
-          <Link href="/dock/notifications">
+          <Link href={accountLink(loggedIn, '/dock/notifications')}>
             <Bell size={22} />
             {t('通知')}
           </Link>
-          <Link href="/dock/settings/profile">
+          <Link href={accountLink(loggedIn, '/dock/settings/profile')}>
             <Sliders size={22} />
             {t('设置')}
           </Link>
-          <Link href={`/${currentUser?.domain || currentUser?.nickname || 'vincent'}`}>
+          <Link href={accountLink(loggedIn, `/${currentUser?.domain || currentUser?.nickname || 'vincent'}`)}>
             <UserSquare size={22} />
             {t('个人主页')}
           </Link>

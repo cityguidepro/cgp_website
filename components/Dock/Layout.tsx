@@ -10,6 +10,7 @@ import { userAtom } from '@/utils/store';
 import styles from './layout.module.scss';
 import LegalFooterLinks from '@/components/LegalFooterLinks';
 import { notifications } from '@api';
+import { accountLink } from '@/utils/account-navigation';
 
 type Props = { children?: React.ReactNode; size?: number };
 
@@ -20,7 +21,8 @@ export default function DockLayout({ children }: Props) {
   const [expanded, setExpanded] = useState(true);
   const [unread, setUnread] = useState(0);
   useEffect(() => { const load=()=>notifications.unread().then(r=>r.code===0&&setUnread(r.data.unread_count)).catch(()=>undefined);load();const timer=window.setInterval(load,30000);return()=>window.clearInterval(timer); }, []);
-  const profileHref = `/${user?.domain || user?.nickname || 'vincent'}`;
+  const loggedIn = Boolean(user?.id);
+  const profileHref = accountLink(loggedIn, `/${user?.domain || user?.nickname || 'vincent'}`);
   const nav = [
     ['/explore', '首页', HouseLine],
     ['/pal', '找搭子', GameController],
@@ -43,8 +45,8 @@ export default function DockLayout({ children }: Props) {
         ))}</nav>
         <Link href="/dock/publications/edit" className={styles.create}><PlusCircle size={22} /><span>{t('创建帖子')}</span></Link>
         <nav className={styles.accountNav}>
-          <Link href="/dock/notifications" className={router.asPath.startsWith('/dock/notifications') ? styles.active : ''}><Bell size={22} /><span>{t('通知')}</span>{unread>0&&<b className={styles.badge}>{unread>99?'99+':unread}</b>}</Link>
-          <Link href="/dock/settings/profile" className={router.asPath.startsWith('/dock/settings') ? styles.active : ''}><Sliders size={22} /><span>{t('设置')}</span></Link>
+          <Link href={accountLink(loggedIn, '/dock/notifications')} className={router.asPath.startsWith('/dock/notifications') ? styles.active : ''}><Bell size={22} /><span>{t('通知')}</span>{unread>0&&<b className={styles.badge}>{unread>99?'99+':unread}</b>}</Link>
+          <Link href={accountLink(loggedIn, '/dock/settings/profile')} className={router.asPath.startsWith('/dock/settings') ? styles.active : ''}><Sliders size={22} /><span>{t('设置')}</span></Link>
           <Link href={profileHref}><UserSquare size={22} /><span>{t('个人主页')}</span></Link>
         </nav>
         <button type="button" className={styles.toggle} onClick={() => setExpanded((value) => !value)} aria-label={t(expanded ? '折叠侧边栏' : '展开侧边栏')}>

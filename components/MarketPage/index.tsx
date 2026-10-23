@@ -38,6 +38,7 @@ import type { DemoPost } from '@/utils/demo-posts';
 import styles from './index.module.scss';
 import LegalFooterLinks from '@/components/LegalFooterLinks';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
+import { accountLink } from '@/utils/account-navigation';
 import SearchInput from '@/components/SearchInput';
 
 const categoryIcons = [Car, ShoppingBag, Buildings, Globe, Laptop, Globe, GameController, TShirt, ShoppingBag, SoccerBall, GameController, Wrench, ShoppingBag];
@@ -45,6 +46,7 @@ const primaryCategories = MARKET_PRIMARY_CATEGORIES.map((label, index) => ({ lab
 
 export default function MarketPage() {
   const user = useAtomValue(userAtom);
+  const loggedIn = Boolean(user?.id);
   const { t } = useTranslation('common');
   const [activePrimary, setActivePrimary] = useState<'全部' | MarketPrimaryCategory>('全部');
   const [activeSecondary, setActiveSecondary] = useState('全部');
@@ -120,15 +122,15 @@ export default function MarketPage() {
           {t('创建帖子')}
         </Link>
         <nav className={styles.accountNav}>
-          <Link href="/dock/notifications">
+          <Link href={accountLink(loggedIn, '/dock/notifications')}>
             <Bell size={22} />
             {t('通知')}
           </Link>
-          <Link href="/dock/settings/profile">
+          <Link href={accountLink(loggedIn, '/dock/settings/profile')}>
             <Sliders size={22} />
             {t('设置')}
           </Link>
-          <Link href={`/${user?.domain || user?.nickname || 'vincent'}`}>
+          <Link href={accountLink(loggedIn, `/${user?.domain || user?.nickname || 'vincent'}`)}>
             <UserSquare size={22} />
             {t('个人主页')}
           </Link>

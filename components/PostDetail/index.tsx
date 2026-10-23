@@ -29,6 +29,7 @@ import Logo from '@/components/Logo';
 import TopbarActions from '@/components/TopbarActions';
 import ContentTag from '@/components/ContentTag';
 import { userAtom } from '@/utils/store';
+import { accountLink } from '@/utils/account-navigation';
 import { DemoPost, getDemoPost } from '@/utils/demo-posts';
 import { getLocalPosts } from '@/utils/local-posts';
 import { article, interaction, moderation } from '@api';
@@ -56,6 +57,7 @@ const accountNav = [
 export default function PostDetail() {
   const router = useRouter();
   const user = useAtomValue(userAtom);
+  const loggedIn = Boolean(user?.id);
   const { t } = useTranslation('common');
   const [post, setPost] = useState<DemoPost>(() => getDemoPost());
   const [isLoadingPost, setIsLoadingPost] = useState(true);
@@ -223,7 +225,7 @@ export default function PostDetail() {
         <nav className={styles.accountNav} aria-label={t('账户导航')}>
           {accountNav.map(({ label, href, icon: Icon }) => (
             <Link
-              href={href === '/__profile__' ? `/${user?.domain || user?.nickname || 'vincent'}` : href}
+              href={accountLink(loggedIn, href === '/__profile__' ? `/${user?.domain || user?.nickname || 'vincent'}` : href)}
               key={label}
             >
               <Icon size={22} />

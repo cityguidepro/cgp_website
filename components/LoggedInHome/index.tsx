@@ -31,6 +31,7 @@ import EmptyState from '@/components/EmptyState';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import ArticleActions from '@/components/ArticleActions';
 import Skeleton from '@/components/Skeleton';
+import { accountLink } from '@/utils/account-navigation';
 
 const primaryNav = [
   { label: '首页', href: '/explore', icon: HouseLine },
@@ -141,6 +142,7 @@ export default function LoggedInHome() {
   const [serverPosts, setServerPosts] = useState<DemoPost[]>([]);
   const [isFeedLoading, setIsFeedLoading] = useState(true);
   const [sidebarExpanded, setSidebarExpanded] = useState(true);
+  const loggedIn = Boolean(user?.id);
 
   useEffect(() => {
     setLocalPosts(getLocalPosts());
@@ -198,7 +200,7 @@ export default function LoggedInHome() {
         </Link>
         <nav className={styles.navAccount} aria-label={t('账户导航')}>
           {accountNav.map(({ label, href, icon: Icon }) => (
-            <Link href={href === '/__profile__' ? `/${user?.domain || user?.nickname || 'vincent'}` : href} key={label}>
+            <Link href={accountLink(loggedIn, href === '/__profile__' ? `/${user?.domain || user?.nickname || 'vincent'}` : href)} key={label}>
               <Icon size={22} />
               <span>{t(label)}</span>
             </Link>

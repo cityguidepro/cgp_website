@@ -25,6 +25,7 @@ import {
 import Logo from '@/components/Logo';
 import TopbarActions from '@/components/TopbarActions';
 import { userAtom } from '@/utils/store';
+import { accountLink } from '@/utils/account-navigation';
 import { article } from '@api';
 import { articleToDemoPost } from '@/utils/article-post';
 import ArticleActions from '@/components/ArticleActions';
@@ -76,6 +77,7 @@ export default function RealEstatePage({
 }) {
   const router = useRouter();
   const user = useAtomValue(userAtom);
+  const loggedIn = Boolean(user?.id);
   const { t } = useTranslation('common');
   const isEnglish = router.locale === 'en';
   const [saved, setSaved] = useState<number[]>([]);
@@ -317,16 +319,16 @@ export default function RealEstatePage({
           {sidebarExpanded && <span>{t('创建帖子')}</span>}
         </Link>
         <nav className={styles.accountNav}>
-          <Link href="/dock/notifications" title="通知">
+          <Link href={accountLink(loggedIn, '/dock/notifications')} title="通知">
             <Bell size={22} />
             {sidebarExpanded && <span>{t('通知')}</span>}
           </Link>
-          <Link href="/dock/settings/profile" title="设置">
+          <Link href={accountLink(loggedIn, '/dock/settings/profile')} title="设置">
             <Sliders size={22} />
             {sidebarExpanded && <span>{t('设置')}</span>}
           </Link>
           <Link
-            href={`/${user?.domain || user?.nickname || 'vincent'}`}
+            href={accountLink(loggedIn, `/${user?.domain || user?.nickname || 'vincent'}`)}
             title="个人主页"
           >
             <UserSquare size={22} />

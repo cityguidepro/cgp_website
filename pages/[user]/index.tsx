@@ -23,6 +23,7 @@ import Agent from '@/components/Agent';
 import Logo from '@/components/Logo';
 import TopbarActions from '@/components/TopbarActions';
 import { userAtom } from '@/utils/store';
+import { accountLink } from '@/utils/account-navigation';
 import styles from './index.module.scss';
 
 type Props = {};
@@ -30,6 +31,7 @@ type Props = {};
 export default function User() {
   const { t } = useTranslation('common');
   const currentUser = useAtomValue(userAtom);
+  const loggedIn = Boolean(currentUser?.id);
   const [sidebarExpanded, setSidebarExpanded] = useState(true);
   return (
     <div className={styles.page}>
@@ -58,15 +60,15 @@ export default function User() {
           <span>{t('创建帖子')}</span>
         </Link>
         <nav className={styles.accountNav}>
-          <Link href="/dock/notifications">
+          <Link href={accountLink(loggedIn, '/dock/notifications')}>
             <Bell size={22} />
             <span>{t('通知')}</span>
           </Link>
-          <Link href="/dock/settings/profile">
+          <Link href={accountLink(loggedIn, '/dock/settings/profile')}>
             <Sliders size={22} />
             <span>{t('设置')}</span>
           </Link>
-          <Link href={`/${currentUser?.domain || currentUser?.nickname || 'vincent'}`} className={styles.active}>
+          <Link href={accountLink(loggedIn, `/${currentUser?.domain || currentUser?.nickname || 'vincent'}`)} className={styles.active}>
             <UserSquare size={22} />
             <span>{t('个人主页')}</span>
           </Link>

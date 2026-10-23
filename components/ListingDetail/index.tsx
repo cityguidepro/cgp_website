@@ -28,11 +28,13 @@ import TopbarActions from '@/components/TopbarActions';
 import ContentTag from '@/components/ContentTag';
 import { marketProducts, palActivities } from '@/utils/demo-listings';
 import { userAtom } from '@/utils/store';
+import { accountLink } from '@/utils/account-navigation';
 import styles from './index.module.scss';
 
 export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
   const router = useRouter();
   const user = useAtomValue(userAtom);
+  const loggedIn = Boolean(user?.id);
   const { t } = useTranslation('common');
   const [joined, setJoined] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -90,15 +92,15 @@ export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
           {t('创建帖子')}
         </Link>
         <nav className={styles.accountNav}>
-          <Link href="/dock/notifications">
+          <Link href={accountLink(loggedIn, '/dock/notifications')}>
             <Bell size={22} />
             {t('通知')}
           </Link>
-          <Link href="/dock/settings/profile">
+          <Link href={accountLink(loggedIn, '/dock/settings/profile')}>
             <Sliders size={22} />
             {t('设置')}
           </Link>
-          <Link href={`/${user?.domain || user?.nickname || 'vincent'}`}>
+          <Link href={accountLink(loggedIn, `/${user?.domain || user?.nickname || 'vincent'}`)}>
             <UserSquare size={22} />
             {t('个人主页')}
           </Link>
