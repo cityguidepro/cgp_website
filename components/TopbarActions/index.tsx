@@ -22,6 +22,8 @@ export default function TopbarActions() {
 
   useEffect(() => {
     setHasLogin(isLogin());
+    setLanguageOpen(false);
+    setUserOpen(false);
     setMobileNavOpen(false);
   }, [router.asPath]);
 

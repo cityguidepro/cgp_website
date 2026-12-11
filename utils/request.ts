@@ -9,22 +9,8 @@ enum HttpProtocol {
   GET = 'GET',
 }
 
-export const data = {
-  token: '',
-};
-
-function addAuthTokenToHeader(obj = {}) {
-  const { token } = data;
-  const cookieToken = getCookie(TOKEN_NAME);
-  const headers: API.Obj = {
-    // Origin: 'http://test.api.cityguidepro.com',
-    ...obj,
-  };
-  const headerToken = token || cookieToken;
-  if (headerToken) {
-    headers[TOKEN_NAME] = `bearer ${headerToken}`;
-  }
-  return headers;
+export function authHeaders(token?: string): API.Obj {
+  return token ? { [TOKEN_NAME]: `bearer ${token}` } : {};
 }
 
 export type TResponse<T = any> = {
@@ -40,11 +26,14 @@ export async function request<T>(
   headers: API.Obj,
   body?: API.Obj,
 ): Promise<TResponse<T>> {
+  if (!process.env.NEXT_PUBLIC_API_URL) {
+    return { code: -1, msg: '尚未配置社区 API', data: {} as T };
+  }
   let url = `${process.env.NEXT_PUBLIC_API_URL}${path}`;
   let options: any = {
     method,
     headers: {
-      ...addAuthTokenToHeader(),
+      ...(typeof window !== 'undefined' ? authHeaders(String(getCookie(TOKEN_NAME) || '')) : {}),
       ...headers,
     },
     body,
@@ -101,7 +90,7 @@ async function checkResponseStatus<T>(response: Response): Promise<TResponse<T>>
 
   const unauthorized = response.status === 401 || payload.code === 101;
   if (unauthorized) {
-    deleteCookie(TOKEN_NAME, { path: '/' });
+    if (typeof window !== 'undefined') deleteCookie(TOKEN_NAME, { path: '/' });
     return {
       code: 101,
       msg: payload.msg || '登录已过期，请重新登录',

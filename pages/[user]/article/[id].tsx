@@ -1,4 +1,6 @@
-import type { GetServerSideProps, InferGetServerSidePropsType } from 'next';
+import { authHeaders } from '@/utils/request';
+import { TOKEN_NAME } from '@/utils/constant';
+import type { GetServerSideProps } from 'next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useTranslation } from 'next-i18next';
 import Main from '@/components/Layouts/Main';
@@ -30,29 +32,25 @@ const Article: React.FC<Props> = ({ detail }) => {
   );
 };
 
-// This gets called on every request
 export const getServerSideProps: GetServerSideProps = async ({
   locale,
   query,
+  req,
 }) => {
-  const props = await serverSideTranslations(locale ?? 'en', ['common']);
-  const { id } = query;
-  if (!id) {
-    return { props: { props } };
-  }
-  const data = await article.getUserArticleDetail({
-    article_id: Number(id as string),
-  });
-  console.log('data, ', data);
-  if (data.code === 0) {
-    return {
-      props: {
-        props,
-        detail: data.data.article_info,
-      },
-    };
-  }
-  return { props: { props } };
+  const id = Number(query.id);
+  if (!Number.isSafeInteger(id) || id <= 0) return { notFound: true };
+  const result = await article.getUserArticleDetail(
+    { article_id: id },
+    authHeaders(req.cookies[TOKEN_NAME]),
+  );
+  if (result.code !== 0 || !result.data?.article_info)
+    return { notFound: true };
+  return {
+    props: {
+      ...(await serverSideTranslations(locale ?? 'en', ['common'])),
+      detail: result.data.article_info,
+    },
+  };
 };
 
 export default Article;

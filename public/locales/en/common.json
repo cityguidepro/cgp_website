@@ -1,4 +1,7 @@
 {
+  "加载失败": "Unable to load posts",
+  "重试": "Retry",
+  "正在加载帖子": "Loading posts",
   "%ss 后重发": "Resend in {{s}}s",
   "城市指南": "City Guide",
   "条评论": "comments",

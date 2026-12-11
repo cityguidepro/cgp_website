@@ -1,44 +1,30 @@
+import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
-import { useAtomValue } from 'jotai';
+
 import { useTranslation } from 'next-i18next';
 import {
   ArrowLeft,
-  Bell,
-  BookOpen,
   BookmarkSimple,
-  Buildings,
-  CaretLeft,
-  CaretRight,
   CalendarBlank,
   ChatCircle,
-  GameController,
-  HouseLine,
   MapPin,
-  PlusCircle,
-  ShoppingBag,
-  Sliders,
-  UserSquare,
   Users,
-  Wrench,
 } from '@phosphor-icons/react';
-import Logo from '@/components/Logo';
-import TopbarActions from '@/components/TopbarActions';
+
 import ContentTag from '@/components/ContentTag';
 import { marketProducts, palActivities } from '@/utils/demo-listings';
-import { userAtom } from '@/utils/store';
-import { accountLink } from '@/utils/account-navigation';
+
 import styles from './index.module.scss';
 
 export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
   const router = useRouter();
-  const user = useAtomValue(userAtom);
-  const loggedIn = Boolean(user?.id);
+
   const { t } = useTranslation('common');
   const [joined, setJoined] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [sidebarExpanded, setSidebarExpanded] = useState(true);
+  const sidebarExpanded = useSidebarExpanded();
   const id = Array.isArray(router.query.id)
     ? router.query.id[0]
     : router.query.id;
@@ -50,71 +36,6 @@ export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
 
   return (
     <div className={styles.shell}>
-      <header className={styles.topbar}>
-        <Link href="/explore">
-          <Logo size={30} withTitle color="#173c3d" />
-        </Link>
-        <TopbarActions />
-      </header>
-      <aside
-        className={`${styles.sidebar} ${
-          !sidebarExpanded ? styles.sidebarCollapsed : ''
-        }`}
-      >
-        <nav>
-          <Link href="/explore">
-            <HouseLine size={22} />
-            {t('首页')}
-          </Link>
-          <Link href="/pal" className={kind === 'pal' ? styles.active : ''}>
-            <GameController size={22} />
-            {t('找搭子')}
-          </Link>
-          <Link
-            href="/market"
-            className={kind === 'market' ? styles.active : ''}
-          >
-            <ShoppingBag size={22} />
-            {t('二手好物')}
-          </Link>
-          <Link href="/real-estate">
-            <Buildings size={22} />
-            {t('地产')}
-          </Link>
-          <Link href="/local-service">
-            <Wrench size={22} />
-            {t('本地服务')}
-          </Link>
-          <Link href="/docs"><BookOpen size={22} />{t('文档')}</Link>
-        </nav>
-        <Link href="/dock/publications/edit" className={styles.create}>
-          <PlusCircle size={22} />
-          {t('创建帖子')}
-        </Link>
-        <nav className={styles.accountNav}>
-          <Link href={accountLink(loggedIn, '/dock/notifications')}>
-            <Bell size={22} />
-            {t('通知')}
-          </Link>
-          <Link href={accountLink(loggedIn, '/dock/settings/profile')}>
-            <Sliders size={22} />
-            {t('设置')}
-          </Link>
-          <Link href={accountLink(loggedIn, `/${user?.domain || user?.nickname || 'vincent'}`)}>
-            <UserSquare size={22} />
-            {t('个人主页')}
-          </Link>
-        </nav>
-        <button
-          type="button"
-          className={styles.sidebarToggle}
-          onClick={() => setSidebarExpanded((value) => !value)}
-          aria-label={sidebarExpanded ? '折叠侧边栏' : '展开侧边栏'}
-        >
-          {sidebarExpanded ? <CaretLeft size={16} /> : <CaretRight size={16} />}
-        </button>
-      </aside>
-
       <main
         className={`${styles.main} ${
           !sidebarExpanded ? styles.mainCollapsed : ''

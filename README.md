@@ -1,1 +1,21 @@
-# cgpwebsite
+# Canada Commerce Community 前端
+
+[首页](https://cgp-website-opal.vercel.app/explore/) · [管理后台](https://cgp-website-opal.vercel.app/admin/) · [文档中心](https://cgp-website-opal.vercel.app/docs/) · [文档管理](https://cgp-website-opal.vercel.app/docs-admin/)
+
+生产环境需设置 NEXT_PUBLIC_API_URL、ADMIN_API_URL、ADMIN_API_TOKEN、ADMIN_USERNAME、ADMIN_PASSWORD 和 ADMIN_SESSION_TOKEN。密钥只保存在服务端环境中。
+
+本目录基于 CityGuidePro 的 Next.js Pages Router 前端独立维护，保留原页面、演示内容和品牌。配套 Laravel 后端与管理系统见[后端仓库](https://github.com/cityguidepro/cgp_api_server)。
+
+## 本地运行
+
+使用 Node.js 24 和 npm。首次安装运行 `npm ci`，随后运行 `npm run dev`，访问 [发现页](http://127.0.0.1:4000/explore/) 或 [找搭子](http://127.0.0.1:4000/pal/)。
+
+默认允许展示示例内容。需要真实登录和注册时，在 .env.local 中配置 NEXT_PUBLIC_API_URL，示例见 .env.example。使用 NEXT_PUBLIC_ENABLE_DEMO_CONTENT=false 可关闭发现页与找搭子页的演示数据。修改公开变量后重新构建。管理接口的凭据只在服务端配置。
+
+## 验收
+
+1. 运行 `npm run lint`、`npx tsc --noEmit`、`npm run build`。
+2. 运行 `npm start -- -H 127.0.0.1 -p 4101`。
+3. 在另一终端运行 `node scripts/smoke.mjs`。默认按演示模式检查页面、语言路由与访客跳转。关闭演示数据时运行 `NEXT_PUBLIC_ENABLE_DEMO_CONTENT=false node scripts/smoke.mjs`。
+
+上线前需核实富文本清洗、后端权限、登录过期和账号切换，并评估原有 Next.js 13.4.8 的升级。原站部署脚本和域名配置需单独检查。

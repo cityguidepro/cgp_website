@@ -3,7 +3,20 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'next-i18next';
-import { Bell, BookOpen, Buildings, CaretLeft, CaretRight, GameController, HouseLine, PlusCircle, ShoppingBag, Sliders, UserSquare, Wrench } from '@phosphor-icons/react';
+import {
+  Bell,
+  BookOpen,
+  Buildings,
+  CaretLeft,
+  CaretRight,
+  GameController,
+  HouseLine,
+  PlusCircle,
+  ShoppingBag,
+  Sliders,
+  UserSquare,
+  Wrench,
+} from '@phosphor-icons/react';
 import Logo from '@/components/Logo';
 import TopbarActions from '@/components/TopbarActions';
 import { userAtom } from '@/utils/store';
@@ -14,15 +27,34 @@ import { accountLink } from '@/utils/account-navigation';
 
 type Props = { children?: React.ReactNode; size?: number };
 
-export default function DockLayout({ children }: Props) {
+const Sidebar = React.createContext<boolean | null>(null);
+export const useSidebarExpanded = () => React.useContext(Sidebar) ?? true;
+export function CommunityFrame({ children }: Props) {
   const router = useRouter();
   const { t } = useTranslation('common');
   const user = useAtomValue(userAtom);
   const [expanded, setExpanded] = useState(true);
   const [unread, setUnread] = useState(0);
-  useEffect(() => { const load=()=>notifications.unread().then(r=>r.code===0&&setUnread(r.data.unread_count)).catch(()=>undefined);load();const timer=window.setInterval(load,30000);return()=>window.clearInterval(timer); }, []);
+  useEffect(() => {
+    setUnread(0);
+    if (!user?.id) return;
+    let current = true;
+    const load = async () => {
+      const result = await notifications.unread();
+      if (current && result.code === 0) setUnread(result.data.unread_count);
+    };
+    void load();
+    const timer = window.setInterval(load, 30000);
+    return () => {
+      current = false;
+      window.clearInterval(timer);
+    };
+  }, [user?.id]);
   const loggedIn = Boolean(user?.id);
-  const profileHref = accountLink(loggedIn, `/${user?.domain || user?.nickname || 'vincent'}`);
+  const profileHref = accountLink(
+    loggedIn,
+    `/${user?.domain || user?.nickname || 'vincent'}`,
+  );
   const nav = [
     ['/explore', '首页', HouseLine],
     ['/pal', '找搭子', GameController],
@@ -34,26 +66,97 @@ export default function DockLayout({ children }: Props) {
   return (
     <div className={styles.shell}>
       <header className={styles.topbar}>
-        <Link href="/explore"><Logo size={30} withTitle color="#173c3d" /></Link>
+        <Link href="/explore">
+          <Logo size={30} withTitle color="#173c3d" />
+        </Link>
         <TopbarActions />
       </header>
-      <aside className={`${styles.sidebar} ${!expanded ? styles.collapsed : ''}`}>
-        <nav>{nav.map(([href, label, Icon]) => (
-          <Link href={href} key={label} className={router.asPath.startsWith(href) ? styles.active : ''}>
-            <Icon size={22} /><span>{t(label)}</span>
-          </Link>
-        ))}</nav>
-        <Link href="/dock/publications/edit" className={styles.create}><PlusCircle size={22} /><span>{t('创建帖子')}</span></Link>
-        <nav className={styles.accountNav}>
-          <Link href={accountLink(loggedIn, '/dock/notifications')} className={router.asPath.startsWith('/dock/notifications') ? styles.active : ''}><Bell size={22} /><span>{t('通知')}</span>{unread>0&&<b className={styles.badge}>{unread>99?'99+':unread}</b>}</Link>
-          <Link href={accountLink(loggedIn, '/dock/settings/profile')} className={router.asPath.startsWith('/dock/settings') ? styles.active : ''}><Sliders size={22} /><span>{t('设置')}</span></Link>
-          <Link href={profileHref}><UserSquare size={22} /><span>{t('个人主页')}</span></Link>
+      <aside
+        className={`${styles.sidebar} ${!expanded ? styles.collapsed : ''}`}
+      >
+        <nav>
+          {nav.map(([href, label, Icon]) => (
+            <Link
+              href={href}
+              key={label}
+              aria-label={t(label)}
+              className={
+                router.pathname.startsWith(href) ||
+                (href === '/explore' && router.pathname === '/post/[id]')
+                  ? styles.active
+                  : ''
+              }
+            >
+              <Icon size={22} />
+              <span>{t(label)}</span>
+            </Link>
+          ))}
         </nav>
-        <button type="button" className={styles.toggle} onClick={() => setExpanded((value) => !value)} aria-label={t(expanded ? '折叠侧边栏' : '展开侧边栏')}>
+        <Link
+          aria-label={t('创建帖子')}
+          href="/dock/publications/edit"
+          className={styles.create}
+        >
+          <PlusCircle size={22} />
+          <span>{t('创建帖子')}</span>
+        </Link>
+        <nav className={styles.accountNav}>
+          <Link
+            aria-label={t('通知')}
+            href={accountLink(loggedIn, '/dock/notifications')}
+            className={
+              router.asPath.startsWith('/dock/notifications')
+                ? styles.active
+                : ''
+            }
+          >
+            <Bell size={22} />
+            <span>{t('通知')}</span>
+            {unread > 0 && (
+              <b className={styles.badge}>{unread > 99 ? '99+' : unread}</b>
+            )}
+          </Link>
+          <Link
+            aria-label={t('设置')}
+            href={accountLink(loggedIn, '/dock/settings/profile')}
+            className={
+              router.asPath.startsWith('/dock/settings') ? styles.active : ''
+            }
+          >
+            <Sliders size={22} />
+            <span>{t('设置')}</span>
+          </Link>
+          <Link aria-label={t('个人主页')} href={profileHref}>
+            <UserSquare size={22} />
+            <span>{t('个人主页')}</span>
+          </Link>
+        </nav>
+        <button
+          type="button"
+          className={styles.toggle}
+          onClick={() => setExpanded((value) => !value)}
+          aria-label={t(expanded ? '折叠侧边栏' : '展开侧边栏')}
+        >
           {expanded ? <CaretLeft size={16} /> : <CaretRight size={16} />}
         </button>
       </aside>
-      <main className={`${styles.main} ${!expanded ? styles.mainCollapsed : ''}`}>{children}<LegalFooterLinks /></main>
+      <Sidebar.Provider value={expanded}>{children}</Sidebar.Provider>
     </div>
+  );
+}
+
+export default function DockLayout({ children }: Props) {
+  const expanded = React.useContext(Sidebar);
+  if (expanded === null)
+    return (
+      <CommunityFrame>
+        <DockLayout>{children}</DockLayout>
+      </CommunityFrame>
+    );
+  return (
+    <main className={`${styles.main} ${!expanded ? styles.mainCollapsed : ''}`}>
+      {children}
+      <LegalFooterLinks />
+    </main>
   );
 }

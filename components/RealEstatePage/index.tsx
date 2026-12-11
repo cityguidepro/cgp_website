@@ -1,31 +1,17 @@
+import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import { useAtomValue } from 'jotai';
+
 import { useTranslation } from 'next-i18next';
 import {
-  Bell,
-  BookOpen,
-  Buildings,
   CaretDown,
-  CaretLeft,
-  CaretRight,
-  GameController,
   Heart,
-  HouseLine,
   ListBullets,
   MapPin,
   MapTrifold,
-  PlusCircle,
-  ShoppingBag,
-  Sliders,
-  UserSquare,
-  Wrench,
 } from '@phosphor-icons/react';
-import Logo from '@/components/Logo';
-import TopbarActions from '@/components/TopbarActions';
-import { userAtom } from '@/utils/store';
-import { accountLink } from '@/utils/account-navigation';
+
 import { article } from '@api';
 import { articleToDemoPost } from '@/utils/article-post';
 import ArticleActions from '@/components/ArticleActions';
@@ -76,8 +62,7 @@ export default function RealEstatePage({
   initialSection?: Section;
 }) {
   const router = useRouter();
-  const user = useAtomValue(userAtom);
-  const loggedIn = Boolean(user?.id);
+
   const { t } = useTranslation('common');
   const isEnglish = router.locale === 'en';
   const [saved, setSaved] = useState<number[]>([]);
@@ -89,7 +74,7 @@ export default function RealEstatePage({
     Record<string, string>
   >({});
   const [mapMode, setMapMode] = useState(false);
-  const [sidebarExpanded, setSidebarExpanded] = useState(true);
+  const sidebarExpanded = useSidebarExpanded();
   const [publishedProperties, setPublishedProperties] = useState<DemoPost[]>(
     [],
   );
@@ -274,77 +259,6 @@ export default function RealEstatePage({
 
   return (
     <div className={styles.shell}>
-      <header className={styles.topbar}>
-        <Link href="/explore">
-          <Logo size={30} withTitle color="#173c3d" />
-        </Link>
-        <TopbarActions />
-      </header>
-
-      <aside
-        className={`${styles.collapsed} ${
-          sidebarExpanded ? styles.expanded : ''
-        }`}
-        aria-label={sidebarExpanded ? '展开侧边导航' : '折叠侧边导航'}
-      >
-        <nav>
-          <Link href="/explore" title="首页">
-            <HouseLine size={22} />
-            {sidebarExpanded && <span>{t('首页')}</span>}
-          </Link>
-          <Link href="/pal" title="找搭子">
-            <GameController size={22} />
-            {sidebarExpanded && <span>{t('找搭子')}</span>}
-          </Link>
-          <Link href="/market" title="二手好物">
-            <ShoppingBag size={22} />
-            {sidebarExpanded && <span>{t('二手好物')}</span>}
-          </Link>
-          <Link href="/real-estate" title="地产" className={styles.active}>
-            <Buildings size={22} />
-            {sidebarExpanded && <span>{t('地产')}</span>}
-          </Link>
-          <Link href="/local-service" title="本地服务">
-            <Wrench size={22} />
-            {sidebarExpanded && <span>{t('本地服务')}</span>}
-          </Link>
-          <Link href="/docs" title="文档"><BookOpen size={22} />{sidebarExpanded && <span>{t('文档')}</span>}</Link>
-        </nav>
-        <Link
-          href="/dock/publications/edit"
-          title="创建帖子"
-          className={styles.create}
-        >
-          <PlusCircle size={22} />
-          {sidebarExpanded && <span>{t('创建帖子')}</span>}
-        </Link>
-        <nav className={styles.accountNav}>
-          <Link href={accountLink(loggedIn, '/dock/notifications')} title="通知">
-            <Bell size={22} />
-            {sidebarExpanded && <span>{t('通知')}</span>}
-          </Link>
-          <Link href={accountLink(loggedIn, '/dock/settings/profile')} title="设置">
-            <Sliders size={22} />
-            {sidebarExpanded && <span>{t('设置')}</span>}
-          </Link>
-          <Link
-            href={accountLink(loggedIn, `/${user?.domain || user?.nickname || 'vincent'}`)}
-            title="个人主页"
-          >
-            <UserSquare size={22} />
-            {sidebarExpanded && <span>{t('个人主页')}</span>}
-          </Link>
-        </nav>
-        <button
-          type="button"
-          className={styles.sidebarToggle}
-          onClick={() => setSidebarExpanded((value) => !value)}
-          aria-label={sidebarExpanded ? '折叠侧边栏' : '展开侧边栏'}
-        >
-          {sidebarExpanded ? <CaretLeft size={16} /> : <CaretRight size={16} />}
-        </button>
-      </aside>
-
       <div
         className={`${styles.secondaryNav} ${
           sidebarExpanded ? styles.secondaryNavExpanded : ''
@@ -383,7 +297,9 @@ export default function RealEstatePage({
                 >
                   {locationCity ||
                     (locationProvince &&
-                      (isEnglish ? locationProvince.en : locationProvince.zh)) ||
+                      (isEnglish
+                        ? locationProvince.en
+                        : locationProvince.zh)) ||
                     t('位置')}{' '}
                   <CaretDown size={15} />
                 </button>
@@ -440,7 +356,8 @@ export default function RealEstatePage({
                                 });
                               }}
                             >
-                              {isEnglish ? province.en : province.zh} {t('全部房源')}
+                              {isEnglish ? province.en : province.zh}{' '}
+                              {t('全部房源')}
                             </button>
                             {province.cities.map((city) => (
                               <button

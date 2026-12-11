@@ -19,9 +19,9 @@ export const user = {
   /**
    * getUserInfo - 用户详情
    */
-  getUserInfo() {
+  getUserInfo(headers?: API.Obj) {
     const path = '/user/getUserInfo';
-    return post<API.UserInfo>(path);
+    return post<API.UserInfo>(path, {}, headers);
   },
   getPublicProfile(domain: string) {
     return get<API.PublicProfileResp>('/user/publicProfile', { domain });
@@ -70,9 +70,9 @@ export const user = {
   /**
    * getProInfo - 获取 pro 资料
    */
-  getProInfo() {
+  getProInfo(headers?: API.Obj) {
     const path = '/user/getProInfo';
-    return post<API.GetProInfoResp>(path);
+    return post<API.GetProInfoResp>(path, {}, headers);
   },
   /**
    * setProInfo - 更新 pro 资料
@@ -109,9 +109,9 @@ export const article = {
   /**
    * getUserArticleDetail - 获取详情
    */
-  getUserArticleDetail(data: API.GetUserArticleDetailReq) {
+  getUserArticleDetail(data: API.GetUserArticleDetailReq, headers?: API.Obj) {
     const path = '/article/articleDetail';
-    return post<API.GetUserArticleDetailResp>(path, data);
+    return post<API.GetUserArticleDetailResp>(path, data, headers);
   },
   /**
    * addArticle - 发布文章

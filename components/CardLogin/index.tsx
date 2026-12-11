@@ -8,8 +8,6 @@ import { useTranslation } from 'next-i18next';
 import { store, userAtom } from '@/utils/store';
 import { user } from '@api';
 import { safeInternalRedirect, saveLoginToken } from '@util';
-import { createLocalAccount, loginLocalAccount, loginTestAccount, saveLocalSession } from '@/utils/local-auth';
-import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 
 type Props = {
   children?: React.ReactNode;
@@ -61,15 +59,6 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
         password: login.password,
       });
       if (response.code !== 0) {
-        if (response.code === -1 && DEMO_CONTENT_ENABLED) {
-          const localUser = loginLocalAccount(login.nickname, login.password) || loginTestAccount(login.nickname, login.password);
-          if (localUser) {
-            saveLocalSession(localUser);
-            store.set(userAtom, localUser);
-            router.replace(redirectUri);
-            return;
-          }
-        }
         setFormError(response.msg || '用户名或密码不正确');
         return;
       }
@@ -94,13 +83,6 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
         password: register.password,
       });
       if (registration.code !== 0) {
-        if (registration.code === -1 && DEMO_CONTENT_ENABLED) {
-          const localUser = createLocalAccount(register.nickname.trim(), register.password);
-          saveLocalSession(localUser);
-          store.set(userAtom, localUser);
-          router.replace(redirectUri);
-          return;
-        }
         setFormError(registration.msg || '注册失败，请检查输入');
         return;
       }

@@ -62,6 +62,7 @@ export default function Documentation() {
     ? router.query.slug[0]
     : undefined;
   useEffect(() => {
+    if (!api) { setLoading(false); return; }
     setLoading(true);
     fetch(`${api}/docs/navigation?language=${encodeURIComponent(language)}`)
       .then((r) => r.json())
@@ -78,10 +79,11 @@ export default function Documentation() {
             router.replace(`/docs/${j.data.documents[0].slug}`);
         }
       })
+      .catch(() => setDocument(null))
       .finally(() => setLoading(false));
   }, [language]);
   useEffect(() => {
-    if (!slug) return;
+    if (!slug || !api) return;
     setLoading(true);
     setDocument(null);
     fetch(`${api}/docs/${encodeURIComponent(slug)}`)
@@ -89,6 +91,7 @@ export default function Documentation() {
       .then((j) => {
         if (j.code === 0) setDocument(j.data.document);
       })
+      .catch(() => setDocument(null))
       .finally(() => setLoading(false));
   }, [slug]);
   const filtered = useMemo(() => {
@@ -251,7 +254,7 @@ export default function Documentation() {
           </nav>
         </aside>
         <main className={styles.main}>
-          {loading ? (
+          {!api ? <p role="status">文档服务暂未连接。</p> : loading ? (
             <div className={styles.loading}>
               <Skeleton width="55%" height={34} />
               <Skeleton width="85%" />

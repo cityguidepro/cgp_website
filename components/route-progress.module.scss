@@ -1,0 +1,17 @@
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 1000;
+  pointer-events: none;
+  background: #1685d1;
+  transform-origin: left;
+  animation: advance 6s ease-out forwards;
+}
+@keyframes advance {
+  from { transform: scaleX(.12); }
+  to { transform: scaleX(.94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar { animation: none; }
+}

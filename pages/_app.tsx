@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react';
 import App from 'next/app';
 import { useRouter } from 'next/router';
 import type { AppProps, AppContext } from 'next/app';
-import { deleteCookie } from 'cookies-next';
+import { authHeaders } from '@/utils/request';
 import { appWithTranslation } from 'next-i18next';
-import { Provider } from 'jotai';
+import { Provider, createStore } from 'jotai';
 import initialize from '@/utils/initialize';
 import { user } from '@api';
 import {
@@ -13,11 +13,11 @@ import {
   LOGIN_PATH_PROTECTED,
   TOKEN_NAME,
 } from '@/utils/constant';
-import Loader from '@/components/Loader';
+import RouteProgress from '@/components/RouteProgress';
+import { CommunityFrame } from '@/components/Dock/Layout';
 import { store, userAtom, proAtom } from '@/utils/store';
 import { isServer } from '@util';
 import Router from 'next/router';
-import { getLocalUser } from '@/utils/local-auth';
 
 type AppPropsCustom = AppProps & {
   userInfo?: STORE.UserInfo;
@@ -26,63 +26,50 @@ type AppPropsCustom = AppProps & {
 
 const MyApp = ({ Component, pageProps, userInfo, proInfo }: AppPropsCustom) => {
   const router = useRouter();
-  const [isLoading, setIsLoading] = useState(false);
-  if (userInfo) {
-    store.set(userAtom, userInfo);
-  }
-  if (proInfo) {
-    store.set(proAtom, proInfo);
-  }
+  const shared =
+    /^\/(explore|pal|market|post|real-estate|local-service)(\/|$)/.test(
+      router.pathname,
+    ) ||
+    /^\/dock\/(settings|notifications|publications$)/.test(router.pathname);
+  const page = <Component {...pageProps} />;
+  // Only the browser shares a store across navigations.
+  const [session] = useState(() => {
+    const current = isServer ? createStore() : store;
+    current.set(userAtom, userInfo ?? null);
+    current.set(proAtom, proInfo ?? null);
+    return current;
+  });
   useEffect(() => {
-    if (!userInfo) {
-      const localUser = getLocalUser();
-      if (localUser) store.set(userAtom, localUser);
-    }
-  }, [userInfo]);
-  useEffect(() => {
-    const handleStart = (url: string) => {
-      setIsLoading(true);
-    };
-
-    const handleStop = () => {
-      setIsLoading(false);
-    };
-
-    router.events.on('routeChangeStart', handleStart);
-    router.events.on('routeChangeComplete', handleStop);
-    router.events.on('routeChangeError', handleStop);
-
-    return () => {
-      router.events.off('routeChangeStart', handleStart);
-      router.events.off('routeChangeComplete', handleStop);
-      router.events.off('routeChangeError', handleStop);
-    };
-  }, [router]);
+    session.set(userAtom, userInfo ?? null);
+    session.set(proAtom, proInfo ?? null);
+  }, [session, userInfo, proInfo]);
   return (
-    <Provider store={store}>
-      {isLoading && <Loader />}
-      <Component {...pageProps} />
+    <Provider store={session}>
+      <RouteProgress />
+      {shared ? <CommunityFrame>{page}</CommunityFrame> : page}
     </Provider>
   );
 };
 
 MyApp.getInitialProps = async (context: AppContext) => {
-  initialize(context.ctx);
+  const token = initialize(context.ctx);
   const pageProps = await App.getInitialProps(context); // Retrieves page's `getInitialProps`
 
   let props: any = {
     ...pageProps,
   };
 
+  if (!token) return props;
+  const headers = authHeaders(token);
   try {
-    const userInfo = await user.getUserInfo();
+    const userInfo = await user.getUserInfo(headers);
     if (userInfo.code === 0) {
       props = {
         ...props,
         userInfo: userInfo.data,
       };
       if (userInfo.data.is_pro) {
-        const proInfo = await user.getProInfo();
+        const proInfo = await user.getProInfo(headers);
         if (proInfo.code === 0) {
           props = {
             ...props,
@@ -100,14 +87,18 @@ MyApp.getInitialProps = async (context: AppContext) => {
           LOGIN_PATH_PROTECTED.includes(context.ctx.pathname) &&
           !context.ctx.res?.headersSent
         ) {
-          const next = encodeURIComponent(context.ctx.req?.url || context.ctx.pathname);
+          const next = encodeURIComponent(
+            context.ctx.req?.url || context.ctx.pathname,
+          );
           context.ctx.res?.writeHead(302, {
             Location: `${LOGIN_PAGE_PATHNAME}?next=${next}`,
           });
           context.ctx.res?.end();
         }
       } else if (LOGIN_PATH_PROTECTED.includes(context.ctx.pathname)) {
-        const next = encodeURIComponent(context.ctx.asPath || context.ctx.pathname);
+        const next = encodeURIComponent(
+          context.ctx.asPath || context.ctx.pathname,
+        );
         await Router.replace(`${LOGIN_PAGE_PATHNAME}?next=${next}`);
       }
     }
