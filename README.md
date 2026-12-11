@@ -19,3 +19,9 @@
 3. 在另一终端运行 `node scripts/smoke.mjs`。默认按演示模式检查页面、语言路由与访客跳转。关闭演示数据时运行 `NEXT_PUBLIC_ENABLE_DEMO_CONTENT=false node scripts/smoke.mjs`。
 
 上线前需核实富文本清洗、后端权限、登录过期和账号切换，并评估原有 Next.js 13.4.8 的升级。原站部署脚本和域名配置需单独检查。
+
+## 静态文档发布
+
+本机管理后台通过 Laravel 维护文档。执行 `node scripts/export-docs.mjs` 从 4180 端口导出公开内容，检查 data/published-docs.json 和引用图片后提交。未设置 NEXT_PUBLIC_API_URL 时，构建会将目录及各篇正文生成为 HTML。配置 API 的环境仍使用实时数据。
+
+本机静态验收运行 `NEXT_PUBLIC_API_URL='' BUILD_DIR=.next-release npm run build` 和 `node scripts/check-docs.mjs`。部署后运行 `node scripts/check-docs.mjs --online` 核对线上正文。修改或撤回已发布的文档后，需重新导出、构建并发布。

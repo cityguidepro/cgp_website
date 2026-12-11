@@ -1,3 +1,5 @@
+import type { GetStaticPaths, GetStaticProps } from 'next';
+import published from '@/data/published-docs.json';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -43,26 +45,66 @@ type Settings = {
 };
 const api = process.env.NEXT_PUBLIC_API_URL;
 
-export default function Documentation() {
+type Props = {
+  navigation: Doc[];
+  initialDocument: Doc | null;
+  initialSections: Section[];
+  initialSettings: Settings;
+};
+
+export const getStaticPaths: GetStaticPaths = async ({ locales }) => ({
+  paths: (locales || ['cn']).flatMap((locale) =>
+    [[], ...published.documents.map((d) => [d.slug])].map((slug) => ({
+      params: { slug },
+      locale,
+    })),
+  ),
+  fallback: api ? 'blocking' : false,
+});
+
+export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
+  const parts = params?.slug || [];
+  if (!Array.isArray(parts) || parts.length > 1) return { notFound: true };
+  const entry = parts.length
+    ? published.documents.find((d) => d.slug === parts[0])
+    : published.documents[0];
+  if (!entry && !api) return { notFound: true };
+  return {
+    props: {
+      initialDocument: entry || null,
+      navigation: published.documents.map(
+        ({ content, ...metadata }) => metadata,
+      ),
+      initialSections: published.sections,
+      initialSettings: published.settings,
+    },
+  };
+};
+
+export default function Documentation({
+  navigation,
+  initialDocument,
+  initialSections,
+  initialSettings,
+}: Props) {
   const router = useRouter();
-  const [sections, setSections] = useState<Section[]>([]);
-  const [documents, setDocuments] = useState<Doc[]>([]);
-  const [document, setDocument] = useState<Doc | null>(null);
+  const [sections, setSections] = useState<Section[]>(initialSections);
+  const [documents, setDocuments] = useState<Doc[]>(navigation);
+  const [liveDocument, setDocument] = useState<Doc | null>(null);
+  const document = api ? liveDocument : initialDocument;
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<Record<number, boolean>>({});
   const [drawer, setDrawer] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(api));
   const [language, setLanguage] = useState('zh-CN');
-  const [settings, setSettings] = useState<Settings>({
-    site_title: 'CGP 文档中心',
-    site_description: 'CityGuidePro 产品说明、使用指南与帮助文档',
-    default_language: 'zh-CN',
-  });
-  const slug = Array.isArray(router.query.slug)
-    ? router.query.slug[0]
-    : undefined;
+  const [settings, setSettings] = useState<Settings>(initialSettings);
+  const slug = api
+    ? Array.isArray(router.query.slug)
+      ? router.query.slug[0]
+      : undefined
+    : initialDocument?.slug;
   useEffect(() => {
-    if (!api) { setLoading(false); return; }
+    if (!api) return;
     setLoading(true);
     fetch(`${api}/docs/navigation?language=${encodeURIComponent(language)}`)
       .then((r) => r.json())
@@ -128,7 +170,15 @@ export default function Documentation() {
     const ownDocs = filtered.filter((d) => d.section_id === section.id);
     const nested = children(section.id);
     if (query && !sectionHasMatch(section.id)) return null;
-    const expanded = query ? true : Boolean(open[section.id]);
+    let current = document?.section_id;
+    const ancestors = new Set<number>();
+    while (current && !ancestors.has(current)) {
+      ancestors.add(current);
+      current = sections.find((s) => s.id === current)?.parent_id;
+    }
+    const expanded = query
+      ? true
+      : open[section.id] ?? ancestors.has(section.id);
     const RootIcon = depth === 0 ? BookOpen : Folder;
     return (
       <section
@@ -254,7 +304,7 @@ export default function Documentation() {
           </nav>
         </aside>
         <main className={styles.main}>
-          {!api ? <p role="status">文档服务暂未连接。</p> : loading ? (
+          {loading ? (
             <div className={styles.loading}>
               <Skeleton width="55%" height={34} />
               <Skeleton width="85%" />
@@ -275,6 +325,7 @@ export default function Documentation() {
                 最后更新：
                 {new Date(document.update_time * 1000).toLocaleDateString(
                   language === 'en' ? 'en-CA' : language,
+                  { timeZone: 'America/Vancouver' },
                 )}
               </div>
               <div
