@@ -25,3 +25,9 @@
 本机管理后台通过 Laravel 维护文档。执行 `node scripts/export-docs.mjs` 从 4180 端口导出公开内容，检查 data/published-docs.json 和引用图片后提交。未设置 NEXT_PUBLIC_API_URL 时，构建会将目录及各篇正文生成为 HTML。配置 API 的环境仍使用实时数据。
 
 本机静态验收运行 `NEXT_PUBLIC_API_URL='' BUILD_DIR=.next-release npm run build` 和 `node scripts/check-docs.mjs`。部署后运行 `node scripts/check-docs.mjs --online` 核对线上正文。修改或撤回已发布的文档后，需重新导出、构建并发布。
+
+## Content Hub 线上发布
+
+[登录 Content Hub 管理社区文档](https://cgpcms.vercel.app/admin/collections/cgp-documents)。使用现有超级管理员账号，选择目录并填写标题、网址标识和正文。保存草稿不会替换公开版本。点击发布后，生产站在缓存到期后的首次访问时后台重新生成页面，稍后刷新可见更新。网址标识应保持稳定。原 CGP 登录账号与 Content Hub 账号独立。
+
+生产环境未配置 Laravel API 时，文档页使用 Content Hub 的公开已发布接口，缓存周期为 15 秒。目录仍由 data/published-docs.json 定义。原静态发布脚本仅用于独立静态模式。离线构建不设置 CGP_DOCS_HUB_URL 和 NEXT_PUBLIC_API_URL。测试联调时可将 CGP_DOCS_HUB_URL 指向测试服务，并置空 NEXT_PUBLIC_API_URL。

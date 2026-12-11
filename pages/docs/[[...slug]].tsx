@@ -59,22 +59,46 @@ export const getStaticPaths: GetStaticPaths = async ({ locales }) => ({
       locale,
     })),
   ),
-  fallback: api ? 'blocking' : false,
+  fallback: 'blocking',
 });
 
 export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   const parts = params?.slug || [];
   if (!Array.isArray(parts) || parts.length > 1) return { notFound: true };
+  // The local Laravel editor continues to use its own API. Production reads only published documents.
+  const hub =
+    !api &&
+    (process.env.CGP_DOCS_HUB_URL ||
+      (process.env.VERCEL_ENV === 'production'
+        ? 'https://cgpcms.vercel.app'
+        : ''));
+  let entries: Doc[] = published.documents;
+  if (hub) {
+    const res = await fetch(new URL('/api/cgp-documents/published', hub), {
+      signal: AbortSignal.timeout(10000),
+      redirect: 'error',
+    });
+    // Throw on upstream failure so ISR retains the last successful page.
+    if (!res.ok) throw new Error('Content Hub unavailable: ' + res.status);
+    const feed = await res.json();
+    if (!Array.isArray(feed.documents))
+      throw new Error('Invalid CGP document feed');
+    entries = feed.documents.map((d: Doc) => {
+      const section = published.sections.find((s) => s.id === d.section_id);
+      if (!section || !d.slug || !d.title || typeof d.content !== 'string')
+        throw new Error('Invalid published document');
+      return { ...d, section_title: section.title, language: 'zh-CN' };
+    });
+  }
   const entry = parts.length
-    ? published.documents.find((d) => d.slug === parts[0])
-    : published.documents[0];
-  if (!entry && !api) return { notFound: true };
+    ? entries.find((d) => d.slug === parts[0])
+    : entries.find((d) => d.slug === 'welcome') || entries[0];
+  if (parts.length && !entry && !api) return { notFound: true, revalidate: 15 };
   return {
+    ...(hub ? { revalidate: 15 } : {}),
     props: {
       initialDocument: entry || null,
-      navigation: published.documents.map(
-        ({ content, ...metadata }) => metadata,
-      ),
+      navigation: entries.map(({ content, ...metadata }) => metadata),
       initialSections: published.sections,
       initialSettings: published.settings,
     },
@@ -89,7 +113,8 @@ export default function Documentation({
 }: Props) {
   const router = useRouter();
   const [sections, setSections] = useState<Section[]>(initialSections);
-  const [documents, setDocuments] = useState<Doc[]>(navigation);
+  const [liveDocuments, setDocuments] = useState<Doc[]>(navigation);
+  const documents = api ? liveDocuments : navigation;
   const [liveDocument, setDocument] = useState<Doc | null>(null);
   const document = api ? liveDocument : initialDocument;
   const [query, setQuery] = useState('');
