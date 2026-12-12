@@ -72,6 +72,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
       (process.env.VERCEL_ENV === 'production'
         ? 'https://cgpcms.vercel.app'
         : ''));
+  let sections: Section[] = published.sections;
   let entries: Doc[] = published.documents;
   if (hub) {
     const res = await fetch(new URL('/api/cgp-documents/published', hub), {
@@ -83,8 +84,24 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
     const feed = await res.json();
     if (!Array.isArray(feed.documents))
       throw new Error('Invalid CGP document feed');
+    if (feed.sections !== undefined) {
+      if (!Array.isArray(feed.sections)) throw new Error('Invalid directories');
+      sections = feed.sections;
+      const parents = new Map(sections.map((s) => [s.id, s.parent_id]));
+      if (parents.size !== sections.length) throw new Error('Duplicate directory');
+      for (const section of sections) {
+        const seen = new Set<number>();
+        let id = section.id;
+        do {
+          if (!Number.isInteger(id) || id <= 0 || !parents.has(id) || seen.has(id))
+            throw new Error('Invalid directory tree');
+          seen.add(id);
+          id = parents.get(id)!;
+        } while (id !== 0);
+      }
+    }
     entries = feed.documents.map((d: Doc) => {
-      const section = published.sections.find((s) => s.id === d.section_id);
+      const section = sections.find((s) => s.id === d.section_id);
       if (!section || !d.slug || !d.title || typeof d.content !== 'string')
         throw new Error('Invalid published document');
       return { ...d, section_title: section.title, language: 'zh-CN' };
@@ -99,7 +116,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
     props: {
       initialDocument: entry || null,
       navigation: entries.map(({ content, ...metadata }) => metadata),
-      initialSections: published.sections,
+      initialSections: sections,
       initialSettings: published.settings,
     },
   };
@@ -112,7 +129,8 @@ export default function Documentation({
   initialSettings,
 }: Props) {
   const router = useRouter();
-  const [sections, setSections] = useState<Section[]>(initialSections);
+  const [liveSections, setSections] = useState<Section[]>();
+  const sections = liveSections ?? initialSections;
   const [liveDocuments, setDocuments] = useState<Doc[]>(navigation);
   const documents = api ? liveDocuments : navigation;
   const [liveDocument, setDocument] = useState<Doc | null>(null);
