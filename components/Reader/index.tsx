@@ -169,6 +169,38 @@ export default function Documentation({
       </section>
     );
   };
+  useEffect(() => {
+    if (!drawer) return;
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setDrawer(false);
+    };
+    window.addEventListener('keydown', onEscape);
+    const body = window.document.body;
+    const previousOverflow = body.style.overflow;
+    body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onEscape);
+      body.style.overflow = previousOverflow;
+    };
+  }, [drawer]);
+
+  const searchField = (
+    <label className={styles.search}>
+          <MagnifyingGlass />
+          <input
+            type="search"
+            aria-label={`搜索${noun}`}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={`搜索${noun}`}
+          />
+          {query && (
+            <button onClick={() => setQuery('')} aria-label="清除搜索">
+              <X />
+            </button>
+          )}
+        </label>
+  );
   return (
     <div className={styles.page} data-expanded={expanded}>
       <Head>
@@ -187,6 +219,8 @@ export default function Documentation({
           className={styles.menu}
           onClick={() => setDrawer(true)}
           aria-label={`打开${noun}目录`}
+          aria-expanded={drawer}
+          aria-controls="reader-directory"
         >
           <List />
         </button>
@@ -195,19 +229,7 @@ export default function Documentation({
         </Link>
         <span className={styles.divider} />
         <strong>{settings.site_title}</strong>
-        <label className={styles.search}>
-          <MagnifyingGlass />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={`搜索${noun}`}
-          />
-          {query && (
-            <button onClick={() => setQuery('')} aria-label="清除搜索">
-              <X />
-            </button>
-          )}
-        </label>
+        {searchField}
         <div className={styles.actions}>
           <Link
             href={
@@ -233,13 +255,14 @@ export default function Documentation({
             aria-label="关闭目录"
           />
         )}
-        <aside className={`${styles.sidebar} ${drawer ? styles.open : ''}`}>
+        <aside id="reader-directory" className={`${styles.sidebar} ${drawer ? styles.open : ''}`}>
           <div className={styles.mobileTitle}>
             <strong>{noun}目录</strong>
-            <button onClick={() => setDrawer(false)}>
+            <button type="button" onClick={() => setDrawer(false)} aria-label="关闭目录">
               <X />
             </button>
           </div>
+          <div className={styles.drawerSearch}>{searchField}</div>
           <nav>
             {roots.map((s) => renderSection(s))}
             {!filtered.length && <p>没有匹配的{noun}</p>}

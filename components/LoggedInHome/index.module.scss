@@ -399,13 +399,12 @@
 
 @media (max-width: 1120px) {
   .feedSkeleton { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .column { display: contents; }
   .feed {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .column:last-child {
-    display: none;
-  }
+
 }
 
 @media (max-width: 800px) {
@@ -421,7 +420,7 @@
 
   .content {
     margin-left: 0;
-    padding: 76px 16px 32px;
+    padding: 68px 16px 32px;
   }
 
   .feed {
@@ -429,12 +428,10 @@
     gap: 16px;
   }
 
-  .column:nth-child(n + 3) {
-    display: none;
-  }
+
 }
 
-@media (max-width: 520px) {
+@media (max-width: 639px) {
   .feedSkeleton { grid-template-columns: 1fr; }
   .account span {
     max-width: 90px;
@@ -459,9 +456,7 @@
     font-size: 1.4rem;
   }
 
-  .column:nth-child(n + 2) {
-    display: none;
-  }
+
 
   .card h2 {
     white-space: normal;

@@ -136,10 +136,10 @@
   .mobileMenuButton {
     position: fixed;
     z-index: 82;
-    top: 10px;
-    left: 12px;
-    width: 36px;
-    height: 36px;
+    top: 6px;
+    left: 8px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     display: grid;
     place-items: center;
@@ -188,7 +188,8 @@
     font-size: 1.6rem;
     font-weight: 600;
   }
-  .mobileNav a:hover {
+  .mobileNav a:hover,
+  .mobileNav a[aria-current="page"] {
     background: var(--color-blue100);
     color: var(--color-blue600);
   }
@@ -201,8 +202,9 @@
     border-top: 1px solid var(--color-gray200);
   }
   .actions {
-    gap: 4px;
+    gap: 2px;
   }
+  .iconButton { min-width: 44px; min-height: 44px; }
   .publish {
     width: 36px;
     padding: 0;

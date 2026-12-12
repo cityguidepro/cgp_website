@@ -170,7 +170,7 @@ export default function DirectoryPage() {
               </Button>
             )}
           </div>
-          <div className={market.filterControls}>
+          <div className={market.filterControls + ' ' + styles.filterControls}>
             <SearchInput
               value={query}
               onChange={setQuery}

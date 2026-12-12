@@ -111,13 +111,14 @@ mark.muted {
     grid-template-columns: repeat(6, 1fr);
   }
 }
-@media (max-width: 520px) {
+@media (max-width: 639px) {
   .categories.categories {
     gap: 6px 2px;
     font-size: 1.3rem;
   }
   .categories button {
-    padding: 5px 0;
+    min-height: 56px;
+    padding: 6px 4px;
   }
   .tools {
     gap: 6px;
@@ -131,6 +132,18 @@ mark.muted {
   }
   .tools > div {
     min-width: 0;
+  }
+  .filterControls {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .filterControls > :first-child {
+    width: 100%;
+  }
+  .filterControls > label {
+    min-height: 44px;
+    align-self: flex-start;
   }
   .tools > button {
     grid-column: 1 / -1;

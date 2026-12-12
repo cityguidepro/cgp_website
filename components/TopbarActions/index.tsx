@@ -50,6 +50,11 @@ export default function TopbarActions({
     router.push(router.pathname, router.asPath, { locale });
   };
 
+  const mobileLinks = [
+    ['/explore', '首页'], ['/pal', '找搭子'], ['/market', '二手好物'],
+    ['/directory', '服务商目录'], ['/real-estate', '地产'], ['/local-service', '本地服务'],
+    ['/knowledge', '知识中心'], ['/docs', '文档'],
+  ];
   const languages = [
     { locale: 'en' as const, label: 'English' },
     { locale: 'cn' as const, label: '简体中文' },
@@ -64,6 +69,7 @@ export default function TopbarActions({
           className={styles.mobileMenuButton}
           aria-label={t(mobileNavOpen ? '关闭菜单' : '打开菜单')}
           aria-expanded={mobileNavOpen}
+          aria-controls={mobileNavOpen ? "community-mobile-nav" : undefined}
           onClick={() => setMobileNavOpen((open) => !open)}
         >
           {mobileNavOpen ? <X size={24} /> : <List size={24} />}
@@ -78,13 +84,13 @@ export default function TopbarActions({
             aria-label={t('关闭菜单')}
             onClick={() => setMobileNavOpen(false)}
           />
-          <nav className={styles.mobileNav} aria-label={t('移动端导航')}>
-            <Link href="/explore">{t('首页')}</Link>
-            <Link href="/pal">{t('找搭子')}</Link>
-            <Link href="/market">{t('二手好物')}</Link>
-            <Link href="/directory">{t('服务商目录')}</Link>
-            <Link href="/real-estate">{t('地产')}</Link>
-            <Link href="/local-service">{t('本地服务')}</Link>
+          <nav id="community-mobile-nav" className={styles.mobileNav} aria-label={t('移动端导航')}>
+            {mobileLinks.map(([href, label]) => (
+              <Link key={href} href={href} onClick={() => setMobileNavOpen(false)}
+                aria-current={router.pathname === href || router.pathname.startsWith(href + '/') ? 'page' : undefined}>
+                {t(label)}
+              </Link>
+            ))}
             {hasLogin && (
               <div className={styles.mobileAccountNav}>
                 <Link href="/dock/notifications">{t('通知')}</Link>
