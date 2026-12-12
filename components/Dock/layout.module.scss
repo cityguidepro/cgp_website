@@ -15,3 +15,10 @@
 .main { min-height: 100vh; margin-left: 264px; padding: 88px 24px 48px; transition: margin-left .2s ease; }
 .mainCollapsed { margin-left: 72px; }
 @media (max-width: 800px) { .topbar { height: 56px; padding: 0 16px; } .sidebar { display: none; } .main, .mainCollapsed { margin-left: 0; padding: 72px 16px 32px; } }
+
+.collapsed .create { margin-inline: 0; padding-inline: 8px; }
+.collapsed .accountNav a { position: relative; }
+.collapsed .badge { position: absolute; right: 0; top: 0; }
+@media (min-width: 801px) and (max-height: 680px) {
+  .sidebar nav:first-child { overflow-y: auto; scrollbar-width: thin; }
+}

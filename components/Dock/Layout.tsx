@@ -31,10 +31,50 @@ type Props = { children?: React.ReactNode; size?: number };
 const Sidebar = React.createContext<boolean | null>(null);
 export const useSidebarExpanded = () => React.useContext(Sidebar) ?? true;
 export function CommunityFrame({ children }: Props) {
+  const [expanded, setExpanded] = useState(true);
+  return (
+    <div className={styles.shell}>
+      <header className={styles.topbar}>
+        <Link href="/explore">
+          <Logo size={30} withTitle color="#173c3d" />
+        </Link>
+        <TopbarActions />
+      </header>
+      <CommunitySidebar
+        expanded={expanded}
+        onToggle={() => setExpanded((v) => !v)}
+      />
+      <Sidebar.Provider value={expanded}>{children}</Sidebar.Provider>
+    </div>
+  );
+}
+
+export default function DockLayout({ children }: Props) {
+  const expanded = React.useContext(Sidebar);
+  if (expanded === null)
+    return (
+      <CommunityFrame>
+        <DockLayout>{children}</DockLayout>
+      </CommunityFrame>
+    );
+  return (
+    <main className={`${styles.main} ${!expanded ? styles.mainCollapsed : ''}`}>
+      {children}
+      <LegalFooterLinks />
+    </main>
+  );
+}
+
+export function CommunitySidebar({
+  expanded,
+  onToggle,
+}: {
+  expanded: boolean;
+  onToggle: () => void;
+}) {
   const router = useRouter();
   const { t } = useTranslation('common');
   const user = useAtomValue(userAtom);
-  const [expanded, setExpanded] = useState(true);
   const [unread, setUnread] = useState(0);
   useEffect(() => {
     setUnread(0);
@@ -54,7 +94,7 @@ export function CommunityFrame({ children }: Props) {
   const loggedIn = Boolean(user?.id);
   const profileHref = accountLink(
     loggedIn,
-    `/${user?.domain || user?.nickname || 'vincent'}`,
+    `/${user?.domain || user?.nickname || 'vincent'}`
   );
   const nav = [
     ['/explore', '首页', HouseLine],
@@ -66,99 +106,72 @@ export function CommunityFrame({ children }: Props) {
     ['/docs', '文档', BookOpen],
   ] as const;
   return (
-    <div className={styles.shell}>
-      <header className={styles.topbar}>
-        <Link href="/explore">
-          <Logo size={30} withTitle color="#173c3d" />
-        </Link>
-        <TopbarActions />
-      </header>
-      <aside
-        className={`${styles.sidebar} ${!expanded ? styles.collapsed : ''}`}
-      >
-        <nav>
-          {nav.map(([href, label, Icon]) => (
-            <Link
-              href={href}
-              key={label}
-              aria-label={t(label)}
-              className={
-                router.pathname.startsWith(href) ||
-                (href === '/explore' && router.pathname === '/post/[id]')
-                  ? styles.active
-                  : ''
-              }
-            >
-              <Icon size={22} />
-              <span>{t(label)}</span>
-            </Link>
-          ))}
-        </nav>
-        <Link
-          aria-label={t('创建帖子')}
-          href="/dock/publications/edit"
-          className={styles.create}
-        >
-          <PlusCircle size={22} />
-          <span>{t('创建帖子')}</span>
-        </Link>
-        <nav className={styles.accountNav}>
+    <aside className={`${styles.sidebar} ${!expanded ? styles.collapsed : ''}`}>
+      <nav>
+        {nav.map(([href, label, Icon]) => (
           <Link
-            aria-label={t('通知')}
-            href={accountLink(loggedIn, '/dock/notifications')}
+            href={href}
+            key={label}
+            aria-label={t(label)}
+            title={expanded ? undefined : t(label)}
             className={
-              router.asPath.startsWith('/dock/notifications')
+              router.pathname.startsWith(href) ||
+              (href === '/explore' && router.pathname === '/post/[id]')
                 ? styles.active
                 : ''
             }
           >
-            <Bell size={22} />
-            <span>{t('通知')}</span>
-            {unread > 0 && (
-              <b className={styles.badge}>{unread > 99 ? '99+' : unread}</b>
-            )}
+            <Icon size={22} />
+            <span>{t(label)}</span>
           </Link>
-          <Link
-            aria-label={t('设置')}
-            href={accountLink(loggedIn, '/dock/settings/profile')}
-            className={
-              router.asPath.startsWith('/dock/settings') ? styles.active : ''
-            }
-          >
-            <Sliders size={22} />
-            <span>{t('设置')}</span>
-          </Link>
-          <Link aria-label={t('个人主页')} href={profileHref}>
-            <UserSquare size={22} />
-            <span>{t('个人主页')}</span>
-          </Link>
-        </nav>
-        <button
-          type="button"
-          className={styles.toggle}
-          onClick={() => setExpanded((value) => !value)}
-          aria-label={t(expanded ? '折叠侧边栏' : '展开侧边栏')}
+        ))}
+      </nav>
+      <Link
+        aria-label={t('创建帖子')}
+        href="/dock/publications/edit"
+        className={styles.create}
+      >
+        <PlusCircle size={22} />
+        <span>{t('创建帖子')}</span>
+      </Link>
+      <nav className={styles.accountNav}>
+        <Link
+          aria-label={t('通知')}
+          href={accountLink(loggedIn, '/dock/notifications')}
+          className={
+            router.asPath.startsWith('/dock/notifications') ? styles.active : ''
+          }
         >
-          {expanded ? <CaretLeft size={16} /> : <CaretRight size={16} />}
-        </button>
-      </aside>
-      <Sidebar.Provider value={expanded}>{children}</Sidebar.Provider>
-    </div>
-  );
-}
-
-export default function DockLayout({ children }: Props) {
-  const expanded = React.useContext(Sidebar);
-  if (expanded === null)
-    return (
-      <CommunityFrame>
-        <DockLayout>{children}</DockLayout>
-      </CommunityFrame>
-    );
-  return (
-    <main className={`${styles.main} ${!expanded ? styles.mainCollapsed : ''}`}>
-      {children}
-      <LegalFooterLinks />
-    </main>
+          <Bell size={22} />
+          <span>{t('通知')}</span>
+          {unread > 0 && (
+            <b className={styles.badge}>{unread > 99 ? '99+' : unread}</b>
+          )}
+        </Link>
+        <Link
+          aria-label={t('设置')}
+          href={accountLink(loggedIn, '/dock/settings/profile')}
+          className={
+            router.asPath.startsWith('/dock/settings') ? styles.active : ''
+          }
+        >
+          <Sliders size={22} />
+          <span>{t('设置')}</span>
+        </Link>
+        <Link aria-label={t('个人主页')} href={profileHref}>
+          <UserSquare size={22} />
+          <span>{t('个人主页')}</span>
+        </Link>
+      </nav>
+      <button
+        type="button"
+        className={styles.toggle}
+        aria-expanded={expanded}
+        onClick={onToggle}
+        aria-label={t(expanded ? '折叠侧边栏' : '展开侧边栏')}
+      >
+        {expanded ? <CaretLeft size={16} /> : <CaretRight size={16} />}
+      </button>
+    </aside>
   );
 }

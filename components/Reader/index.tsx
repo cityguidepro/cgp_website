@@ -1,3 +1,4 @@
+import { CommunitySidebar } from '@/components/Dock/Layout';
 import type { Doc, Section, Settings, Props } from './data';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -37,6 +38,7 @@ export default function Documentation({
   const document = api ? liveDocument : initialDocument;
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<Record<number, boolean>>({});
+  const [expanded, setExpanded] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [loading, setLoading] = useState(Boolean(api));
   const [language, setLanguage] = useState('zh-CN');
@@ -168,7 +170,7 @@ export default function Documentation({
     );
   };
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-expanded={expanded}>
       <Head>
         <title>
           {document
@@ -230,6 +232,10 @@ export default function Documentation({
           <ThemeToggle />
         </div>
       </header>
+      <CommunitySidebar
+        expanded={expanded}
+        onToggle={() => setExpanded((v) => !v)}
+      />
       <div className={styles.shell}>
         {drawer && (
           <button

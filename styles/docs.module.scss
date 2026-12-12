@@ -481,3 +481,20 @@
     padding-top: 12px;
   }
 }
+
+@media (min-width: 801px) {
+  .page {
+    --home-nav-width: 72px;
+  }
+  .page[data-expanded='true'] {
+    --home-nav-width: 264px;
+  }
+  .shell {
+    margin-left: var(--home-nav-width);
+    transition: margin-left 0.2s ease;
+  }
+  .sidebar {
+    left: var(--home-nav-width);
+    transition: left 0.2s ease;
+  }
+}
