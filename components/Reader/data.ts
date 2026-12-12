@@ -38,7 +38,7 @@ export const getStaticPaths: GetStaticPaths = async ({ locales }) => ({
     [[], ...published.documents.map((d) => [d.slug])].map((slug) => ({
       params: { slug },
       locale,
-    }))
+    })),
   ),
   fallback: 'blocking',
 });
@@ -65,12 +65,12 @@ export const loadReader =
           knowledge
             ? '/api/cgp-knowledge/published'
             : '/api/cgp-documents/published',
-          hub
+          hub,
         ),
         {
           signal: AbortSignal.timeout(10000),
           redirect: 'error',
-        }
+        },
       );
       // Throw on upstream failure so ISR retains the last successful page.
       if (!res.ok) throw new Error('Content Hub unavailable: ' + res.status);

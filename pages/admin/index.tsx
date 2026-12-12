@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   SignOut,
   UsersThree,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 import ThemeToggle from '@/components/ThemeToggle';
 import styles from '@/styles/admin.module.scss';
 import { adminSessionToken } from '@/utils/admin-auth';

@@ -17,7 +17,7 @@ import {
   Sliders,
   UserSquare,
   Wrench,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 import PageContent from '@/components/PageContent';
 import Agent from '@/components/Agent';
 import Logo from '@/components/Logo';

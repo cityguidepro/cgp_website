@@ -1,0 +1,142 @@
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.categories.categories {
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  font-size: 1.4rem;
+}
+.categories button {
+  justify-content: flex-start;
+  padding-inline: 2px;
+  line-height: 20px;
+}
+.tools,
+.meta,
+.tags,
+.identity,
+.count,
+.detail summary,
+.meta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tools,
+.meta,
+.tags,
+.count {
+  flex-wrap: wrap;
+  font-size: 1.4rem;
+}
+.tags span {
+  color: var(--color-gray700);
+  border: 0;
+  background-color: var(--color-main-content-bg);
+  border-radius: 18px;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+.count {
+  justify-content: space-between;
+  margin-bottom: -12px;
+  font-weight: 600;
+}
+.count span,
+.meta,
+.identity div > span {
+  font-weight: 400;
+  color: var(--color-gray600);
+  font-size: 1.4rem;
+}
+.identity {
+  margin: 12px 0;
+  gap: 12px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--color-kale100);
+  color: var(--color-kale700);
+  font-size: 2rem;
+  font-weight: 700;
+}
+.meta {
+  gap: 8px 18px;
+}
+.meta span {
+  gap: 4px;
+}
+.tags {
+  margin: 14px 0;
+}
+.tags span {
+  padding: 4px 10px;
+  background: var(--color-gray200);
+  border-radius: 5px;
+  cursor: default;
+}
+mark.muted {
+  color: var(--color-gray600);
+  background: none;
+}
+.detail {
+  border-top: 1px solid var(--color-gray200);
+  font-size: 1.4rem;
+}
+.detail summary {
+  cursor: pointer;
+  padding-top: 12px;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.detail summary::-webkit-details-marker {
+  display: none;
+}
+.detail[open] svg {
+  transform: rotate(180deg);
+}
+.detail p {
+  margin-top: 8px;
+  line-height: 1.65;
+}
+@media (max-width: 1210px) {
+  .categories.categories {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .categories.categories {
+    gap: 6px 2px;
+    font-size: 1.3rem;
+  }
+  .categories button {
+    padding: 5px 0;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .categories.categories {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .tools > div {
+    min-width: 0;
+  }
+  .tools > button {
+    grid-column: 1 / -1;
+  }
+}
+
+.categories button span {
+  text-wrap: balance;
+}

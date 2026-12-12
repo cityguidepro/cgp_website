@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import styles from './index.module.scss';
-import { HouseSimple, PenNib, User } from '@phosphor-icons/react';
+import { HouseSimple, PenNib, User } from '@/components/icons';
 
 type Props = {
   size?: number;

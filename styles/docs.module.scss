@@ -12,9 +12,8 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  border-bottom: 1px solid var(--color-divider);
-  background: color-mix(in srgb, var(--color-main-content-bg) 94%, transparent);
-  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-gray200);
+  background: var(--color-main-content-bg);
 }
 .header > a {
   display: flex;
@@ -38,14 +37,7 @@
   color: var(--color-gray600);
   font-weight: 650;
 }
-.languageSelect {
-  height: 36px;
-  padding: 0 30px 0 10px;
-  border: 1px solid var(--color-gray300);
-  border-radius: 7px;
-  background: var(--color-main-content-bg);
-  color: var(--color-gray700);
-}
+
 .search {
   width: min(420px, 34vw);
   height: 40px;
@@ -82,7 +74,7 @@
 .shell {
   padding-top: 64px;
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: 264px minmax(0, 1fr);
   min-height: 100vh;
 }
 .sidebar {
@@ -90,61 +82,80 @@
   top: 64px;
   bottom: 0;
   left: 0;
-  width: 280px;
-  padding: 24px 16px;
-  border-right: 1px solid var(--color-divider);
-  background: var(--color-main-content-bg);
+  width: 264px;
+  padding: 16px;
+  border-right: 1px solid var(--color-gray200);
+  background: var(--color-gray100);
   overflow: auto;
 }
-.sidebar nav {
+.sidebar nav,
+.navGroup,
+.sectionChildren {
   display: grid;
-  gap: 18px;
-}
-.sidebar nav > p {
-  padding: 10px;
-  color: var(--color-gray500);
-}
-.navGroup {
-  padding-left: calc(var(--depth) * 10px);
-}
-.sectionToggle {
-  width: 100%;
-  height: 34px;
-  padding: 0 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--color-gray700);
-  font-weight: 750;
-  cursor: pointer;
-}
-.sectionToggle:hover {
-  background: var(--color-gray100);
-}
-.sectionToggle[aria-expanded='false'] svg {
-  transform: rotate(-90deg);
-}
-.navGroup > div {
-  display: grid;
+  min-width: 0;
   gap: 2px;
 }
-.navGroup a {
-  min-height: 36px;
-  padding: 8px 10px;
-  border-radius: 6px;
+.sidebar nav > p {
+  padding: 8px;
   color: var(--color-gray600);
-  font-size: 1.35rem;
 }
-.navGroup a:hover,
-.navGroup .active {
-  background: var(--color-blue100);
-  color: var(--color-blue600);
+.sectionToggle,
+.documentLink {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-gray600);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
 }
-.navGroup .active {
-  font-weight: 750;
+.sectionToggle {
+  justify-content: space-between;
+  padding-inline-start: calc(8px + var(--indent));
+  cursor: pointer;
+}
+.documentLink {
+  padding-inline-start: calc(16px + var(--indent));
+}
+.navGroup .navGroup > .sectionChildren > .documentLink:has(> span:only-child) {
+  padding-inline-start: calc(8px + var(--indent));
+  justify-content: flex-start;
+  text-align: left;
+}
+.sectionToggle:hover,
+.documentLink:hover,
+.documentLink.active {
+  background: var(--color-gray200);
+  color: var(--color-gray800);
+}
+.sectionName {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+}
+.sectionName span,
+.documentLink span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sectionName svg,
+.documentLink svg,
+.chevron {
+  flex: 0 0 auto;
+}
+.chevron {
+  color: var(--color-gray500);
+  transition: transform 0.18s ease;
+}
+.sectionToggle[aria-expanded='true'] .chevron {
+  transform: rotate(90deg);
 }
 .main {
   grid-column: 2;
@@ -309,108 +320,6 @@
     font-size: 1.5rem;
   }
 }
-.sidebar {
-  padding: 0;
-}
-.sidebarIntro {
-  padding: 24px 20px 20px;
-  border-bottom: 1px solid var(--color-divider);
-}
-.sidebarIntro strong {
-  display: block;
-  font-size: 1.5rem;
-}
-.sidebarIntro p {
-  margin-top: 6px;
-  color: var(--color-gray500);
-  font-size: 1.2rem;
-  line-height: 1.5;
-}
-.sidebar nav {
-  padding: 16px 12px 28px;
-  gap: 8px;
-}
-.navGroup {
-  padding-left: 0;
-}
-.rootGroup {
-  padding: 4px 0 10px;
-  border-bottom: 1px solid var(--color-divider);
-}
-.rootGroup:last-child {
-  border-bottom: 0;
-}
-.sectionToggle {
-  height: 38px;
-  padding: 0 10px;
-}
-.sectionName {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.sectionName svg {
-  flex: 0 0 auto;
-  color: var(--color-gray500);
-}
-.sectionName span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.rootGroup > .sectionToggle {
-  font-size: 1.35rem;
-  color: var(--color-gray800);
-}
-.rootGroup > .sectionToggle .sectionName svg {
-  color: var(--color-blue600);
-}
-.subGroup {
-  margin: 2px 0 0 18px;
-}
-.subGroup > .sectionToggle {
-  height: 34px;
-  font-size: 1.28rem;
-  font-weight: 650;
-}
-.chevron {
-  flex: 0 0 auto;
-  color: var(--color-gray400);
-  transition: transform 0.18s ease;
-}
-.sectionToggle[aria-expanded='true'] .chevron {
-  transform: rotate(90deg);
-}
-.sectionToggle[aria-expanded='false'] svg {
-  transform: none;
-}
-.sectionToggle[aria-expanded='false'] .chevron {
-  transform: rotate(0);
-}
-.sectionChildren {
-  display: grid;
-  gap: 2px;
-}
-.subGroup > .sectionChildren {
-  margin-left: 17px;
-  padding-left: 8px;
-  border-left: 1px solid var(--color-divider);
-}
-.documentLink {
-  min-height: 36px;
-  padding: 8px 10px 8px calc(10px + var(--depth, 0) * 4px) !important;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.documentLink svg {
-  flex: 0 0 auto;
-  color: var(--color-gray400);
-}
-.documentLink.active svg {
-  color: var(--color-blue600);
-}
 .pageNavigation {
   margin-top: 56px;
   padding-top: 24px;
@@ -471,14 +380,6 @@
   }
   .pageNavigation > a {
     min-height: 72px;
-  }
-}
-@media (max-width: 800px) {
-  .sidebarIntro {
-    padding-top: 4px;
-  }
-  .sidebar nav {
-    padding-top: 12px;
   }
 }
 

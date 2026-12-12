@@ -85,3 +85,11 @@
 .menu .selected {
   font-weight: 600;
 }
+
+.trigger > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.trigger > svg {
+  flex: none;
+}

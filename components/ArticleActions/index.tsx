@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BookmarkSimple, Flag, ThumbsUp, UserMinus, UserPlus, X } from '@phosphor-icons/react';
+import { BookmarkSimple, Flag, ThumbsUp, UserMinus, UserPlus, X } from '@/components/icons';
 import { interaction, moderation } from '@api';
 import styles from './index.module.scss';
 

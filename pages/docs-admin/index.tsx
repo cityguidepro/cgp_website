@@ -12,7 +12,7 @@ import {
   Trash,
   UserCircle,
   X,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 import ThemeToggle from '@/components/ThemeToggle';
 import TiptapEditor from '@/components/docs/TiptapEditor';
 import styles from '@/styles/docs-admin.module.scss';

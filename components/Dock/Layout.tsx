@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'next-i18next';
 import {
+  AddressBook,
   Bell,
   BookOpen,
   Books,
@@ -17,7 +18,7 @@ import {
   Sliders,
   UserSquare,
   Wrench,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 import Logo from '@/components/Logo';
 import TopbarActions from '@/components/TopbarActions';
 import { userAtom } from '@/utils/store';
@@ -94,12 +95,13 @@ export function CommunitySidebar({
   const loggedIn = Boolean(user?.id);
   const profileHref = accountLink(
     loggedIn,
-    `/${user?.domain || user?.nickname || 'vincent'}`
+    `/${user?.domain || user?.nickname || 'vincent'}`,
   );
   const nav = [
     ['/explore', '首页', HouseLine],
     ['/pal', '找搭子', GameController],
     ['/market', '二手好物', ShoppingBag],
+    ['/directory', '服务商目录', AddressBook],
     ['/real-estate', '地产', Buildings],
     ['/local-service', '本地服务', Wrench],
     ['/knowledge', '知识中心', Books],

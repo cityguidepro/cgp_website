@@ -4,14 +4,18 @@ import { useEffect, useState } from 'react';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'next-i18next';
 import { setCookie } from 'cookies-next';
-import { CaretDown, Check, Globe, List, Plus, X } from '@phosphor-icons/react';
+import { CaretDown, Check, Globe, List, X } from '@/components/icons';
 import { AVATAR_URL, I18N_NAME } from '@/utils/constant';
 import { userAtom } from '@/utils/store';
 import { handleLogout, isLogin } from '@/utils/util';
 import styles from './index.module.scss';
 import ThemeToggle from '@/components/ThemeToggle';
 
-export default function TopbarActions() {
+export default function TopbarActions({
+  showMobileMenu = true,
+}: {
+  showMobileMenu?: boolean;
+}) {
   const router = useRouter();
   const user = useAtomValue(userAtom);
   const { t } = useTranslation('common');
@@ -54,15 +58,17 @@ export default function TopbarActions() {
 
   return (
     <>
-      <button
-        type="button"
-        className={styles.mobileMenuButton}
-        aria-label={t(mobileNavOpen ? '关闭菜单' : '打开菜单')}
-        aria-expanded={mobileNavOpen}
-        onClick={() => setMobileNavOpen((open) => !open)}
-      >
-        {mobileNavOpen ? <X size={24} /> : <List size={24} />}
-      </button>
+      {showMobileMenu && (
+        <button
+          type="button"
+          className={styles.mobileMenuButton}
+          aria-label={t(mobileNavOpen ? '关闭菜单' : '打开菜单')}
+          aria-expanded={mobileNavOpen}
+          onClick={() => setMobileNavOpen((open) => !open)}
+        >
+          {mobileNavOpen ? <X size={24} /> : <List size={24} />}
+        </button>
+      )}
 
       {mobileNavOpen && (
         <div className={styles.mobileNavLayer}>
@@ -76,9 +82,9 @@ export default function TopbarActions() {
             <Link href="/explore">{t('首页')}</Link>
             <Link href="/pal">{t('找搭子')}</Link>
             <Link href="/market">{t('二手好物')}</Link>
+            <Link href="/directory">{t('服务商目录')}</Link>
             <Link href="/real-estate">{t('地产')}</Link>
             <Link href="/local-service">{t('本地服务')}</Link>
-            <Link href="/dock/publications/edit">{t('创建帖子')}</Link>
             {hasLogin && (
               <div className={styles.mobileAccountNav}>
                 <Link href="/dock/notifications">{t('通知')}</Link>
@@ -93,98 +99,89 @@ export default function TopbarActions() {
       )}
 
       <div className={styles.actions}>
-      <Link href="/dock/publications/edit" className={styles.publish}>
-        <Plus size={18} weight="bold" />
-        {t('发布')}
-      </Link>
+        <ThemeToggle />
 
-      <ThemeToggle />
-
-      <div
-        className={styles.menuWrap}
-        onMouseEnter={() => {
-          setLanguageOpen(true);
-          setUserOpen(false);
-        }}
-        onMouseLeave={() => setLanguageOpen(false)}
-      >
-        <button
-          type="button"
-          className={styles.iconButton}
-          aria-label="切换语言"
-          aria-expanded={languageOpen}
-          onClick={() => {
-            setLanguageOpen((value) => !value);
-            setUserOpen(false);
-          }}
-        >
-          <Globe size={22} />
-        </button>
-        {languageOpen && (
-          <div className={styles.dropdown}>
-            {languages.map((language) => (
-              <button
-                type="button"
-                key={language.locale}
-                className={
-                  router.locale === language.locale
-                    ? styles.languageSelected
-                    : ''
-                }
-                onClick={() => switchLanguage(language.locale)}
-              >
-                {language.label}
-                {router.locale === language.locale && (
-                  <Check size={15} weight="bold" />
-                )}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {hasLogin ? (
         <div
           className={styles.menuWrap}
           onMouseEnter={() => {
-            setUserOpen(true);
-            setLanguageOpen(false);
+            setLanguageOpen(true);
+            setUserOpen(false);
           }}
-          onMouseLeave={() => setUserOpen(false)}
+          onMouseLeave={() => setLanguageOpen(false)}
         >
           <button
             type="button"
-            className={styles.avatarButton}
-            aria-label={t('用户菜单')}
-            aria-expanded={userOpen}
+            className={styles.iconButton}
+            aria-label={t('切换语言')}
+            aria-expanded={languageOpen}
             onClick={() => {
-              setUserOpen((value) => !value);
-              setLanguageOpen(false);
+              setLanguageOpen((value) => !value);
+              setUserOpen(false);
             }}
           >
-            <img src={user?.avatar || AVATAR_URL} alt={t('用户头像')} />
-            <CaretDown size={13} />
+            <Globe size={22} />
           </button>
-          {userOpen && (
-            <div className={`${styles.dropdown} ${styles.userMenu}`}>
-              <Link href={`/${user?.domain || user?.nickname || 'vincent'}`}>
-                {t('个人主页')}
-              </Link>
-              <Link href="/dashboard">{t('后台管理')}</Link>
-              <Link href="/dock/settings/profile">{t('编辑个人资料')}</Link>
-              <Link href="/dock/settings/account">{t('账号与密码')}</Link>
-              <Link href="/dock/settings/help">{t('帮助中心')}</Link>
-              <Link href="/" onClick={handleLogout}>
-                {t('退出登录')}
-              </Link>
+          {languageOpen && (
+            <div className={styles.dropdown}>
+              {languages.map((language) => (
+                <button
+                  type="button"
+                  key={language.locale}
+                  className={
+                    router.locale === language.locale
+                      ? styles.languageSelected
+                      : ''
+                  }
+                  onClick={() => switchLanguage(language.locale)}
+                >
+                  {language.label}
+                  {router.locale === language.locale && (
+                    <Check size={15} weight="bold" />
+                  )}
+                </button>
+              ))}
             </div>
           )}
         </div>
-      ) : (
-        <Link href="/auth" className={styles.login}>
-          {t('登录')}
-        </Link>
-      )}
+
+        {hasLogin && (
+          <div
+            className={styles.menuWrap}
+            onMouseEnter={() => {
+              setUserOpen(true);
+              setLanguageOpen(false);
+            }}
+            onMouseLeave={() => setUserOpen(false)}
+          >
+            <button
+              type="button"
+              className={styles.avatarButton}
+              aria-label={t('用户菜单')}
+              aria-expanded={userOpen}
+              onClick={() => {
+                setUserOpen((value) => !value);
+                setLanguageOpen(false);
+              }}
+            >
+              <img src={user?.avatar || AVATAR_URL} alt={t('用户头像')} />
+              <CaretDown size={13} />
+            </button>
+            {userOpen && (
+              <div className={`${styles.dropdown} ${styles.userMenu}`}>
+                <Link href={`/${user?.domain || user?.nickname || 'vincent'}`}>
+                  {t('个人主页')}
+                </Link>
+                <Link href="/dashboard">{t('后台管理')}</Link>
+                <Link href="/dock/settings/profile">{t('编辑个人资料')}</Link>
+                <Link href="/dock/settings/account">{t('账号与密码')}</Link>
+                <Link href="/dock/settings/help">{t('帮助中心')}</Link>
+                <Link href="/" onClick={handleLogout}>
+                  {t('退出登录')}
+                </Link>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </>
   );

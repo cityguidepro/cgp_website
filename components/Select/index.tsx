@@ -1,9 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import classnames from 'classnames';
-import { CaretDown, Check } from '@phosphor-icons/react';
+import { CaretDown, Check } from '@/components/icons';
 import styles from './index.module.scss';
 
-type Props = Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'value'|'onChange'> & {
+type Props = Omit<
+  React.SelectHTMLAttributes<HTMLSelectElement>,
+  'value' | 'onChange'
+> & {
   children?: React.ReactNode;
   id?: string;
   fullWidth?: boolean;
@@ -26,20 +29,27 @@ const Select: React.FC<Props> = ({
   placeholder = '请选择…',
   ...props
 }) => {
+  const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const customClassName = classnames(
     styles.custom,
     fullWidth ? styles.full : '',
   );
-  const selected = options.find((item) => (item.value || item.text) === value);
+  const selected = options.find((item) => (item.value ?? item.text) === value);
 
   useEffect(() => {
     const close = (event: MouseEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (
+        event.key === 'Escape' &&
+        rootRef.current?.contains(document.activeElement)
+      ) {
+        setOpen(false);
+        trigger.current?.focus();
+      }
     };
     document.addEventListener('mousedown', close);
     document.addEventListener('keydown', closeOnEscape);
@@ -54,6 +64,7 @@ const Select: React.FC<Props> = ({
       <button
         type="button"
         className={`${styles.trigger} ${open ? styles.open : ''}`}
+        ref={trigger}
         id={id}
         disabled={disabled}
         aria-haspopup="listbox"
@@ -67,7 +78,7 @@ const Select: React.FC<Props> = ({
       {open && !disabled && (
         <div className={styles.menu} role="listbox">
           {options.map((item) => {
-            const itemValue = item.value || item.text;
+            const itemValue = item.value ?? item.text;
             const isSelected = itemValue === value;
             return (
               <button
@@ -77,6 +88,7 @@ const Select: React.FC<Props> = ({
                 className={isSelected ? styles.selected : ''}
                 key={`${itemValue}-${item.text}`}
                 onClick={() => {
+                  trigger.current?.focus();
                   onChange(itemValue);
                   setOpen(false);
                 }}

@@ -20,7 +20,7 @@ import {
   Sliders,
   UserSquare,
   Wrench,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 import Logo from '@/components/Logo';
 import TopbarActions from '@/components/TopbarActions';
 import { article, img } from '@api';

@@ -8,14 +8,13 @@ import {
   BookOpen,
   CaretLeft,
   CaretRight,
-  FileText,
   Folder,
   List,
   MagnifyingGlass,
   X,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 import Logo from '@/components/Logo';
-import ThemeToggle from '@/components/ThemeToggle';
+import TopbarActions from '@/components/TopbarActions';
 import Skeleton from '@/components/Skeleton';
 import styles from '@/styles/docs.module.scss';
 
@@ -41,7 +40,8 @@ export default function Documentation({
   const [expanded, setExpanded] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [loading, setLoading] = useState(Boolean(api));
-  const [language, setLanguage] = useState('zh-CN');
+  const language =
+    router.locale === 'en' ? 'en' : router.locale === 'tc' ? 'zh-TW' : 'zh-CN';
   const [settings, setSettings] = useState<Settings>(initialSettings);
   const slug = api
     ? Array.isArray(router.query.slug)
@@ -85,7 +85,7 @@ export default function Documentation({
     const key = query.trim().toLowerCase();
     return key
       ? documents.filter((d) =>
-          `${d.title} ${d.summary}`.toLowerCase().includes(key)
+          `${d.title} ${d.summary}`.toLowerCase().includes(key),
         )
       : documents;
   }, [documents, query]);
@@ -127,11 +127,11 @@ export default function Documentation({
     const RootIcon = depth === 0 ? BookOpen : Folder;
     return (
       <section
-        className={`${styles.navGroup} ${
-          depth === 0 ? styles.rootGroup : styles.subGroup
-        }`}
+        className={styles.navGroup}
         key={section.id}
-        style={{ '--depth': depth } as React.CSSProperties}
+        style={
+          { '--indent': `${Math.min(depth, 2) * 8}px` } as React.CSSProperties
+        }
       >
         <button
           type="button"
@@ -140,7 +140,7 @@ export default function Documentation({
           aria-expanded={expanded}
         >
           <span className={styles.sectionName}>
-            <RootIcon size={depth === 0 ? 17 : 15} />
+            <RootIcon size={depth === 0 ? 22 : 18} />
             <span>{section.title}</span>
           </span>
           {(nested.length > 0 || ownDocs.length > 0) && (
@@ -160,7 +160,7 @@ export default function Documentation({
                 aria-current={d.slug === slug ? 'page' : undefined}
                 onClick={() => setDrawer(false)}
               >
-                <FileText size={14} />
+                {depth !== 1 && <Folder size={18} />}
                 <span>{d.title}</span>
               </Link>
             ))}
@@ -191,7 +191,7 @@ export default function Documentation({
           <List />
         </button>
         <Link href="/explore">
-          <Logo size={30} withTitle color="var(--color-logo-text)" />
+          <Logo size={30} withTitle color="#173c3d" />
         </Link>
         <span className={styles.divider} />
         <strong>{settings.site_title}</strong>
@@ -209,16 +209,6 @@ export default function Documentation({
           )}
         </label>
         <div className={styles.actions}>
-          <select
-            className={styles.languageSelect}
-            value={language}
-            onChange={(e) => setLanguage(e.target.value)}
-            aria-label={`${noun}语言`}
-          >
-            <option value="zh-CN">简体中文</option>
-            <option value="zh-TW">繁體中文</option>
-            <option value="en">English</option>
-          </select>
           <Link
             href={
               knowledge
@@ -228,8 +218,7 @@ export default function Documentation({
           >
             {noun}管理后台
           </Link>
-          <Link href="/explore">返回网站</Link>
-          <ThemeToggle />
+          <TopbarActions showMobileMenu={false} />
         </div>
       </header>
       <CommunitySidebar
@@ -250,10 +239,6 @@ export default function Documentation({
             <button onClick={() => setDrawer(false)}>
               <X />
             </button>
-          </div>
-          <div className={styles.sidebarIntro}>
-            <strong>{settings.site_title}</strong>
-            <p>{settings.site_description}</p>
           </div>
           <nav>
             {roots.map((s) => renderSection(s))}
@@ -284,7 +269,7 @@ export default function Documentation({
                 最后更新：
                 {new Date(document.update_time * 1000).toLocaleDateString(
                   language === 'en' ? 'en-CA' : language,
-                  { timeZone: 'America/Vancouver' }
+                  { timeZone: 'America/Vancouver' },
                 )}
               </div>
               <div

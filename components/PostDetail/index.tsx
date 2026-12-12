@@ -13,7 +13,7 @@ import {
   ShareNetwork,
   Flag,
   UserMinus,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 
 import ContentTag from '@/components/ContentTag';
 import { userAtom } from '@/utils/store';

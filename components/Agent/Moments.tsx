@@ -8,7 +8,7 @@ import ContentTag from '@/components/ContentTag';
 import { article } from '@api';
 import { articleToDemoPost } from '@/utils/article-post';
 import EmptyState from '@/components/EmptyState';
-import { NotePencil } from '@phosphor-icons/react';
+import { NotePencil } from '@/components/icons';
 
 export default function Moments() {
   const router = useRouter();

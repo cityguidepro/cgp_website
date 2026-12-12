@@ -38,3 +38,6 @@ next-env.d.ts
 
 /.next-community/
 /.next-release/
+/.next-directory/
+
+/.next-keyline/

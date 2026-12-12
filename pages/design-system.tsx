@@ -13,7 +13,7 @@ import {
   Trash,
   Wrench,
   X,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 import Logo from '@/components/Logo';
 import ThemeToggle from '@/components/ThemeToggle';
 import Button from '@/components/Button';
@@ -36,6 +36,7 @@ export default function DesignSystem() {
   const [tab, setTab] = useState('all');
   const [showToast, setShowToast] = useState(true);
   const [title, setTitle] = useState('');
+  const [region, setRegion] = useState('');
   const [category, setCategory] = useState('');
   const [description, setDescription] = useState('');
   const [search, setSearch] = useState('');
@@ -58,6 +59,7 @@ export default function DesignSystem() {
         { id: 'tags', label: '标签与状态' },
         { id: 'navigation', label: '导航与 Tabs' },
         { id: 'forms', label: '表单与菜单' },
+        { id: 'select', label: 'Select 下拉选择' },
         { id: 'feedback', label: '反馈与加载' },
       ] },
       { group: 'Patterns', items: [
@@ -346,6 +348,34 @@ export default function DesignSystem() {
                     placeholder="请输入内容"
                   />
                 </label>
+              </div>
+            </Demo>
+            <span id="select" className={styles.docAnchor} />
+            <Demo
+              title="Select 下拉选择"
+              description="默认高度 40px，与中号按钮和搜索框一致。选择作业地后可重置，右侧展示禁用状态。"
+            >
+              <div className={styles.row}>
+                <Select
+                  aria-label="作业地"
+                  value={region}
+                  onChange={setRegion}
+                  options={[
+                    { value: '', text: '全部作业地' },
+                    { value: 'richmond', text: '列治文 Richmond, BC' },
+                    { value: 'toronto', text: '多伦多 Toronto, ON' },
+                  ]}
+                />
+                <Button light onClick={() => setRegion('')}>
+                  重置
+                </Button>
+                <Select
+                  disabled
+                  aria-label="语言（禁用）"
+                  value=""
+                  onChange={() => {}}
+                  options={[{ value: '', text: '全部语言' }]}
+                />
               </div>
             </Demo>
             <Demo

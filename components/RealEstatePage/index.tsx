@@ -10,7 +10,7 @@ import {
   ListBullets,
   MapPin,
   MapTrifold,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 
 import { article } from '@api';
 import { articleToDemoPost } from '@/utils/article-post';

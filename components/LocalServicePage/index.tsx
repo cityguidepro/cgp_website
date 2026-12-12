@@ -8,7 +8,7 @@ import {
   PaintBrush,
   Tree,
   Wind,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 import DockLayout from '@/components/Dock/Layout';
 import LocalServiceNav from '@/components/LocalServiceNav';
 import styles from '@/styles/channels.module.scss';

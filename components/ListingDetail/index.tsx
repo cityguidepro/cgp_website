@@ -11,7 +11,7 @@ import {
   ChatCircle,
   MapPin,
   Users,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 
 import ContentTag from '@/components/ContentTag';
 import { marketProducts, palActivities } from '@/utils/demo-listings';

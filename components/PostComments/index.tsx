@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowBendUpLeft, ChatCircle, Trash, X } from '@phosphor-icons/react';
+import { ArrowBendUpLeft, ChatCircle, Trash, X } from '@/components/icons';
 import { interaction } from '@api';
 import styles from './index.module.scss';
 

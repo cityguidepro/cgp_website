@@ -1,6 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
-import { BookmarkSimple, Chat, ThumbsUp } from '@phosphor-icons/react';
+import { BookmarkSimple, Chat, ThumbsUp } from '@/components/icons';
 
 type Props = {
   item: API.TArticle;

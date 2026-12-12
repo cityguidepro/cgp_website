@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Moon, Sun } from '@phosphor-icons/react';
+import { Moon, Sun } from '@/components/icons';
 import styles from './index.module.scss';
 
 const THEME_KEY = 'cgp-theme';

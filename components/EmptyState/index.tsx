@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Tray } from '@phosphor-icons/react';
+import { Tray } from '@/components/icons';
 import styles from './index.module.scss';
 
 type Props = { title: string; description?: string; actionLabel?: string; actionHref?: string; icon?: React.ReactNode; compact?: boolean };

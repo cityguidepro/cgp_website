@@ -17,7 +17,7 @@ import {
   TALL_HEADER_PAGE,
 } from '@/utils/constant';
 import styles from './index.module.scss';
-import { CaretRight, Globe, List, Plus, X } from '@phosphor-icons/react';
+import { CaretRight, Globe, List, Plus, X } from '@/components/icons';
 import { useTranslation } from 'next-i18next';
 import { isLogin, handleLogout } from '@util';
 import { setCookie } from 'cookies-next';

@@ -27,7 +27,7 @@ type AppPropsCustom = AppProps & {
 const MyApp = ({ Component, pageProps, userInfo, proInfo }: AppPropsCustom) => {
   const router = useRouter();
   const shared =
-    /^\/(explore|pal|market|post|real-estate|local-service)(\/|$)/.test(
+    /^\/(explore|pal|market|directory|post|real-estate|local-service)(\/|$)/.test(
       router.pathname,
     ) ||
     /^\/dock\/(settings|notifications|publications$)/.test(router.pathname);

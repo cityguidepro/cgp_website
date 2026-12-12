@@ -3,7 +3,7 @@ import styles from './index.module.scss';
 import {
   IdentificationCard,
   SealCheck as CircleWavyCheck,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 
 type Props = {
   children?: React.ReactNode;

@@ -1,4 +1,4 @@
-import { CheckCircle, Info, Warning, WarningCircle } from '@phosphor-icons/react';
+import { CheckCircle, Info, Warning, WarningCircle } from '@/components/icons';
 import styles from './index.module.scss';
 type Tone = 'info'|'success'|'warning'|'danger';
 export default function Callout({ title, children, tone='info' }: { title:string; children?:React.ReactNode; tone?:Tone }) {

@@ -4,7 +4,7 @@ import { useTranslation } from 'next-i18next';
 import styles from '@/styles/settings.module.scss';
 import Layout from '@/components/Dock/Settings';
 import Link from 'next/link';
-import { ArrowRight, Cookie, FileText, House, ShieldCheck, Users } from '@phosphor-icons/react';
+import { ArrowRight, Cookie, FileText, House, ShieldCheck, Users } from '@/components/icons';
 
 type Props = {};
 

@@ -14,7 +14,7 @@ import {
   SoccerBall,
   TShirt,
   Wrench,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 
 import { PillTab, PillTabs } from '@/components/PillTabs';
 

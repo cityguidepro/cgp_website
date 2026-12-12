@@ -13,7 +13,7 @@ import {
   PhoneCall,
   SealCheck as CircleWavyCheck,
   TrafficSign,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 import AgentBasicInfo from '@/components/AgentBasicInfo';
 import Button from '@/components/Button';
 import TabContainer from '@/components/TabContainer';

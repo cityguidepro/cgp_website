@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import { ArrowLeft, Compass, HouseLine } from '@phosphor-icons/react';
+import { ArrowLeft, Compass, HouseLine } from '@/components/icons';
 import Logo from '@/components/Logo';
 import ThemeToggle from '@/components/ThemeToggle';
 import styles from '@/styles/error-page.module.scss';

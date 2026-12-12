@@ -3,7 +3,7 @@ import { useTranslation } from 'next-i18next';
 import AgentBasicInfo from '@/components/AgentBasicInfo';
 import Button from '@/components/Button';
 import styles from './index.module.scss';
-import { PhoneCall, Buildings } from '@phosphor-icons/react';
+import { PhoneCall, Buildings } from '@/components/icons';
 
 type Props = {
   actionButton?: boolean;

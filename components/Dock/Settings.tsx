@@ -10,7 +10,7 @@ import {
   BookOpen,
   Lock,
   Pen,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 
 type Props = {
   children?: React.ReactNode;

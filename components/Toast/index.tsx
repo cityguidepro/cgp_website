@@ -1,4 +1,4 @@
-import { CheckCircle, Info, WarningCircle, X } from '@phosphor-icons/react';
+import { CheckCircle, Info, WarningCircle, X } from '@/components/icons';
 import styles from './index.module.scss';
 type Tone='info'|'success'|'danger';
 export default function Toast({ title, message, tone='info', onClose }: { title:string; message?:string; tone?:Tone; onClose?:()=>void }) {

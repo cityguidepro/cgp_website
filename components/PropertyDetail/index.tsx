@@ -6,7 +6,7 @@ import {
   ArrowLeft, Bed, Buildings, Bus, Car, CaretDown, Coffee, Copy,
   ForkKnife, GraduationCap, Heart, MapPin, Ruler, ShareNetwork,
   ShoppingBag, Shower, SpeakerSlash, Tree, UserCircle,
-} from '@phosphor-icons/react';
+} from '@/components/icons';
 import DockLayout from '@/components/Dock/Layout';
 import styles from './index.module.scss';
 import RealEstateNav from '@/components/RealEstateNav';

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { GetServerSideProps } from 'next';
 import Link from 'next/link';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import { ArrowRight, Bell, BookmarkSimple, ChatCircle, CheckCircle, Heart, Megaphone, ShieldCheck, Trash, UserPlus } from '@phosphor-icons/react';
+import { ArrowRight, Bell, BookmarkSimple, ChatCircle, CheckCircle, Heart, Megaphone, ShieldCheck, Trash, UserPlus } from '@/components/icons';
 import Layout from '@/components/Dock/Layout';
 import { notifications } from '@api';
 import styles from './index.module.scss';

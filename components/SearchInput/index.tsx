@@ -1,4 +1,4 @@
-import { MagnifyingGlass, SpinnerGap, X } from '@phosphor-icons/react';
+import { MagnifyingGlass, SpinnerGap, X } from '@/components/icons';
 import styles from './index.module.scss';
 
 type Props = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'|'value'|'onChange'> & {
