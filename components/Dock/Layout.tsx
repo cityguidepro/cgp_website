@@ -6,6 +6,7 @@ import { useTranslation } from 'next-i18next';
 import {
   Bell,
   BookOpen,
+  Books,
   Buildings,
   CaretLeft,
   CaretRight,
@@ -61,6 +62,7 @@ export function CommunityFrame({ children }: Props) {
     ['/market', '二手好物', ShoppingBag],
     ['/real-estate', '地产', Buildings],
     ['/local-service', '本地服务', Wrench],
+    ['/knowledge', '知识中心', Books],
     ['/docs', '文档', BookOpen],
   ] as const;
   return (
