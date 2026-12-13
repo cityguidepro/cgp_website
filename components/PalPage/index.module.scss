@@ -1,3 +1,4 @@
+@use '../Card/surface' as cards;
 .shell {
   min-height: 100vh;
   background: var(--color-gray200);
@@ -116,13 +117,10 @@
   gap: 24px;
 }
 .card {
-  padding: 24px;
+  @include cards.surface(24px);
   display: flex;
   flex-direction: column;
   gap: 16px;
-  border: 1px solid var(--color-gray200);
-  border-radius: 8px;
-  background: var(--color-main-content-bg);
 }
 .cardContent {
   display: flex;

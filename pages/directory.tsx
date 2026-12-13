@@ -3,7 +3,11 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import DirectoryPage from '@/components/DirectoryPage';
 import { categories, type Provider } from '@/components/DirectoryPage/demo';
 
-type Props = { data: Provider[]; unavailable?: boolean };
+type Props = {
+  catalog?: Record<string, string[]>;
+  data: Provider[];
+  unavailable?: boolean;
+};
 export default function Directory(props: Props) {
   return <DirectoryPage {...props} />;
 }
@@ -21,7 +25,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) throw new Error('Directory unavailable');
-    const { providers } = await response.json();
+    const { providers, catalog } = await response.json();
     if (
       !Array.isArray(providers) ||
       !providers.every(
@@ -34,7 +38,9 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
       )
     )
       throw new Error('Invalid directory');
-    return { props: { ...translations, data: providers } };
+    return {
+      props: { ...translations, catalog: catalog || {}, data: providers },
+    };
   } catch {
     return { props: { ...translations, data: [], unavailable: true } };
   }

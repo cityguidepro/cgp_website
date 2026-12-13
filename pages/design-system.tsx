@@ -1,3 +1,4 @@
+import CardExamples from '@/components/Card/Examples';
 import { useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -55,6 +56,7 @@ export default function DesignSystem() {
       ] },
       { group: 'Components', items: [
         { id: 'components', label: '组件总览' },
+        { id: 'cards', label: '卡片 Cards' },
         { id: 'buttons', label: '按钮 Buttons' },
         { id: 'tags', label: '标签与状态' },
         { id: 'navigation', label: '导航与 Tabs' },
@@ -207,6 +209,10 @@ export default function DesignSystem() {
             </div>
           </header>
           <div className={styles.componentGrid}>
+            <span id="cards" className={styles.docAnchor} />
+            <Demo title="卡片 Cards" description="统一使用 12px 圆角、1px 边框和主题背景。服务商卡片可展开查看详情。">
+              <CardExamples />
+            </Demo>
             <span id="buttons" className={styles.docAnchor} />
             <Demo
               title="Buttons"

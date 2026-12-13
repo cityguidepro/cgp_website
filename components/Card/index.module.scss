@@ -1,0 +1,28 @@
+@use './surface';
+.standard {
+  @include surface.surface;
+}
+.spacious {
+  @include surface.surface(24px);
+}
+.media {
+  @include surface.surface(0);
+  overflow: hidden;
+}
+.examples {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  background: var(--color-gray100);
+  border-radius: 12px;
+}
+.examples > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 12px;
+}
+.examples p {
+  font-size: 1.4rem;
+  color: var(--color-gray600);
+  margin-top: 6px;
+}

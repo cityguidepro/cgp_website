@@ -1,0 +1,10 @@
+// Shared by article, section and link cards. Layout stays with the content.
+@mixin surface($padding: 16px) {
+  min-width: 0;
+  padding: $padding;
+  background: var(--color-main-content-bg);
+  border: 1px solid var(--color-gray200);
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(20, 42, 46, 0.035);
+  color: var(--color-gray800);
+}

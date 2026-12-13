@@ -1,3 +1,4 @@
+@use '../Card/surface' as cards;
 .page {
   min-height: 100vh;
   padding: 88px 24px 48px 288px;
@@ -122,10 +123,8 @@
   margin-left: -216px;
 }
 .detailCard {
-  padding: 24px;
+  @include cards.surface(24px);
   overflow: hidden;
-  border-radius: 8px;
-  background: var(--color-main-content-bg);
 }
 .loadingCard {
   padding: 24px;

@@ -1,3 +1,4 @@
+@use '../Card/surface' as cards;
 .realEstateNav { position: sticky; z-index: 6; top: 64px; width: min(1032px, 100%); height: 42px; margin-top: -24px; display: flex; align-items: center; gap: 22px; border-bottom: 1px solid var(--color-gray300); background: transparent; }
 .realEstateNav a { height: 42px; display: flex; align-items: center; color: var(--color-gray600); font-size: 1.4rem; }
 .realEstateNav .navActive { border-bottom: 3px solid var(--color-gray800); color: var(--color-gray800); font-weight: 600; }
@@ -11,7 +12,9 @@
 .thumbnails button { width: 120px; min-width: 120px; padding: 0; border: 0; opacity: .7; cursor: pointer; }
 .thumbnails img { width: 100%; height: 90px; display: block; object-fit: cover; }
 .thumbnails .thumbnailActive { opacity: 1; box-shadow: inset 0 0 0 3px var(--color-blue600); }
-.card, .contactCard { padding: 24px; border-radius: 8px; background: var(--color-main-content-bg); }
+.card, .contactCard {
+  @include cards.surface(24px);
+}
 .card h2, .similar h2 { margin-bottom: 16px; color: var(--color-gray800); font-size: 2.4rem; line-height: 32px; }
 .headingCard { display: grid; grid-template-columns: 1fr auto; gap: 16px; }
 .headingCard h1 { font-size: 2.8rem; line-height: 36px; }

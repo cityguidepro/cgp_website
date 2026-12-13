@@ -1,3 +1,48 @@
+.secondary {
+  margin-bottom: 16px;
+}
+.tools {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(135px, 0.85fr) minmax(
+      200px,
+      2fr
+    );
+  align-items: center;
+  gap: 12px;
+  max-width: 680px;
+}
+.tools > * {
+  min-width: 0;
+}
+.provider.provider {
+  padding: clamp(16px, 2vw, 22px);
+  overflow-wrap: anywhere;
+}
+.identity h2 {
+  font-size: 1.9rem;
+  line-height: 1.4;
+  font-weight: 650;
+  margin-bottom: 3px;
+}
+.identity > div {
+  flex: 1;
+  min-width: 0;
+}
+.identity > a {
+  flex-shrink: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-kale700);
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--color-gray200);
+}
+.identity > a:hover {
+  background: var(--color-kale100);
+}
+.avatar img {
+  object-fit: contain;
+}
 .sr {
   position: absolute;
   width: 1px;
@@ -14,7 +59,6 @@
   padding-inline: 2px;
   line-height: 20px;
 }
-.tools,
 .meta,
 .tags,
 .identity,
@@ -25,20 +69,11 @@
   align-items: center;
   gap: 8px;
 }
-.tools,
 .meta,
 .tags,
 .count {
   flex-wrap: wrap;
   font-size: 1.4rem;
-}
-.tags span {
-  color: var(--color-gray700);
-  border: 0;
-  background-color: var(--color-main-content-bg);
-  border-radius: 18px;
-  padding: 7px 14px;
-  cursor: pointer;
 }
 .count {
   justify-content: space-between;
@@ -53,7 +88,7 @@
   font-size: 1.4rem;
 }
 .identity {
-  margin: 12px 0;
+  margin-bottom: 16px;
   gap: 12px;
 }
 .avatar {
@@ -80,13 +115,10 @@
 }
 .tags span {
   padding: 4px 10px;
-  background: var(--color-gray200);
-  border-radius: 5px;
+  color: var(--color-kale700);
+  background: var(--color-kale100);
+  border-radius: 999px;
   cursor: default;
-}
-mark.muted {
-  color: var(--color-gray600);
-  background: none;
 }
 .detail {
   border-top: 1px solid var(--color-gray200);
@@ -135,19 +167,7 @@ mark.muted {
   .tools > div {
     min-width: 0;
   }
-  .filterControls {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .filterControls > :first-child {
-    width: 100%;
-  }
-  .filterControls > label {
-    min-height: 44px;
-    align-self: flex-start;
-  }
-  .tools > button {
+  .tools > label {
     grid-column: 1 / -1;
   }
 }

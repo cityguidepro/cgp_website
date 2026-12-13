@@ -1,3 +1,4 @@
+@use '../Card/surface' as cards;
 .shell {
   min-height: 100vh;
   background: var(--color-gray200);
@@ -181,9 +182,7 @@
 }
 
 .followCard {
-  padding: 16px;
-  border-radius: 8px;
-  background: var(--color-main-content-bg);
+  @include cards.surface(16px);
 }
 
 .followAuthor {
@@ -289,11 +288,10 @@
 }
 
 .card {
-  min-width: 0;
+  @include cards.surface(16px);
   display: flex;
   flex-direction: column;
   gap: 8px;
-  color: var(--color-gray800);
   transition: transform 0.15s ease;
 
   &:hover {

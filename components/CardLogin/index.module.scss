@@ -1,10 +1,7 @@
+@use '../Card/surface' as cards;
 .card {
+  @include cards.surface(24px);
   width: 100%;
-  box-shadow: 0px 1px 1px rgba(47, 57, 65, 0.25),
-    0px 0px 1px rgba(47, 57, 65, 0.32);
-  border-radius: 4px;
-  background: var(--color-main-content-bg);
-  padding: 2.4rem;
 }
 
 .header {

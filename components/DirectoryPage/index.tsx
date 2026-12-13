@@ -18,6 +18,8 @@ import {
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import LegalFooterLinks from '@/components/LegalFooterLinks';
 import Select from '@/components/Select';
+import Card from '@/components/Card';
+import { PillTabs, PillTab } from '@/components/PillTabs';
 import Button from '@/components/Button';
 import SearchInput from '@/components/SearchInput';
 
@@ -38,28 +40,35 @@ const icons = [
   Storefront,
   Wrench,
 ];
-function Card({ p }: { p: Provider }) {
+export function ProviderCard({ p }: { p: Provider }) {
   const [failed, setFailed] = useState('');
   return (
-    <article className={market.card}>
-      <div className={market.priceRow}>
-        <div>
-          <strong>{p.price || '需询价'}</strong>
-        </div>
-        <mark className={p.status === '可接单' ? undefined : styles.muted}>
-          {p.status}
-        </mark>
-      </div>
+    <Card className={styles.provider}>
       <div className={styles.identity}>
         <span aria-hidden className={styles.avatar}>
           {p.avatar?.startsWith('https://') && failed !== p.avatar ? (
-            <img src={p.avatar} alt="" width={46} height={46} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(p.avatar || '')} />
-          ) : p.name[0]}
+            <img
+              src={p.avatar}
+              alt=""
+              width={46}
+              height={46}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              onError={() => setFailed(p.avatar || '')}
+            />
+          ) : (
+            p.name[0]
+          )}
         </span>
         <div>
           <h2>{p.name}</h2>
-          <span>{p.category}</span>
+          <span>{[p.category, ...(p.subcategories || [])].join(' · ')}</span>
         </div>
+        {p.website && (
+          <a href={p.website} target="_blank" rel="noopener noreferrer">
+            访问官网 ↗
+          </a>
+        )}
       </div>
       <div className={styles.meta}>
         <span>
@@ -84,30 +93,23 @@ function Card({ p }: { p: Provider }) {
         <p>{p.intro}</p>
         {p.services.length > 3 && <p>全部服务 · {p.services.join('、')}</p>}
         <div className={styles.contacts}>
-          {p.website && (
-            <a href={p.website} target="_blank" rel="noopener noreferrer">
-              访问官网 ↗
-            </a>
+          {p.email && <a href={'mailto:' + p.email}>{p.email}</a>}
+          {p.phone && (
+            <a href={'tel:' + p.phone.replace(/[^+0-9]/g, '')}>{p.phone}</a>
           )}
-          {p.status !== '暂停接单' && (
-            <>
-              {p.email && <a href={'mailto:' + p.email}>{p.email}</a>}
-              {p.phone && (
-                <a href={'tel:' + p.phone.replace(/[^+0-9]/g, '')}>{p.phone}</a>
-              )}
-              {p.wechat && <span>微信 · {p.wechat}</span>}
-            </>
-          )}
+          {p.wechat && <span>微信 · {p.wechat}</span>}
         </div>
       </details>
-    </article>
+    </Card>
   );
 }
 export default function DirectoryPage({
   data,
+  catalog = {},
   unavailable,
 }: {
   data: Provider[];
+  catalog?: Record<string, string[]>;
   unavailable?: boolean;
 }) {
   const areas = Array.from(
@@ -120,7 +122,7 @@ export default function DirectoryPage({
   const [query, setQuery] = useState('');
   const [area, setArea] = useState('');
   const [lang, setLang] = useState('');
-  const [available, setAvailable] = useState(false);
+  const [sub, setSub] = useState('');
   const result = data.filter(
     (p) =>
       (!category || category === p.category) &&
@@ -128,8 +130,15 @@ export default function DirectoryPage({
         p.coverage === '全国' ||
         p.coverage.split('、').includes(area)) &&
       (!lang || p.languages.includes(lang)) &&
-      (!available || p.status === '可接单') &&
-      [p.name, p.category, p.coverage, ...p.services, p.intro]
+      (!sub || p.subcategories?.includes(sub)) &&
+      [
+        p.name,
+        p.category,
+        ...(p.subcategories || []),
+        p.coverage,
+        ...p.services,
+        p.intro,
+      ]
         .join(' ')
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
@@ -138,7 +147,7 @@ export default function DirectoryPage({
     setCategory('');
     setArea('');
     setLang('');
-    setAvailable(false);
+    setSub('');
     setQuery('');
   }
   return (
@@ -160,7 +169,10 @@ export default function DirectoryPage({
                 key={label}
                 aria-pressed={category === label}
                 className={category === label ? market.categoryActive : ''}
-                onClick={() => setCategory(label)}
+                onClick={() => {
+                  setCategory(label);
+                  setSub('');
+                }}
               >
                 <Icon size={25} weight="fill" />
                 <span>{label || '全部'}</span>
@@ -169,6 +181,21 @@ export default function DirectoryPage({
           })}
         </div>
         <div className={market.filters}>
+          {category && catalog[category]?.length > 0 && (
+            <div className={styles.secondary}>
+              <PillTabs key={category} label={category + '二级分类'}>
+                {['', ...catalog[category]].map((tag) => (
+                  <PillTab
+                    key={tag}
+                    active={sub === tag}
+                    onClick={() => setSub(tag)}
+                  >
+                    {tag || '全部'}
+                  </PillTab>
+                ))}
+              </PillTabs>
+            </div>
+          )}
           <div className={styles.tools}>
             <Select
               aria-label="服务范围"
@@ -188,35 +215,27 @@ export default function DirectoryPage({
                 ...languages.map((value) => ({ value, text: value })),
               ]}
             />
-            {(category || area || lang || available || query) && (
-              <Button type="button" light onClick={reset}>
-                清空筛选
-              </Button>
-            )}
-          </div>
-          <div className={market.filterControls + ' ' + styles.filterControls}>
             <SearchInput
               value={query}
               onChange={setQuery}
               placeholder="搜索服务商、服务范围或服务项目"
               aria-label="搜索服务商"
             />
-            <label>
-              <input
-                type="checkbox"
-                checked={available}
-                onChange={(e) => setAvailable(e.target.checked)}
-              />
-              只看可接单
-            </label>
           </div>
         </div>
         <div className={market.products}>
           <div className={styles.count} role="status">
-            {category || '全部服务商'} · {result.length} 家
+            <span>
+              {sub || category || '全部服务商'} · {result.length} 家
+            </span>
+            {(category || area || lang || query) && (
+              <Button type="button" light onClick={reset}>
+                清空筛选
+              </Button>
+            )}
           </div>
           {result.map((p) => (
-            <Card p={p} key={p.id ?? p.name} />
+            <ProviderCard p={p} key={p.id ?? p.name} />
           ))}
           {!result.length && (
             <div className={market.empty}>
@@ -233,7 +252,6 @@ export default function DirectoryPage({
                   重新加载
                 </button>
               )}
-              {!!data.length && <button onClick={reset}>清空筛选</button>}
             </div>
           )}
         </div>

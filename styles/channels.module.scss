@@ -1,3 +1,4 @@
+@use '../components/Card/surface' as cards;
 .channel {
   max-width: 1032px;
   margin: 0 auto;
@@ -47,9 +48,7 @@
   gap: var(--space-2);
 }
 .agent {
-  padding: var(--space-3);
-  border-radius: 6px;
-  background: var(--color-main-content-bg);
+  @include cards.surface(24px);
 }
 .agentHead {
   display: flex;
@@ -170,11 +169,7 @@
   gap: var(--space-2);
 }
 .serviceCard {
-  padding: var(--space-3);
-  border: 1px solid var(--color-gray200);
-  border-radius: 6px;
-  background: var(--color-main-content-bg);
-  color: inherit;
+  @include cards.surface(24px);
 }
 .serviceIcon {
   width: 42px;
@@ -226,9 +221,7 @@
   gap: 16px;
 }
 .contractor {
-  padding: var(--space-2);
-  border-radius: 6px;
-  background: var(--color-main-content-bg);
+  @include cards.surface(16px);
 }
 .contractorHead {
   display: flex;

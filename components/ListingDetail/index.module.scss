@@ -1,3 +1,4 @@
+@use '../Card/surface' as cards;
 .shell {
   min-height: 100vh;
   background: var(--color-gray200);
@@ -112,9 +113,7 @@
   font-size: 1.4rem;
 }
 .detailCard {
-  padding: 24px;
-  border-radius: 8px;
-  background: var(--color-main-content-bg);
+  @include cards.surface(24px);
 }
 .badge {
   align-self: flex-start;
