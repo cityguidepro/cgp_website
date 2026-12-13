@@ -60,10 +60,12 @@ function Card({ p }: { p: Provider }) {
         </div>
       </div>
       <div className={styles.meta}>
-        <span>
-          <MapPin size={17} />
-          作业地 · {p.city}
-        </span>
+        {p.city?.trim() && (
+          <span>
+            <MapPin size={17} />
+            作业地 · {p.city}
+          </span>
+        )}
         <span>
           <Globe size={17} />
           覆盖 · {p.coverage}
@@ -112,7 +114,7 @@ export default function DirectoryPage({
   data: Provider[];
   unavailable?: boolean;
 }) {
-  const cities = Array.from(new Set(data.map((p) => p.city)));
+  const cities = Array.from(new Set(data.map((p) => p.city).filter(Boolean)));
   const languages = Array.from(new Set(data.flatMap((p) => p.languages)));
 
   const expanded = useSidebarExpanded();
