@@ -12,6 +12,11 @@ export const categories = [
 ] as const;
 type Category = (typeof categories)[number];
 export type Provider = {
+  id?: number;
+  website?: string;
+  email?: string;
+  phone?: string;
+  wechat?: string;
   name: string;
   category: Category;
   city: string;

@@ -21,8 +21,8 @@ import LegalFooterLinks from '@/components/LegalFooterLinks';
 import Select from '@/components/Select';
 import Button from '@/components/Button';
 import SearchInput from '@/components/SearchInput';
-import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
-import { categories, providers, type Provider } from './demo';
+
+import { categories, type Provider } from './demo';
 import market from '@/components/MarketPage/index.module.scss';
 import styles from './index.module.scss';
 
@@ -39,10 +39,6 @@ const icons = [
   Storefront,
   Wrench,
 ];
-const data = DEMO_CONTENT_ENABLED ? providers : [];
-const cities = Array.from(new Set(data.map((p) => p.city)));
-const languages = Array.from(new Set(data.flatMap((p) => p.languages)));
-
 function Card({ p }: { p: Provider }) {
   return (
     <article className={market.card}>
@@ -88,11 +84,37 @@ function Card({ p }: { p: Provider }) {
           <CaretDown size={16} />
         </summary>
         <p>{p.intro}</p>
+        {p.services.length > 3 && <p>全部服务 · {p.services.join('、')}</p>}
+        <div className={styles.contacts}>
+          {p.website && (
+            <a href={p.website} target="_blank" rel="noopener noreferrer">
+              访问官网 ↗
+            </a>
+          )}
+          {p.status !== '暂停接单' && (
+            <>
+              {p.email && <a href={'mailto:' + p.email}>{p.email}</a>}
+              {p.phone && (
+                <a href={'tel:' + p.phone.replace(/[^+0-9]/g, '')}>{p.phone}</a>
+              )}
+              {p.wechat && <span>微信 · {p.wechat}</span>}
+            </>
+          )}
+        </div>
       </details>
     </article>
   );
 }
-export default function DirectoryPage() {
+export default function DirectoryPage({
+  data,
+  unavailable,
+}: {
+  data: Provider[];
+  unavailable?: boolean;
+}) {
+  const cities = Array.from(new Set(data.map((p) => p.city)));
+  const languages = Array.from(new Set(data.flatMap((p) => p.languages)));
+
   const expanded = useSidebarExpanded();
   const [category, setCategory] = useState('');
   const [query, setQuery] = useState('');
@@ -190,17 +212,25 @@ export default function DirectoryPage() {
         <div className={market.products}>
           <div className={styles.count} role="status">
             {category || '全部服务商'} · {result.length} 家
-            {DEMO_CONTENT_ENABLED && <span>示例数据 · 报价仅供演示</span>}
           </div>
           {result.map((p) => (
-            <Card p={p} key={p.name} />
+            <Card p={p} key={p.id ?? p.name} />
           ))}
           {!result.length && (
             <div className={market.empty}>
               <AddressBook size={36} />
               <strong>
-                {data.length ? '没有符合条件的服务商' : '服务商资料整理中'}
+                {unavailable
+                  ? '暂时无法加载服务商目录'
+                  : data.length
+                  ? '没有符合条件的服务商'
+                  : '服务商资料整理中'}
               </strong>
+              {unavailable && (
+                <button onClick={() => window.location.reload()}>
+                  重新加载
+                </button>
+              )}
               {!!data.length && <button onClick={reset}>清空筛选</button>}
             </div>
           )}
