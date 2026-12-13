@@ -1,25 +1,19 @@
+import TopbarSurface from '@/components/TopbarActions/TopbarSurface';
+import { communityModuleFor, communityModules, isCommunityEntryActive } from '@/utils/community-navigation';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'next-i18next';
 import {
-  AddressBook,
   Bell,
-  BookOpen,
-  Books,
-  Buildings,
   CaretLeft,
   CaretRight,
-  GameController,
-  HouseLine,
   PlusCircle,
-  ShoppingBag,
   Sliders,
   UserSquare,
-  Wrench,
 } from '@/components/icons';
-import Logo from '@/components/Logo';
+import CommunityTopbarStart from '@/components/TopbarActions/CommunityTopbarStart';
 import TopbarActions from '@/components/TopbarActions';
 import { userAtom } from '@/utils/store';
 import styles from './layout.module.scss';
@@ -33,19 +27,21 @@ const Sidebar = React.createContext<boolean | null>(null);
 export const useSidebarExpanded = () => React.useContext(Sidebar) ?? true;
 export function CommunityFrame({ children }: Props) {
   const [expanded, setExpanded] = useState(true);
+
   return (
     <div className={styles.shell}>
-      <header className={styles.topbar}>
-        <Link href="/explore">
-          <Logo size={30} withTitle color="#173c3d" />
-        </Link>
+      <TopbarSurface className={styles.topbar}>
+        <CommunityTopbarStart />
         <TopbarActions />
-      </header>
+      </TopbarSurface>
       <CommunitySidebar
         expanded={expanded}
         onToggle={() => setExpanded((v) => !v)}
       />
       <Sidebar.Provider value={expanded}>{children}</Sidebar.Provider>
+      <div className={`${styles.siteFooter} ${expanded ? '' : styles.siteFooterCollapsed}`}>
+        <LegalFooterLinks />
+      </div>
     </div>
   );
 }
@@ -61,7 +57,6 @@ export default function DockLayout({ children }: Props) {
   return (
     <main className={`${styles.main} ${!expanded ? styles.mainCollapsed : ''}`}>
       {children}
-      <LegalFooterLinks />
     </main>
   );
 }
@@ -97,16 +92,8 @@ export function CommunitySidebar({
     loggedIn,
     `/${user?.domain || user?.nickname || 'vincent'}`,
   );
-  const nav = [
-    ['/explore', '首页', HouseLine],
-    ['/pal', '找搭子', GameController],
-    ['/market', '二手好物', ShoppingBag],
-    ['/directory', '服务商目录', AddressBook],
-    ['/real-estate', '地产', Buildings],
-    ['/local-service', '本地服务', Wrench],
-    ['/knowledge', '知识中心', Books],
-    ['/docs', '文档', BookOpen],
-  ] as const;
+  const currentModule = communityModuleFor(router.pathname);
+  const nav = communityModules[currentModule].entries;
   return (
     <aside className={`${styles.sidebar} ${!expanded ? styles.collapsed : ''}`}>
       <nav>
@@ -117,8 +104,7 @@ export function CommunitySidebar({
             aria-label={t(label)}
             title={expanded ? undefined : t(label)}
             className={
-              router.pathname.startsWith(href) ||
-              (href === '/explore' && router.pathname === '/post/[id]')
+              isCommunityEntryActive(router.pathname, href)
                 ? styles.active
                 : ''
             }
@@ -128,14 +114,14 @@ export function CommunitySidebar({
           </Link>
         ))}
       </nav>
-      <Link
+      {currentModule === 'local' && <Link
         aria-label={t('创建帖子')}
         href="/dock/publications/edit"
         className={styles.create}
       >
         <PlusCircle size={22} />
         <span>{t('创建帖子')}</span>
-      </Link>
+      </Link>}
       <nav className={styles.accountNav}>
         <Link
           aria-label={t('通知')}

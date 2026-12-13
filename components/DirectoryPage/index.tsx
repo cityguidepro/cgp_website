@@ -1,3 +1,4 @@
+import { coverageOptions, languageOptions, matchesDirectoryFilter } from './filters';
 import { useState } from 'react';
 import {
   AddressBook,
@@ -11,14 +12,11 @@ import {
   Scales,
   Storefront,
   Wrench,
-  Globe,
-  Translate,
-  CaretDown,
 } from '@/components/icons';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
-import LegalFooterLinks from '@/components/LegalFooterLinks';
 import Select from '@/components/Select';
 import Card from '@/components/Card';
+import ContentTag from '@/components/ContentTag';
 import { PillTabs, PillTab } from '@/components/PillTabs';
 import Button from '@/components/Button';
 import SearchInput from '@/components/SearchInput';
@@ -66,33 +64,13 @@ export function ProviderCard({ p }: { p: Provider }) {
           <span>{[p.category, ...(p.subcategories || [])].join(' · ')}</span>
         </div>
         {p.website && (
-          <a href={p.website} target="_blank" rel="noopener noreferrer">
+          <Button href={p.website} size="small" target="_blank" rel="noopener noreferrer">
             访问官网 ↗
-          </a>
+          </Button>
         )}
       </div>
-      <div className={styles.meta}>
-        <span>
-          <Globe size={17} />
-          覆盖 · {p.coverage}
-        </span>
-        <span>
-          <Translate size={17} />
-          {p.languages.join(' / ')}
-        </span>
-      </div>
-      <div className={styles.tags}>
-        {p.services.slice(0, 3).map((s) => (
-          <span key={s}>{s}</span>
-        ))}
-      </div>
-      <details className={styles.detail}>
-        <summary>
-          查看详情
-          <CaretDown size={16} />
-        </summary>
-        <p>{p.intro}</p>
-        {p.services.length > 3 && <p>全部服务 · {p.services.join('、')}</p>}
+      {p.intro && <p className={styles.intro}>{p.intro}</p>}
+      {(p.email || p.phone || p.wechat) && (
         <div className={styles.contacts}>
           {p.email && <a href={'mailto:' + p.email}>{p.email}</a>}
           {p.phone && (
@@ -100,7 +78,16 @@ export function ProviderCard({ p }: { p: Provider }) {
           )}
           {p.wechat && <span>微信 · {p.wechat}</span>}
         </div>
-      </details>
+      )}
+      <div className={styles.meta}>
+        {p.coverage && <span>覆盖 · {p.coverage}</span>}
+        {p.languages.length > 0 && <span>{p.languages.join(' / ')}</span>}
+      </div>
+      <div className={styles.tags}>
+        {p.services.map((s) => (
+          <ContentTag key={s} showHash={false}>{s}</ContentTag>
+        ))}
+      </div>
     </Card>
   );
 }
@@ -113,11 +100,6 @@ export default function DirectoryPage({
   catalog?: Record<string, string[]>;
   unavailable?: boolean;
 }) {
-  const areas = Array.from(
-    new Set(data.flatMap((p) => p.coverage?.split('、') || [])),
-  ).filter(Boolean);
-  const languages = Array.from(new Set(data.flatMap((p) => p.languages)));
-
   const expanded = useSidebarExpanded();
   const [category, setCategory] = useState('');
   const [query, setQuery] = useState('');
@@ -127,10 +109,8 @@ export default function DirectoryPage({
   const result = data.filter(
     (p) =>
       (!category || category === p.category) &&
-      (!area ||
-        p.coverage === '全国' ||
-        p.coverage.split('、').includes(area)) &&
-      (!lang || p.languages.includes(lang)) &&
+      matchesDirectoryFilter(coverageOptions, area, p.coverage.split(/[、,，/·]/)) &&
+      matchesDirectoryFilter(languageOptions, lang, p.languages) &&
       (!sub || p.subcategories?.includes(sub)) &&
       [
         p.name,
@@ -203,8 +183,8 @@ export default function DirectoryPage({
               value={area}
               onChange={setArea}
               options={[
+                ...coverageOptions.map(([value]) => ({ value, text: value })),
                 { value: '', text: '全部服务范围' },
-                ...areas.map((value) => ({ value, text: value })),
               ]}
             />
             <Select
@@ -213,7 +193,7 @@ export default function DirectoryPage({
               onChange={setLang}
               options={[
                 { value: '', text: '全部语言' },
-                ...languages.map((value) => ({ value, text: value })),
+                ...languageOptions.map(([value]) => ({ value, text: value })),
               ]}
             />
             <SearchInput
@@ -257,7 +237,6 @@ export default function DirectoryPage({
             </div>
           )}
         </div>
-        <LegalFooterLinks />
       </main>
     </div>
   );

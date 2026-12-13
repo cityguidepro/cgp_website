@@ -22,6 +22,15 @@ export type DemoPost = {
   propertyDetails?: Record<string, unknown>;
 };
 
+export function postAuthor(post: DemoPost | null, unnamed: string) {
+  const isSample = post && demoPosts.some((sample) => sample.id === post.id);
+  return {
+    authorDomain: post?.authorDomain || (isSample ? 'kathleen' : undefined),
+    authorName: post?.authorName || (isSample ? 'Kathleen' : unnamed),
+    authorAvatar: post?.authorAvatar || '/placeholder.svg',
+  };
+}
+
 export const demoPosts: DemoPost[] = [
   {
     id: 'connected-world',

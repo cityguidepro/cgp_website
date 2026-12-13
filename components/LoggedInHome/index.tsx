@@ -4,24 +4,21 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { useTranslation } from 'next-i18next';
 
-import { DemoPost, demoPostColumns, demoPosts } from '@/utils/demo-posts';
+import { DemoPost, demoPostColumns, demoPosts, postAuthor } from '@/utils/demo-posts';
 import { getLocalPosts } from '@/utils/local-posts';
 import usePublishedPosts from '@/hooks/usePublishedPosts';
 
 import styles from './index.module.scss';
 import ContentTag from '@/components/ContentTag';
 import { PillTab, PillTabs } from '@/components/PillTabs';
-import LegalFooterLinks from '@/components/LegalFooterLinks';
 import EmptyState from '@/components/EmptyState';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import ArticleActions from '@/components/ArticleActions';
 import Skeleton from '@/components/Skeleton';
 
-function PostCard({ post }: { post: DemoPost }) {
+export function PostCard({ post }: { post: DemoPost }) {
   const { t } = useTranslation('common');
-  const authorDomain = post.authorDomain || 'kathleen';
-  const authorName = post.authorName || 'Kathleen';
-  const authorAvatar = post.authorAvatar || '/placeholder.svg';
+  const { authorDomain, authorName, authorAvatar } = postAuthor(post, t('社区用户'));
   return (
     <article className={styles.card}>
       <Link href={`/post/${post.id}`} className={styles.cardContent}>
@@ -47,7 +44,7 @@ function PostCard({ post }: { post: DemoPost }) {
         <ContentTag className={styles.tag}>{post.tag}</ContentTag>
       </Link>
       <div className={styles.author}>
-        <Link href={`/${authorDomain}`} className={styles.authorProfile}>
+        <Link href={authorDomain ? `/${authorDomain}` : `/post/${post.id}`} className={styles.authorProfile}>
           <img
             loading="lazy"
             decoding="async"
@@ -73,22 +70,21 @@ function PostCard({ post }: { post: DemoPost }) {
         articleId={/^[0-9]+$/.test(post.id) ? Number(post.id) : undefined}
         authorId={post.authorId}
         contentKey={post.id}
+        showBlock={false}
         compact
       />
     </article>
   );
 }
 
-function FollowCard({ post }: { post: DemoPost }) {
+export function FollowCard({ post }: { post: DemoPost }) {
   const { t } = useTranslation('common');
-  const authorDomain = post.authorDomain || 'kathleen';
-  const authorName = post.authorName || 'Kathleen';
-  const authorAvatar = post.authorAvatar || '/placeholder.svg';
+  const { authorDomain, authorName, authorAvatar } = postAuthor(post, t('社区用户'));
 
   return (
     <article className={styles.followCard}>
       <div className={styles.followAuthor}>
-        <Link href={`/${authorDomain}`}>
+        <Link href={authorDomain ? `/${authorDomain}` : `/post/${post.id}`}>
           <img
             loading="lazy"
             decoding="async"
@@ -97,7 +93,7 @@ function FollowCard({ post }: { post: DemoPost }) {
           />
         </Link>
         <div>
-          <Link href={`/${authorDomain}`}>
+          <Link href={authorDomain ? `/${authorDomain}` : `/post/${post.id}`}>
             <strong>{authorName}</strong>
           </Link>
           {post.createTime ? (
@@ -139,6 +135,7 @@ function FollowCard({ post }: { post: DemoPost }) {
         articleId={/^[0-9]+$/.test(post.id) ? Number(post.id) : undefined}
         authorId={post.authorId}
         contentKey={post.id}
+        showBlock={false}
       />
     </article>
   );
@@ -256,7 +253,6 @@ export default function LoggedInHome() {
             </div>
           )}
         </div>
-        <LegalFooterLinks />
       </main>
     </div>
   );

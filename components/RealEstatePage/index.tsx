@@ -18,13 +18,12 @@ import ArticleActions from '@/components/ArticleActions';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import type { DemoPost } from '@/utils/demo-posts';
 import styles from './index.module.scss';
-import LegalFooterLinks from '@/components/LegalFooterLinks';
 import EmptyState from '@/components/EmptyState';
 import SearchInput from '@/components/SearchInput';
 import RealEstateNav from '@/components/RealEstateNav';
 import { CANADA_LOCATIONS } from '@/utils/canada-locations';
 
-const properties = Array.from({ length: 6 }, (_, index) => ({
+export const properties = Array.from({ length: 6 }, (_, index) => ({
   id: index + 1,
   price: index % 2 ? '$1,398,000' : '$1,225,000',
   address:
@@ -56,6 +55,55 @@ const mlsFilters = {
 };
 
 type Section = 'home' | 'mls' | 'rent';
+export function PropertyCard({
+  property,
+  rental = false,
+  saved,
+  onToggleSaved,
+}: {
+  property: (typeof properties)[number];
+  rental?: boolean;
+  saved: boolean;
+  onToggleSaved: () => void;
+}) {
+  const { t } = useTranslation('common');
+  return (
+    <article className={styles.property}>
+      <Link
+        href={`/real-estate/${property.id}`}
+        className={styles.propertyDetailLink}
+        aria-label={`查看 ${property.address} 房源详情`}
+      />
+      <div className={styles.propertyImage}>
+        <img src="/figma/real-estate/property.jpg" alt="房源室内照片" />
+        <span>● • • •</span>
+      </div>
+      <div className={styles.propertyBody}>
+        <div className={styles.propertyPrice}>
+          <strong>{property.price}</strong>
+          <button type="button" onClick={() => onToggleSaved()}>
+            <Heart size={17} weight={saved ? 'fill' : 'regular'} />
+            {saved ? t('已收藏') : t('收藏')}
+          </button>
+        </div>
+        <p>{property.address}</p>
+        <p>3 bed · 3 bath · 1410 sqft</p>
+        <span>
+          {rental
+            ? '整租 · 可入住 · 12个月起租'
+            : 'MLS® Number: R2561492　· 20 days'}
+        </span>
+      </div>
+      <ArticleActions
+        contentKey={`property-${property.id}`}
+        compact
+        mode="author"
+      />
+      <ArticleActions contentKey={`property-${property.id}`} compact />
+    </article>
+  );
+}
+
 export default function RealEstatePage({
   initialSection = 'home',
 }: {
@@ -219,42 +267,13 @@ export default function RealEstatePage({
     );
 
   const propertyCard = (property: (typeof properties)[number]) => (
-    <article className={styles.property} key={property.id}>
-      <Link
-        href={`/real-estate/${property.id}`}
-        className={styles.propertyDetailLink}
-        aria-label={`查看 ${property.address} 房源详情`}
-      />
-      <div className={styles.propertyImage}>
-        <img src="/figma/real-estate/property.jpg" alt="房源室内照片" />
-        <span>● • • •</span>
-      </div>
-      <div className={styles.propertyBody}>
-        <div className={styles.propertyPrice}>
-          <strong>{property.price}</strong>
-          <button type="button" onClick={() => toggleSaved(property.id)}>
-            <Heart
-              size={17}
-              weight={saved.includes(property.id) ? 'fill' : 'regular'}
-            />
-            {saved.includes(property.id) ? t('已收藏') : t('收藏')}
-          </button>
-        </div>
-        <p>{property.address}</p>
-        <p>3 bed · 3 bath · 1410 sqft</p>
-        <span>
-          {activeSection === 'rent'
-            ? '整租 · 可入住 · 12个月起租'
-            : 'MLS® Number: R2561492　· 20 days'}
-        </span>
-      </div>
-      <ArticleActions
-        contentKey={`property-${property.id}`}
-        compact
-        mode="author"
-      />
-      <ArticleActions contentKey={`property-${property.id}`} compact />
-    </article>
+    <PropertyCard
+      key={property.id}
+      property={property}
+      rental={activeSection === 'rent'}
+      saved={saved.includes(property.id)}
+      onToggleSaved={() => toggleSaved(property.id)}
+    />
   );
 
   return (
@@ -505,7 +524,6 @@ export default function RealEstatePage({
               {visibleProperties.map(propertyCard)}
             </section>
           )}
-          <LegalFooterLinks />
         </main>
       ) : (
         <main
@@ -679,7 +697,9 @@ export default function RealEstatePage({
           <footer className={styles.disclaimer}>
             <h2>版权声明</h2>
             <p>
-              {DEMO_CONTENT_ENABLED ? "本地预览可包含演示房源。" : "房源信息以实际发布来源为准。"}
+              {DEMO_CONTENT_ENABLED
+                ? '本地预览可包含演示房源。'
+                : '房源信息以实际发布来源为准。'}
             </p>
             <p>
               The REALTOR® trademark is controlled by The Canadian Real Estate
@@ -687,7 +707,6 @@ export default function RealEstatePage({
               active real-estate listing.
             </p>
           </footer>
-          <LegalFooterLinks />
         </main>
       )}
     </div>

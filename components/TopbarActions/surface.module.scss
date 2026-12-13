@@ -1,0 +1,16 @@
+.surface {
+  --topbar-background: color-mix(in srgb, var(--color-main-content-bg) 92%, transparent);
+  isolation: isolate;
+  border-bottom: 1px solid var(--color-divider);
+  background: var(--topbar-background);
+}
+
+// Keep the filter on its own layer so fixed menus still anchor to the viewport.
+.surface::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: '';
+  backdrop-filter: blur(14px);
+}

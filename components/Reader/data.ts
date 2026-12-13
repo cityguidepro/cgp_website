@@ -1,4 +1,5 @@
 import type { GetStaticPaths, GetStaticProps } from 'next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import published from '@/data/published-docs.json';
 export type Section = {
   id: number;
@@ -115,6 +116,7 @@ export const loadReader =
     return {
       ...(hub ? { revalidate: 15 } : {}),
       props: {
+        ...(await serverSideTranslations(locale ?? 'cn', ['common'])),
         initialDocument: entry || null,
         navigation: entries.map(({ content, ...metadata }) => metadata),
         initialSections: sections,

@@ -6,7 +6,7 @@ import DockLayout from '@/components/Dock/Layout';
 import LocalServiceNav from '@/components/LocalServiceNav';
 import Select from '@/components/Select';
 import styles from '@/styles/channels.module.scss';
-const pros = [
+export const pros = [
   {
     name: 'Mike 郭师傅',
     service: '浴室翻新',
@@ -44,6 +44,45 @@ const pros = [
     language: '中文',
   },
 ];
+export function ContractorCard({
+  pro,
+  index = 0,
+}: {
+  pro: (typeof pros)[number];
+  index?: number;
+}) {
+  const { t } = useTranslation('common');
+  return (
+    <article className={styles.contractor}>
+      <div className={styles.contractorHead}>
+        <img
+          src={
+            index % 2 ? '/figma/pal/avatar-2.png' : '/figma/pal/avatar-1.png'
+          }
+          alt={pro.name}
+        />
+        <div>
+          <h2>{pro.name}</h2>
+          <p className={styles.rating}>
+            ★★★★☆{' '}
+            <span className={styles.subtle}>
+              {8 + index} {t('条评论')}
+            </span>
+          </p>
+          <small>
+            {pro.service} · {pro.area} · {pro.language}
+          </small>
+        </div>
+      </div>
+      <div className={styles.workSamples}>
+        <img src="/figma/home/bathroom.jpg" alt="浴室翻新" />
+        <img src="/figma/home/house.jpg" alt="房屋项目" />
+      </div>
+      <button className={styles.primary}>{t('获取报价')}</button>
+    </article>
+  );
+}
+
 export default function ContractorsPage() {
   const router = useRouter();
   const { t } = useTranslation('common');
@@ -117,33 +156,8 @@ export default function ContractorsPage() {
           {t('找到')} {filtered.length} {t('位服务商')}
         </p>
         <section className={styles.contractors}>
-          {filtered.map((pro, i) => (
-            <article className={styles.contractor} key={pro.name}>
-              <div className={styles.contractorHead}>
-                <img
-                  src={
-                    i % 2
-                      ? '/figma/pal/avatar-2.png'
-                      : '/figma/pal/avatar-1.png'
-                  }
-                  alt={pro.name}
-                />
-                <div>
-                  <h2>{pro.name}</h2>
-                  <p className={styles.rating}>
-                    ★★★★☆ <span className={styles.subtle}>{8 + i} {t('条评论')}</span>
-                  </p>
-                  <small>
-                    {pro.service} · {pro.area} · {pro.language}
-                  </small>
-                </div>
-              </div>
-              <div className={styles.workSamples}>
-                <img src="/figma/home/bathroom.jpg" alt="浴室翻新" />
-                <img src="/figma/home/house.jpg" alt="房屋项目" />
-              </div>
-              <button className={styles.primary}>{t('获取报价')}</button>
-            </article>
+          {filtered.map((pro, index) => (
+            <ContractorCard key={pro.name} pro={pro} index={index} />
           ))}
         </section>
       </div>

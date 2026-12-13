@@ -1,5 +1,7 @@
+import TopbarSurface from '@/components/TopbarActions/TopbarSurface';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import CardExamples from '@/components/Card/Examples';
+import ReaderTopbar from '@/components/Reader/ReaderTopbar';
 import { useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -43,6 +45,7 @@ export default function DesignSystem() {
   const [description, setDescription] = useState('');
   const [search, setSearch] = useState('');
   const [docSearch, setDocSearch] = useState('');
+  const [topbarSearch, setTopbarSearch] = useState('');
   const [activeSection, setActiveSection] = useState('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
@@ -61,6 +64,7 @@ export default function DesignSystem() {
         { id: 'buttons', label: '按钮 Buttons' },
         { id: 'tags', label: '标签与状态' },
         { id: 'navigation', label: '导航与 Tabs' },
+        { id: 'reader-topbar', label: '知识中心顶栏' },
         { id: 'forms', label: '表单与菜单' },
         { id: 'select', label: 'Select 下拉选择' },
         { id: 'feedback', label: '反馈与加载' },
@@ -103,7 +107,7 @@ export default function DesignSystem() {
         <title>CGP Design System</title>
         <meta name="description" content="CityGuidePro UI Kit 与设计规范" />
       </Head>
-      <header className={styles.topbar}>
+      <TopbarSurface className={styles.topbar}>
         <div className={styles.brandArea}>
           <button type="button" className={styles.mobileMenu} onClick={() => setSidebarOpen(true)} aria-label="打开文档目录" aria-expanded={sidebarOpen}><List /></button>
           <Link href="/explore"><Logo size={30} withTitle color="var(--color-logo-text)" /></Link>
@@ -116,7 +120,7 @@ export default function DesignSystem() {
           {docSearch && <button type="button" onClick={() => setDocSearch('')} aria-label="清除搜索"><X /></button>}
         </label>
         <div className={styles.topActions}><Link href="/explore">返回网站</Link><ThemeToggle /></div>
-      </header>
+      </TopbarSurface>
       <div className={styles.docsShell}>
         {sidebarOpen && <button type="button" className={styles.scrim} aria-label="关闭文档目录" onClick={() => setSidebarOpen(false)} />}
         <aside className={`${styles.docsSidebar} ${sidebarOpen ? styles.sidebarOpen : ''}`}>
@@ -211,7 +215,7 @@ export default function DesignSystem() {
           </header>
           <div className={styles.componentGrid}>
             <span id="cards" className={styles.docAnchor} />
-            <Demo title="卡片 Cards" description="统一使用 12px 圆角、1px 边框和主题背景。服务商卡片可展开查看详情。">
+            <Demo title="卡片 Cards" description="基础卡片和各频道使用的实际卡片。">
               {DEMO_CONTENT_ENABLED && <CardExamples />}
             </Demo>
             <span id="buttons" className={styles.docAnchor} />
@@ -312,20 +316,35 @@ export default function DesignSystem() {
                 <Avatar name="Kathleen" size="large" status="offline" />
               </div>
             </Demo>
+            <span id="reader-topbar" className={styles.docAnchor} />
+            <Demo
+              title="知识中心顶栏"
+              description="品牌入口、模块导航、知识搜索、管理后台、主题与语言切换。"
+              className={styles.topbarDemo}
+            >
+              <ReaderTopbar
+                knowledge
+                embedded
+                noun="知识"
+                query={topbarSearch}
+                onQueryChange={setTopbarSearch}
+              />
+            </Demo>
             <span id="forms" className={styles.docAnchor} />
             <Demo
               title="Form controls"
               description="输入、搜索、下拉菜单和多行文本使用统一高度、圆角与焦点状态"
             >
               <div className={styles.formDemo}>
-                <label>
-                  搜索
+                <div className={styles.formField}>
+                  <label htmlFor="design-system-form-search">搜索</label>
                   <SearchInput
+                    id="design-system-form-search"
                     value={search}
                     onChange={setSearch}
                     placeholder="搜索内容"
                   />
-                </label>
+                </div>
                 <label>
                   标题
                   <TextInput
@@ -468,13 +487,15 @@ function Demo({
   title,
   description,
   children,
+  className,
 }: {
   title: string;
   description: string;
   children: React.ReactNode;
+  className?: string;
 }) {
   return (
-    <article className={styles.demo}>
+    <article className={className ? `${styles.demo} ${className}` : styles.demo}>
       <h3>{title}</h3>
       <p>{description}</p>
       <div className={styles.canvas}>{children}</div>

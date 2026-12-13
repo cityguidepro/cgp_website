@@ -7,6 +7,8 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   children?: React.ReactNode;
   className?: string;
   href?: string;
+  target?: React.HTMLAttributeAnchorTarget;
+  rel?: string;
   filled?: boolean;
   loading?: boolean;
   noBorder?: boolean;
@@ -23,6 +25,8 @@ const Button: React.FC<Props> = ({
   children,
   className,
   href,
+  target,
+  rel,
   filled,
   loading,
   noBorder,
@@ -52,7 +56,7 @@ const Button: React.FC<Props> = ({
     '--button-border': border || undefined,
   } as React.CSSProperties;
   const content = <span className={styles.box}>{loading && <span className={styles.spinner} aria-hidden="true" />}{children}</span>;
-  if (href) return <Link href={href} className={customClassName} style={style}>{content}</Link>;
+  if (href) return <Link href={href} target={target} rel={rel} className={customClassName} style={style}>{content}</Link>;
   return <button {...props} disabled={props.disabled || loading} aria-busy={loading || undefined} className={customClassName} style={style}>{content}</button>;
 };
 

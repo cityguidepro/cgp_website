@@ -29,7 +29,6 @@ import { article } from '@api';
 import { articleToDemoPost } from '@/utils/article-post';
 import type { DemoPost } from '@/utils/demo-posts';
 import styles from './index.module.scss';
-import LegalFooterLinks from '@/components/LegalFooterLinks';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 
 import SearchInput from '@/components/SearchInput';
@@ -53,6 +52,57 @@ const primaryCategories = MARKET_PRIMARY_CATEGORIES.map((label, index) => ({
   label,
   icon: categoryIcons[index],
 }));
+
+export function MarketProductCard({
+  product,
+}: {
+  product: (typeof marketProducts)[number];
+}) {
+  return (
+    <article className={styles.card}>
+      <div className={styles.priceRow}>
+        <div>
+          <strong>${product.price}</strong>
+          <del>${product.oldPrice}</del>
+          <span>包邮</span>
+        </div>
+        <mark>{product.condition}</mark>
+      </div>
+      <Link href={`/market/${product.id}`} className={styles.productLink}>
+        <h2>{product.title}</h2>
+        <p>{product.description}</p>
+        <img
+          className={styles.productImage}
+          src="/figma/market/iphone.jpg"
+          alt={product.title}
+        />
+      </Link>
+      <div className={styles.author}>
+        <Link
+          href={`/${product.authorDomain}`}
+          className={styles.authorProfile}
+        >
+          <img
+            src={
+              product.authorDomain === 'alex'
+                ? '/figma/pal/avatar-2.png'
+                : '/figma/market/avatar.png'
+            }
+            alt={product.authorName}
+          />
+          <strong>{product.authorName}</strong>
+        </Link>
+        <span>1小时前</span>
+        <ArticleActions
+          contentKey={`market-${product.id}`}
+          compact
+          mode="author"
+        />
+      </div>
+      <ArticleActions contentKey={`market-${product.id}`} compact />
+    </article>
+  );
+}
 
 export default function MarketPage() {
   const { t } = useTranslation('common');
@@ -236,54 +286,9 @@ export default function MarketPage() {
               </div>
             )}
           {visibleProducts.map((product) => (
-            <article className={styles.card} key={product.id}>
-              <div className={styles.priceRow}>
-                <div>
-                  <strong>${product.price}</strong>
-                  <del>${product.oldPrice}</del>
-                  <span>包邮</span>
-                </div>
-                <mark>{product.condition}</mark>
-              </div>
-              <Link
-                href={`/market/${product.id}`}
-                className={styles.productLink}
-              >
-                <h2>{product.title}</h2>
-                <p>{product.description}</p>
-                <img
-                  className={styles.productImage}
-                  src="/figma/market/iphone.jpg"
-                  alt={product.title}
-                />
-              </Link>
-              <div className={styles.author}>
-                <Link
-                  href={`/${product.authorDomain}`}
-                  className={styles.authorProfile}
-                >
-                  <img
-                    src={
-                      product.authorDomain === 'alex'
-                        ? '/figma/pal/avatar-2.png'
-                        : '/figma/market/avatar.png'
-                    }
-                    alt={product.authorName}
-                  />
-                  <strong>{product.authorName}</strong>
-                </Link>
-                <span>1小时前</span>
-                <ArticleActions
-                  contentKey={`market-${product.id}`}
-                  compact
-                  mode="author"
-                />
-              </div>
-              <ArticleActions contentKey={`market-${product.id}`} compact />
-            </article>
+            <MarketProductCard key={product.id} product={product} />
           ))}
         </div>
-        <LegalFooterLinks />
       </main>
     </div>
   );

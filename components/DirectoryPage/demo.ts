@@ -27,14 +27,16 @@ export type Provider = {
   intro: string;
 };
 
-const zh = ['中文', '英语'];
+const zh = ['普通话', '英语'];
 const bilingual = ['英语', '法语'];
 export const providers: Provider[] = [
   {
     name: '枫桥家庭仓',
+    website: 'https://example.com/',
+    email: 'warehouse@example.com',
     category: '仓库',
     coverage: '加拿大全境',
-    languages: zh,
+    languages: [...zh, '粤语'],
     subcategories: ['家庭仓'],
     services: ['收货清点', '换标', 'FBA 转运'],
     intro: '承接小批量入仓，按 SKU 清点并拍照回传。',

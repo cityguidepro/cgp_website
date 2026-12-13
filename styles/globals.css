@@ -35,7 +35,9 @@
   --color-divider-active: #fff;
   --color-gray-border: #e1e3e5;
 
-  --color-main-bg: #e9ebed;
+  --color-main-bg: #f8f9f9;
+  --color-nav-hover: #eef1f2;
+  --color-nav-selected: #e5eaec;
   --color-main-content-bg: #fff;
   --color-main-text: #2f3941;
   --color-link: #1f73b7;
@@ -104,6 +106,8 @@ html.dark-theme {
   --color-dark: #edf2f3;
   --color-logo-text: #edf2f3;
   --color-main-bg: #101719;
+  --color-nav-hover: #222d31;
+  --color-nav-selected: #2b383d;
   --color-main-content-bg: #182124;
   --color-main-text: #e5ebed;
   --color-main-highlight: #d7eeee;

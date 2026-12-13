@@ -6,30 +6,13 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useTranslation } from 'next-i18next';
 import {
   ArrowLeft,
-  Bell,
-  BookOpen,
-  Buildings,
-  CaretLeft,
-  CaretRight,
-  GameController,
-  HouseLine,
   ImageSquare,
   X,
-  PlusCircle,
-  ShoppingBag,
-  Sliders,
-  UserSquare,
-  Wrench,
 } from '@/components/icons';
-import Logo from '@/components/Logo';
-import TopbarActions from '@/components/TopbarActions';
+import { useSidebarExpanded } from '@/components/Dock/Layout';
 import { article, img } from '@api';
 import styles from './edit.module.scss';
 import { PillTab, PillTabs } from '@/components/PillTabs';
-import { useAtomValue } from 'jotai';
-import { userAtom } from '@/utils/store';
-import { accountLink } from '@/utils/account-navigation';
-import LegalFooterLinks from '@/components/LegalFooterLinks';
 import {
   MARKET_CATEGORIES,
   MARKET_PRIMARY_CATEGORIES,
@@ -50,8 +33,6 @@ const publicationTypes: { value: PublicationKind; label: string }[] = [
 export default function CreatePost() {
   const router = useRouter();
   const { t } = useTranslation('common');
-  const currentUser = useAtomValue(userAtom);
-  const loggedIn = Boolean(currentUser?.id);
   const [publicationKind, setPublicationKind] =
     useState<PublicationKind>('post');
   const [title, setTitle] = useState('');
@@ -80,7 +61,7 @@ export default function CreatePost() {
     { file: File; url: string; type: 'image' | 'video' }[]
   >([]);
   const [error, setError] = useState('');
-  const [sidebarExpanded, setSidebarExpanded] = useState(true);
+  const sidebarExpanded = useSidebarExpanded();
 
   const handleMedia = (event: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files || []);
@@ -185,72 +166,6 @@ export default function CreatePost() {
 
   return (
     <div className={styles.shell}>
-      <header className={styles.topbar}>
-        <Link href="/explore">
-          <Logo size={30} withTitle color="#173c3d" />
-        </Link>
-        <TopbarActions />
-      </header>
-
-      <aside
-        className={`${styles.sidebar} ${
-          !sidebarExpanded ? styles.sidebarCollapsed : ''
-        }`}
-      >
-        <nav>
-          <Link href="/explore">
-            <HouseLine size={22} />
-            {t('首页')}
-          </Link>
-          <Link href="/pal">
-            <GameController size={22} />
-            {t('找搭子')}
-          </Link>
-          <Link href="/market">
-            <ShoppingBag size={22} />
-            {t('二手好物')}
-          </Link>
-          <Link href="/real-estate">
-            <Buildings size={22} />
-            {t('地产')}
-          </Link>
-          <Link href="/local-service">
-            <Wrench size={22} />
-            {t('本地服务')}
-          </Link>
-          <Link href="/docs"><BookOpen size={22} />{t('文档')}</Link>
-        </nav>
-        <Link
-          href="/dock/publications/edit"
-          className={`${styles.create} ${styles.active}`}
-        >
-          <PlusCircle size={22} />
-          {t('创建帖子')}
-        </Link>
-        <nav className={styles.accountNav}>
-          <Link href={accountLink(loggedIn, '/dock/notifications')}>
-            <Bell size={22} />
-            {t('通知')}
-          </Link>
-          <Link href={accountLink(loggedIn, '/dock/settings/profile')}>
-            <Sliders size={22} />
-            {t('设置')}
-          </Link>
-          <Link href={accountLink(loggedIn, `/${currentUser?.domain || currentUser?.nickname || 'vincent'}`)}>
-            <UserSquare size={22} />
-            {t('个人主页')}
-          </Link>
-        </nav>
-        <button
-          type="button"
-          className={styles.sidebarToggle}
-          onClick={() => setSidebarExpanded((value) => !value)}
-          aria-label={t(sidebarExpanded ? '折叠侧边栏' : '展开侧边栏')}
-        >
-          {sidebarExpanded ? <CaretLeft size={16} /> : <CaretRight size={16} />}
-        </button>
-      </aside>
-
       <main
         className={`${styles.main} ${
           !sidebarExpanded ? styles.mainCollapsed : ''
@@ -448,7 +363,6 @@ export default function CreatePost() {
             <button type="submit">{t('立即发布')}</button>
           </div>
         </form>
-        <LegalFooterLinks />
       </main>
     </div>
   );

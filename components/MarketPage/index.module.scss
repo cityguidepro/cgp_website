@@ -1,7 +1,7 @@
 @use '../Card/surface' as cards;
 .shell {
   min-height: 100vh;
-  background: var(--color-gray200);
+  background: var(--color-main-bg);
   color: var(--color-gray800);
 }
 .topbar {
@@ -123,8 +123,8 @@
   cursor: pointer;
   border-radius: 8px;
 }
-.categoryIcons button:hover { background: var(--color-gray100); }
-.categoryIcons .categoryActive {
+.categoryIcons button:hover { background: var(--color-main-content-bg); }
+.categoryIcons button.categoryActive {
   color: #ef3f28;
   background: var(--color-main-content-bg);
 }

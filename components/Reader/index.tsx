@@ -1,3 +1,4 @@
+import LegalFooterLinks from '@/components/LegalFooterLinks';
 import { CommunitySidebar } from '@/components/Dock/Layout';
 import type { Doc, Section, Settings, Props } from './data';
 import Head from 'next/head';
@@ -9,8 +10,6 @@ import {
   CaretLeft,
   CaretRight,
   Folder,
-  List,
-  MagnifyingGlass,
   X,
 } from '@/components/icons';
 import {
@@ -18,8 +17,7 @@ import {
   Car,
   Warehouse,
 } from '@keyline-icons/react/fill';
-import Logo from '@/components/Logo';
-import TopbarActions from '@/components/TopbarActions';
+import ReaderTopbar, { ReaderSearch } from './ReaderTopbar';
 import Skeleton from '@/components/Skeleton';
 import market from '@/components/MarketPage/index.module.scss';
 import styles from '@/styles/docs.module.scss';
@@ -50,7 +48,7 @@ export default function Documentation({
   const document = emptyCategoryId === undefined ? pageDocument : null;
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<Record<number, boolean>>({});
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(true);
   const [drawer, setDrawer] = useState(false);
   const [loading, setLoading] = useState(Boolean(api));
   const language =
@@ -222,23 +220,6 @@ export default function Documentation({
     };
   }, [drawer]);
 
-  const searchField = (
-    <label className={styles.search}>
-      <MagnifyingGlass />
-      <input
-        type="search"
-        aria-label={`搜索${noun}`}
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder={`搜索${noun}`}
-      />
-      {query && (
-        <button onClick={() => setQuery('')} aria-label="清除搜索">
-          <X />
-        </button>
-      )}
-    </label>
-  );
   return (
     <div
       className={styles.page}
@@ -256,35 +237,14 @@ export default function Documentation({
           content={document?.summary || settings.site_description}
         />
       </Head>
-      <header className={styles.header}>
-        <button
-          className={styles.menu}
-          onClick={() => setDrawer(true)}
-          aria-label={`打开${noun}目录`}
-          aria-expanded={drawer}
-          aria-controls="reader-directory"
-        >
-          <List />
-        </button>
-        <Link href="/explore">
-          <Logo size={30} withTitle color="#173c3d" />
-        </Link>
-        <span className={styles.divider} />
-        <strong>{settings.site_title}</strong>
-        {searchField}
-        <div className={styles.actions}>
-          <Link
-            href={
-              knowledge
-                ? 'https://cgpcms.vercel.app/admin/collections/cgp-knowledge'
-                : '/docs-admin'
-            }
-          >
-            {noun}管理后台
-          </Link>
-          <TopbarActions showMobileMenu={false} />
-        </div>
-      </header>
+      <ReaderTopbar
+        knowledge={knowledge}
+        noun={noun}
+        query={query}
+        onQueryChange={setQuery}
+        drawerOpen={drawer}
+        onOpenDirectory={() => setDrawer(true)}
+      />
       {roots.length > 0 && (
         <div className={styles.categoryBar}>
           <div
@@ -354,7 +314,9 @@ export default function Documentation({
               <X />
             </button>
           </div>
-          <div className={styles.drawerSearch}>{searchField}</div>
+          <div className={styles.drawerSearch}>
+            <ReaderSearch noun={noun} query={query} onQueryChange={setQuery} />
+          </div>
           <nav>
             {visibleRoots.map((s) => renderSection(s))}
             {!filtered.length && <p>没有匹配的{noun}</p>}
@@ -436,6 +398,7 @@ export default function Documentation({
               </p>
             </div>
           )}
+          <LegalFooterLinks />
         </main>
       </div>
     </div>

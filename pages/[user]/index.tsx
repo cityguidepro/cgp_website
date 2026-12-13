@@ -1,3 +1,4 @@
+import TopbarSurface from '@/components/TopbarActions/TopbarSurface';
 import type { GetServerSideProps } from 'next';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -20,7 +21,7 @@ import {
 } from '@/components/icons';
 import PageContent from '@/components/PageContent';
 import Agent from '@/components/Agent';
-import Logo from '@/components/Logo';
+import CommunityTopbarStart from '@/components/TopbarActions/CommunityTopbarStart';
 import TopbarActions from '@/components/TopbarActions';
 import { userAtom } from '@/utils/store';
 import { accountLink } from '@/utils/account-navigation';
@@ -35,10 +36,10 @@ export default function User() {
   const [sidebarExpanded, setSidebarExpanded] = useState(true);
   return (
     <div className={styles.page}>
-      <header className={styles.topbar}>
-        <Link href="/explore"><Logo size={30} withTitle color="#173c3d" /></Link>
+      <TopbarSurface className={styles.topbar}>
+        <CommunityTopbarStart />
         <TopbarActions />
-      </header>
+      </TopbarSurface>
       <aside
         className={`${styles.sidebar} ${
           !sidebarExpanded ? styles.sidebarCollapsed : ''

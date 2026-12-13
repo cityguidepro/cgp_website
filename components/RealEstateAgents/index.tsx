@@ -6,7 +6,7 @@ import RealEstateNav from '@/components/RealEstateNav';
 import SearchInput from '@/components/SearchInput';
 import Select from '@/components/Select';
 import styles from '@/styles/channels.module.scss';
-const agents = [
+export const agents = [
   {
     name: 'Gary Baars',
     company: 'Homelife Advantage Realty Ltd',
@@ -56,6 +56,41 @@ const agents = [
     specialty: '北温哥华 · 豪宅',
   },
 ];
+export function RealEstateAgentCard({
+  agent,
+  index = 0,
+}: {
+  agent: (typeof agents)[number];
+  index?: number;
+}) {
+  const { t } = useTranslation('common');
+  return (
+    <article className={styles.agent}>
+      <div className={styles.agentHead}>
+        <img
+          src={
+            index % 2 ? '/figma/pal/avatar-2.png' : '/figma/pal/avatar-1.png'
+          }
+          alt={agent.name}
+        />
+        <div>
+          <h2>{agent.name}</h2>
+          <span className={styles.rating}>★★★★★</span>
+        </div>
+      </div>
+      <p>{agent.company}</p>
+      <div className={styles.agentMeta}>
+        <span>{t('持牌经纪')}</span>
+        <span>{t('实名认证')}</span>
+      </div>
+      <p>
+        {agent.specialty} · {agent.business} · {agent.language}
+      </p>
+      <button>{t('联系经纪')}</button>
+    </article>
+  );
+}
+
 export default function RealEstateAgents() {
   const { t } = useTranslation('common');
   const [query, setQuery] = useState('');
@@ -120,32 +155,8 @@ export default function RealEstateAgents() {
           </div>
         </section>
         <section className={styles.grid}>
-          {filtered.map((agent, i) => (
-            <article className={styles.agent} key={agent.name}>
-              <div className={styles.agentHead}>
-                <img
-                  src={
-                    i % 2
-                      ? '/figma/pal/avatar-2.png'
-                      : '/figma/pal/avatar-1.png'
-                  }
-                  alt={agent.name}
-                />
-                <div>
-                  <h2>{agent.name}</h2>
-                  <span className={styles.rating}>★★★★★</span>
-                </div>
-              </div>
-              <p>{agent.company}</p>
-              <div className={styles.agentMeta}>
-                <span>{t('持牌经纪')}</span>
-                <span>{t('实名认证')}</span>
-              </div>
-              <p>
-                {agent.specialty} · {agent.business} · {agent.language}
-              </p>
-              <button>{t('联系经纪')}</button>
-            </article>
+          {filtered.map((agent, index) => (
+            <RealEstateAgentCard key={agent.name} agent={agent} index={index} />
           ))}
         </section>
       </div>

@@ -19,13 +19,12 @@ import ContentTag from '@/components/ContentTag';
 import { userAtom } from '@/utils/store';
 
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
-import { DemoPost, demoPosts } from '@/utils/demo-posts';
+import { DemoPost, demoPosts, postAuthor } from '@/utils/demo-posts';
 import { getLocalPosts } from '@/utils/local-posts';
 import { article, interaction, moderation } from '@api';
 import { articleToDemoPost } from '@/utils/article-post';
 import styles from './index.module.scss';
 import PostComments from '@/components/PostComments';
-import LegalFooterLinks from '@/components/LegalFooterLinks';
 import Skeleton from '@/components/Skeleton';
 
 export default function PostDetail() {
@@ -47,9 +46,7 @@ export default function PostDetail() {
   const [blocked, setBlocked] = useState(false);
   const [interactionBusy, setInteractionBusy] = useState(false);
   const sidebarExpanded = useSidebarExpanded();
-  const authorDomain = post?.authorDomain;
-  const authorName = post?.authorName || t('社区用户');
-  const authorAvatar = post?.authorAvatar || '/placeholder.svg';
+  const { authorDomain, authorName, authorAvatar } = postAuthor(post, t('社区用户'));
   const sourcePath = Array.isArray(router.query.from)
     ? router.query.from[0]
     : router.query.from;
@@ -233,7 +230,10 @@ export default function PostDetail() {
                   <strong>{authorName}</strong>
                 </Link>
               ) : (
-                <strong>{authorName}</strong>
+                <div className={styles.authorProfile}>
+                  <img src={authorAvatar} alt="" />
+                  <strong>{authorName}</strong>
+                </div>
               )}
               {post.createTime ? (
                 <time>
@@ -421,7 +421,6 @@ export default function PostDetail() {
                 onCountChange={setCommentCount}
               />
             )}
-            <LegalFooterLinks />
           </div>
         )}
       </main>

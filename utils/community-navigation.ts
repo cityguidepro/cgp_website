@@ -1,0 +1,47 @@
+import {
+  AddressBook,
+  BookOpen,
+  Books,
+  Buildings,
+  GameController,
+  HouseLine,
+  ShoppingBag,
+  Wrench,
+} from '@/components/icons';
+
+export const communityModules = {
+  local: {
+    label: '本地生活',
+    entries: [
+      ['/explore', '首页', HouseLine],
+      ['/pal', '找搭子', GameController],
+      ['/market', '二手好物', ShoppingBag],
+      ['/real-estate', '地产', Buildings],
+      ['/local-service', '本地服务', Wrench],
+      ['/docs', '文档', BookOpen],
+    ],
+  },
+  commerce: {
+    label: '跨境电商',
+    entries: [
+      ['/directory', '服务商目录', AddressBook],
+      ['/knowledge', '知识中心', Books],
+    ],
+  },
+} as const;
+
+export function isCommunityEntryActive(pathname: string, href: string) {
+  return (
+    pathname === href ||
+    pathname.startsWith(href + '/') ||
+    (href === '/explore' && pathname.startsWith('/post/'))
+  );
+}
+
+export function communityModuleFor(pathname: string) {
+  return communityModules.commerce.entries.some(([href]) =>
+    isCommunityEntryActive(pathname, href),
+  )
+    ? 'commerce'
+    : 'local';
+}

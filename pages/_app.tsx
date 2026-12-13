@@ -30,7 +30,7 @@ const MyApp = ({ Component, pageProps, userInfo, proInfo }: AppPropsCustom) => {
     /^\/(explore|pal|market|directory|post|real-estate|local-service)(\/|$)/.test(
       router.pathname,
     ) ||
-    /^\/dock\/(settings|notifications|publications$)/.test(router.pathname);
+    /^\/dock\/(settings|notifications|publications(?:\/|$))/.test(router.pathname);
   const page = <Component {...pageProps} />;
   // Only the browser shares a store across navigations.
   const [session] = useState(() => {

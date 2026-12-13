@@ -13,9 +13,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--color-divider);
-  background: color-mix(in srgb, var(--color-main-content-bg) 92%, transparent);
-  backdrop-filter: blur(14px);
 }
 .brandArea,
 .topActions {
@@ -69,11 +66,11 @@
 .docsSidebar nav { display: grid; gap: 24px; }
 .docsSidebar nav section { display: grid; gap: 3px; }
 .docsSidebar nav button { min-height: 36px; padding: 7px 10px; border: 0; border-radius: 7px; background: transparent; color: var(--color-gray600); text-align: left; cursor: pointer; }
-.docsSidebar nav button:hover { background: var(--color-gray100); color: var(--color-gray800); }
+.docsSidebar nav button:hover { background: var(--color-nav-hover); color: var(--color-gray800); }
 .docsSidebar nav .groupToggle { min-height: 30px; padding-block: 4px; display: flex; align-items: center; justify-content: space-between; color: var(--color-gray500); font-size: 1.1rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
 .groupToggle svg { transition: transform .18s ease; }
 .groupToggle[aria-expanded='false'] svg { transform: rotate(-90deg); }
-.docsSidebar nav .activeDocLink { background: var(--color-blue100); color: var(--color-blue600); font-weight: 750; }
+.docsSidebar nav .activeDocLink { background: var(--color-nav-hover); color: var(--color-blue600); font-weight: 750; }
 .docsSidebar > footer { margin-top: auto; padding: 20px 10px 0; display: grid; gap: 3px; border-top: 1px solid var(--color-divider); color: var(--color-gray500); font-size: 1.15rem; }
 .docsSidebar > footer strong { color: var(--color-gray700); }
 .noResults { padding: 10px; color: var(--color-gray500); }
@@ -122,7 +119,7 @@
   color: var(--color-blue600);
   font-weight: 800;
 }
-.section h2 {
+.section > header h2 {
   font-size: 3rem;
   letter-spacing: -0.025em;
 }
@@ -250,17 +247,18 @@
   grid-template-columns: 1fr 150px;
   gap: 12px;
 }
-.formDemo label {
+.formDemo > label,
+.formField {
   display: grid;
   gap: 5px;
   color: var(--color-gray600);
   font-size: 1.2rem;
   font-weight: 650;
 }
-.formDemo label:last-child {
+.formDemo > label:last-child {
   grid-column: 1/-1;
 }
-.formDemo input,
+.formDemo input:not([type="search"]),
 .formDemo select,
 .formDemo textarea {
   width: 100%;
@@ -420,7 +418,7 @@
   .docSearch { display: none; }
   .hero h1 { font-size: 4rem; }
   .formDemo { grid-template-columns: 1fr; }
-  .formDemo label:last-child { grid-column: auto; }
+  .formDemo > label:last-child { grid-column: auto; }
   .spacingScale {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -441,4 +439,16 @@
     gap: 12px;
     flex-direction: column;
   }
+}
+
+.topbarDemo {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: visible;
+}
+.topbarDemo .canvas {
+  min-height: 0;
+  background: var(--color-main-bg);
+  padding: 0 0 24px;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }

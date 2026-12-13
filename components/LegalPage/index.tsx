@@ -1,5 +1,6 @@
+import TopbarSurface from '@/components/TopbarActions/TopbarSurface';
 import Link from 'next/link';
-import Logo from '@/components/Logo';
+import CommunityTopbarStart from '@/components/TopbarActions/CommunityTopbarStart';
 import TopbarActions from '@/components/TopbarActions';
 import Footer from '@/components/Footer';
 import styles from './index.module.scss';
@@ -75,7 +76,7 @@ const documents: Record<LegalSlug, Document> = {
 export default function LegalPage({ slug }: { slug: LegalSlug }) {
   const document = documents[slug];
   return <div className={styles.page}>
-    <header className={styles.topbar}><Link href="/explore"><Logo size={30} withTitle color="#173c3d" /></Link><TopbarActions /></header>
+    <TopbarSurface className={styles.topbar}><CommunityTopbarStart /><TopbarActions /></TopbarSurface>
     <main className={styles.article}>
       <nav className={styles.breadcrumb}><Link href="/">CityGuidePro</Link><span>/</span><span>政策与规则</span></nav>
       <header className={styles.hero}><span>政策与规则</span><h1>{document.title}</h1><p>{document.summary}</p><time>最后更新：2026年8月31日</time></header>

@@ -1,3 +1,4 @@
+import { communityModuleFor, communityModules, isCommunityEntryActive } from '@/utils/community-navigation';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -50,11 +51,7 @@ export default function TopbarActions({
     router.push(router.pathname, router.asPath, { locale });
   };
 
-  const mobileLinks = [
-    ['/explore', '首页'], ['/pal', '找搭子'], ['/market', '二手好物'],
-    ['/directory', '服务商目录'], ['/real-estate', '地产'], ['/local-service', '本地服务'],
-    ['/knowledge', '知识中心'], ['/docs', '文档'],
-  ];
+  const mobileLinks = communityModules[communityModuleFor(router.pathname)].entries;
   const languages = [
     { locale: 'en' as const, label: 'English' },
     { locale: 'cn' as const, label: '简体中文' },
@@ -87,7 +84,7 @@ export default function TopbarActions({
           <nav id="community-mobile-nav" className={styles.mobileNav} aria-label={t('移动端导航')}>
             {mobileLinks.map(([href, label]) => (
               <Link key={href} href={href} onClick={() => setMobileNavOpen(false)}
-                aria-current={router.pathname === href || router.pathname.startsWith(href + '/') ? 'page' : undefined}>
+                aria-current={isCommunityEntryActive(router.pathname, href) ? 'page' : undefined}>
                 {t(label)}
               </Link>
             ))}

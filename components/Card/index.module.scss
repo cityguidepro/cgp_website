@@ -16,13 +16,23 @@
   background: var(--color-gray100);
   border-radius: 12px;
 }
-.examples > div {
+.baseExamples {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
   gap: 12px;
 }
-.examples p {
+.baseExamples p {
   font-size: 1.4rem;
   color: var(--color-gray600);
   margin-top: 6px;
 }
+
+.exampleTitle {
+  margin-bottom: 8px;
+  color: var(--color-main-text);
+  font-size: 1.4rem;
+  font-weight: 650;
+}
+.compactExample { width: min(100%, 330px); }
+.mediumExample { width: min(100%, 510px); }
+.wideExample { width: min(100%, 680px); }

@@ -22,7 +22,6 @@ import ArticleActions from '@/components/ArticleActions';
 import usePublishedPosts from '@/hooks/usePublishedPosts';
 
 import styles from './index.module.scss';
-import LegalFooterLinks from '@/components/LegalFooterLinks';
 import EmptyState from '@/components/EmptyState';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import ContentTag from '@/components/ContentTag';
@@ -41,6 +40,71 @@ const categories: { label: Category; icon?: typeof Coffee }[] = [
 ];
 
 const avatars = [1, 2, 3, 4, 5];
+
+export function PalActivityCard({
+  activity,
+}: {
+  activity: (typeof palActivities)[number];
+}) {
+  const { t } = useTranslation('common');
+  return (
+    <article className={styles.card}>
+      <Link href={`/pal/${activity.id}`} className={styles.cardContent}>
+        <ContentTag className={styles.categoryTag}>
+          {t(activity.category)}
+        </ContentTag>
+        <h2>{activity.title}</h2>
+        <div className={styles.authorRow}>
+          <img
+            src={
+              activity.authorDomain === 'alex'
+                ? '/figma/pal/avatar-2.png'
+                : '/figma/pal/avatar-1.png'
+            }
+            alt=""
+          />
+          <span>
+            <strong>{activity.authorName}</strong>
+            {t('1小时前')}
+          </span>
+        </div>
+        <p>{activity.description}</p>
+        <div className={styles.infoBox}>
+          <span>
+            <CalendarBlank size={16} />
+            {activity.date}
+          </span>
+          <span>
+            <MapPin size={16} />
+            {activity.location}
+          </span>
+        </div>
+      </Link>
+      <div className={styles.people}>
+        {avatars.map((avatar) => (
+          <Link
+            href={
+              avatar === 1 ? `/${activity.authorDomain}` : `/member-${avatar}`
+            }
+            key={avatar}
+            aria-label={`查看参与者 ${avatar} 的主页`}
+          >
+            <img
+              loading="lazy"
+              decoding="async"
+              src={`/figma/pal/avatar-${avatar}.png`}
+              alt="参与者"
+            />
+          </Link>
+        ))}
+        <span>
+          <Users size={17} />
+        </span>
+      </div>
+      <ArticleActions contentKey={activity.id} compact showBlock={false} />
+    </article>
+  );
+}
 
 export default function PalPage() {
   const { t } = useTranslation('common');
@@ -160,70 +224,9 @@ export default function PalPage() {
             </article>
           ))}
           {visibleActivities.map((activity) => (
-            <article className={styles.card} key={activity.title}>
-              <Link href={`/pal/${activity.id}`} className={styles.cardContent}>
-                <ContentTag className={styles.categoryTag}>
-                  {t(activity.category)}
-                </ContentTag>
-                <h2>{activity.title}</h2>
-                <div className={styles.authorRow}>
-                  <img
-                    src={
-                      activity.authorDomain === 'alex'
-                        ? '/figma/pal/avatar-2.png'
-                        : '/figma/pal/avatar-1.png'
-                    }
-                    alt=""
-                  />
-                  <span>
-                    <strong>{activity.authorName}</strong>
-                    {t('1小时前')}
-                  </span>
-                </div>
-                <p>{activity.description}</p>
-                <div className={styles.infoBox}>
-                  <span>
-                    <CalendarBlank size={16} />
-                    {activity.date}
-                  </span>
-                  <span>
-                    <MapPin size={16} />
-                    {activity.location}
-                  </span>
-                </div>
-              </Link>
-              <div className={styles.people}>
-                {avatars.map((avatar) => (
-                  <Link
-                    href={
-                      avatar === 1
-                        ? `/${activity.authorDomain}`
-                        : `/member-${avatar}`
-                    }
-                    key={avatar}
-                    aria-label={`查看参与者 ${avatar} 的主页`}
-                  >
-                    <img
-                      loading="lazy"
-                      decoding="async"
-                      src={`/figma/pal/avatar-${avatar}.png`}
-                      alt="参与者"
-                    />
-                  </Link>
-                ))}
-                <span>
-                  <Users size={17} />
-                </span>
-              </div>
-              <ArticleActions
-                contentKey={activity.id}
-                compact
-                showBlock={false}
-              />
-            </article>
+            <PalActivityCard key={activity.id} activity={activity} />
           ))}
         </div>
-        <LegalFooterLinks />
       </main>
     </div>
   );
