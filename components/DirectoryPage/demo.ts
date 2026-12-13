@@ -19,7 +19,6 @@ export type Provider = {
   wechat?: string;
   name: string;
   category: Category;
-  city: string;
   coverage: string;
   languages: string[];
   services: string[];
@@ -28,16 +27,12 @@ export type Provider = {
   intro: string;
 };
 
-const local = '列治文 Richmond, BC';
-const van = '温哥华 Vancouver, BC';
-const tor = '多伦多 Toronto, ON';
 const zh = ['中文', '英语'];
 const bilingual = ['英语', '法语'];
 export const providers: Provider[] = [
   {
     name: '枫桥家庭仓',
     category: '海外仓与家庭仓',
-    city: local,
     coverage: '加拿大全境',
     languages: zh,
     services: ['收货清点', '换标', 'FBA 转运'],
@@ -49,7 +44,6 @@ export const providers: Provider[] = [
   {
     name: '西岸集运',
     category: '国际物流',
-    city: van,
     coverage: '中国至加拿大',
     languages: zh,
     services: ['海运拼箱', '空运', '清关'],
@@ -60,7 +54,6 @@ export const providers: Provider[] = [
   {
     name: '港湾同城配送',
     category: '本地配送',
-    city: local,
     coverage: '大温地区',
     languages: zh,
     services: ['上门取件', '同城配送', '末端派送'],
@@ -72,7 +65,6 @@ export const providers: Provider[] = [
   {
     name: '湖畔履约中心',
     category: '海外仓与家庭仓',
-    city: tor,
     coverage: '加拿大全境',
     languages: zh,
     services: ['一件代发', '换标', '退货检测'],
@@ -84,7 +76,6 @@ export const providers: Provider[] = [
   {
     name: '松林电商工作室',
     category: '电商技术',
-    city: van,
     coverage: '远程 · 全国',
     languages: zh,
     services: ['Shopify 建站', '系统集成', '库存同步'],
@@ -94,7 +85,6 @@ export const providers: Provider[] = [
   {
     name: '纸屿设计',
     category: '品牌与设计',
-    city: tor,
     coverage: '远程 · 全国',
     languages: bilingual,
     services: ['品牌视觉', '包装设计', '商品设计'],
@@ -104,7 +94,6 @@ export const providers: Provider[] = [
   {
     name: '北辰增长工作室',
     category: '营销运营',
-    city: van,
     coverage: '远程 · 全国',
     languages: zh,
     services: ['SEO', '广告投放', '店铺运营'],
@@ -115,7 +104,6 @@ export const providers: Provider[] = [
   {
     name: '杉影内容社',
     category: '内容制作',
-    city: local,
     coverage: '大温地区',
     languages: zh,
     services: ['商品摄影', '短视频', '文案'],
@@ -126,7 +114,6 @@ export const providers: Provider[] = [
   {
     name: '衡木财务',
     category: '财税与法律',
-    city: tor,
     coverage: '安大略省',
     languages: zh,
     services: ['记账', '税务咨询', '平台对账'],
@@ -136,7 +123,6 @@ export const providers: Provider[] = [
   {
     name: '山海零售伙伴',
     category: '本地销售',
-    city: van,
     coverage: '不列颠哥伦比亚省',
     languages: zh,
     services: ['渠道拓展', '门店试销', '经销'],
@@ -146,7 +132,6 @@ export const providers: Provider[] = [
   {
     name: '东岸返修站',
     category: '售后服务',
-    city: '蒙特利尔 Montréal, QC',
     coverage: '魁北克省',
     languages: bilingual,
     services: ['退货处理', '检测', '维修'],

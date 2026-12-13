@@ -11,7 +11,6 @@ import {
   Scales,
   Storefront,
   Wrench,
-  MapPin,
   Globe,
   Translate,
   CaretDown,
@@ -60,12 +59,6 @@ function Card({ p }: { p: Provider }) {
         </div>
       </div>
       <div className={styles.meta}>
-        {p.city?.trim() && (
-          <span>
-            <MapPin size={17} />
-            作业地 · {p.city}
-          </span>
-        )}
         <span>
           <Globe size={17} />
           覆盖 · {p.coverage}
@@ -114,29 +107,33 @@ export default function DirectoryPage({
   data: Provider[];
   unavailable?: boolean;
 }) {
-  const cities = Array.from(new Set(data.map((p) => p.city).filter(Boolean)));
+  const areas = Array.from(
+    new Set(data.flatMap((p) => p.coverage?.split('、') || [])),
+  ).filter(Boolean);
   const languages = Array.from(new Set(data.flatMap((p) => p.languages)));
 
   const expanded = useSidebarExpanded();
   const [category, setCategory] = useState('');
   const [query, setQuery] = useState('');
-  const [city, setCity] = useState('');
+  const [area, setArea] = useState('');
   const [lang, setLang] = useState('');
   const [available, setAvailable] = useState(false);
   const result = data.filter(
     (p) =>
       (!category || category === p.category) &&
-      (!city || city === p.city) &&
+      (!area ||
+        p.coverage === '全国' ||
+        p.coverage.split('、').includes(area)) &&
       (!lang || p.languages.includes(lang)) &&
       (!available || p.status === '可接单') &&
-      [p.name, p.category, p.city, p.coverage, ...p.services, p.intro]
+      [p.name, p.category, p.coverage, ...p.services, p.intro]
         .join(' ')
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
   );
   function reset() {
     setCategory('');
-    setCity('');
+    setArea('');
     setLang('');
     setAvailable(false);
     setQuery('');
@@ -171,12 +168,12 @@ export default function DirectoryPage({
         <div className={market.filters}>
           <div className={styles.tools}>
             <Select
-              aria-label="作业地"
-              value={city}
-              onChange={setCity}
+              aria-label="服务范围"
+              value={area}
+              onChange={setArea}
               options={[
-                { value: '', text: '全部作业地' },
-                ...cities.map((value) => ({ value, text: value })),
+                { value: '', text: '全部服务范围' },
+                ...areas.map((value) => ({ value, text: value })),
               ]}
             />
             <Select
@@ -188,7 +185,7 @@ export default function DirectoryPage({
                 ...languages.map((value) => ({ value, text: value })),
               ]}
             />
-            {(category || city || lang || available || query) && (
+            {(category || area || lang || available || query) && (
               <Button type="button" light onClick={reset}>
                 清空筛选
               </Button>
@@ -198,7 +195,7 @@ export default function DirectoryPage({
             <SearchInput
               value={query}
               onChange={setQuery}
-              placeholder="搜索服务商、城市或服务项目"
+              placeholder="搜索服务商、服务范围或服务项目"
               aria-label="搜索服务商"
             />
             <label>
