@@ -16,6 +16,7 @@ import {
 import Logo from '@/components/Logo';
 import TopbarActions from '@/components/TopbarActions';
 import Skeleton from '@/components/Skeleton';
+import { PillTab, PillTabs } from '@/components/PillTabs';
 import styles from '@/styles/docs.module.scss';
 
 export default function Documentation({
@@ -34,7 +35,14 @@ export default function Documentation({
   const [liveDocuments, setDocuments] = useState<Doc[]>(navigation);
   const documents = api ? liveDocuments : navigation;
   const [liveDocument, setDocument] = useState<Doc | null>(null);
-  const document = api ? liveDocument : initialDocument;
+  const pageDocument = api ? liveDocument : initialDocument;
+  const [emptyCategory, setEmptyCategory] = useState<{
+    path: string;
+    id: number;
+  }>();
+  const emptyCategoryId =
+    emptyCategory?.path === router.asPath ? emptyCategory.id : undefined;
+  const document = emptyCategoryId === undefined ? pageDocument : null;
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<Record<number, boolean>>({});
   const [expanded, setExpanded] = useState(false);
@@ -101,6 +109,28 @@ export default function Documentation({
         ]);
     return walk(0);
   }, [sections, documents]);
+  const sectionById = new Map(sections.map((section) => [section.id, section]));
+  const rootForSection = (id: number | undefined) => {
+    const visited = new Set<number>();
+    while (id && !visited.has(id)) {
+      visited.add(id);
+      const section = sectionById.get(id);
+      if (!section || !section.parent_id) return section?.id;
+      id = section.parent_id;
+    }
+  };
+  const activeRootId =
+    emptyCategoryId ?? rootForSection(pageDocument?.section_id) ?? roots[0]?.id;
+  const visibleRoots = query.trim()
+    ? roots
+    : roots.filter((section) => section.id === activeRootId);
+  const firstDocumentByRoot = new Map<number, Doc>();
+  for (const entry of orderedDocuments) {
+    const id = rootForSection(entry.section_id);
+    if (id !== undefined && !firstDocumentByRoot.has(id)) {
+      firstDocumentByRoot.set(id, entry);
+    }
+  }
   const currentIndex = orderedDocuments.findIndex((d) => d.slug === slug);
   const previousDocument =
     currentIndex > 0 ? orderedDocuments[currentIndex - 1] : null;
@@ -158,7 +188,10 @@ export default function Documentation({
                   d.slug === slug ? styles.active : ''
                 }`}
                 aria-current={d.slug === slug ? 'page' : undefined}
-                onClick={() => setDrawer(false)}
+                onClick={() => {
+                  setDrawer(false);
+                  setEmptyCategory(undefined);
+                }}
               >
                 {depth !== 1 && <Folder size={18} />}
                 <span>{d.title}</span>
@@ -186,23 +219,27 @@ export default function Documentation({
 
   const searchField = (
     <label className={styles.search}>
-          <MagnifyingGlass />
-          <input
-            type="search"
-            aria-label={`搜索${noun}`}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={`搜索${noun}`}
-          />
-          {query && (
-            <button onClick={() => setQuery('')} aria-label="清除搜索">
-              <X />
-            </button>
-          )}
-        </label>
+      <MagnifyingGlass />
+      <input
+        type="search"
+        aria-label={`搜索${noun}`}
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder={`搜索${noun}`}
+      />
+      {query && (
+        <button onClick={() => setQuery('')} aria-label="清除搜索">
+          <X />
+        </button>
+      )}
+    </label>
   );
   return (
-    <div className={styles.page} data-expanded={expanded}>
+    <div
+      className={styles.page}
+      data-expanded={expanded}
+      data-categories={roots.length > 0}
+    >
       <Head>
         <title>
           {document
@@ -243,6 +280,35 @@ export default function Documentation({
           <TopbarActions showMobileMenu={false} />
         </div>
       </header>
+      {roots.length > 0 && (
+        <div className={styles.categoryBar}>
+          <PillTabs label={`${noun}一级目录`}>
+            {roots.map((section) => {
+              const first = firstDocumentByRoot.get(section.id);
+              return (
+                <PillTab
+                  key={section.id}
+                  active={section.id === activeRootId}
+                  href={first ? `${root}/${first.slug}` : undefined}
+                  variant="soft"
+                  onClick={() => {
+                    setQuery('');
+                    setDrawer(false);
+                    setOpen({});
+                    setEmptyCategory(
+                      first
+                        ? undefined
+                        : { path: router.asPath, id: section.id },
+                    );
+                  }}
+                >
+                  {section.title}
+                </PillTab>
+              );
+            })}
+          </PillTabs>
+        </div>
+      )}
       <CommunitySidebar
         expanded={expanded}
         onToggle={() => setExpanded((v) => !v)}
@@ -255,16 +321,23 @@ export default function Documentation({
             aria-label="关闭目录"
           />
         )}
-        <aside id="reader-directory" className={`${styles.sidebar} ${drawer ? styles.open : ''}`}>
+        <aside
+          id="reader-directory"
+          className={`${styles.sidebar} ${drawer ? styles.open : ''}`}
+        >
           <div className={styles.mobileTitle}>
             <strong>{noun}目录</strong>
-            <button type="button" onClick={() => setDrawer(false)} aria-label="关闭目录">
+            <button
+              type="button"
+              onClick={() => setDrawer(false)}
+              aria-label="关闭目录"
+            >
               <X />
             </button>
           </div>
           <div className={styles.drawerSearch}>{searchField}</div>
           <nav>
-            {roots.map((s) => renderSection(s))}
+            {visibleRoots.map((s) => renderSection(s))}
             {!filtered.length && <p>没有匹配的{noun}</p>}
           </nav>
         </aside>
@@ -332,8 +405,16 @@ export default function Documentation({
             </article>
           ) : (
             <div className={styles.empty}>
-              <h1>没有找到{noun}</h1>
-              <p>请选择左侧目录中的{noun}。</p>
+              <h1>
+                {emptyCategoryId === undefined
+                  ? `没有找到${noun}`
+                  : sectionById.get(emptyCategoryId)?.title}
+              </h1>
+              <p>
+                {emptyCategoryId === undefined
+                  ? `请选择目录中的${noun}。`
+                  : '该目录暂无已发布内容。'}
+              </p>
             </div>
           )}
         </main>
