@@ -14,6 +14,7 @@ type Category = (typeof categories)[number];
 export type Provider = {
   id?: number;
   website?: string;
+  avatar?: string;
   email?: string;
   phone?: string;
   wechat?: string;

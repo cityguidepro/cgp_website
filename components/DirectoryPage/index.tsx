@@ -39,6 +39,7 @@ const icons = [
   Wrench,
 ];
 function Card({ p }: { p: Provider }) {
+  const [failed, setFailed] = useState('');
   return (
     <article className={market.card}>
       <div className={market.priceRow}>
@@ -51,7 +52,9 @@ function Card({ p }: { p: Provider }) {
       </div>
       <div className={styles.identity}>
         <span aria-hidden className={styles.avatar}>
-          {p.name[0]}
+          {p.avatar?.startsWith('https://') && failed !== p.avatar ? (
+            <img src={p.avatar} alt="" width={46} height={46} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(p.avatar || '')} />
+          ) : p.name[0]}
         </span>
         <div>
           <h2>{p.name}</h2>
