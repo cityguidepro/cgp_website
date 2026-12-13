@@ -1,7 +1,13 @@
 import type { GetServerSideProps } from 'next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import DirectoryPage from '@/components/DirectoryPage';
-import { categories, type Provider } from '@/components/DirectoryPage/demo';
+import {
+  categories,
+  providers,
+  type Provider,
+} from '@/components/DirectoryPage/demo';
+
+import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 
 type Props = {
   catalog?: Record<string, string[]>;
@@ -18,6 +24,25 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
 }) => {
   const translations = await serverSideTranslations(locale ?? 'en', ['common']);
   res.setHeader('Cache-Control', 'private, no-store');
+  if (DEMO_CONTENT_ENABLED) {
+    const data = providers.map((provider) => ({
+      ...provider,
+      subcategories: provider.subcategories ?? provider.services.slice(0, 2),
+    }));
+    const catalog = Object.fromEntries(
+      categories.map((category) => [
+        category,
+        Array.from(
+          new Set(
+            data
+              .filter((provider) => provider.category === category)
+              .flatMap((provider) => provider.subcategories),
+          ),
+        ),
+      ]),
+    );
+    return { props: { ...translations, catalog, data } };
+  }
   const hub = process.env.CGP_DIRECTORY_HUB_URL || 'https://cgpcms.vercel.app';
   try {
     const response = await fetch(new URL('/api/cgp-providers/published', hub), {

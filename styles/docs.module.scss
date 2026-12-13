@@ -6,7 +6,7 @@
   color: var(--color-main-text);
 }
 .page[data-categories='true'] {
-  --category-bar-height: 54px;
+  --category-bar-height: 80px;
 }
 .categoryBar {
   position: fixed;
@@ -21,9 +21,20 @@
   background: var(--color-main-content-bg);
   overflow: hidden;
 }
-.categoryBar > div {
-  margin: 0;
-  padding: 3px;
+.categoryBar .categoryIcons {
+  width: max-content;
+  max-width: 100%;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(72px, max-content);
+  padding: 2px;
+}
+.categoryIcons button {
+  white-space: nowrap;
+}
+.categoryIcons button:focus-visible {
+  outline: 2px solid var(--color-blue600);
+  outline-offset: -2px;
 }
 .header {
   position: fixed;
@@ -285,9 +296,6 @@
   }
   .categoryBar {
     padding-inline: 12px;
-  }
-  .categoryBar [role='tab'] {
-    min-height: 44px;
   }
   .header {
     height: 56px;

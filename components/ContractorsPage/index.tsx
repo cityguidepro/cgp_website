@@ -1,3 +1,4 @@
+import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
@@ -55,7 +56,7 @@ export default function ContractorsPage() {
   const [language, setLanguage] = useState('全部语言');
   const filtered = useMemo(
     () =>
-      pros.filter(
+      (DEMO_CONTENT_ENABLED ? pros : []).filter(
         (pro) =>
           (service === '全部职业' || pro.service === service) &&
           (area === '全部区域' || pro.area === area) &&

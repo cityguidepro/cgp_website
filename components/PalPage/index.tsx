@@ -126,20 +126,16 @@ export default function PalPage() {
                   />
                   <span>
                     <strong>{activity.authorName || t('用户')}</strong>
-                    {t('刚刚发布')}
+                    {activity.createTime ? (
+                      <time>
+                        {new Date(
+                          activity.createTime * 1000,
+                        ).toLocaleDateString()}
+                      </time>
+                    ) : null}
                   </span>
                 </div>
                 <p>{activity.description}</p>
-                <div className={styles.infoBox}>
-                  <span>
-                    <CalendarBlank size={16} />
-                    {t('刚刚发布')}
-                  </span>
-                  <span>
-                    <MapPin size={16} />
-                    {activity.primaryCategory || t('找搭子')}
-                  </span>
-                </div>
               </Link>
               <div className={styles.people}>
                 <Link

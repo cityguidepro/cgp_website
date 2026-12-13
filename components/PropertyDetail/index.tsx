@@ -18,6 +18,8 @@ const photos = [
   '/figma/home/bathroom.jpg',
 ];
 
+import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
+
 const summary = [
   ['Property Type', 'Single Family'], ['Built in', '2021'],
   ['Building Type', 'Townhouse'], ['Annual Property Taxes', '$3,240'],
@@ -47,9 +49,13 @@ export default function PropertyDetail() {
   const details = listing?.property_details || {};
   const detail = (key: string, fallback = '') => typeof details[key] === 'string' ? details[key] as string : fallback;
   const importedPhotos = Array.isArray(details.images) ? details.images.filter((value): value is string => typeof value === 'string') : [];
-  const listingPhotos = importedPhotos.length ? importedPhotos : photos;
+  const listingPhotos = importedPhotos.length ? importedPhotos : listing?.cover_pic_url
+    ? [listing.cover_pic_url] : DEMO_CONTENT_ENABLED && !listing ? photos : [];
+  if (!listing && !DEMO_CONTENT_ENABLED) return (
+    <DockLayout><RealEstateNav /><p role="status">暂无可显示的房源资料。</p></DockLayout>
+  );
   const listingSummary = listing ? [
-    ['房屋类型', detail('style', 'Single Family')], ['建造年份', detail('year_built')],
+    ['房屋类型', detail('style')], ['建造年份', detail('year_built')],
     ['房间总数', detail('rooms')], ['卧室', detail('bedrooms')],
     ['完整浴室', detail('bathrooms')], ['半浴室', detail('half_bathrooms')],
     ['室内面积', detail('floor_area')], ['土地面积', detail('lot_size')],
@@ -61,11 +67,11 @@ export default function PropertyDetail() {
   return (
     <DockLayout>
       <div className={styles.detailNav}><RealEstateNav /></div>
-      <div className={styles.breadcrumb}><Link href="/real-estate"><ArrowLeft size={16} /> MLS房源</Link><span>/</span><span>Richmond</span></div>
+      <div className={styles.breadcrumb}><Link href="/real-estate"><ArrowLeft size={16} /> MLS房源</Link><span>/</span>{!listing && <span>Richmond</span>}</div>
       <div className={styles.layout}>
         <div className={styles.primary}>
           <section className={styles.gallery}>
-            <img className={styles.hero} src={listingPhotos[Math.min(activePhoto, listingPhotos.length - 1)]} alt="房源照片" />
+            {listingPhotos.length > 0 && <img className={styles.hero} src={listingPhotos[Math.min(activePhoto, listingPhotos.length - 1)]} alt="房源照片" />}
             <div className={styles.thumbnails}>{listingPhotos.map((photo, index) => (
               <button type="button" key={photo} className={activePhoto === index ? styles.thumbnailActive : ''} onClick={() => setActivePhoto(index)}>
                 <img src={photo} alt={`房源照片 ${index + 1}`} />
@@ -74,23 +80,23 @@ export default function PropertyDetail() {
           </section>
 
           <section className={`${styles.card} ${styles.headingCard}`}>
-            <div><h1>{listing?.article_title || '11 12251 NO. 2 ROAD'}</h1><p>{listing?.address || 'Richmond, British Columbia V7E2G1'}</p><p className={styles.mls}>MLS® #: {listing?.tag || 'W4690462'} <button type="button" onClick={() => navigator.clipboard?.writeText(listing?.tag || 'W4690462')}><Copy size={14} />复制</button></p><p className={styles.publisher}>由 <Link href={`/${listing?.author_domain || 'cgp-admin'}`}>{listing?.author_name || '管理员'}</Link> 添加{detail('source_name') ? ` · 来源 ${detail('source_name')}` : ''}</p></div>
-            <div className={styles.price}><div><span>For Sale</span></div><strong>${listing ? Number(listing.price || 0).toLocaleString('en-CA') : '825,900'}</strong></div>
+            <div><h1>{listing?.article_title || '11 12251 NO. 2 ROAD'}</h1><p>{listing ? listing.address || '地址未提供' : 'Richmond, British Columbia V7E2G1'}</p><p className={styles.mls}>MLS® #: {listing ? listing.tag || '未提供' : 'W4690462'} <button type="button" onClick={() => navigator.clipboard?.writeText(listing ? listing.tag || '未提供' : 'W4690462')}><Copy size={14} />复制</button></p><p className={styles.publisher}>由 <Link href={`/${listing?.author_domain || 'cgp-admin'}`}>{listing?.author_name || '管理员'}</Link> 添加{detail('source_name') ? ` · 来源 ${detail('source_name')}` : ''}</p></div>
+            <div className={styles.price}><div><span>For Sale</span></div><strong>${listing ? (listing.price ? Number(listing.price).toLocaleString('en-CA') : '—') : '825,900'}</strong></div>
             <div className={styles.features}>
-              <span><Buildings size={24} />{detail('style', 'Townhouse')}</span><span><Bed size={24} />{detail('bedrooms', '2')} Bed</span><span><Shower size={24} />{detail('bathrooms', '1')} Bath</span><span><Ruler size={24} />{detail('floor_area', '1326 sqft')}</span>
+              <span><Buildings size={24} />{detail('style', listing ? '—' : 'Townhouse')}</span><span><Bed size={24} />{detail('bedrooms', listing ? '—' : '2')} Bed</span><span><Shower size={24} />{detail('bathrooms', listing ? '—' : '1')} Bath</span><span><Ruler size={24} />{detail('floor_area', listing ? '—' : '1326 sqft')}</span>
             </div>
           </section>
 
           <section className={styles.card}><h2>Property Summary</h2><div className={styles.summary}>{listingSummary.map(([label, value]) => <p key={label}><span>{label}</span><strong>{value || '—'}</strong></p>)}</div></section>
           {listing && <section className={styles.card}><h2>房屋配置</h2><div className={styles.equipment}>{equipment.map(([label,value]) => <div key={label}><span>{label}</span><strong>{value || '未提供'}</strong></div>)}</div></section>}
           {listing && <section className={styles.card}><h2>Sold Price History</h2>{soldHistory.length ? <div className={styles.priceHistory}><div><strong>DATE</strong><strong>PRICE</strong></div>{soldHistory.map(([date,price]) => <div key={`${date}-${price}`}><span>{date}</span><strong>{price}</strong></div>)}</div> : <p className={styles.missingData}>该房源来源暂未提供历史成交价格。</p>}</section>}
-          <section className={styles.card}><h2>Description</h2><p className={styles.description}>{listing?.article_desc || 'Stunning Southpointe Cove, built by Westmark Development Group offers a wonderful lifestyle. Walking distance to the Marina, Steveston Village and parks.'}</p><button className={styles.translate} type="button">文A 翻译</button></section>
+          <section className={styles.card}><h2>Description</h2><p className={styles.description}>{listing ? listing.article_desc || '暂无描述' : 'Stunning Southpointe Cove, built by Westmark Development Group offers a wonderful lifestyle. Walking distance to the Marina, Steveston Village and parks.'}</p><button className={styles.translate} type="button">文A 翻译</button></section>
           {!listing && <section className={styles.card}>
             <h2>Neighbourhood</h2>
             <div className={styles.tabs}><button className={styles.tabActive}>Nearby</button><button>Schools</button><button>Daycares</button><button>Restaurants</button><button>Shopping</button></div>
             <div className={styles.neighbourhood}>{neighbourhood.map(([label, score, Icon]) => <div key={label}><Icon size={23} /><span>{label}</span><mark className={score >= 8 ? styles.high : score >= 4 ? styles.medium : styles.low}>A↓ {score}</mark><CaretDown size={16} /></div>)}</div>
           </section>}
-          <section className={styles.card}><h2>Location</h2><div className={styles.map}><MapPin size={38} weight="fill" /><strong>{listing?.address || 'Steveston, Richmond'}</strong><span>{listing ? `${detail('latitude')}, ${detail('longitude')}` : 'Near No. 2 Road & Moncton Street'}</span>{listing && detail('latitude') && <a href={`https://maps.google.com/?q=${detail('latitude')},${detail('longitude')}`} target="_blank" rel="noreferrer">在 Google Maps 查看</a>}</div></section>
+          <section className={styles.card}><h2>Location</h2><div className={styles.map}><MapPin size={38} weight="fill" /><strong>{listing ? listing.address || '地址未提供' : 'Steveston, Richmond'}</strong><span>{listing ? `${detail('latitude')}, ${detail('longitude')}` : 'Near No. 2 Road & Moncton Street'}</span>{listing && detail('latitude') && <a href={`https://maps.google.com/?q=${detail('latitude')},${detail('longitude')}`} target="_blank" rel="noreferrer">在 Google Maps 查看</a>}</div></section>
           {listing && <section className={`${styles.card} ${styles.verification}`}><h2>资料来源与核验</h2><div><span>发布主体</span><strong>CityGuidePro 管理员</strong></div><div><span>资料来源</span><strong>{detail('source_name', '管理员录入')}</strong></div><div><span>MLS 编号</span><strong>{listing.tag || '未提供'}</strong></div><div><span>导入时间</span><strong>{detail('imported_at') ? new Date(detail('imported_at')).toLocaleString() : '未记录'}</strong></div><p>房源状态、价格和开放看房安排可能发生变化。交易或预约前，请通过原始房源页面或持牌经纪再次确认。</p>{detail('source_url') && <a href={detail('source_url')} target="_blank" rel="noreferrer">打开原始房源页面</a>}</section>}
         </div>
 

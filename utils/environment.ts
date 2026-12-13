@@ -1,1 +1,1 @@
-export const DEMO_CONTENT_ENABLED = process.env.NEXT_PUBLIC_ENABLE_DEMO_CONTENT !== 'false';
+export const DEMO_CONTENT_ENABLED = process.env.NEXT_PUBLIC_ENABLE_DEMO_CONTENT === 'true';

@@ -13,10 +13,15 @@ import {
   MagnifyingGlass,
   X,
 } from '@/components/icons';
+import {
+  BookOpen as CategoryBook,
+  Car,
+  Warehouse,
+} from '@keyline-icons/react/fill';
 import Logo from '@/components/Logo';
 import TopbarActions from '@/components/TopbarActions';
 import Skeleton from '@/components/Skeleton';
-import { PillTab, PillTabs } from '@/components/PillTabs';
+import market from '@/components/MarketPage/index.module.scss';
 import styles from '@/styles/docs.module.scss';
 
 export default function Documentation({
@@ -282,15 +287,26 @@ export default function Documentation({
       </header>
       {roots.length > 0 && (
         <div className={styles.categoryBar}>
-          <PillTabs label={`${noun}一级目录`}>
+          <div
+            className={`${market.categoryIcons} ${styles.categoryIcons}`}
+            role="group"
+            aria-label={`${noun}一级目录`}
+          >
             {roots.map((section) => {
               const first = firstDocumentByRoot.get(section.id);
+              const Icon =
+                section.slug === '汽车' || section.slug === 'automotive'
+                  ? Car
+                  : section.slug === 'canada-family-warehouse'
+                  ? Warehouse
+                  : CategoryBook;
+              const active = section.id === activeRootId;
               return (
-                <PillTab
+                <button
                   key={section.id}
-                  active={section.id === activeRootId}
-                  href={first ? `${root}/${first.slug}` : undefined}
-                  variant="soft"
+                  type="button"
+                  className={active ? market.categoryActive : undefined}
+                  aria-pressed={active}
                   onClick={() => {
                     setQuery('');
                     setDrawer(false);
@@ -300,13 +316,16 @@ export default function Documentation({
                         ? undefined
                         : { path: router.asPath, id: section.id },
                     );
+                    if (first && first.slug !== slug)
+                      void router.push(`${root}/${first.slug}`);
                   }}
                 >
-                  {section.title}
-                </PillTab>
+                  <Icon size={25} aria-hidden="true" />
+                  <span>{section.title}</span>
+                </button>
               );
             })}
-          </PillTabs>
+          </div>
         </div>
       )}
       <CommunitySidebar

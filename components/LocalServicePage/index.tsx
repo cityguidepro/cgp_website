@@ -1,3 +1,4 @@
+import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import Link from 'next/link';
 import {
   AirplaneTilt,
@@ -73,12 +74,16 @@ export default function LocalServicePage() {
                 className={styles.project}
                 key={name}
               >
-                <img
-                  src={
-                    i % 2 ? '/figma/home/bathroom.jpg' : '/figma/home/house.jpg'
-                  }
-                  alt={name}
-                />
+                {DEMO_CONTENT_ENABLED && (
+                  <img
+                    src={
+                      i % 2
+                        ? '/figma/home/bathroom.jpg'
+                        : '/figma/home/house.jpg'
+                    }
+                    alt={name}
+                  />
+                )}
                 <strong>{name}</strong>
               </Link>
             ))}

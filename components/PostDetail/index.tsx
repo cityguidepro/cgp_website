@@ -18,7 +18,8 @@ import {
 import ContentTag from '@/components/ContentTag';
 import { userAtom } from '@/utils/store';
 
-import { DemoPost, getDemoPost } from '@/utils/demo-posts';
+import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
+import { DemoPost, demoPosts } from '@/utils/demo-posts';
 import { getLocalPosts } from '@/utils/local-posts';
 import { article, interaction, moderation } from '@api';
 import { articleToDemoPost } from '@/utils/article-post';
@@ -31,12 +32,12 @@ export default function PostDetail() {
   const router = useRouter();
   const user = useAtomValue(userAtom);
   const { t } = useTranslation('common');
-  const [post, setPost] = useState<DemoPost>(() => getDemoPost());
+  const [post, setPost] = useState<DemoPost | null>(null);
   const [isLoadingPost, setIsLoadingPost] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [isServerPost, setIsServerPost] = useState(false);
   const [serverArticleId, setServerArticleId] = useState<number | null>(null);
-  const [votes, setVotes] = useState(120);
+  const [votes, setVotes] = useState(0);
   const [voted, setVoted] = useState(false);
   const [saved, setSaved] = useState(false);
   const [commentCount, setCommentCount] = useState(0);
@@ -46,9 +47,9 @@ export default function PostDetail() {
   const [blocked, setBlocked] = useState(false);
   const [interactionBusy, setInteractionBusy] = useState(false);
   const sidebarExpanded = useSidebarExpanded();
-  const authorDomain = post.authorDomain || 'kathleen';
-  const authorName = post.authorName || 'Kathleen';
-  const authorAvatar = post.authorAvatar || '/figma/home/avatar.png';
+  const authorDomain = post?.authorDomain;
+  const authorName = post?.authorName || t('社区用户');
+  const authorAvatar = post?.authorAvatar || '/placeholder.svg';
   const sourcePath = Array.isArray(router.query.from)
     ? router.query.from[0]
     : router.query.from;
@@ -56,19 +57,19 @@ export default function PostDetail() {
     sourcePath && /^\/[a-zA-Z0-9_-]+\/?$/.test(sourcePath) ? sourcePath : null;
   const backHref =
     safeSourcePath ||
-    (post.publicationKind === 'pal'
+    (post?.publicationKind === 'pal'
       ? '/pal'
-      : post.publicationKind === 'market'
+      : post?.publicationKind === 'market'
       ? '/market'
-      : post.publicationKind === 'property'
+      : post?.publicationKind === 'property'
       ? '/real-estate'
       : '/explore');
   const activeNavHref =
-    post.publicationKind === 'pal'
+    post?.publicationKind === 'pal'
       ? '/pal'
-      : post.publicationKind === 'market'
+      : post?.publicationKind === 'market'
       ? '/market'
-      : post.publicationKind === 'property'
+      : post?.publicationKind === 'property'
       ? '/real-estate'
       : '/explore';
 
@@ -77,6 +78,12 @@ export default function PostDetail() {
     let active = true;
     setIsLoadingPost(true);
     setLoadError(false);
+    setPost(null);
+    setVotes(0);
+    setCommentCount(0);
+    setVoted(false);
+    setSaved(false);
+    setFollowing(false);
     setIsServerPost(false);
     setServerArticleId(null);
     const id = Array.isArray(router.query.id)
@@ -108,9 +115,11 @@ export default function PostDetail() {
         active = false;
       };
     }
-    const localPost =
-      getLocalPosts().find((item) => item.id === id) ?? getDemoPost(id);
-    setPost(localPost);
+    const localPost = DEMO_CONTENT_ENABLED
+      ? getLocalPosts().find((item) => item.id === id) ??
+        demoPosts.find((item) => item.id === id)
+      : undefined;
+    setPost(localPost ?? null);
     setIsLoadingPost(false);
     return () => {
       active = false;
@@ -129,7 +138,7 @@ export default function PostDetail() {
       })
       .catch(() => undefined);
     interaction
-      .getStatus(serverArticleId, post.authorId)
+      .getStatus(serverArticleId, post?.authorId)
       .then((response) => {
         if (response.code === 0) {
           setVoted(response.data.liked);
@@ -138,7 +147,7 @@ export default function PostDetail() {
         }
       })
       .catch(() => undefined);
-  }, [serverArticleId, post.authorId]);
+  }, [serverArticleId, post?.authorId]);
 
   const toggleVote = async () => {
     if (serverArticleId) {
@@ -175,7 +184,7 @@ export default function PostDetail() {
 
   const share = async () => {
     if (navigator.share) {
-      await navigator.share({ title: post.title, url: location.href });
+      await navigator.share({ title: post?.title, url: location.href });
       setShared(true);
       window.setTimeout(() => setShared(false), 1600);
       return;
@@ -206,7 +215,7 @@ export default function PostDetail() {
             <Skeleton width="94%" />
             <Skeleton width="78%" />
           </div>
-        ) : loadError ? (
+        ) : loadError || !post ? (
           <div className={styles.loadingCard} role="status">
             <h1>{t('帖子暂时无法加载')}</h1>
             <p>{t('请稍后重试，或返回上一页。')}</p>
@@ -215,11 +224,22 @@ export default function PostDetail() {
           <div className={styles.detailCard}>
             <h1>{post.title}</h1>
             <div className={styles.author}>
-              <Link href={`/${authorDomain}`} className={styles.authorProfile}>
-                <img src={authorAvatar} alt={authorName} />
+              {authorDomain ? (
+                <Link
+                  href={`/${authorDomain}`}
+                  className={styles.authorProfile}
+                >
+                  <img src={authorAvatar} alt="" />
+                  <strong>{authorName}</strong>
+                </Link>
+              ) : (
                 <strong>{authorName}</strong>
-              </Link>
-              <span>1小时前</span>
+              )}
+              {post.createTime ? (
+                <time>
+                  {new Date(post.createTime * 1000).toLocaleDateString()}
+                </time>
+              ) : null}
               {isServerPost && post.authorId && (
                 <button
                   type="button"
@@ -283,9 +303,11 @@ export default function PostDetail() {
                           <Play size={28} weight="fill" />
                         </span>
                       )}
-                      {post.type === 'gallery' && (
-                        <span className={styles.galleryCount}>1 / 3</span>
-                      )}
+                      {DEMO_CONTENT_ENABLED &&
+                        !isServerPost &&
+                        post.type === 'gallery' && (
+                          <span className={styles.galleryCount}>1 / 3</span>
+                        )}
                     </>
                   )}
                 </div>

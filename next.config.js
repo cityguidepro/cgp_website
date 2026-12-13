@@ -3,6 +3,14 @@ const { i18n } = require('./next-i18next.config');
 
 const nextConfig = {
   i18n,
+  env: {
+    NEXT_PUBLIC_ENABLE_DEMO_CONTENT: String(
+      !process.env.VERCEL_ENV &&
+      (process.env.NEXT_PUBLIC_ENABLE_DEMO_CONTENT === 'true' ||
+        (process.env.NODE_ENV === 'development' &&
+          process.env.NEXT_PUBLIC_ENABLE_DEMO_CONTENT !== 'false')),
+    ),
+  },
   reactStrictMode: true,
   trailingSlash: true,
   distDir: process.env.BUILD_DIR || '.next',

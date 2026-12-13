@@ -10,13 +10,13 @@
 
 使用 Node.js 24 和 npm。首次安装运行 `npm ci`，随后运行 `npm run dev`，访问 [发现页](http://127.0.0.1:4000/explore/) 或 [找搭子](http://127.0.0.1:4000/pal/)。
 
-默认允许展示示例内容。需要真实登录和注册时，在 .env.local 中配置 NEXT_PUBLIC_API_URL，示例见 .env.example。使用 NEXT_PUBLIC_ENABLE_DEMO_CONTENT=false 可关闭发现页与找搭子页的演示数据。修改公开变量后重新构建。管理接口的凭据只在服务端配置。
+本地开发模式默认展示示例内容。需要真实登录和注册时，在 .env.local 中配置 NEXT_PUBLIC_API_URL，示例见 .env.example。使用 NEXT_PUBLIC_ENABLE_DEMO_CONTENT=false 可关闭本地演示数据。修改公开变量后重新构建。管理接口的凭据只在服务端配置。
 
 ## 验收
 
 1. 运行 `npm run lint`、`npx tsc --noEmit`、`npm run build`。
 2. 运行 `npm start -- -H 127.0.0.1 -p 4101`。
-3. 在另一终端运行 `node scripts/smoke.mjs`。默认按演示模式检查页面、语言路由与访客跳转。关闭演示数据时运行 `NEXT_PUBLIC_ENABLE_DEMO_CONTENT=false node scripts/smoke.mjs`。
+3. 在另一终端运行 `node scripts/smoke.mjs`。设置 `NEXT_PUBLIC_ENABLE_DEMO_CONTENT=true` 可按演示模式检查页面、语言路由与访客跳转。关闭演示数据时运行 `NEXT_PUBLIC_ENABLE_DEMO_CONTENT=false node scripts/smoke.mjs`。
 
 上线前需核实富文本清洗、后端权限、登录过期和账号切换，并评估原有 Next.js 13.4.8 的升级。原站部署脚本和域名配置需单独检查。
 
@@ -31,3 +31,7 @@
 [登录 Content Hub 管理社区文档](https://cgpcms.vercel.app/admin/collections/cgp-documents)。使用现有超级管理员账号，选择目录并填写标题、网址标识和正文。保存草稿不会替换公开版本。点击发布后，生产站在缓存到期后的首次访问时后台重新生成页面，稍后刷新可见更新。网址标识应保持稳定。原 CGP 登录账号与 Content Hub 账号独立。
 
 生产环境未配置 Laravel API 时，文档页使用 Content Hub 的公开已发布接口，缓存周期为 15 秒。目录仍由 data/published-docs.json 定义。原静态发布脚本仅用于独立静态模式。离线构建不设置 CGP_DOCS_HUB_URL 和 NEXT_PUBLIC_API_URL。测试联调时可将 CGP_DOCS_HUB_URL 指向测试服务，并置空 NEXT_PUBLIC_API_URL。
+
+## 本地示例与生产数据
+
+`npm run dev` 默认允许本地示例。需要用生产构建测试示例时，在本机执行 `NEXT_PUBLIC_ENABLE_DEMO_CONTENT=true npm run build`。Vercel 构建始终关闭示例内容。新增示例记录、模拟详情和示例素材入口须由 `DEMO_CONTENT_ENABLED` 控制。生产页面使用 Content Hub 的已发布内容或已配置的社区 API，数据缺失时显示空状态或加载错误。

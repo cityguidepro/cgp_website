@@ -26,6 +26,10 @@ export default function usePublishedPosts(kind: 'post' | 'pal', limit: number) {
     let current = true;
     const guest = !isLogin();
     if (!guest) recent.clear();
+    if (!process.env.NEXT_PUBLIC_API_URL) {
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     setFailed(false);
     async function load() {

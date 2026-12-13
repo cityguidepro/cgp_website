@@ -24,6 +24,7 @@ import Button from '@/components/Button';
 import SearchInput from '@/components/SearchInput';
 
 import { categories, type Provider } from './demo';
+import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import market from '@/components/MarketPage/index.module.scss';
 import styles from './index.module.scss';
 
@@ -227,6 +228,7 @@ export default function DirectoryPage({
           <div className={styles.count} role="status">
             <span>
               {sub || category || '全部服务商'} · {result.length} 家
+              {DEMO_CONTENT_ENABLED && <span>本地示例数据</span>}
             </span>
             {(category || area || lang || query) && (
               <Button type="button" light onClick={reset}>

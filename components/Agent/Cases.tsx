@@ -1,3 +1,4 @@
+import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import React from 'react';
 import { useTranslation } from 'next-i18next';
 import ImagesSlider from '@/components/ImagesSlider';
@@ -15,6 +16,7 @@ const list = [
 
 const Cases: React.FC<Props> = () => {
   const { t } = useTranslation('common');
+  if (!DEMO_CONTENT_ENABLED) return <p>暂无已发布的案例。</p>;
   return (
     <div className={styles.cases}>
       <ul>

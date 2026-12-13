@@ -1,3 +1,4 @@
+import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'next-i18next';
 import DockLayout from '@/components/Dock/Layout';
@@ -63,7 +64,7 @@ export default function RealEstateAgents() {
   const [language, setLanguage] = useState('全部语言');
   const filtered = useMemo(
     () =>
-      agents.filter(
+      (DEMO_CONTENT_ENABLED ? agents : []).filter(
         (agent) =>
           (!query ||
             `${agent.name} ${agent.company}`

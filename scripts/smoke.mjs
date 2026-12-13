@@ -6,7 +6,7 @@ for (const path of ['/explore/', '/pal/', '/market/', '/local-service/', '/real-
   assert.equal(response.status, 200, path);
   const html = await response.text();
   assert.match(html, /id="__NEXT_DATA__"/, path);
-  if (path === '/explore/' && process.env.NEXT_PUBLIC_ENABLE_DEMO_CONTENT !== 'false') {
+  if (path === '/explore/' && process.env.NEXT_PUBLIC_ENABLE_DEMO_CONTENT === 'true') {
     assert.match(html, /connected-world/);
   }
   console.log(response.status, path);

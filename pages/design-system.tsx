@@ -1,3 +1,4 @@
+import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import CardExamples from '@/components/Card/Examples';
 import { useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
@@ -211,7 +212,7 @@ export default function DesignSystem() {
           <div className={styles.componentGrid}>
             <span id="cards" className={styles.docAnchor} />
             <Demo title="卡片 Cards" description="统一使用 12px 圆角、1px 边框和主题背景。服务商卡片可展开查看详情。">
-              <CardExamples />
+              {DEMO_CONTENT_ENABLED && <CardExamples />}
             </Demo>
             <span id="buttons" className={styles.docAnchor} />
             <Demo

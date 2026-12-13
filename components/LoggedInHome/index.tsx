@@ -21,7 +21,7 @@ function PostCard({ post }: { post: DemoPost }) {
   const { t } = useTranslation('common');
   const authorDomain = post.authorDomain || 'kathleen';
   const authorName = post.authorName || 'Kathleen';
-  const authorAvatar = post.authorAvatar || '/figma/home/avatar.png';
+  const authorAvatar = post.authorAvatar || '/placeholder.svg';
   return (
     <article className={styles.card}>
       <Link href={`/post/${post.id}`} className={styles.cardContent}>
@@ -32,9 +32,11 @@ function PostCard({ post }: { post: DemoPost }) {
             ) : (
               <img loading="lazy" decoding="async" src={post.image} alt="" />
             )}
-            {post.type === 'video' && (
-              <span className={styles.duration}>06:36</span>
-            )}
+            {DEMO_CONTENT_ENABLED &&
+              !post.createTime &&
+              post.type === 'video' && (
+                <span className={styles.duration}>06:36</span>
+              )}
             {post.type === 'gallery' && (
               <span className={styles.pagination}>● ○ ○</span>
             )}
@@ -54,7 +56,11 @@ function PostCard({ post }: { post: DemoPost }) {
           />
           <strong>{authorName}</strong>
         </Link>
-        <span>{t('1小时前')}</span>
+        {post.createTime ? (
+          <time>{new Date(post.createTime * 1000).toLocaleDateString()}</time>
+        ) : DEMO_CONTENT_ENABLED ? (
+          <span>{t('1小时前')}</span>
+        ) : null}
         <ArticleActions
           articleId={/^[0-9]+$/.test(post.id) ? Number(post.id) : undefined}
           authorId={post.authorId}
@@ -77,7 +83,7 @@ function FollowCard({ post }: { post: DemoPost }) {
   const { t } = useTranslation('common');
   const authorDomain = post.authorDomain || 'kathleen';
   const authorName = post.authorName || 'Kathleen';
-  const authorAvatar = post.authorAvatar || '/figma/home/avatar.png';
+  const authorAvatar = post.authorAvatar || '/placeholder.svg';
 
   return (
     <article className={styles.followCard}>
@@ -94,7 +100,11 @@ function FollowCard({ post }: { post: DemoPost }) {
           <Link href={`/${authorDomain}`}>
             <strong>{authorName}</strong>
           </Link>
-          <span>{t('1小时前')}</span>
+          {post.createTime ? (
+            <time>{new Date(post.createTime * 1000).toLocaleDateString()}</time>
+          ) : DEMO_CONTENT_ENABLED ? (
+            <span>{t('1小时前')}</span>
+          ) : null}
         </div>
         <ArticleActions
           articleId={/^[0-9]+$/.test(post.id) ? Number(post.id) : undefined}
@@ -113,9 +123,11 @@ function FollowCard({ post }: { post: DemoPost }) {
             ) : (
               <img loading="lazy" decoding="async" src={post.image} alt="" />
             )}
-            {post.type === 'video' && (
-              <span className={styles.duration}>06:36</span>
-            )}
+            {DEMO_CONTENT_ENABLED &&
+              !post.createTime &&
+              post.type === 'video' && (
+                <span className={styles.duration}>06:36</span>
+              )}
           </div>
         )}
         <h2>{post.title}</h2>

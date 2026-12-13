@@ -679,9 +679,7 @@ export default function RealEstatePage({
           <footer className={styles.disclaimer}>
             <h2>版权声明</h2>
             <p>
-              列表数据用于 CityGuidePro MVP
-              界面演示。正式上线前需要接入经过授权的 MLS®
-              数据源，并遵守相关房地产委员会及 CREA 的数据使用要求。
+              {DEMO_CONTENT_ENABLED ? "本地预览可包含演示房源。" : "房源信息以实际发布来源为准。"}
             </p>
             <p>
               The REALTOR® trademark is controlled by The Canadian Real Estate

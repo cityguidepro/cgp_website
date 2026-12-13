@@ -16,6 +16,7 @@ import {
 import ContentTag from '@/components/ContentTag';
 import { marketProducts, palActivities } from '@/utils/demo-listings';
 
+import EmptyState from '@/components/EmptyState';
 import styles from './index.module.scss';
 
 export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
@@ -28,10 +29,16 @@ export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
   const id = Array.isArray(router.query.id)
     ? router.query.id[0]
     : router.query.id;
-  const activity =
-    palActivities.find((item) => item.id === id) ?? palActivities[0];
-  const product =
-    marketProducts.find((item) => String(item.id) === id) ?? marketProducts[0];
+  const activity = palActivities.find((item) => item.id === id);
+  const product = marketProducts.find((item) => String(item.id) === id);
+  if ((!activity && kind === 'pal') || (!product && kind === 'market'))
+    return (
+      <EmptyState
+        title="找不到该内容"
+        actionLabel="返回列表"
+        actionHref={kind === 'pal' ? '/pal' : '/market'}
+      />
+    );
   const activeHref = kind === 'pal' ? '/pal' : '/market';
 
   return (
@@ -45,7 +52,7 @@ export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
           <ArrowLeft size={18} />
           {kind === 'pal' ? t('返回找搭子') : t('返回二手好物')}
         </Link>
-        {kind === 'pal' ? (
+        {kind === 'pal' && activity ? (
           <article className={styles.detailCard}>
             <ContentTag className={styles.badge}>
               {activity.category}
@@ -107,7 +114,7 @@ export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
               {joined ? t('已报名 · 取消报名') : t('我要参加')}
             </button>
           </article>
-        ) : (
+        ) : product ? (
           <article className={styles.detailCard}>
             <div className={styles.marketGallery}>
               <img src="/figma/market/iphone.jpg" alt={product.title} />
@@ -155,7 +162,7 @@ export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
               </button>
             </div>
           </article>
-        )}
+        ) : null}
       </main>
     </div>
   );
