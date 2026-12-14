@@ -3,6 +3,11 @@ const { i18n } = require('./next-i18next.config');
 
 const nextConfig = {
   i18n,
+  experimental: {
+    outputFileTracingIncludes: {
+      "/*": ["./public/locales/**/*.json"],
+    },
+  },
   env: {
     NEXT_PUBLIC_ENABLE_DEMO_CONTENT: String(
       !process.env.VERCEL_ENV &&
