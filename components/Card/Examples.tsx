@@ -61,7 +61,7 @@ export default function CardExamples() {
       card: <RealEstateAgentCard agent={agents[0]} />,
     },
     {
-      title: '跨境电商 · 服务商目录',
+      title: 'Global Trade · 服务商目录',
       layout: 'wideExample',
       card: <ProviderCard p={providers[0]} />,
     },

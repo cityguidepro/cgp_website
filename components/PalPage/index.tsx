@@ -138,7 +138,7 @@ export default function PalPage() {
                 active={active === label}
                 variant="soft"
                 onClick={() => setActive(label)}
-                icon={Icon ? <Icon size={17} weight="fill" /> : undefined}
+                icon={Icon ? <Icon size={22} aria-hidden="true" /> : undefined}
               >
                 {t(label)}
               </PillTab>

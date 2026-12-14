@@ -52,11 +52,11 @@ export const loadReader =
     if (!Array.isArray(parts) || parts.length > 1) return { notFound: true };
     // The local Laravel editor continues to use its own API. Production reads only published documents.
     const hub = knowledge
-      ? process.env.CGP_KNOWLEDGE_HUB_URL || 'https://cgpcms.vercel.app'
+      ? process.env.CGP_KNOWLEDGE_HUB_URL || 'https://admin.cityguidepro.ca'
       : !api &&
         (process.env.CGP_DOCS_HUB_URL ||
           (process.env.VERCEL_ENV === 'production'
-            ? 'https://cgpcms.vercel.app'
+            ? 'https://admin.cityguidepro.ca'
             : ''));
     let sections: Section[] = published.sections;
     let entries: Doc[] = published.documents;

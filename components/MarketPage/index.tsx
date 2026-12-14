@@ -168,7 +168,7 @@ export default function MarketPage() {
           !sidebarExpanded ? styles.mainCollapsed : ''
         }`}
       >
-        <div className={styles.categoryIcons} aria-label="二手好物一级分类">
+        <div className={styles.categoryIcons} aria-label={t('二手好物一级分类')}>
           {[
             { label: '全部' as const, icon: ShoppingBag },
             ...primaryCategories,
@@ -183,13 +183,13 @@ export default function MarketPage() {
               className={activePrimary === label ? styles.categoryActive : ''}
               aria-pressed={activePrimary === label}
             >
-              <Icon size={25} weight="fill" />
+              <Icon size={22} aria-hidden="true" />
               <span>{t(label)}</span>
             </button>
           ))}
         </div>
         <div className={styles.filters}>
-          <PillTabs label={`${activePrimary}二级分类`}>
+          <PillTabs label={t('二级分类')}>
             {(activePrimary === '全部'
               ? ['全部']
               : marketSecondaryCategories(activePrimary)

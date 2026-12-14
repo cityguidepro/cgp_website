@@ -182,6 +182,7 @@
 }
 
 .followCard {
+  @include cards.hover-lift;
   @include cards.surface(16px);
 }
 
@@ -288,15 +289,11 @@
 }
 
 .card {
+  @include cards.hover-lift;
   @include cards.surface(16px);
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: transform 0.15s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-  }
 }
 .cardContent {
   display: flex;

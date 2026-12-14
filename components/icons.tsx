@@ -160,6 +160,7 @@ export {
   Paintbrush as PaintBrush,
   Pen,
   Pen as PenNib,
+  Mail,
   PhoneCall,
   Plus,
   CirclePlus as PlusCircle,

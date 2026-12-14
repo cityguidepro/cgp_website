@@ -1,3 +1,4 @@
+import { useTranslation } from 'next-i18next';
 import LegalFooterLinks from '@/components/LegalFooterLinks';
 import { CommunitySidebar } from '@/components/Dock/Layout';
 import type { Doc, Section, Settings, Props } from './data';
@@ -7,16 +8,13 @@ import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
+  Car,
+  Warehouse,
   CaretLeft,
   CaretRight,
   Folder,
   X,
 } from '@/components/icons';
-import {
-  BookOpen as CategoryBook,
-  Car,
-  Warehouse,
-} from '@keyline-icons/react/fill';
 import ReaderTopbar, { ReaderSearch } from './ReaderTopbar';
 import Skeleton from '@/components/Skeleton';
 import market from '@/components/MarketPage/index.module.scss';
@@ -32,6 +30,7 @@ export default function Documentation({
   const router = useRouter();
   const api = knowledge ? undefined : process.env.NEXT_PUBLIC_API_URL;
   const root = knowledge ? '/knowledge' : '/docs';
+  const { t } = useTranslation('common');
   const noun = knowledge ? '知识' : '文档';
   const [liveSections, setSections] = useState<Section[]>();
   const sections = liveSections ?? initialSections;
@@ -174,7 +173,7 @@ export default function Documentation({
         >
           <span className={styles.sectionName}>
             <RootIcon size={depth === 0 ? 22 : 18} />
-            <span>{section.title}</span>
+            <span>{t(section.title)}</span>
           </span>
           {(nested.length > 0 || ownDocs.length > 0) && (
             <CaretRight className={styles.chevron} size={15} />
@@ -250,7 +249,7 @@ export default function Documentation({
           <div
             className={`${market.categoryIcons} ${styles.categoryIcons}`}
             role="group"
-            aria-label={`${noun}一级目录`}
+            aria-label={t(knowledge ? '知识一级目录' : '文档一级目录')}
           >
             {roots.map((section) => {
               const first = firstDocumentByRoot.get(section.id);
@@ -259,7 +258,7 @@ export default function Documentation({
                   ? Car
                   : section.slug === 'canada-family-warehouse'
                   ? Warehouse
-                  : CategoryBook;
+                  : BookOpen;
               const active = section.id === activeRootId;
               return (
                 <button
@@ -280,8 +279,8 @@ export default function Documentation({
                       void router.push(`${root}/${first.slug}`);
                   }}
                 >
-                  <Icon size={25} aria-hidden="true" />
-                  <span>{section.title}</span>
+                  <Icon size={22} aria-hidden="true" />
+                  <span>{t(section.title)}</span>
                 </button>
               );
             })}
@@ -297,7 +296,7 @@ export default function Documentation({
           <button
             className={styles.scrim}
             onClick={() => setDrawer(false)}
-            aria-label="关闭目录"
+            aria-label={t('关闭目录')}
           />
         )}
         <aside
@@ -305,11 +304,11 @@ export default function Documentation({
           className={`${styles.sidebar} ${drawer ? styles.open : ''}`}
         >
           <div className={styles.mobileTitle}>
-            <strong>{noun}目录</strong>
+            <strong>{t(knowledge ? '知识目录' : '文档目录')}</strong>
             <button
               type="button"
               onClick={() => setDrawer(false)}
-              aria-label="关闭目录"
+              aria-label={t('关闭目录')}
             >
               <X />
             </button>
@@ -319,7 +318,7 @@ export default function Documentation({
           </div>
           <nav>
             {visibleRoots.map((s) => renderSection(s))}
-            {!filtered.length && <p>没有匹配的{noun}</p>}
+            {!filtered.length && <p>{t(knowledge ? '没有匹配的知识' : '没有匹配的文档')}</p>}
           </nav>
         </aside>
         <main className={styles.main}>
@@ -333,7 +332,7 @@ export default function Documentation({
             <article>
               <div className={styles.breadcrumb}>
                 <Link href={root}>
-                  {knowledge ? settings.site_title : '文档中心'}
+                  {knowledge ? settings.site_title : t('文档中心')}
                 </Link>
                 <span>/</span>
                 <span>{document.section_title}</span>
@@ -343,7 +342,7 @@ export default function Documentation({
                 <p className={styles.summary}>{document.summary}</p>
               )}
               <div className={styles.meta}>
-                最后更新：
+                {t('最后更新')}{' · '}
                 {new Date(document.update_time * 1000).toLocaleDateString(
                   language === 'en' ? 'en-CA' : language,
                   { timeZone: 'America/Vancouver' },
@@ -353,7 +352,7 @@ export default function Documentation({
                 className={styles.prose}
                 dangerouslySetInnerHTML={{ __html: document.content || '' }}
               />
-              <nav className={styles.pageNavigation} aria-label={`${noun}翻页`}>
+              <nav className={styles.pageNavigation} aria-label={t(knowledge ? '知识翻页' : '文档翻页')}>
                 {previousDocument ? (
                   <Link
                     href={`${root}/${previousDocument.slug}`}
@@ -361,7 +360,7 @@ export default function Documentation({
                   >
                     <CaretLeft />
                     <span>
-                      <small>上一篇</small>
+                      <small>{t('上一篇')}</small>
                       <strong>{previousDocument.title}</strong>
                     </span>
                   </Link>
@@ -374,7 +373,7 @@ export default function Documentation({
                     className={styles.nextLink}
                   >
                     <span>
-                      <small>下一篇</small>
+                      <small>{t('下一篇')}</small>
                       <strong>{nextDocument.title}</strong>
                     </span>
                     <CaretRight />
@@ -388,13 +387,13 @@ export default function Documentation({
             <div className={styles.empty}>
               <h1>
                 {emptyCategoryId === undefined
-                  ? `没有找到${noun}`
-                  : sectionById.get(emptyCategoryId)?.title}
+                  ? t(knowledge ? '没有找到知识' : '没有找到文档')
+                  : t(sectionById.get(emptyCategoryId)?.title || '')}
               </h1>
               <p>
                 {emptyCategoryId === undefined
-                  ? `请选择目录中的${noun}。`
-                  : '该目录暂无已发布内容。'}
+                  ? t(knowledge ? '请选择目录中的知识。' : '请选择目录中的文档。')
+                  : t('该目录暂无已发布内容。')}
               </p>
             </div>
           )}

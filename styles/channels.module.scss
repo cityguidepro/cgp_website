@@ -48,6 +48,7 @@
   gap: var(--space-2);
 }
 .agent {
+  @include cards.hover-lift;
   @include cards.surface(24px);
 }
 .agentHead {
@@ -95,6 +96,7 @@
   background: var(--color-main-content-bg);
 }
 .news {
+  @include cards.hover-lift;
   padding: var(--space-3);
   display: flex;
   gap: var(--space-3);
@@ -169,6 +171,7 @@
   gap: var(--space-2);
 }
 .serviceCard {
+  @include cards.hover-lift;
   @include cards.surface(24px);
 }
 .serviceIcon {
@@ -201,6 +204,7 @@
   gap: 16px;
 }
 .project {
+  @include cards.hover-lift;
   overflow: hidden;
   border-radius: 6px;
   background: var(--color-main-content-bg);
@@ -221,6 +225,7 @@
   gap: 16px;
 }
 .contractor {
+  @include cards.hover-lift;
   @include cards.surface(16px);
 }
 .contractorHead {

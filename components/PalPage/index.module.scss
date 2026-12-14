@@ -117,6 +117,7 @@
   gap: 24px;
 }
 .card {
+  @include cards.hover-lift;
   @include cards.surface(24px);
   display: flex;
   flex-direction: column;

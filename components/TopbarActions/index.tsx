@@ -48,7 +48,7 @@ export default function TopbarActions({
   const switchLanguage = (locale: 'en' | 'cn' | 'tc') => {
     setLanguageOpen(false);
     setCookie(I18N_NAME, locale, { maxAge: 60 * 60 * 24 * 365, path: '/' });
-    router.push(router.pathname, router.asPath, { locale });
+    void router.push(router.asPath, undefined, { locale });
   };
 
   const mobileLinks = communityModules[communityModuleFor(router.pathname)].entries;
@@ -106,11 +106,13 @@ export default function TopbarActions({
 
         <div
           className={styles.menuWrap}
-          onMouseEnter={() => {
-            setLanguageOpen(true);
-            setUserOpen(false);
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setLanguageOpen(false);
           }}
-          onMouseLeave={() => setLanguageOpen(false)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget))
+              setLanguageOpen(false);
+          }}
         >
           <button
             type="button"

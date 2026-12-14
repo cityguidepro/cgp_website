@@ -1,4 +1,6 @@
+import SearchMetadata from '@/components/SearchMetadata';
 import '@/styles/globals.css';
+import { languageTag } from '@/utils/locale';
 import { useEffect, useState } from 'react';
 import App from 'next/app';
 import { useRouter } from 'next/router';
@@ -26,6 +28,14 @@ type AppPropsCustom = AppProps & {
 
 const MyApp = ({ Component, pageProps, userInfo, proInfo }: AppPropsCustom) => {
   const router = useRouter();
+  useEffect(() => {
+    const syncLanguage = () => {
+      document.documentElement.lang = languageTag(Router.locale ?? router.locale);
+    };
+    syncLanguage();
+    router.events.on('routeChangeComplete', syncLanguage);
+    return () => router.events.off('routeChangeComplete', syncLanguage);
+  }, [router.events, router.locale]);
   const shared =
     /^\/(explore|pal|market|directory|post|real-estate|local-service)(\/|$)/.test(
       router.pathname,
@@ -45,6 +55,7 @@ const MyApp = ({ Component, pageProps, userInfo, proInfo }: AppPropsCustom) => {
   }, [session, userInfo, proInfo]);
   return (
     <Provider store={session}>
+      <SearchMetadata />
       <RouteProgress />
       {shared ? <CommunityFrame>{page}</CommunityFrame> : page}
     </Provider>

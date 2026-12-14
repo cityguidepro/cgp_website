@@ -13,7 +13,16 @@ export const categories = [
 type Category = (typeof categories)[number];
 export type Provider = {
   id?: number;
+  incomplete?: boolean;
+  pending?: boolean;
+  preview?: boolean;
   website?: string;
+  address?: string;
+  reviewedOn?: string;
+  suitableFor?: string;
+  restrictions?: string;
+  minimumOrder?: string;
+  turnaround?: string;
   avatar?: string;
   email?: string;
   phone?: string;

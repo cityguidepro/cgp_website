@@ -229,6 +229,7 @@
   gap: 16px;
 }
 .publishedProperty {
+  @include cards.hover-lift;
   @include cards.surface(0);
   display: flex;
   flex-direction: column;
@@ -277,6 +278,7 @@
   gap: 24px;
 }
 .property {
+  @include cards.hover-lift;
   @include cards.surface(0);
   position: relative;
   overflow: hidden;

@@ -1,3 +1,4 @@
+import { useTranslation } from 'next-i18next';
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from '@/components/icons';
 import styles from './index.module.scss';
@@ -5,6 +6,7 @@ import styles from './index.module.scss';
 const THEME_KEY = 'cgp-theme';
 
 export default function ThemeToggle({ className = '' }: { className?: string }) {
+  const { t } = useTranslation('common');
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
@@ -24,8 +26,8 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       type="button"
       className={`${styles.toggle} ${className}`}
       onClick={toggleTheme}
-      aria-label={dark ? '切换到浅色模式' : '切换到深色模式'}
-      title={dark ? '浅色模式' : '深色模式'}
+      aria-label={t(dark ? '切换到浅色模式' : '切换到深色模式')}
+      title={t(dark ? '浅色模式' : '深色模式')}
     >
       {dark ? <Sun size={21} /> : <Moon size={21} />}
     </button>

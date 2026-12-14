@@ -91,7 +91,7 @@ const Header: React.FC<Props> = ({}) => {
   }
   const switchLang = (name: string) => {
     setCookie(I18N_NAME, name, { maxAge: 60 * 60 * 24 * 365, path: '/' });
-    router.push(router.pathname, router.asPath, { locale: name });
+    void router.push(router.asPath, undefined, { locale: name });
   };
   const handleAvatarError = () => {};
   useEffect(() => {

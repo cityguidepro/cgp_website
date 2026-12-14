@@ -1,3 +1,9 @@
+import { localPreview, combineProviders } from '@/utils/directory-preview';
+import {
+  directoryHub,
+  pendingCards,
+  receiptName,
+} from '@/utils/provider-receipts';
 import type { GetServerSideProps } from 'next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import DirectoryPage from '@/components/DirectoryPage';
@@ -13,6 +19,7 @@ type Props = {
   catalog?: Record<string, string[]>;
   data: Provider[];
   unavailable?: boolean;
+  pendingError?: boolean;
 };
 export default function Directory(props: Props) {
   return <DirectoryPage {...props} />;
@@ -20,11 +27,13 @@ export default function Directory(props: Props) {
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({
   locale,
+  req,
   res,
 }) => {
   const translations = await serverSideTranslations(locale ?? 'en', ['common']);
   res.setHeader('Cache-Control', 'private, no-store');
-  if (DEMO_CONTENT_ENABLED) {
+  const hub = directoryHub;
+  if (!hub && DEMO_CONTENT_ENABLED) {
     const data = providers.map((provider) => ({
       ...provider,
       subcategories: provider.subcategories ?? provider.services.slice(0, 2),
@@ -43,7 +52,16 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
     );
     return { props: { ...translations, catalog, data } };
   }
-  const hub = process.env.CGP_DIRECTORY_HUB_URL || 'https://cgpcms.vercel.app';
+  let pending: Provider[] = [];
+  let pendingError = false;
+  try {
+    pending = await pendingCards(req.cookies[receiptName]);
+  } catch {
+    pendingError = true;
+  }
+  const preview = await localPreview(req);
+  if (pending.length || preview.length)
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   try {
     const response = await fetch(new URL('/api/cgp-providers/published', hub), {
       redirect: 'error',
@@ -64,9 +82,21 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
     )
       throw new Error('Invalid directory');
     return {
-      props: { ...translations, catalog: catalog || {}, data: providers },
+      props: {
+        ...translations,
+        catalog: catalog || {},
+        pendingError,
+        data: combineProviders(pending, providers, preview),
+      },
     };
   } catch {
-    return { props: { ...translations, data: [], unavailable: true } };
+    return {
+      props: {
+        ...translations,
+        data: combineProviders(pending, [], preview),
+        pendingError,
+        unavailable: true,
+      },
+    };
   }
 };

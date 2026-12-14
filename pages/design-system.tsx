@@ -1,3 +1,5 @@
+import type { GetStaticProps } from 'next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import TopbarSurface from '@/components/TopbarActions/TopbarSurface';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import CardExamples from '@/components/Card/Examples';
@@ -502,3 +504,7 @@ function Demo({
     </article>
   );
 }
+
+export const getStaticProps: GetStaticProps = async ({ locale }) => ({
+  props: await serverSideTranslations(locale ?? 'cn', ['common']),
+});

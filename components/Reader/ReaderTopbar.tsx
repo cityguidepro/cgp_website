@@ -1,3 +1,4 @@
+import { useTranslation } from 'next-i18next';
 import TopbarSurface from '@/components/TopbarActions/TopbarSurface';
 import Link from 'next/link';
 import { BookOpen, MagnifyingGlass, X } from '@/components/icons';
@@ -12,18 +13,20 @@ type SearchProps = {
 };
 
 export function ReaderSearch({ noun, query, onQueryChange }: SearchProps) {
+  const { t } = useTranslation('common');
+  const label = t(noun === '知识' ? '搜索知识' : '搜索文档');
   return (
     <label className={styles.search}>
       <MagnifyingGlass aria-hidden="true" />
       <input
         type="search"
-        aria-label={`搜索${noun}`}
+        aria-label={label}
         value={query}
         onChange={(event) => onQueryChange(event.target.value)}
-        placeholder={`搜索${noun}`}
+        placeholder={label}
       />
       {query && (
-        <button type="button" onClick={() => onQueryChange('')} aria-label="清除搜索">
+        <button type="button" onClick={() => onQueryChange('')} aria-label={t('清除搜索')}>
           <X />
         </button>
       )}
@@ -45,7 +48,8 @@ export default function ReaderTopbar({
   embedded = false,
   ...search
 }: TopbarProps) {
-  const { noun } = search;
+  const { t } = useTranslation('common');
+  const directoryLabel = t(knowledge ? '打开知识目录' : '打开文档目录');
 
   return (
     <TopbarSurface className={styles.header} embedded={embedded}>
@@ -55,19 +59,19 @@ export default function ReaderTopbar({
         <Link
           href={
             knowledge
-              ? 'https://cgpcms.vercel.app/admin/collections/cgp-knowledge'
+              ? 'https://admin.cityguidepro.ca/admin/collections/cgp-knowledge'
               : '/docs-admin'
           }
         >
-          {noun}管理后台
+          {t(knowledge ? '知识管理后台' : '文档管理后台')}
         </Link>
         {onOpenDirectory && (
           <button
             type="button"
             className={styles.menu}
             onClick={onOpenDirectory}
-            aria-label={`打开${noun}目录`}
-            title={`${noun}目录`}
+            aria-label={directoryLabel}
+            title={directoryLabel}
             aria-expanded={drawerOpen}
             aria-controls="reader-directory"
           >

@@ -1,13 +1,12 @@
 import { Html, Head, Main, NextScript, DocumentProps } from 'next/document';
-import i18nextConfig from '../next-i18next.config';
+import { languageTag } from '@/utils/locale';
 
 type Props = DocumentProps & {
   // add custom document props
 };
 
 export default function Document(props: Props) {
-  const currentLocale =
-    props.__NEXT_DATA__.locale ?? i18nextConfig.i18n.defaultLocale;
+  const currentLocale = languageTag(props.__NEXT_DATA__.locale);
   return (
     <Html lang={currentLocale}>
       <Head>

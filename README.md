@@ -1,6 +1,8 @@
 # Canada Commerce Community 前端
 
-[首页](https://cgp-website-opal.vercel.app/explore/) · [管理后台](https://cgp-website-opal.vercel.app/admin/) · [文档中心](https://cgp-website-opal.vercel.app/docs/) · [文档管理](https://cgp-website-opal.vercel.app/docs-admin/)
+当前生产入口：[首页](https://cityguidepro.ca/explore/) · [管理后台](https://cgp-website-opal.vercel.app/admin/) · [文档中心](https://cityguidepro.ca/docs/) · [文档管理](https://cgp-website-opal.vercel.app/docs-admin/)
+
+网站主域名为 `cityguidepro.ca`。本地生活频道使用 `local.cityguidepro.ca`，Global Trade 使用 `trade.cityguidepro.ca`，社区后台使用 `admin.cityguidepro.ca`。
 
 生产环境需设置 NEXT_PUBLIC_API_URL、ADMIN_API_URL、ADMIN_API_TOKEN、ADMIN_USERNAME、ADMIN_PASSWORD 和 ADMIN_SESSION_TOKEN。密钥只保存在服务端环境中。
 
@@ -26,12 +28,12 @@
 
 本机静态验收运行 `NEXT_PUBLIC_API_URL='' BUILD_DIR=.next-release npm run build` 和 `node scripts/check-docs.mjs`。部署后运行 `node scripts/check-docs.mjs --online` 核对线上正文。修改或撤回已发布的文档后，需重新导出、构建并发布。
 
-## Content Hub 线上发布
+## 社区后台线上发布
 
-[登录 Content Hub 管理社区文档](https://cgpcms.vercel.app/admin/collections/cgp-documents)。使用现有超级管理员账号，选择目录并填写标题、网址标识和正文。保存草稿不会替换公开版本。点击发布后，生产站在缓存到期后的首次访问时后台重新生成页面，稍后刷新可见更新。网址标识应保持稳定。原 CGP 登录账号与 Content Hub 账号独立。
+[登录社区后台管理文档](https://admin.cityguidepro.ca/admin/collections/cgp-documents)。使用现有超级管理员账号，选择目录并填写标题、网址标识和正文。保存草稿不会替换公开版本。点击发布后，生产站在缓存到期后的首次访问时后台重新生成页面，稍后刷新可见更新。网址标识应保持稳定。原 CGP 登录账号与 Content Hub 账号独立。
 
-生产环境未配置 Laravel API 时，文档页使用 Content Hub 的公开已发布接口，缓存周期为 15 秒。目录仍由 data/published-docs.json 定义。原静态发布脚本仅用于独立静态模式。离线构建不设置 CGP_DOCS_HUB_URL 和 NEXT_PUBLIC_API_URL。测试联调时可将 CGP_DOCS_HUB_URL 指向测试服务，并置空 NEXT_PUBLIC_API_URL。
+生产环境未配置 Laravel API 时，文档页使用社区后台的公开已发布接口，缓存周期为 15 秒。目录仍由 data/published-docs.json 定义。原静态发布脚本仅用于独立静态模式。离线构建不设置 CGP_DOCS_HUB_URL 和 NEXT_PUBLIC_API_URL。测试联调时可将 CGP_DOCS_HUB_URL 指向测试服务，并置空 NEXT_PUBLIC_API_URL。
 
 ## 本地示例与生产数据
 
-`npm run dev` 默认允许本地示例。需要用生产构建测试示例时，在本机执行 `NEXT_PUBLIC_ENABLE_DEMO_CONTENT=true npm run build`。Vercel 构建始终关闭示例内容。新增示例记录、模拟详情和示例素材入口须由 `DEMO_CONTENT_ENABLED` 控制。生产页面使用 Content Hub 的已发布内容或已配置的社区 API，数据缺失时显示空状态或加载错误。
+`npm run dev` 默认允许本地示例。需要用生产构建测试示例时，在本机执行 `NEXT_PUBLIC_ENABLE_DEMO_CONTENT=true npm run build`。Vercel 构建始终关闭示例内容。新增示例记录、模拟详情和示例素材入口须由 `DEMO_CONTENT_ENABLED` 控制。生产页面使用社区后台的已发布内容或已配置的社区 API，数据缺失时显示空状态或加载错误。

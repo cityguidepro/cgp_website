@@ -159,7 +159,7 @@ export default function DocsAdmin({ authenticated }: Props) {
         <form onSubmit={login}>
           <BookOpen size={34} />
           <h1>文档管理后台</h1>
-          <a href="https://cgpcms.vercel.app/admin/collections/cgp-documents" style={{textDecoration: "underline"}}>在 Content Hub 编辑和发布线上文档 ↗</a>
+          <a href="https://admin.cityguidepro.ca/admin/collections/cgp-documents" style={{textDecoration: "underline"}}>在社区后台编辑和发布线上文档 ↗</a>
           <p>原文档后台使用 CGP 管理员账号登录</p>
           <label>
             管理员账号
@@ -256,7 +256,7 @@ export default function DocsAdmin({ authenticated }: Props) {
       <main>
         <header>
           <div>
-            <a href="https://cgpcms.vercel.app/admin/collections/cgp-documents" style={{textDecoration: "underline"}}>在 Content Hub 编辑和发布线上文档 ↗</a>
+            <a href="https://admin.cityguidepro.ca/admin/collections/cgp-documents" style={{textDecoration: "underline"}}>在社区后台编辑和发布线上文档 ↗</a>
             <h1>
               {view === 'documents'
                 ? '文档'

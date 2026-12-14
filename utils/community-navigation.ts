@@ -22,7 +22,7 @@ export const communityModules = {
     ],
   },
   commerce: {
-    label: '跨境电商',
+    label: 'Global Trade',
     entries: [
       ['/directory', '服务商目录', AddressBook],
       ['/knowledge', '知识中心', Books],
