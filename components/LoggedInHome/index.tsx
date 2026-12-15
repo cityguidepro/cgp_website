@@ -1,10 +1,16 @@
+import OfficialBadge from '@/components/OfficialBadge';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 
 import { useTranslation } from 'next-i18next';
 
-import { DemoPost, demoPostColumns, demoPosts, postAuthor } from '@/utils/demo-posts';
+import {
+  DemoPost,
+  demoPostColumns,
+  demoPosts,
+  postAuthor,
+} from '@/utils/demo-posts';
 import { getLocalPosts } from '@/utils/local-posts';
 import usePublishedPosts from '@/hooks/usePublishedPosts';
 
@@ -17,8 +23,6 @@ import ArticleActions from '@/components/ArticleActions';
 import Skeleton from '@/components/Skeleton';
 
 export function PostCard({ post }: { post: DemoPost }) {
-  const { t } = useTranslation('common');
-  const { authorDomain, authorName, authorAvatar } = postAuthor(post, t('社区用户'));
   return (
     <article className={styles.card}>
       <Link href={`/post/${post.id}`} className={styles.cardContent}>
@@ -43,43 +47,16 @@ export function PostCard({ post }: { post: DemoPost }) {
         <p className={styles.description}>{post.description}</p>
         <ContentTag className={styles.tag}>{post.tag}</ContentTag>
       </Link>
-      <div className={styles.author}>
-        <Link href={authorDomain ? `/${authorDomain}` : `/post/${post.id}`} className={styles.authorProfile}>
-          <img
-            loading="lazy"
-            decoding="async"
-            src={authorAvatar}
-            alt={authorName}
-          />
-          <strong>{authorName}</strong>
-        </Link>
-        {post.createTime ? (
-          <time>{new Date(post.createTime * 1000).toLocaleDateString()}</time>
-        ) : DEMO_CONTENT_ENABLED ? (
-          <span>{t('1小时前')}</span>
-        ) : null}
-        <ArticleActions
-          articleId={/^[0-9]+$/.test(post.id) ? Number(post.id) : undefined}
-          authorId={post.authorId}
-          contentKey={post.id}
-          compact
-          mode="author"
-        />
-      </div>
-      <ArticleActions
-        articleId={/^[0-9]+$/.test(post.id) ? Number(post.id) : undefined}
-        authorId={post.authorId}
-        contentKey={post.id}
-        showBlock={false}
-        compact
-      />
     </article>
   );
 }
 
 export function FollowCard({ post }: { post: DemoPost }) {
   const { t } = useTranslation('common');
-  const { authorDomain, authorName, authorAvatar } = postAuthor(post, t('社区用户'));
+  const { authorDomain, authorName, authorAvatar } = postAuthor(
+    post,
+    t('社区用户'),
+  );
 
   return (
     <article className={styles.followCard}>
@@ -94,7 +71,10 @@ export function FollowCard({ post }: { post: DemoPost }) {
         </Link>
         <div>
           <Link href={authorDomain ? `/${authorDomain}` : `/post/${post.id}`}>
-            <strong>{authorName}</strong>
+            <strong>
+              {authorName}
+              {post?.official && <OfficialBadge />}
+            </strong>
           </Link>
           {post.createTime ? (
             <time>{new Date(post.createTime * 1000).toLocaleDateString()}</time>
@@ -152,25 +132,37 @@ export default function LoggedInHome() {
     loading: isFeedLoading,
     failed,
     retry,
-  } = usePublishedPosts('post', 24);
+  } = usePublishedPosts('feed', 24);
   const sidebarExpanded = useSidebarExpanded();
 
   useEffect(() => {
     if (DEMO_CONTENT_ENABLED) setLocalPosts(getLocalPosts());
   }, []);
 
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1920px)');
+    const sync = () => setWide(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
+
   const discoverColumns = useMemo(() => {
-    const columns = demoPostColumns.map((): DemoPost[] => []);
-    [...serverPosts, ...localPosts].forEach((post, index) => {
-      columns[index % columns.length].push(post);
-    });
+    const columns = Array.from({ length: wide ? 6 : 4 }, (): DemoPost[] => []);
+    const posts = [...serverPosts, ...localPosts];
     if (DEMO_CONTENT_ENABLED) {
-      columns.forEach((column, index) =>
-        column.push(...demoPostColumns[index]),
-      );
+      // Read the sample masonry layout row by row before redistributing it.
+      demoPostColumns[0].forEach((_, row) => {
+        demoPostColumns.forEach((column) => {
+          if (column[row]) posts.push(column[row]);
+        });
+      });
     }
+    posts.forEach((post, index) => columns[index % columns.length].push(post));
     return columns;
-  }, [serverPosts, localPosts]);
+  }, [serverPosts, localPosts, wide]);
+  const grid = wide ? 'grid-cols-6' : 'grid-cols-4';
   const followPosts = [
     ...serverPosts,
     ...(DEMO_CONTENT_ENABLED
@@ -185,73 +177,82 @@ export default function LoggedInHome() {
           !sidebarExpanded ? styles.contentCollapsed : ''
         }`}
       >
-        <PillTabs label={t('信息流切换')}>
-          <PillTab
-            active={activeFeed === 'follow'}
-            onClick={() => setActiveFeed('follow')}
-          >
-            {t('关注')}
-          </PillTab>
-          <PillTab
-            active={activeFeed === 'discover'}
-            onClick={() => setActiveFeed('discover')}
-          >
-            {t('发现')}
-          </PillTab>
-        </PillTabs>
+        <div className="mx-auto w-full max-w-[1920px]">
+          <PillTabs label={t('信息流切换')}>
+            <PillTab
+              active={activeFeed === 'follow'}
+              onClick={() => setActiveFeed('follow')}
+            >
+              {t('关注')}
+            </PillTab>
+            <PillTab
+              active={activeFeed === 'discover'}
+              onClick={() => setActiveFeed('discover')}
+            >
+              {t('发现')}
+            </PillTab>
+          </PillTabs>
 
-        <div className={styles.feedContent}>
-          {failed && !DEMO_CONTENT_ENABLED ? (
-            <div role="alert">
-              {t('加载失败')}{' '}
-              <button type="button" onClick={retry}>
-                {t('重试')}
-              </button>
-            </div>
-          ) : isFeedLoading && !serverPosts.length && !DEMO_CONTENT_ENABLED ? (
-            <div className={styles.feedSkeleton} aria-label={t('正在加载帖子')}>
-              {Array.from({ length: 8 }).map((_, index) => (
-                <div className={styles.skeletonCard} key={index}>
-                  <Skeleton width="100%" height={150} radius={8} />
-                  <Skeleton width="76%" />
-                  <Skeleton width="94%" />
-                  <Skeleton width="42%" />
-                </div>
-              ))}
-            </div>
-          ) : activeFeed === 'discover' ? (
-            discoverColumns.every((column) => column.length === 0) ? (
-              <EmptyState
-                title={t('暂时没有帖子')}
-                description={t('成为第一个分享本地生活的人。')}
-                actionLabel={t('创建帖子')}
-                actionHref="/dock/publications/edit"
-              />
-            ) : (
-              <div className={styles.feed}>
-                {discoverColumns.map((column, columnIndex) => (
-                  <div className={styles.column} key={columnIndex}>
-                    {column.map((post) => (
-                      <PostCard post={post} key={post.id} />
-                    ))}
+          <div className={styles.feedContent}>
+            {failed && !DEMO_CONTENT_ENABLED ? (
+              <div role="alert">
+                {t('加载失败')}{' '}
+                <button type="button" onClick={retry}>
+                  {t('重试')}
+                </button>
+              </div>
+            ) : isFeedLoading &&
+              !serverPosts.length &&
+              !DEMO_CONTENT_ENABLED ? (
+              <div
+                className={`${styles.feedSkeleton} ${grid}`}
+                aria-label={t('正在加载帖子')}
+              >
+                {Array.from({ length: wide ? 12 : 8 }).map((_, index) => (
+                  <div className={styles.skeletonCard} key={index}>
+                    <Skeleton width="100%" height={150} radius={8} />
+                    <Skeleton width="76%" />
+                    <Skeleton width="94%" />
+                    <Skeleton width="42%" />
                   </div>
                 ))}
               </div>
-            )
-          ) : followPosts.length === 0 ? (
-            <EmptyState
-              title={t('关注列表还是空的')}
-              description={t('关注感兴趣的用户后，他们的新内容会出现在这里。')}
-              actionLabel={t('去发现')}
-              actionHref="/explore"
-            />
-          ) : (
-            <div className={styles.followFeed}>
-              {followPosts.map((post) => (
-                <FollowCard post={post} key={post.id} />
-              ))}
-            </div>
-          )}
+            ) : activeFeed === 'discover' ? (
+              discoverColumns.every((column) => column.length === 0) ? (
+                <EmptyState
+                  title={t('暂时没有帖子')}
+                  description={t('成为第一个分享本地生活的人。')}
+                  actionLabel={t('创建帖子')}
+                  actionHref="/dock/publications/edit"
+                />
+              ) : (
+                <div className={`${styles.feed} ${grid}`}>
+                  {discoverColumns.map((column, columnIndex) => (
+                    <div className={styles.column} key={columnIndex}>
+                      {column.map((post) => (
+                        <PostCard post={post} key={post.id} />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )
+            ) : followPosts.length === 0 ? (
+              <EmptyState
+                title={t('关注列表还是空的')}
+                description={t(
+                  '关注感兴趣的用户后，他们的新内容会出现在这里。',
+                )}
+                actionLabel={t('去发现')}
+                actionHref="/explore"
+              />
+            ) : (
+              <div className={styles.followFeed}>
+                {followPosts.map((post) => (
+                  <FollowCard post={post} key={post.id} />
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </main>
     </div>

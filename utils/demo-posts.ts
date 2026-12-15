@@ -5,12 +5,14 @@ export type DemoPost = {
   type: DemoPostType;
   image?: string;
   mediaType?: 'image' | 'video';
-  publicationKind?: 'post' | 'pal' | 'market' | 'property';
+  publicationKind?: 'post' | 'pal' | 'market' | 'property' | 'industry';
   primaryCategory?: string;
   secondaryCategory?: string;
   media?: { url: string; type: 'image' | 'video' }[];
   createTime?: number;
   authorDomain?: string;
+  official?: boolean;
+  region?: string;
   authorId?: number;
   authorName?: string;
   authorAvatar?: string;

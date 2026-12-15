@@ -44,6 +44,8 @@ export const articleToDemoPost = (article: API.TArticle): DemoPost => {
       .concat(importedImages.map((url) => ({ url, type: 'image' as const }))),
     createTime: article.published_time || article.create_time,
     authorDomain: article.author_domain || 'user',
+    official: article.author_type === 'official',
+    region: article.region,
     authorId: article.user_id,
     authorName: article.author_name || 'CityGuidePro User',
     authorAvatar: article.author_avatar_url || '/placeholder.svg',

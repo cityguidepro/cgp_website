@@ -1,3 +1,4 @@
+import OfficialBadge from '@/components/OfficialBadge';
 import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -9,6 +10,7 @@ import { AVATAR_URL } from '@/utils/constant';
 
 type Props = {
   data: {
+    account_type?:string;
     avatar?: string;
     nickname?: string;
     rate?: number;
@@ -27,7 +29,7 @@ const AgentBasicInfo: React.FC<Props> = ({ data }) => {
       </Link>
       <div className={styles.info}>
         <p className={styles.name}>
-          <span>{data.nickname}</span>
+          <span>{data.nickname}{data.account_type==="official" && <OfficialBadge/>}</span>
         </p>
         {/*
         <div className={styles.rating}>
@@ -38,7 +40,7 @@ const AgentBasicInfo: React.FC<Props> = ({ data }) => {
         </div>
         */}
         <div className={styles.badges}>
-          {data.is_pro ? (
+          {data.account_type==="official" ? null : data.is_pro ? (
             <Badge icon="license">{t('持牌经纪')}</Badge>
           ) : (
             <Badge icon="cert">{t('实名认证')}</Badge>

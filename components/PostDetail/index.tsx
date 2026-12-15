@@ -1,3 +1,5 @@
+import ManagePost from '@/components/PostComments/ManagePost';
+import OfficialBadge from '@/components/OfficialBadge';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -46,7 +48,10 @@ export default function PostDetail() {
   const [blocked, setBlocked] = useState(false);
   const [interactionBusy, setInteractionBusy] = useState(false);
   const sidebarExpanded = useSidebarExpanded();
-  const { authorDomain, authorName, authorAvatar } = postAuthor(post, t('社区用户'));
+  const { authorDomain, authorName, authorAvatar } = postAuthor(
+    post,
+    t('社区用户'),
+  );
   const sourcePath = Array.isArray(router.query.from)
     ? router.query.from[0]
     : router.query.from;
@@ -57,18 +62,18 @@ export default function PostDetail() {
     (post?.publicationKind === 'pal'
       ? '/pal'
       : post?.publicationKind === 'market'
-      ? '/market'
-      : post?.publicationKind === 'property'
-      ? '/real-estate'
-      : '/explore');
+        ? '/market'
+        : post?.publicationKind === 'property'
+          ? '/real-estate'
+          : '/explore');
   const activeNavHref =
     post?.publicationKind === 'pal'
       ? '/pal'
       : post?.publicationKind === 'market'
-      ? '/market'
-      : post?.publicationKind === 'property'
-      ? '/real-estate'
-      : '/explore';
+        ? '/market'
+        : post?.publicationKind === 'property'
+          ? '/real-estate'
+          : '/explore';
 
   useEffect(() => {
     if (!router.isReady) return;
@@ -113,8 +118,8 @@ export default function PostDetail() {
       };
     }
     const localPost = DEMO_CONTENT_ENABLED
-      ? getLocalPosts().find((item) => item.id === id) ??
-        demoPosts.find((item) => item.id === id)
+      ? (getLocalPosts().find((item) => item.id === id) ??
+        demoPosts.find((item) => item.id === id))
       : undefined;
     setPost(localPost ?? null);
     setIsLoadingPost(false);
@@ -215,11 +220,22 @@ export default function PostDetail() {
         ) : loadError || !post ? (
           <div className={styles.loadingCard} role="status">
             <h1>{t('帖子暂时无法加载')}</h1>
+            {Number(router.query.id) > 0 && (
+              <ManagePost
+                key={String(router.query.id)}
+                id={Number(router.query.id)}
+              />
+            )}
             <p>{t('请稍后重试，或返回上一页。')}</p>
           </div>
         ) : (
           <div className={styles.detailCard}>
-            <h1>{post.title}</h1>
+            <div className="flex items-start justify-between gap-3">
+              <h1 className="min-w-0 break-words">{post.title}</h1>
+              {isServerPost && serverArticleId && (
+                <ManagePost key={serverArticleId} id={serverArticleId} />
+              )}
+            </div>
             <div className={styles.author}>
               {authorDomain ? (
                 <Link
@@ -227,12 +243,18 @@ export default function PostDetail() {
                   className={styles.authorProfile}
                 >
                   <img src={authorAvatar} alt="" />
-                  <strong>{authorName}</strong>
+                  <strong>
+                    {authorName}
+                    {post?.official && <OfficialBadge />}
+                  </strong>
                 </Link>
               ) : (
                 <div className={styles.authorProfile}>
                   <img src={authorAvatar} alt="" />
-                  <strong>{authorName}</strong>
+                  <strong>
+                    {authorName}
+                    {post?.official && <OfficialBadge />}
+                  </strong>
                 </div>
               )}
               {post.createTime ? (
@@ -324,6 +346,7 @@ export default function PostDetail() {
                   </p>
                 )}
                 <ContentTag className={styles.tag}>{post.tag}</ContentTag>
+                {post.region && <span> · {post.region}</span>}
               </div>
             </section>
 
@@ -416,6 +439,7 @@ export default function PostDetail() {
 
             {isServerPost && serverArticleId && (
               <PostComments
+                key={serverArticleId}
                 articleId={serverArticleId}
                 currentUser={user}
                 onCountChange={setCommentCount}

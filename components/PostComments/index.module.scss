@@ -59,41 +59,20 @@
   }
 }
 
-.loginPrompt {
-  margin-top: 20px;
-  min-height: 56px;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--color-gray200);
-  border-radius: 8px;
-  background: var(--color-gray100);
-  color: var(--color-gray600);
+.manageEntry {
+  flex-shrink: 0;
   font-size: 1.3rem;
 
-  a {
-    margin-left: auto;
-    padding: 6px 14px;
-    border-radius: 6px;
-    background: var(--color-blue600);
-    color: #fff;
-    font-weight: 700;
+  > button {
+    white-space: nowrap;
+    border-radius: 999px;
   }
+  a { color: var(--color-blue600); }
 }
 
 .composerBody {
   flex: 1;
-  overflow: hidden;
-  border: 1px solid var(--color-gray300);
-  border-radius: 8px;
-  background: var(--color-main-content-bg);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
-
-  &:focus-within {
-    border-color: var(--color-blue600);
-    box-shadow: 0 0 0 3px rgb(31 115 183 / 12%);
-  }
+  min-width: 0;
 
   textarea {
     width: 100%;
@@ -102,7 +81,7 @@
     display: block;
     resize: vertical;
     border: 0;
-    outline: 0;
+    &:focus-visible { outline: 2px solid var(--color-blue600); outline-offset: -2px; }
     background: transparent;
     color: var(--color-gray800);
     font: inherit;
@@ -327,4 +306,40 @@
   .error {
     margin-left: 40px;
   }
+}
+
+.manage {
+  margin: auto;
+  width: min(400px, 90vw);
+  padding: 24px;
+  border: 1px solid var(--color-gray200);
+  border-radius: 12px;
+  &::backdrop { background: rgba(0,0,0,.38); }
+  h2, p, input { margin-bottom: 16px; }
+  input { display: block; width: 100%; }
+}
+.manageEntry > button, .manage button {
+  padding: 8px 12px;
+  background: var(--color-blue100);
+  color: var(--color-blue600);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.manage button { margin: 8px 4px; }
+.manage input, .composerBody input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--color-gray200);
+  margin-bottom: 8px;
+  max-width: 100%;
+}
+.manage {
+  color: var(--color-gray800);
+  background: var(--color-main-content-bg);
+  font-size: 1.5rem;
+  form > div { display: flex; justify-content: flex-end; margin-top: 12px; }
+  input, textarea { margin-top: 8px; font-size: 1.6rem; }
+  textarea { display: block; width: 100%; padding: 10px; border: 1px solid var(--color-gray200); border-radius: 8px; }
+  button[type="submit"] { background: var(--color-blue600); color: white; }
 }

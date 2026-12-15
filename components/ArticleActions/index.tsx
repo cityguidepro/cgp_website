@@ -14,9 +14,9 @@ export default function ArticleActions({ articleId, authorId, contentKey, compac
   const [reason, setReason] = useState<API.ReportReq['reason']>('spam'); const [details, setDetails] = useState('');
 
   useEffect(() => {
-    if (!articleId) return;
-    interaction.getArticleSummary(articleId).then((r) => r.code === 0 && setLikes(r.data.like_count)).catch(() => undefined);
-    interaction.getStatus(articleId, authorId).then((r) => { if (r.code === 0) { setLiked(r.data.liked); setSaved(r.data.favorited); setFollowing(r.data.following); } }).catch(() => undefined);
+    if (!articleId && !authorId) return;
+    if (articleId) interaction.getArticleSummary(articleId).then((r) => r.code === 0 && setLikes(r.data.like_count)).catch(() => undefined);
+    interaction.getStatus(articleId || 0, authorId).then((r) => { if (r.code === 0) { setLiked(r.data.liked); setSaved(r.data.favorited); setFollowing(r.data.following); } }).catch(() => undefined);
   }, [articleId, authorId]);
 
   const run = async (name: string, action: (() => Promise<any>) | undefined, apply: (data?: any) => void) => {

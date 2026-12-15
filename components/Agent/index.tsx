@@ -14,6 +14,7 @@ import {
   SealCheck as CircleWavyCheck,
   TrafficSign,
 } from '@/components/icons';
+import ArticleActions from '@/components/ArticleActions';
 import AgentBasicInfo from '@/components/AgentBasicInfo';
 import Button from '@/components/Button';
 import TabContainer from '@/components/TabContainer';
@@ -97,7 +98,9 @@ const Agent: React.FC<Props> = () => {
     <div className={styles.wrapper}>
       <aside className={styles.aside}>
         <section className={styles.focused}>
+          {displayUser.account_type==='official' && displayUser.cover && <img src={displayUser.cover} alt="" style={{width:'100%',aspectRatio:'3/1',objectFit:'cover'}}/>}
           <AgentBasicInfo data={displayUser} />
+          {displayUser.account_type==='official' && <ArticleActions mode="author" authorId={displayUser.id} showBlock={false}/>}
           {/*
           <div className={styles.actions}>
             <Button filled>{t('预约看房')}</Button>

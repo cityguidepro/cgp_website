@@ -6,8 +6,26 @@ type Props = {
   showHash?: boolean;
 };
 
-export default function ContentTag({ children, className = '', showHash = true }: Props) {
-  const label = children.replace(/^#\s*/, '').trim() || '未分类';
+export default function ContentTag({
+  children,
+  className = '',
+  showHash = true,
+}: Props) {
+  const labels = showHash
+    ? children
+        .split(/\s+[#＃]/)
+        .map((part) => part.replace(/^[#＃]\s*/, '').trim())
+        .filter(Boolean)
+    : [children];
+  if (labels.length > 1)
+    return (
+      <span className={[styles.tags, className].join(' ')}>
+        {labels.map((label, index) => (
+          <ContentTag key={index}>{label}</ContentTag>
+        ))}
+      </span>
+    );
+  const label = labels[0] || '未分类';
 
   return (
     <span

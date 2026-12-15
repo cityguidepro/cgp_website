@@ -9,7 +9,7 @@ import { isLogin } from '@util';
 // Reuse public lists only on client navigations. Always revalidate on mount.
 const recent = new Map<string, { posts: DemoPost[]; updated: number }>();
 
-export default function usePublishedPosts(kind: 'post' | 'pal', limit: number) {
+export default function usePublishedPosts(kind: 'post' | 'pal' | 'feed', limit: number) {
   const router = useRouter();
   const key = `${router.locale}:${kind}:${limit}`;
   const [posts, setPosts] = useState<DemoPost[]>(() => {

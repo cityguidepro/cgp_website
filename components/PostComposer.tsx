@@ -1,0 +1,1039 @@
+'use client';
+import {
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+  type ReactNode,
+} from 'react';
+import {
+  MARKET_CATEGORIES,
+  MARKET_PRIMARY_CATEGORIES,
+  PAL_THEMES,
+  type MarketPrimaryCategory,
+  type PalTheme,
+} from '../utils/content-taxonomy';
+
+function parseTags(value: string) {
+  const unique = new Map<string, string>();
+  for (const part of value.split(/[#＃]/)) {
+    const label = part.trim();
+    if (label && !unique.has(label.toLowerCase()))
+      unique.set(label.toLowerCase(), label);
+  }
+  return Array.from(unique.values());
+}
+
+export type PublicationKind =
+  'industry' | 'post' | 'pal' | 'market' | 'property';
+
+export const publicationTypes: { value: PublicationKind; label: string }[] = [
+  { value: 'industry', label: '行业资讯' },
+  { value: 'post', label: 'Post' },
+  { value: 'pal', label: '找搭子' },
+  { value: 'market', label: '二手物品' },
+  { value: 'property', label: '房屋信息' },
+];
+
+export type Identity = {
+  user_id: number;
+  nickname: string;
+  domain: string;
+  default_topic?: string;
+  default_kind: PublicationKind;
+  location?: string;
+  permission?: string;
+};
+type Media = { file?: File; id?: string; url: string; type: 'image' | 'video' };
+export type ArticleInput = {
+  article_type: 1 | 2;
+  content_kind: PublicationKind;
+  article_title: string;
+  article_content: string;
+  tag: string;
+  cate_id: number;
+  media_ids: string[];
+  is_publish: number;
+  region?: string;
+  official_id?: number;
+  article_id?: number;
+  primary_category?: string;
+  secondary_category?: string;
+  price?: number;
+  item_condition?: string;
+  address?: string;
+  contact_name?: string;
+  contact_phone?: string;
+  contact_email?: string;
+  contact_wechat?: string;
+  contact_languages?: string[];
+  property_details?: Record<string, string>;
+  cover_pic_id?: string;
+};
+export type Initial = Partial<ArticleInput> & {
+  id?: number;
+  media?: Media[];
+  post_status?: number;
+};
+type Props = {
+  guestMode?: boolean;
+  publishingDisabled?: boolean;
+  guestInitial?: Initial;
+  styles: Record<string, string>;
+  t: (s: string) => string;
+  cancel: ReactNode;
+  upload: (file: File, author: number) => Promise<string>;
+  submit: (post: ArticleInput) => Promise<void>;
+  types?: (
+    kind: PublicationKind,
+    set: (k: PublicationKind) => void,
+  ) => ReactNode;
+  icons?: ReactNode[];
+  official?: {
+    accounts: Identity[];
+    selected: number;
+    categories: { id: number; cate_name: string }[];
+    manager: boolean;
+    initial?: Initial;
+  };
+};
+export default function PostComposer({
+  styles,
+  t,
+  cancel,
+  upload,
+  submit,
+  types,
+  icons,
+  official,
+  guestMode,
+  publishingDisabled,
+  guestInitial,
+}: Props) {
+  const initial = official?.initial ?? guestInitial;
+  const [author, setAuthor] = useState(official?.selected || 0);
+  const account = official?.accounts.find((a) => a.user_id === author);
+  const [region, setRegion] = useState(
+    initial?.region || account?.location || '',
+  );
+  const [category, setCategory] = useState(
+    initial?.cate_id || official?.categories[0]?.id || 1,
+  );
+  const [preview, setPreview] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [publicationKind, setPublicationKind] = useState<PublicationKind>(
+    initial?.content_kind || account?.default_kind || 'post',
+  );
+  const [title, setTitle] = useState(initial?.article_title || '');
+  const [content, setContent] = useState(initial?.article_content || '');
+  const [tags, setTags] = useState(() =>
+    parseTags(initial?.tag || account?.default_topic || ''),
+  );
+  const [tagInput, setTagInput] = useState('');
+  const tag = parseTags([...tags, tagInput].join('#')).join(' #');
+  function commitTags() {
+    setTags(parseTags(tag));
+    setTagInput('');
+  }
+  const [palTheme, setPalTheme] = useState<PalTheme>(
+    (initial?.content_kind === 'pal' &&
+      (initial.primary_category as PalTheme)) ||
+      '咖啡',
+  );
+  const [marketPrimary, setMarketPrimary] = useState<MarketPrimaryCategory>(
+    (initial?.content_kind === 'market' &&
+      (initial.primary_category as MarketPrimaryCategory)) ||
+      '手机通讯',
+  );
+  const [marketSecondary, setMarketSecondary] = useState(
+    initial?.secondary_category || 'iPhone',
+  );
+  const [price, setPrice] = useState(initial?.price?.toString() || '');
+  const [itemCondition, setItemCondition] = useState(
+    initial?.item_condition || '几乎全新',
+  );
+  const [address, setAddress] = useState(initial?.address || '');
+  const [contactName, setContactName] = useState(initial?.contact_name || '');
+  const [contactPhone, setContactPhone] = useState(
+    initial?.contact_phone || '',
+  );
+  const [contactEmail, setContactEmail] = useState(
+    initial?.contact_email || '',
+  );
+  const [contactWechat, setContactWechat] = useState(
+    initial?.contact_wechat || '',
+  );
+  const [contactLanguages, setContactLanguages] = useState<string[]>(
+    initial?.contact_languages || ['普通话'],
+  );
+  const [propertyDetails, setPropertyDetails] = useState<
+    Record<string, string>
+  >({
+    listingType: '出租',
+    propertyType: '公寓',
+    city: 'Vancouver',
+    address: '',
+    price: '',
+    bedrooms: '1',
+    bathrooms: '1',
+    den: '0',
+    area: '',
+    furnishing: '无家具',
+    pets: '需协商',
+    parking: '1',
+    availableDate: '',
+    leaseTerm: '一年',
+    utilities: '水',
+    contactName: '',
+    contactPhone: '',
+    contactEmail: '',
+    contactWechat: '',
+    ...initial?.property_details,
+  });
+  const setPropertyField = (key: string, value: string) =>
+    setPropertyDetails((current) => ({ ...current, [key]: value }));
+  const [mediaItems, setMediaItems] = useState<Media[]>(initial?.media || []);
+  const [error, setError] = useState('');
+  function pick(id: number) {
+    const next = official?.accounts.find((a) => a.user_id === id);
+    setAuthor(id);
+    setTags(parseTags(next?.default_topic || ''));
+    setTagInput('');
+    setRegion(next?.location || '');
+    setPublicationKind(next?.default_kind || 'post');
+  }
+  const handleMedia = (event: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    if (mediaItems.length + files.length > 12) {
+      setError(t('每篇帖子最多上传 12 个图片或视频'));
+      return;
+    }
+    if (
+      guestMode &&
+      files.some(
+        (file) =>
+          file.size > 4 * 1024 * 1024 ||
+          !/^image\/(jpeg|png|gif|webp)$/.test(file.type),
+      )
+    ) {
+      setError('请上传 4 MB 以内的 JPG、PNG、GIF 或 WebP 图片');
+      return;
+    }
+    if (files.some((file) => file.size > 20 * 1024 * 1024)) {
+      setError(t('单个图片或视频请控制在 20MB 以内'));
+      return;
+    }
+    setMediaItems((items) => [
+      ...items,
+      ...files.map((file) => ({
+        file,
+        url: URL.createObjectURL(file),
+        type: file.type.startsWith('video/')
+          ? ('video' as const)
+          : ('image' as const),
+      })),
+    ]);
+    event.target.value = '';
+    setError('');
+  };
+
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (busy || publishingDisabled) return;
+    const draft =
+      (event.nativeEvent as SubmitEvent).submitter?.getAttribute('value') ===
+      'draft';
+    if (official && !account) {
+      setError('请选择官方账号');
+      return;
+    }
+    setError('');
+    if (Array.from(tag).length > 40) {
+      setError('标签总长度不能超过 40 个字符，请精简后再发布');
+      return;
+    }
+    if (!title.trim() || !content.trim() || (!draft && !tag.trim())) {
+      setError(t('请填写标题、描述文案和标签'));
+      return;
+    }
+    if (
+      !draft &&
+      publicationKind === 'market' &&
+      (!price ||
+        !address.trim() ||
+        !contactName.trim() ||
+        (!guestMode && !contactPhone.trim()))
+    ) {
+      setError(
+        guestMode
+          ? '请填写价格、地址和联系人姓名'
+          : '请填写价格、地址、联系人姓名和手机号码',
+      );
+      return;
+    }
+    if (
+      !draft &&
+      publicationKind === 'property' &&
+      (!propertyDetails.address.trim() ||
+        !propertyDetails.price ||
+        !propertyDetails.contactName.trim() ||
+        (!guestMode && !propertyDetails.contactPhone.trim()))
+    ) {
+      setError(
+        guestMode
+          ? '请填写房屋地址、价格和联系人姓名'
+          : '请填写房屋地址、价格、联系人姓名和手机号码',
+      );
+      return;
+    }
+
+    setBusy(true);
+    try {
+      const mediaIds: string[] = [];
+      for (const item of mediaItems) {
+        if (item.file) mediaIds.push(await upload(item.file, author));
+        else if (item.id) mediaIds.push(item.id);
+      }
+      await submit({
+        ...(official
+          ? { official_id: author, article_id: initial?.id, region }
+          : {}),
+        article_type: content.trim().length > 180 ? 1 : 2,
+        content_kind: publicationKind,
+        cover_pic_id: mediaIds[0] || undefined,
+        media_ids: mediaIds,
+        article_title: title.trim(),
+        article_content: content
+          .trim()
+          .split(/\n+/)
+          .filter(Boolean)
+          .map(
+            (paragraph) =>
+              `<p>${paragraph
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')}</p>`,
+          )
+          .join(''),
+        cate_id: category,
+        tag,
+        primary_category:
+          publicationKind === 'pal'
+            ? palTheme
+            : publicationKind === 'market'
+              ? marketPrimary
+              : undefined,
+        secondary_category:
+          publicationKind === 'market' ? marketSecondary : undefined,
+        price: publicationKind === 'market' ? Number(price) : undefined,
+        item_condition:
+          publicationKind === 'market' ? itemCondition : undefined,
+        address: publicationKind === 'market' ? address.trim() : undefined,
+        contact_name:
+          publicationKind === 'market' ? contactName.trim() : undefined,
+        contact_phone:
+          publicationKind === 'market' && contactPhone.trim()
+            ? `+1 ${contactPhone.trim().replace(/^\+?1\s*/, '')}`
+            : undefined,
+        contact_email:
+          publicationKind === 'market'
+            ? contactEmail.trim() || undefined
+            : undefined,
+        contact_wechat:
+          publicationKind === 'market'
+            ? contactWechat.trim() || undefined
+            : undefined,
+        contact_languages:
+          publicationKind === 'market' ? contactLanguages : undefined,
+        property_details:
+          publicationKind === 'property' ? propertyDetails : undefined,
+        is_publish: draft ? 0 : 1,
+      });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : '保存失败');
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <form className={styles.form} onSubmit={handleSubmit}>
+      {official && (
+        <>
+          <label>
+            发布身份 · Publish as
+            <select
+              disabled={!!initial?.id || busy}
+              value={author}
+              onChange={(e) => pick(Number(e.target.value))}
+            >
+              <option value={0}>选择已授权的官方账号</option>
+              {official.accounts.map((a) => (
+                <option key={a.user_id} value={a.user_id}>
+                  {a.nickname} · @{a.domain}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            地区
+            <input
+              value={region}
+              maxLength={120}
+              onChange={(e) => setRegion(e.target.value)}
+            />
+          </label>
+          <label>
+            内容分类
+            <select
+              value={category}
+              onChange={(e) => setCategory(Number(e.target.value))}
+            >
+              {official.categories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.cate_name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </>
+      )}
+      <fieldset>
+        <legend>{t('创建类型')}</legend>
+        <div className={styles.types}>
+          {types
+            ? types(publicationKind, setPublicationKind)
+            : publicationTypes.map((k) => (
+                <button
+                  type="button"
+                  key={k.value}
+                  aria-pressed={publicationKind === k.value}
+                  onClick={() => setPublicationKind(k.value)}
+                >
+                  {k.label}
+                </button>
+              ))}
+        </div>
+      </fieldset>
+      {publicationKind === 'pal' && (
+        <label>
+          {t('找搭子主题')}
+          <select
+            value={palTheme}
+            onChange={(event) => setPalTheme(event.target.value as PalTheme)}
+          >
+            {PAL_THEMES.map((theme) => (
+              <option value={theme} key={theme}>
+                {t(theme)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+
+      {publicationKind === 'market' && (
+        <div className={styles.marketFields}>
+          <div className={styles.categoryFields}>
+            <label>
+              {t('一级分类')}
+              <select
+                value={marketPrimary}
+                onChange={(event) => {
+                  const primary = event.target.value as MarketPrimaryCategory;
+                  setMarketPrimary(primary);
+                  setMarketSecondary(MARKET_CATEGORIES[primary][0]);
+                }}
+              >
+                {MARKET_PRIMARY_CATEGORIES.map((category) => (
+                  <option value={category} key={category}>
+                    {t(category)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {t('二级分类')}
+              <select
+                value={marketSecondary}
+                onChange={(event) => setMarketSecondary(event.target.value)}
+              >
+                {MARKET_CATEGORIES[marketPrimary].map((category) => (
+                  <option value={category} key={category}>
+                    {t(category)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className={styles.categoryFields}>
+            <label>
+              {t('价格')}
+              <div className={styles.priceInput}>
+                <span>$</span>
+                <input
+                  required
+                  min="0"
+                  step="0.01"
+                  type="number"
+                  value={price}
+                  onChange={(event) => setPrice(event.target.value)}
+                  placeholder="0.00"
+                />
+              </div>
+            </label>
+            <label>
+              {t('新旧程度')}
+              <select
+                value={itemCondition}
+                onChange={(event) => setItemCondition(event.target.value)}
+              >
+                <option>全新未使用</option>
+                <option>几乎全新</option>
+                <option>轻微使用痕迹</option>
+                <option>正常使用痕迹</option>
+                <option>需要维修</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            {t('地址')}
+            <input
+              required
+              value={address}
+              onChange={(event) => setAddress(event.target.value)}
+              placeholder="请输入交收地点或所在区域"
+            />
+          </label>
+          <section className={styles.contactFields}>
+            <h3>{t('联系方式')}</h3>
+            <div className={styles.categoryFields}>
+              <label>
+                {t('联系人姓名')}
+                <input
+                  required
+                  value={contactName}
+                  onChange={(event) => setContactName(event.target.value)}
+                />
+              </label>
+              <label>
+                {guestMode ? '手机号码（选填）' : t('手机号码')}
+                <div className={styles.phoneInput}>
+                  <span>+1</span>
+                  <input
+                    required
+                    type="tel"
+                    value={contactPhone}
+                    onChange={(event) => setContactPhone(event.target.value)}
+                    placeholder="604 000 0000"
+                  />
+                </div>
+              </label>
+              <label>
+                {t('邮箱地址')}
+                <input
+                  type="email"
+                  value={contactEmail}
+                  onChange={(event) => setContactEmail(event.target.value)}
+                  placeholder="name@example.com"
+                />
+              </label>
+              <label>
+                {t('微信账号')}
+                <input
+                  value={contactWechat}
+                  onChange={(event) => setContactWechat(event.target.value)}
+                />
+              </label>
+            </div>
+            <fieldset className={styles.languages}>
+              <legend>{t('沟通语言')}</legend>
+              {['普通话', '粤语', '英语'].map((language) => (
+                <label key={language}>
+                  <input
+                    type="checkbox"
+                    checked={contactLanguages.includes(language)}
+                    onChange={() =>
+                      setContactLanguages((current) =>
+                        current.includes(language)
+                          ? current.filter((item) => item !== language)
+                          : [...current, language],
+                      )
+                    }
+                  />
+                  {t(language)}
+                </label>
+              ))}
+            </fieldset>
+          </section>
+        </div>
+      )}
+
+      {publicationKind === 'property' && (
+        <div className={styles.propertyForm}>
+          <section className={styles.formSection}>
+            <div className={styles.sectionHeading}>
+              <span>01</span>
+              <div>
+                <h3>{t('房源类型')}</h3>
+                <p>选择发布用途与物业类型</p>
+              </div>
+            </div>
+            <div className={styles.propertyGrid}>
+              <label>
+                {t('发布类型')}
+                <select
+                  value={propertyDetails.listingType}
+                  onChange={(e) =>
+                    setPropertyField('listingType', e.target.value)
+                  }
+                >
+                  <option>出租</option>
+                  <option>出售</option>
+                  <option>转租</option>
+                  <option>合租</option>
+                </select>
+              </label>
+              <label>
+                {t('物业类型')}
+                <select
+                  value={propertyDetails.propertyType}
+                  onChange={(e) =>
+                    setPropertyField('propertyType', e.target.value)
+                  }
+                >
+                  <option>公寓</option>
+                  <option>独立屋</option>
+                  <option>联排别墅</option>
+                  <option>地下室</option>
+                  <option>单间</option>
+                  <option>商业地产</option>
+                </select>
+              </label>
+            </div>
+          </section>
+          <section className={styles.formSection}>
+            <div className={styles.sectionHeading}>
+              <span>02</span>
+              <div>
+                <h3>{t('位置与价格')}</h3>
+                <p>用于地产列表、地图与价格筛选</p>
+              </div>
+            </div>
+            <div className={styles.propertyGrid}>
+              <label>
+                {t('城市')}
+                <select
+                  value={propertyDetails.city}
+                  onChange={(e) => setPropertyField('city', e.target.value)}
+                >
+                  <option>Vancouver</option>
+                  <option>Richmond</option>
+                  <option>Burnaby</option>
+                  <option>Surrey</option>
+                  <option>Coquitlam</option>
+                  <option>North Vancouver</option>
+                  <option>West Vancouver</option>
+                  <option>Delta</option>
+                  <option>Langley</option>
+                </select>
+              </label>
+              <label>
+                {propertyDetails.listingType === '出售' ? t('售价') : t('月租')}
+                <div className={styles.priceInput}>
+                  <span>$</span>
+                  <input
+                    required
+                    min="0"
+                    type="number"
+                    value={propertyDetails.price}
+                    onChange={(e) => setPropertyField('price', e.target.value)}
+                    placeholder="0"
+                  />
+                </div>
+              </label>
+              <label className={styles.fullField}>
+                {t('详细地址')}
+                <input
+                  required
+                  value={propertyDetails.address}
+                  onChange={(e) => setPropertyField('address', e.target.value)}
+                  placeholder="街道地址、门牌号及邮编"
+                />
+              </label>
+            </div>
+          </section>
+          <section className={styles.formSection}>
+            <div className={styles.sectionHeading}>
+              <span>03</span>
+              <div>
+                <h3>{t('房屋信息')}</h3>
+                <p>字段与地产模块的房源卡片保持一致</p>
+              </div>
+            </div>
+            <div className={styles.propertyGridFour}>
+              <label>
+                {t('卧室')}
+                <select
+                  value={propertyDetails.bedrooms}
+                  onChange={(e) => setPropertyField('bedrooms', e.target.value)}
+                >
+                  {['Studio', '1', '2', '3', '4', '5+'].map((v) => (
+                    <option key={v}>{v}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t('卫生间')}
+                <select
+                  value={propertyDetails.bathrooms}
+                  onChange={(e) =>
+                    setPropertyField('bathrooms', e.target.value)
+                  }
+                >
+                  {['1', '1.5', '2', '2.5', '3', '4+'].map((v) => (
+                    <option key={v}>{v}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Den
+                <select
+                  value={propertyDetails.den}
+                  onChange={(e) => setPropertyField('den', e.target.value)}
+                >
+                  {['0', '1', '2+'].map((v) => (
+                    <option key={v}>{v}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t('面积')}
+                <div className={styles.unitInput}>
+                  <input
+                    min="0"
+                    type="number"
+                    value={propertyDetails.area}
+                    onChange={(e) => setPropertyField('area', e.target.value)}
+                  />
+                  <span>sqft</span>
+                </div>
+              </label>
+              <label>
+                {t('家具')}
+                <select
+                  value={propertyDetails.furnishing}
+                  onChange={(e) =>
+                    setPropertyField('furnishing', e.target.value)
+                  }
+                >
+                  <option>无家具</option>
+                  <option>部分家具</option>
+                  <option>家具齐全</option>
+                </select>
+              </label>
+              <label>
+                {t('宠物')}
+                <select
+                  value={propertyDetails.pets}
+                  onChange={(e) => setPropertyField('pets', e.target.value)}
+                >
+                  <option>允许</option>
+                  <option>不允许</option>
+                  <option>需协商</option>
+                </select>
+              </label>
+              <label>
+                {t('停车位')}
+                <select
+                  value={propertyDetails.parking}
+                  onChange={(e) => setPropertyField('parking', e.target.value)}
+                >
+                  {['0', '1', '2', '3+'].map((v) => (
+                    <option key={v}>{v}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t('最短租期')}
+                <select
+                  value={propertyDetails.leaseTerm}
+                  onChange={(e) =>
+                    setPropertyField('leaseTerm', e.target.value)
+                  }
+                >
+                  <option>短租</option>
+                  <option>半年</option>
+                  <option>一年</option>
+                  <option>一年以上</option>
+                </select>
+              </label>
+              <label>
+                {t('可入住日期')}
+                <input
+                  type="date"
+                  value={propertyDetails.availableDate}
+                  onChange={(e) =>
+                    setPropertyField('availableDate', e.target.value)
+                  }
+                />
+              </label>
+              <label>
+                {t('费用包含')}
+                <select
+                  value={propertyDetails.utilities}
+                  onChange={(e) =>
+                    setPropertyField('utilities', e.target.value)
+                  }
+                >
+                  <option>不包含</option>
+                  <option>水</option>
+                  <option>水、电</option>
+                  <option>水、电、网</option>
+                  <option>全部包含</option>
+                </select>
+              </label>
+            </div>
+          </section>
+          <section className={styles.formSection}>
+            <div className={styles.sectionHeading}>
+              <span>04</span>
+              <div>
+                <h3>{t('联系方式')}</h3>
+                <p>仅用于房源咨询</p>
+              </div>
+            </div>
+            <div className={styles.propertyGrid}>
+              <label>
+                {t('联系人姓名')}
+                <input
+                  required
+                  value={propertyDetails.contactName}
+                  onChange={(e) =>
+                    setPropertyField('contactName', e.target.value)
+                  }
+                />
+              </label>
+              <label>
+                {guestMode ? '手机号码（选填）' : t('手机号码')}
+                <div className={styles.phoneInput}>
+                  <span>+1</span>
+                  <input
+                    required
+                    type="tel"
+                    value={propertyDetails.contactPhone}
+                    onChange={(e) =>
+                      setPropertyField('contactPhone', e.target.value)
+                    }
+                    placeholder="604 000 0000"
+                  />
+                </div>
+              </label>
+              <label>
+                {t('邮箱地址')}
+                <input
+                  type="email"
+                  value={propertyDetails.contactEmail}
+                  onChange={(e) =>
+                    setPropertyField('contactEmail', e.target.value)
+                  }
+                />
+              </label>
+              <label>
+                {t('微信账号')}
+                <input
+                  value={propertyDetails.contactWechat}
+                  onChange={(e) =>
+                    setPropertyField('contactWechat', e.target.value)
+                  }
+                />
+              </label>
+            </div>
+          </section>
+        </div>
+      )}
+
+      <div>
+        <span className={styles.label}>
+          {guestMode ? '上传图片（可选）' : t('上传图片或视频（可选）')}
+        </span>
+        <label className={styles.upload}>
+          {mediaItems.length ? (
+            <div className={styles.mediaGrid}>
+              {mediaItems.map((item, index) => (
+                <div
+                  className={styles.mediaPreview}
+                  key={`${item.file?.name || item.id}-${index}`}
+                >
+                  {item.type === 'video' ? (
+                    <video src={item.url} controls />
+                  ) : (
+                    <img src={item.url} alt={`上传预览 ${index + 1}`} />
+                  )}
+                  <button
+                    type="button"
+                    aria-label={t('移除媒体')}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      URL.revokeObjectURL(item.url);
+                      setMediaItems((items) =>
+                        items.filter((_, itemIndex) => itemIndex !== index),
+                      );
+                    }}
+                  >
+                    {icons?.[0] || '×'}
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              {icons?.[1]}
+              <span>
+                {guestMode
+                  ? '最多 12 张，每张不超过 4 MB'
+                  : t('选择多张图片或视频，最多 12 个')}
+              </span>
+            </>
+          )}
+          <input
+            multiple
+            type="file"
+            accept={
+              guestMode
+                ? 'image/jpeg,image/png,image/webp,image/gif'
+                : 'image/*,video/*'
+            }
+            onChange={handleMedia}
+          />
+        </label>
+      </div>
+
+      <label>
+        {t('标题')}
+        <input
+          value={title}
+          onChange={(event) => setTitle(event.target.value)}
+          maxLength={80}
+          placeholder={t('输入帖子标题')}
+        />
+      </label>
+      <label>
+        {t('描述文案')}
+        <textarea
+          value={content}
+          onChange={(event) => setContent(event.target.value)}
+          rows={8}
+          placeholder={t('描述内容、时间、地点或物品详情')}
+        />
+      </label>
+      <div>
+        <label>
+          {official ? '主题标签' : t('标签')}
+          <input
+            value={tagInput}
+            placeholder="#大温生活 #跨境电商"
+            onChange={(event) => setTagInput(event.target.value)}
+            onBlur={commitTags}
+            onKeyDown={(event) => {
+              if (
+                event.nativeEvent.isComposing ||
+                event.nativeEvent.keyCode === 229
+              )
+                return;
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                commitTags();
+              } else if (
+                (event.key === '#' || event.key === '＃') &&
+                event.currentTarget.selectionStart === tagInput.length &&
+                parseTags(tagInput).length
+              ) {
+                event.preventDefault();
+                commitTags();
+                setTagInput('#');
+              }
+            }}
+          />
+        </label>
+        <small>用 # 分隔多个标签，按回车确认</small>
+        {tags.length > 0 && (
+          <div className={styles.tagList}>
+            {tags.map((label) => (
+              <button
+                type="button"
+                key={label}
+                aria-label={'移除标签 ' + label}
+                onClick={() =>
+                  setTags((previous) =>
+                    previous.filter((item) => item !== label),
+                  )
+                }
+              >
+                #{label} <span aria-hidden="true">×</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {error && (
+        <p role="alert" className={styles.error}>
+          {error}
+        </p>
+      )}
+      {preview && (
+        <article className={styles.preview}>
+          <strong>
+            {account?.nickname} · {region}
+          </strong>
+          <h2>{title}</h2>
+          <p style={{ whiteSpace: 'pre-wrap' }}>{content}</p>
+          <small>
+            #{tag} · {publicationKind}
+          </small>
+          {mediaItems.map((m, i) =>
+            m.type === 'video' ? (
+              <video key={i} controls src={m.url} />
+            ) : (
+              <img key={i} src={m.url} alt="附件" />
+            ),
+          )}
+        </article>
+      )}
+      <div className={styles.actions}>
+        {cancel}
+        {official && (
+          <>
+            <button type="button" onClick={() => setPreview(!preview)}>
+              {preview ? '收起预览' : '预览'}
+            </button>
+            {initial?.post_status !== 1 && (
+              <button
+                disabled={busy}
+                type="submit"
+                formNoValidate
+                value="draft"
+              >
+                保存草稿
+              </button>
+            )}
+          </>
+        )}
+        {(!official ||
+          official.manager ||
+          account?.permission === 'publisher') && (
+          <button
+            disabled={busy || publishingDisabled}
+            type="submit"
+            value="publish"
+          >
+            {busy
+              ? '保存中…'
+              : initial?.post_status === 1
+                ? '更新帖子'
+                : t('立即发布')}
+          </button>
+        )}
+      </div>
+    </form>
+  );
+}

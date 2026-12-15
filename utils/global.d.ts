@@ -72,7 +72,7 @@ declare namespace API {
     update_time: number;
   };
 
-  type PublicUserInfo = Pick<UserInfo, 'id'|'nickname'|'domain'|'avatar'|'introduction'|'location'|'language'|'is_pro'|'create_time'>;
+  type PublicUserInfo = {account_type?: 'official'|'personal'|'guest';cover?:string} & Pick<UserInfo, 'id'|'nickname'|'domain'|'avatar'|'introduction'|'location'|'language'|'is_pro'|'create_time'>;
   type PublicProfileResp = { user: PublicUserInfo; pro: Partial<ProInfo> };
 
   type ProInfo = {
@@ -130,10 +130,12 @@ declare namespace API {
     id: number;
     published_time: number;
     user_id: number;
-    content_kind?: 'post' | 'pal' | 'market' | 'property';
+    content_kind?: 'post' | 'pal' | 'market' | 'property' | 'industry';
     tag?: string;
     cate_name?: string;
     cover_mime?: string;
+    author_type?:'personal'|'official'|'guest';
+    region?:string;
     author_name?: string;
     author_domain?: string;
     author_avatar?: string;
@@ -215,6 +217,7 @@ declare namespace API {
     parent_id?: number;
   };
   type CommentItem = {
+    is_owner?: boolean;
     id: number;
     article_id: number;
     user_id: number;
