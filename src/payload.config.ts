@@ -17,7 +17,7 @@ export default buildConfig({
     user: Users.slug,
     meta: { titleSuffix: ' · Canada Commerce Community' },
     importMap: { baseDir: path.resolve(dirname) },
-    components: { beforeDashboard: ['/admin/ContentDashboard'] },
+    components: { beforeNavLinks: ['/admin/OfficialNav'], views: { dashboard: { Component: '/admin/ContentDashboard' } } },
   },
   editor: lexicalEditor(),
   db: postgresAdapter({ push: false, pool: { connectionString: process.env.DATABASE_URI || '' } }),

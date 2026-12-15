@@ -302,3 +302,19 @@ aside.nav {
   background-color: var(--cgp-surface-raised);
   font-weight: 600;
 }
+
+/* Bind CGP shared controls to the active Payload theme. */
+.template-default {
+  --ds-text: var(--cgp-text);
+  --ds-text-muted: var(--cgp-text-muted);
+  --ds-surface: var(--cgp-surface);
+  --ds-surface-raised: var(--cgp-surface-raised);
+  --ds-border: var(--cgp-border);
+  --ds-action: var(--cgp-action);
+  --ds-action-hover: var(--cgp-action-hover);
+  --ds-action-soft: var(--cgp-action-soft);
+  --ds-on-action: var(--cgp-on-action);
+  --ds-canvas: var(--cgp-canvas);
+  --ds-danger: var(--cgp-danger);
+  --ds-focus: var(--cgp-focus);
+}

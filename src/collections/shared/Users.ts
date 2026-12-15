@@ -1,3 +1,4 @@
+import { admitted } from '../../access/operator'
 import type { CollectionConfig } from 'payload'
 import { roles } from '../../access/roles'
 
@@ -6,15 +7,15 @@ export const Users: CollectionConfig = {
   auth: true,
   admin: { hidden: true, useAsTitle: 'email' },
   access: {
-    admin: ({ req }) => req.user?.role === 'super-admin',
-    read: ({ req }) => req.user?.role === 'super-admin' ? { id: { equals: req.user.id } } : false,
+    admin: ({ req }) => admitted(req.user),
+    read: ({ req }) => admitted(req.user) ? { id: { equals: req.user!.id } } : false,
     create: () => false,
     update: () => false,
     delete: () => false,
   },
   hooks: {
     beforeLogin: [({ user }) => {
-      if (user.role !== 'super-admin') throw new Error('此账号没有社区管理权限')
+      if (!admitted(user)) throw new Error('此账号没有社区管理权限')
       return user
     }],
   },

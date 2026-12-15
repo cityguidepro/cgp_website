@@ -8,9 +8,12 @@
     "build": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap && cross-env NODE_OPTIONS=--no-deprecation next build --webpack",
     "start": "next start",
     "generate:types": "payload generate:types",
-    "generate:importmap": "payload generate:importmap"
+    "generate:importmap": "payload generate:importmap",
+    "sync-editor": "node scripts/sync-composer.mjs",
+    "check-editor": "node scripts/sync-composer.mjs --check"
   },
   "dependencies": {
+    "@headlessui/react": "2.2.9",
     "@payloadcms/db-postgres": "3.93.0",
     "@payloadcms/next": "3.93.0",
     "@payloadcms/richtext-lexical": "3.93.0",

@@ -1,6 +1,6 @@
 # Canada Commerce Community 管理后台
 
-Vercel 项目 `cgp-admin` 的生产入口为 [admin.cityguidepro.ca](https://admin.cityguidepro.ca)。根路径跳转到 Payload 管理界面。仅允许社区超级管理员登录。迁移时保留了现有管理员账号、会话和偏好。之后原 Content Hub 的账号和密码变更不会同步到社区库。
+Vercel 项目 `cgp-admin` 的生产入口为 [admin.cityguidepro.ca](https://admin.cityguidepro.ca)。根路径跳转到 Payload 管理界面。官方账号模块支持社区超级管理员及获准的运营人员登录。运营人员仅按已授予的权限管理帖子。迁移时保留了现有管理员账号、会话和偏好。之后原 Content Hub 的账号和密码变更不会同步到社区库。
 
 生产库为 Neon 项目 Canada Commerce Community 的 cgp_community，PostgreSQL 17。public 存放社区内容、分类和历史版本，cgp_private 存放后台账号、会话、偏好及编辑锁。后台仅用 community_app 连接，不自动迁移数据库。旧库保留迁移时的内容作为回退副本，后续写入不会自动同步。若需要回退，先停止写入并对齐迁移后的增量，再恢复旧角色权限和连接。
 

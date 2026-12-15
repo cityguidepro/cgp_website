@@ -10,7 +10,7 @@ function directories(
     slug,
     labels: { singular: label, plural: label },
     admin: {
-      group: 'Canada Commerce Community',
+      group: false, // Grouped with publishing tools in OfficialNav
       useAsTitle: 'title',
       defaultColumns: ['title', 'parent', 'sortOrder'],
     },

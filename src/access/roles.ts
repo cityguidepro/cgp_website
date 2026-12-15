@@ -1,7 +1,7 @@
 import type { Access, FieldAccess } from 'payload'
 
-export type Role = 'super-admin' | 'jkt-editor' | 'jkt-publisher' | 'mochi-editor' | 'mochi-publisher'
-export const roles: Role[] = ['super-admin', 'jkt-editor', 'jkt-publisher', 'mochi-editor', 'mochi-publisher']
+export type Role = 'cgp-operator' | 'super-admin' | 'jkt-editor' | 'jkt-publisher' | 'mochi-editor' | 'mochi-publisher'
+export const roles: Role[] = ['cgp-operator', 'super-admin', 'jkt-editor', 'jkt-publisher', 'mochi-editor', 'mochi-publisher']
 
 export const canReadSite = (site: 'jkt' | 'mochi'): Access => ({ req }) => {
   const role = req.user?.role as Role | undefined

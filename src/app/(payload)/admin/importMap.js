@@ -27,6 +27,7 @@ import { default as default_9e1893ba84ab72b6423be986066f06f6 } from '../../../ad
 import { default as default_7b5618d6812b17c189e47de37b32ea80 } from '../../../admin/CoverageSelect'
 import { default as default_a8697fa54556d12a8b8b51eda545685d } from '../../../admin/ProviderStatus'
 import { default as default_b06959b23635c186cc72e56ea922d70e } from '../../../admin/ImportProvider'
+import { default as default_44aa9f1d53ca586c2f24ee1b08683fc1 } from '../../../admin/OfficialNav'
 import { default as default_2fa045405e3225f6052434ec179f960e } from '../../../admin/ContentDashboard'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -61,6 +62,7 @@ export const importMap = {
   "/admin/CoverageSelect#default": default_7b5618d6812b17c189e47de37b32ea80,
   "/admin/ProviderStatus#default": default_a8697fa54556d12a8b8b51eda545685d,
   "/admin/ImportProvider#default": default_b06959b23635c186cc72e56ea922d70e,
+  "/admin/OfficialNav#default": default_44aa9f1d53ca586c2f24ee1b08683fc1,
   "/admin/ContentDashboard#default": default_2fa045405e3225f6052434ec179f960e,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

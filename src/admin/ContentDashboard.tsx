@@ -1,42 +1,56 @@
-'use client'
+"use client";
 
-import { useAuth } from '@payloadcms/ui'
-import Link from 'next/link'
-import styles from './ContentDashboard.module.css'
-
-const sites = [
-  {
-    key: 'cgp',
-    name: 'Canada Commerce Community',
-    collections: [{ name: '文档中心', slug: 'cgp-documents' }, { name: '目录设置', slug: 'cgp-sections' }, { name: '知识中心 Knowledge', slug: 'cgp-knowledge' }, { name: '知识目录', slug: 'knowledge-sections' }, { name: '服务商目录', slug: 'cgp-providers' }],
-  },
-]
+import { Gutter } from "@payloadcms/ui";
+import { useSearchParams } from "next/navigation";
+import { Button } from "../shared/cgp/Button";
+import Link from "next/link";
+import { useCommunitySections } from "./OfficialNav";
+import OfficialPanel from "./OfficialPanel";
+import styles from "./ContentDashboard.module.css";
 
 export default function ContentDashboard() {
-  const { user } = useAuth()
-  const role = user?.role
-  const visibleSites = sites.filter(({ key }) =>
-    role === 'super-admin' || role === `${key}-editor` || role === `${key}-publisher`,
-  )
-  if (!visibleSites.length) return null
-
+  const sections = useCommunitySections();
+  const panel = useSearchParams().get("panel");
+  if (panel === "official" || panel === "posts") {
+    return (
+      <Gutter>
+        <OfficialPanel key={panel} start={panel} />
+      </Gutter>
+    );
+  }
   return (
-    <section className={styles.dashboard} aria-labelledby="content-hub-heading">
-      <h2 id="content-hub-heading">社区管理后台</h2>
-      <div className={styles.sites}>
-        {visibleSites.map(({ key, name, collections }) => (
-          <section className={styles.site} key={key} aria-labelledby={`site-${key}`}>
-            <h3 id={`site-${key}`}>{name}</h3>
-            <ul className={styles.links}>
-              {collections.map(({ name: label, slug }) => (
-                <li key={slug}>
-                  <Link href={`/admin/collections/${slug}`}>{label}</Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-    </section>
-  )
+    <Gutter className={styles.dashboard}>
+      <h1>社区管理后台</h1>
+      {sections.map(({ title, links }) => (
+        <section key={title}>
+          <h2>{title}</h2>
+          <div className={styles.grid}>
+            {links.map(({ id, label, description, href, create }) => (
+              <div key={id} className={styles.card}>
+                <Link className={styles.entry} href={href}>
+                  <strong>{label}</strong>
+                  <span>{description}</span>
+                </Link>
+                {create ? (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className={styles.add}
+                    href={create}
+                    aria-label={"新建" + label}
+                  >
+                    新建
+                  </Button>
+                ) : (
+                  <span className={styles.arrow} aria-hidden>
+                    →
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </Gutter>
+  );
 }

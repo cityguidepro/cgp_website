@@ -23,7 +23,7 @@ export const Providers: CollectionConfig = {
   slug,
   labels: { singular: '服务商', plural: '服务商目录' },
   admin: {
-    group: 'Canada Commerce Community',
+    group: false, // Grouped with publishing tools in OfficialNav
     useAsTitle: 'name',
     defaultColumns: ['name', 'category', 'coverage', '_status', 'updatedAt'],
     components: { beforeListTable: ['/admin/ImportProvider'] },
