@@ -336,13 +336,23 @@ export default function PostDetail() {
               )}
 
               <div className={styles.copy}>
-                <p>{post.description}</p>
+                {!post.rssSource && <p>{post.description}</p>}
                 {post.content.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
                 {!isServerPost && (
                   <p className={styles.demoNotice}>
                     本文为 CityGuidePro MVP 界面测试生成的模拟内容。
+                  </p>
+                )}
+                {post.rssSource && (
+                  <p>
+                    来源 · {post.rssSource.name}
+                    {post.rssSource.publishedAt
+                      ? ` · ${new Date(post.rssSource.publishedAt * 1000).toLocaleDateString()}`
+                      : ''}
+                    {' · '}
+                    <a href={post.rssSource.url} target="_blank" rel="noopener noreferrer">查看原文</a>
                   </p>
                 )}
                 <ContentTag className={styles.tag}>{post.tag}</ContentTag>

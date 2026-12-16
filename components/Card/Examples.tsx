@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Card from './index';
 import styles from './index.module.scss';
-import { ProviderCard } from '../DirectoryPage';
+import { ProviderCard, ProviderListItem } from '../DirectoryPage';
 import { providers } from '../DirectoryPage/demo';
 import { FollowCard, PostCard } from '../LoggedInHome';
 import { PalActivityCard } from '../PalPage';
@@ -60,6 +60,7 @@ export default function CardExamples() {
       layout: 'compactExample',
       card: <RealEstateAgentCard agent={agents[0]} />,
     },
+    {title:'服务商目录 · 紧凑列表',layout:'wideExample',card:<ProviderListItem p={providers[0]}/>},
     {
       title: 'Global Trade · 服务商目录',
       layout: 'wideExample',

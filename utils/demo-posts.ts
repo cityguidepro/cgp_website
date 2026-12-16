@@ -13,6 +13,7 @@ export type DemoPost = {
   authorDomain?: string;
   official?: boolean;
   region?: string;
+  rssSource?: { name: string; url: string; publishedAt?: number };
   authorId?: number;
   authorName?: string;
   authorAvatar?: string;

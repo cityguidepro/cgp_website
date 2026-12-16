@@ -6,9 +6,11 @@ const plainText = (value = '') =>
     .replace(/<\/p>/gi, '\n')
     .replace(/<[^>]+>/g, '')
     .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;/g, "'")
+    .replace(/&amp;/g, '&')
     .trim();
 
 export const articleToDemoPost = (article: API.TArticle): DemoPost => {
@@ -46,6 +48,9 @@ export const articleToDemoPost = (article: API.TArticle): DemoPost => {
     authorDomain: article.author_domain || 'user',
     official: article.author_type === 'official',
     region: article.region,
+    rssSource: article.rss_source_name && article.rss_source_url && /^https?:\/\//i.test(article.rss_source_url)
+      ? { name: article.rss_source_name, url: article.rss_source_url, publishedAt: article.rss_original_time || undefined }
+      : undefined,
     authorId: article.user_id,
     authorName: article.author_name || 'CityGuidePro User',
     authorAvatar: article.author_avatar_url || '/placeholder.svg',

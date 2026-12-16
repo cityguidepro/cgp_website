@@ -27,6 +27,14 @@ export async function localPreview(req: IncomingMessage): Promise<Provider[]> {
     const { data }: { data: Provider[] } = JSON.parse(
       await readFile(path, 'utf8'),
     );
+    const legacy: Record<string, string> = {
+      海运: '国际海运',
+      空运: '国际空运',
+      铁路运输: '国际铁路运输',
+      快递: '国际快递',
+      清关: '报关与清关',
+      货代: '国际货运代理',
+    };
     return data.map(
       (
         {
@@ -53,7 +61,21 @@ export async function localPreview(req: IncomingMessage): Promise<Provider[]> {
         languages,
         services,
         intro,
-        subcategories,
+        subcategories:
+          category === '国际物流'
+            ? (subcategories || []).map((k) => legacy[k] || k)
+            : category === '仓库' || category === '本地配送'
+              ? (subcategories || []).filter(
+                  (k) =>
+                    ![
+                      '一件代发',
+                      'FBA 转运',
+                      '换标',
+                      '退货检测',
+                      '上门取件',
+                    ].includes(k),
+                )
+              : subcategories || [],
         incomplete,
       }),
     );
