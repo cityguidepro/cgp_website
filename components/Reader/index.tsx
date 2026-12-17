@@ -16,7 +16,7 @@ import {
   X,
 } from '@/components/icons';
 import ReaderTopbar, { ReaderSearch } from './ReaderTopbar';
-import Skeleton from '@/components/Skeleton';
+import Skeleton, { SlowLoad } from '@/components/Skeleton';
 import market from '@/components/MarketPage/index.module.scss';
 import styles from '@/styles/docs.module.scss';
 
@@ -323,11 +323,13 @@ export default function Documentation({
         </aside>
         <main className={styles.main}>
           {loading ? (
-            <div className={styles.loading}>
-              <Skeleton width="55%" height={34} />
-              <Skeleton width="85%" />
-              <Skeleton width="100%" height={220} />
-            </div>
+            <SlowLoad>
+              <div className={styles.loading}>
+                <Skeleton width="55%" height={34} />
+                <Skeleton width="85%" />
+                <Skeleton width="100%" height={220} />
+              </div>
+            </SlowLoad>
           ) : document ? (
             <article>
               <div className={styles.breadcrumb}>

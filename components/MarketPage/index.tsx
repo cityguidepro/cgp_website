@@ -1,5 +1,5 @@
 import { AdColumns } from '@/components/News/AdRail';
-import Skeleton from '@/components/Skeleton';
+import Skeleton, { SlowLoad } from '@/components/Skeleton';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -26,9 +26,7 @@ import {
   type MarketPrimaryCategory,
 } from '@/utils/content-taxonomy';
 import ArticleActions from '@/components/ArticleActions';
-import { article } from '@api';
-import { articleToDemoPost } from '@/utils/article-post';
-import type { DemoPost } from '@/utils/demo-posts';
+import usePublishedPosts from '@/hooks/usePublishedPosts';
 import styles from './index.module.scss';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 
@@ -113,8 +111,10 @@ export default function MarketPage() {
   const [activeSecondary, setActiveSecondary] = useState('全部');
   const [keyword, setKeyword] = useState('');
   const [onlyWithMedia, setOnlyWithMedia] = useState(false);
-  const [publishedProducts, setPublishedProducts] = useState<DemoPost[]>([]);
-  const [searching, setSearching] = useState(true);
+  const [query, setQuery] = useState('');
+  const { posts: publishedProducts, loading, failed, retry } =
+    usePublishedPosts('market', 40, undefined, query);
+  const searching = loading || query !== keyword.trim();
   const sidebarExpanded = useSidebarExpanded();
   const visibleProducts = (DEMO_CONTENT_ENABLED ? marketProducts : []).filter(
     (product) =>
@@ -125,31 +125,8 @@ export default function MarketPage() {
         .includes(keyword.toLowerCase()),
   );
   useEffect(() => {
-    let current = true;
-    const timer = window.setTimeout(
-      () => {
-        setSearching(true);
-        article
-          .getArticleList({
-            limit: 40,
-            content_kind: 'market',
-            keyword: keyword.trim() || undefined,
-          })
-          .then((response) => {
-            if (current && response.code === 0)
-              setPublishedProducts(
-                response.data.article_list.map(articleToDemoPost),
-              );
-          })
-          .catch(() => current && setPublishedProducts([]))
-          .finally(() => current && setSearching(false));
-      },
-      keyword ? 250 : 0,
-    );
-    return () => {
-      current = false;
-      window.clearTimeout(timer);
-    };
+    const timer = window.setTimeout(() => setQuery(keyword.trim()), keyword ? 250 : 0);
+    return () => window.clearTimeout(timer);
   }, [keyword]);
   const visiblePublished = publishedProducts.filter(
     (product) =>
@@ -274,11 +251,16 @@ export default function MarketPage() {
             </article>
           ))}
           {searching && !DEMO_CONTENT_ENABLED && !publishedProducts.length && (
-            <div role="status" aria-label={t('正在加载帖子')}>
-              <Skeleton height={120} />
-            </div>
+            <SlowLoad>
+              <div role="status" aria-label={t('正在加载帖子')}>
+                <Skeleton height={120} />
+              </div>
+            </SlowLoad>
           )}
-          {!searching &&
+          {failed && !publishedProducts.length && !DEMO_CONTENT_ENABLED && (
+            <div role="alert">{t('加载失败')} <button onClick={retry}>{t('重试')}</button></div>
+          )}
+          {!searching && !failed &&
             visiblePublished.length === 0 &&
             visibleProducts.length === 0 && (
               <div className={styles.empty}>

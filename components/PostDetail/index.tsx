@@ -28,7 +28,7 @@ import { article, interaction, moderation } from '@api';
 import { articleToDemoPost } from '@/utils/article-post';
 import styles from './index.module.scss';
 import PostComments from '@/components/PostComments';
-import Skeleton from '@/components/Skeleton';
+import Skeleton, { SlowLoad } from '@/components/Skeleton';
 
 function RelatedPosts({ topicId, postId }: { topicId: number; postId: string }) {
   const { t } = useTranslation('common');
@@ -204,16 +204,18 @@ export default function PostDetail() {
             post?.rssSource ? '/news' : '/explore'}
         />
         {isLoadingPost ? (
-          <div className={styles.loadingCard} aria-label={t('正在加载帖子')}>
-            <Skeleton width="62%" height={30} />
-            <div className={styles.loadingAuthor}>
-              <Skeleton width={32} height={32} radius={16} />
-              <Skeleton width={130} />
+          <SlowLoad>
+            <div className={styles.loadingCard} aria-label={t('正在加载帖子')}>
+              <Skeleton width="62%" height={30} />
+              <div className={styles.loadingAuthor}>
+                <Skeleton width={32} height={32} radius={16} />
+                <Skeleton width={130} />
+              </div>
+              <Skeleton width="100%" height={320} radius={8} />
+              <Skeleton width="94%" />
+              <Skeleton width="78%" />
             </div>
-            <Skeleton width="100%" height={320} radius={8} />
-            <Skeleton width="94%" />
-            <Skeleton width="78%" />
-          </div>
+          </SlowLoad>
         ) : loadError || !post ? (
           <div className={styles.loadingCard} role="status">
             <h1>{t('帖子暂时无法加载')}</h1>

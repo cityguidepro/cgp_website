@@ -22,7 +22,7 @@ import { PillTab, PillTabs } from '@/components/PillTabs';
 import EmptyState from '@/components/EmptyState';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import ArticleActions from '@/components/ArticleActions';
-import Skeleton from '@/components/Skeleton';
+import Skeleton, { SlowLoad } from '@/components/Skeleton';
 
 export function PostCard({ post }: { post: DemoPost }) {
   return (
@@ -214,19 +214,21 @@ export default function LoggedInHome() {
             ) : isFeedLoading &&
               !serverPosts.length &&
               !DEMO_CONTENT_ENABLED ? (
-              <div
-                className={`${styles.feedSkeleton} ${grid}`}
-                aria-label={t('正在加载帖子')}
-              >
-                {Array.from({ length: wide ? 12 : 8 }).map((_, index) => (
-                  <div className={styles.skeletonCard} key={index}>
-                    <Skeleton width="100%" height={150} radius={8} />
-                    <Skeleton width="76%" />
-                    <Skeleton width="94%" />
-                    <Skeleton width="42%" />
-                  </div>
-                ))}
-              </div>
+              <SlowLoad>
+                <div
+                  className={`${styles.feedSkeleton} ${grid}`}
+                  aria-label={t('正在加载帖子')}
+                >
+                  {Array.from({ length: wide ? 12 : 8 }).map((_, index) => (
+                    <div className={styles.skeletonCard} key={index}>
+                      <Skeleton width="100%" height={150} radius={8} />
+                      <Skeleton width="76%" />
+                      <Skeleton width="94%" />
+                      <Skeleton width="42%" />
+                    </div>
+                  ))}
+                </div>
+              </SlowLoad>
             ) : activeFeed === 'discover' ? (
               discoverColumns.every((column) => column.length === 0) ? (
                 <EmptyState

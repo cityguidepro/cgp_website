@@ -10,7 +10,7 @@ import DockLayout from '@/components/Dock/Layout';
 import { AdColumns } from '@/components/News/AdRail';
 import NewsCard from '@/components/News/Card';
 import EmptyState from '@/components/EmptyState';
-import Skeleton from '@/components/Skeleton';
+import Skeleton, { SlowLoad } from '@/components/Skeleton';
 import { demoPosts } from '@/utils/demo-posts';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import feed from '@/components/LoggedInHome/index.module.scss';
@@ -31,7 +31,6 @@ export default function News() {
     'feed',
     30,
     selected?.id,
-    true,
   );
   const items = posts.filter((post) =>
     selected
@@ -70,7 +69,7 @@ export default function News() {
         </div>
         <AdColumns page="news">
           <div className={feed.followFeed} aria-busy={loading}>
-            {failed ? (
+            {failed && !items.length ? (
               <div role="alert">
                 {t('加载失败')}{' '}
                 <button className={styles.source} onClick={retry}>
@@ -78,7 +77,9 @@ export default function News() {
                 </button>
               </div>
             ) : loading && !items.length ? (
-              <Skeleton height={176} radius={12} />
+              <SlowLoad>
+                <Skeleton height={176} radius={12} />
+              </SlowLoad>
             ) : items.length ? (
               items.map((post) => <NewsCard post={post} key={post.id} />)
             ) : samples.length ? (

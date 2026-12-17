@@ -1,5 +1,5 @@
 import { AdColumns } from '@/components/News/AdRail';
-import Skeleton from '@/components/Skeleton';
+import Skeleton, { SlowLoad } from '@/components/Skeleton';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -150,9 +150,11 @@ export default function PalPage() {
         <AdColumns page="pal">
         <div className={styles.list}>
           {loading && !publishedActivities.length && !DEMO_CONTENT_ENABLED && (
-            <div role="status" aria-label={t('正在加载帖子')}>
-              <Skeleton height={120} />
-            </div>
+            <SlowLoad>
+              <div role="status" aria-label={t('正在加载帖子')}>
+                <Skeleton height={120} />
+              </div>
+            </SlowLoad>
           )}
           {failed && !DEMO_CONTENT_ENABLED && (
             <div role="alert">

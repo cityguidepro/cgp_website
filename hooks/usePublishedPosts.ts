@@ -11,24 +11,15 @@ const pending = new Map<string, ReturnType<typeof article.getArticleList>>();
 const recent = new Map<string, { posts: DemoPost[]; updated: number }>();
 
 export default function usePublishedPosts(
-  kind: 'post' | 'pal' | 'feed' | 'home',
+  kind: 'post' | 'pal' | 'feed' | 'home' | 'market',
   limit: number,
   topicId?: number,
-  cacheNews = false,
+  keyword = '',
 ) {
   const router = useRouter();
-  const key = `${router.locale}:${kind}:${limit}:${topicId ?? 0}`;
+  const key = `${router.locale}:${kind}:${limit}:${topicId ?? 0}:${keyword}`;
   const [loaded, setLoaded] = useState<{ key: string; posts: DemoPost[] }>(
-    () => {
-      if (typeof window === 'undefined' || !router.isReady || isLogin())
-        return { key, posts: [] };
-      const cached = recent.get(key);
-      return {
-        key,
-        posts:
-          cached && Date.now() - cached.updated < 30000 ? cached.posts : [],
-      };
-    },
+    { key: '', posts: [] },
   );
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -42,9 +33,12 @@ export default function usePublishedPosts(
       setLoading(false);
       return;
     }
-    const storageKey = 'cgp:news:v1:' + key;
-    const persist = cacheNews && !topicId;
-    if (persist) {
+    const storageKey = 'cgp:public-list:v2:' + key;
+    const persist = !keyword && !topicId;
+    const cached = guest && recent.get(key);
+    if (cached && Date.now() - cached.updated < 30000) {
+      setLoaded({ key, posts: cached.posts });
+    } else if (persist) {
       try {
         if (!guest) sessionStorage.removeItem(storageKey);
         const saved =
@@ -64,6 +58,7 @@ export default function usePublishedPosts(
             limit,
             content_kind: kind === 'home' ? 'feed' : kind,
             ...(kind === 'home' ? { exclude_rss: 1 as const } : {}),
+            ...(keyword ? { keyword } : {}),
             ...(topicId ? { cate_id: topicId } : {}),
           });
         if (guest && !pending.has(key))
@@ -83,7 +78,7 @@ export default function usePublishedPosts(
         const next = response.data.article_list
           .filter((item) => kind !== 'home' || !item.rss_source_url)
           .map(articleToDemoPost);
-        if (guest && !isLogin()) {
+        if (guest && !keyword && !isLogin()) {
           recent.set(key, { posts: next, updated: Date.now() });
           if (persist) {
             try {
@@ -107,11 +102,11 @@ export default function usePublishedPosts(
     return () => {
       current = false;
     };
-  }, [key, kind, limit, topicId, attempt, cacheNews]);
+  }, [key, kind, limit, topicId, attempt, keyword]);
 
   return {
     posts: loaded.key === key ? loaded.posts : [],
-    loading,
+    loading: loading && loaded.key !== key,
     failed,
     retry: () => setAttempt((n) => n + 1),
   };

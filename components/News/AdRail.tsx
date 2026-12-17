@@ -163,7 +163,6 @@ function AdRail({ page }: { page: Page }) {
               />
               <span className={styles.label}>{t('广告')}</span>
               <div>
-                <span>{ad.advertiser}</span>
                 {ad.title && <strong>{demo ? t(ad.title) : ad.title}</strong>}
               </div>
               <ArrowSquareOut size={18} aria-hidden />
