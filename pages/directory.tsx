@@ -52,22 +52,22 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
     );
     return { props: { ...translations, catalog, data } };
   }
-  let pending: Provider[] = [];
-  let pendingError = false;
-  try {
-    pending = await pendingCards(req.cookies[receiptName]);
-  } catch {
-    pendingError = true;
-  }
-  const preview = await localPreview(req);
+  const [pendingResult, preview, response] = await Promise.all([
+    pendingCards(req.cookies[receiptName]).catch(() => null),
+    localPreview(req),
+    hub
+      ? fetch(new URL('/api/cgp-providers/published', hub), {
+          redirect: 'error',
+          signal: AbortSignal.timeout(8000),
+        }).catch(() => null)
+      : null,
+  ]);
+  const pending = pendingResult ?? [];
+  const pendingError = pendingResult === null;
   if (pending.length || preview.length)
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   try {
-    const response = await fetch(new URL('/api/cgp-providers/published', hub), {
-      redirect: 'error',
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!response.ok) throw new Error('Directory unavailable');
+    if (!response?.ok) throw new Error('Directory unavailable');
     const { providers, catalog } = await response.json();
     if (
       !Array.isArray(providers) ||

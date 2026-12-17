@@ -39,6 +39,8 @@
   white-space: nowrap;
 }
 .avatar img {
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
 }
 .sr {
@@ -55,18 +57,17 @@
   top: 64px;
   z-index: 9;
   background: var(--color-main-bg);
-  flex-wrap: nowrap;
-  gap: 2px;
+  flex-wrap: wrap;
+  gap: 4px 8px;
   padding: 8px 0;
-  overflow-x: auto;
-  scrollbar-width: thin;
+  overflow: visible;
   font-size: 1.4rem;
 }
 .categories.categories button {
   flex: none;
   flex-direction: row;
   min-height: 44px;
-  padding: 8px 5px;
+  padding: 8px 12px;
   gap: 5px;
   white-space: nowrap;
 }
@@ -87,15 +88,14 @@
   flex-wrap: wrap;
   font-size: 1.4rem;
 }
-.count {
-  justify-content: space-between;
-  margin-bottom: -12px;
+.toolbar {
+  margin-inline-start: auto;
 }
 .countNote {
   margin-inline-start: 8px;
   font-weight: 600;
 }
-.count span,
+.count > span,
 .meta,
 .identity div > span {
   font-weight: 400;
@@ -113,8 +113,9 @@
   place-items: center;
   width: 46px;
   height: 46px;
-  border-radius: 50%;
-  background: var(--color-kale100);
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--color-divider);
   color: var(--color-kale700);
   font-size: 2rem;
   font-weight: 700;
@@ -199,7 +200,7 @@
 }
 @media (max-width: 800px) {
   .categories.categories {
-    top: 56px;
+    position: static;
   }
 }
 .submit {
@@ -254,10 +255,9 @@
   position: sticky;
   grid-column: 2;
   grid-row: 1;
-  top: 144px;
-  max-height: calc(100vh - 160px);
+  top: 180px;
+  max-height: calc(100vh - 196px);
   overflow: auto;
-  margin-top: 34px;
 }
 .desktopDetail:not(:empty) {
   margin-top: 16px;
@@ -530,21 +530,6 @@
   }
 }
 
-.introHeader {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  margin-bottom: 12px;
-}
-.introHeader h1 {
-  font-size: 2.2rem;
-  font-weight: 650;
-}
-.introHeader p {
-  font-size: 1.4rem;
-  color: var(--color-gray600);
-}
 .moreFilters {
   display: none;
 }
@@ -558,4 +543,8 @@
   .businessFilters.folded {
     display: none;
   }
+}
+
+.avatar img[src*='white' i] {
+  background: #263744;
 }

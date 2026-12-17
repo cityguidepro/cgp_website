@@ -1,3 +1,8 @@
+.content {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
 .topics {
   margin-bottom: 24px;
   button[aria-selected='true'] {

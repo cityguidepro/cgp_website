@@ -78,6 +78,7 @@ type Props = {
   guestMode?: boolean;
   publishingDisabled?: boolean;
   guestInitial?: Initial;
+  topics?: { id: number; cate_name: string; topic_key?: string | null }[];
   styles: Record<string, string>;
   t: (s: string) => string;
   cancel: ReactNode;
@@ -91,7 +92,7 @@ type Props = {
   official?: {
     accounts: Identity[];
     selected: number;
-    categories: { id: number; cate_name: string }[];
+    categories: { id: number; cate_name: string; topic_key?: string | null }[];
     manager: boolean;
     initial?: Initial;
   };
@@ -108,16 +109,17 @@ export default function PostComposer({
   guestMode,
   publishingDisabled,
   guestInitial,
+  topics,
 }: Props) {
   const initial = official?.initial ?? guestInitial;
+  const availableTopics = official?.categories ?? topics;
   const [author, setAuthor] = useState(official?.selected || 0);
   const account = official?.accounts.find((a) => a.user_id === author);
   const [region, setRegion] = useState(
     initial?.region || account?.location || '',
   );
-  const [category, setCategory] = useState(
-    initial?.cate_id || official?.categories[0]?.id || 1,
-  );
+  const [chosenTopic, setCategory] = useState(initial?.cate_id);
+  const category = chosenTopic ?? availableTopics?.find((topic) => topic.topic_key === 'local-guide')?.id ?? 1;
   const [preview, setPreview] = useState(false);
   const [busy, setBusy] = useState(false);
   const [publicationKind, setPublicationKind] = useState<PublicationKind>(
@@ -382,23 +384,26 @@ export default function PostComposer({
               onChange={(e) => setRegion(e.target.value)}
             />
           </label>
-          <label>
-            内容分类
-            <select
-              value={category}
-              onChange={(e) => setCategory(Number(e.target.value))}
-            >
-              {official.categories.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.cate_name}
-                </option>
-              ))}
-            </select>
-          </label>
         </>
       )}
+      {!!availableTopics?.length && (
+        <label>
+          {t('主题')}
+          <select
+            value={category}
+            onChange={(event) => setCategory(Number(event.target.value))}
+          >
+            {!availableTopics.some((topic) => topic.id === category) && (
+              <option value={category}>{t('原有主题')}</option>
+            )}
+            {availableTopics.map((topic) => (
+              <option key={topic.id} value={topic.id}>{topic.cate_name}</option>
+            ))}
+          </select>
+        </label>
+      )}
       <fieldset>
-        <legend>{t('创建类型')}</legend>
+        <legend>{t('帖子类型')}</legend>
         <div className={styles.types}>
           {types
             ? types(publicationKind, setPublicationKind)

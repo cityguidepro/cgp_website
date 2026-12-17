@@ -14,12 +14,14 @@ import { ArrowLeft, ImageSquare, X } from '@/components/icons';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import { article, img } from '@api';
 import styles from './edit.module.scss';
+import usePostTopics from '@/hooks/usePostTopics';
 import { PillTab, PillTabs } from '@/components/PillTabs';
 export default function CreatePost() {
   const { modal, challenge } = useGuestDialog();
   const [pendingEdit, setPendingEdit] = useState(false);
   const router = useRouter();
   const { t } = useTranslation('common');
+  const topics = usePostTopics();
   const sidebarExpanded = useSidebarExpanded();
   const user = useAtomValue(userAtom);
   const id = Number(router.query.guestEdit) || 0;
@@ -121,6 +123,7 @@ export default function CreatePost() {
             publishingDisabled={!process.env.NEXT_PUBLIC_API_URL}
             guestMode={!user || Boolean(id)}
             guestInitial={id ? initial : undefined}
+            topics={topics}
             styles={styles}
             t={(key) => t(key)}
             cancel={<Link href="/explore">{t('取消')}</Link>}
@@ -129,7 +132,7 @@ export default function CreatePost() {
               <ImageSquare key="img" size={28} />,
             ]}
             types={(kind, set) => (
-              <PillTabs label={t('创建类型')}>
+              <PillTabs label={t('帖子类型')}>
                 {publicationTypes
                   .filter((k) => k.value !== 'industry')
                   .map((k) => (

@@ -1,3 +1,4 @@
+import usePublishedPosts from '@/hooks/usePublishedPosts';
 import ManagePost from '@/components/PostComments/ManagePost';
 import OfficialBadge from '@/components/OfficialBadge';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
@@ -28,6 +29,24 @@ import { articleToDemoPost } from '@/utils/article-post';
 import styles from './index.module.scss';
 import PostComments from '@/components/PostComments';
 import Skeleton from '@/components/Skeleton';
+
+function RelatedPosts({ topicId, postId }: { topicId: number; postId: string }) {
+  const { t } = useTranslation('common');
+  const { posts, failed } = usePublishedPosts('feed', 4, topicId);
+  const related = posts.filter((post) => post.id !== postId).slice(0, 3);
+  if (failed || !related.length) return null;
+
+  return (
+    <section className={styles.relatedPosts} aria-label={t('同主题帖子')}>
+      <h2>{t('同主题帖子')}</h2>
+      <ul>
+        {related.map((post) => (
+          <li key={post.id}><Link href={`/post/${post.id}/`}>{post.title}</Link></li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export default function PostDetail() {
   const router = useRouter();
@@ -446,6 +465,10 @@ export default function PostDetail() {
                 {shared ? t('已复制') : t('分享')}
               </button>
             </footer>
+
+            {isServerPost && post.topicId && (
+              <RelatedPosts topicId={post.topicId} postId={post.id} />
+            )}
 
             {isServerPost && serverArticleId && (
               <PostComments

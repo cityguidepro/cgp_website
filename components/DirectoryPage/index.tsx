@@ -402,10 +402,6 @@ export default function DirectoryPage({
         className={market.main + ' ' + (expanded ? '' : market.mainCollapsed)}
       >
         <div className="mx-auto w-full max-w-[1032px]">
-          <header className={styles.introHeader}>
-            <h1>{t('服务商目录')}</h1>
-            <p>{t('按服务能力、覆盖范围和沟通语言查找合作伙伴')}</p>
-          </header>
           <div
             className={market.categoryIcons + ' ' + styles.categories}
             role="group"
@@ -512,8 +508,8 @@ export default function DirectoryPage({
               </div>
             </aside>
             <div className={market.products + ' ' + styles.results}>
-              <div className={styles.count} role="status">
-                <span>
+              <div className={styles.count}>
+                <span role="status">
                   {t(sub || category || '全部服务商')} · {result.length}{' '}
                   {t('家')}
                 </span>
@@ -522,18 +518,18 @@ export default function DirectoryPage({
                     {t('清空筛选')}
                   </Button>
                 )}
-              </div>
-              <div className={styles.toolbar}>
-                <Select
-                  aria-label={t('排序')}
-                  value={sort}
-                  onChange={setSort}
-                  options={[
-                    { value: '', text: t('默认排序') },
-                    { value: 'name', text: t('按名称') },
-                    { value: 'review', text: t('最近核对') },
-                  ]}
-                />
+                <div className={styles.toolbar}>
+                  <Select
+                    aria-label={t('排序')}
+                    value={sort}
+                    onChange={setSort}
+                    options={[
+                      { value: '', text: t('默认排序') },
+                      { value: 'name', text: t('按名称') },
+                      { value: 'review', text: t('最近核对') },
+                    ]}
+                  />
+                </div>
               </div>
               {pendingError && <p role="alert">{t('暂时无法加载你的申请')}</p>}
               {result.map((p) => (

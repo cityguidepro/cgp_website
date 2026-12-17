@@ -30,6 +30,7 @@ export default function News() {
     'feed',
     30,
     selected?.id,
+    true,
   );
   const items = posts.filter((post) =>
     selected
@@ -49,39 +50,41 @@ export default function News() {
       <Head>
         <title>{t('新闻')} · CityGuidePro</title>
       </Head>
-      <div className={styles.topics}>
-        <PillTabs label={t('主题')}>
-          <PillTab active={!selected} onClick={() => setActive(0)}>
-            {t('全部')}
-          </PillTab>
-          {topics.map((topic) => (
-            <PillTab
-              key={topic.id}
-              active={selected?.id === topic.id}
-              onClick={() => setActive(topic.id)}
-            >
-              {topic.cate_name}
+      <div className={styles.content}>
+        <div className={styles.topics}>
+          <PillTabs label={t('主题')}>
+            <PillTab active={!selected} onClick={() => setActive(0)}>
+              {t('全部')}
             </PillTab>
-          ))}
-        </PillTabs>
-      </div>
-      <div className={feed.followFeed} aria-busy={loading}>
-        {failed ? (
-          <div role="alert">
-            {t('加载失败')}{' '}
-            <button className={styles.source} onClick={retry}>
-              {t('重试')}
-            </button>
-          </div>
-        ) : loading ? (
-          <Skeleton height={176} radius={12} />
-        ) : items.length ? (
-          items.map((post) => <NewsCard post={post} key={post.id} />)
-        ) : samples.length ? (
-          samples.map((post) => <NewsCard post={post} key={post.id} sample />)
-        ) : (
-          <EmptyState title={t('暂无新闻')} />
-        )}
+            {topics.map((topic) => (
+              <PillTab
+                key={topic.id}
+                active={selected?.id === topic.id}
+                onClick={() => setActive(topic.id)}
+              >
+                {topic.cate_name}
+              </PillTab>
+            ))}
+          </PillTabs>
+        </div>
+        <div className={feed.followFeed} aria-busy={loading}>
+          {failed ? (
+            <div role="alert">
+              {t('加载失败')}{' '}
+              <button className={styles.source} onClick={retry}>
+                {t('重试')}
+              </button>
+            </div>
+          ) : loading && !items.length ? (
+            <Skeleton height={176} radius={12} />
+          ) : items.length ? (
+            items.map((post) => <NewsCard post={post} key={post.id} />)
+          ) : samples.length ? (
+            samples.map((post) => <NewsCard post={post} key={post.id} sample />)
+          ) : (
+            <EmptyState title={t('暂无新闻')} />
+          )}
+        </div>
       </div>
     </DockLayout>
   );

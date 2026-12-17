@@ -397,3 +397,25 @@
   object-fit: cover;
   background: #111;
 }
+
+.relatedPosts {
+  margin-block: 1.5rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--cgp-border, #e3e5e2);
+
+  h2 {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    margin-block-start: 0.5rem;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}

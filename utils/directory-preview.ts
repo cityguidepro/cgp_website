@@ -55,7 +55,7 @@ export async function localPreview(req: IncomingMessage): Promise<Provider[]> {
         preview: true,
         name,
         website,
-        avatar,
+        ...(avatar ? { avatar } : {}),
         category,
         coverage,
         languages,
