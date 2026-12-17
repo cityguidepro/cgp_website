@@ -1,0 +1,28 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "trade.cityguidepro.ca" }],
+      "destination": "https://cityguidepro.ca/directory/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "local.cityguidepro.ca" }],
+      "destination": "https://cityguidepro.ca/explore/",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "trade.cityguidepro.ca" }],
+      "destination": "https://cityguidepro.ca/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "local.cityguidepro.ca" }],
+      "destination": "https://cityguidepro.ca/:path",
+      "permanent": true
+    }
+  ]
+}

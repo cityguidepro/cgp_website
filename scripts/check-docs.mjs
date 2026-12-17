@@ -9,7 +9,7 @@ async function check([slug, doc]) {
   const path = '/docs/' + (slug ? encodeURIComponent(slug) + '/' : '');
   let html;
   if (online) {
-    const response = await fetch('https://cgp-website-opal.vercel.app' + path);
+    const response = await fetch('https://cityguidepro.ca' + path);
     assert.equal(response.status, 200, path);
     html = await response.text();
   } else {

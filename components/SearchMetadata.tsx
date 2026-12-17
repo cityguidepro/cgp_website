@@ -17,6 +17,7 @@ export default function SearchMetadata() {
   const meta = metadata[path];
   return <Head>
     {url && <link key="canonical" rel="canonical" href={url} />}
+    {url && <meta key="og:url" property="og:url" content={url} />}
     {meta && <title>{meta[0]}</title>}
     {meta && <meta key="description" name="description" content={meta[1]} />}
     {/^\/(admin|docs-admin|auth|dashboard|dock|design-system|api)(\/|$)/.test(path) &&

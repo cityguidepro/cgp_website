@@ -1,8 +1,8 @@
 # Canada Commerce Community 前端
 
-当前生产入口：[首页](https://cityguidepro.ca/explore/) · [管理后台](https://cgp-website-opal.vercel.app/admin/) · [文档中心](https://cityguidepro.ca/docs/) · [文档管理](https://cgp-website-opal.vercel.app/docs-admin/)
+当前生产入口：[首页](https://cityguidepro.ca/explore/) · [管理后台](https://cityguidepro.ca/admin/) · [文档中心](https://cityguidepro.ca/docs/) · [文档管理](https://cityguidepro.ca/docs-admin/)
 
-网站主域名为 `cityguidepro.ca`。本地生活频道使用 `local.cityguidepro.ca`，Global Trade 使用 `trade.cityguidepro.ca`，社区后台使用 `admin.cityguidepro.ca`。
+所有公开频道使用 `cityguidepro.ca`，社区后台使用 `admin.cityguidepro.ca`。Vercel 保留 local 和 trade 旧域名绑定以提供 308 跳转。发布后检查 [robots.txt](https://cityguidepro.ca/robots.txt) 及[站点地图](https://cityguidepro.ca/sitemap.xml)，确认包含社区文档和知识中心的已发布页面。
 
 生产环境需设置 NEXT_PUBLIC_API_URL、ADMIN_API_URL、ADMIN_API_TOKEN、ADMIN_USERNAME、ADMIN_PASSWORD 和 ADMIN_SESSION_TOKEN。密钥只保存在服务端环境中。
 
