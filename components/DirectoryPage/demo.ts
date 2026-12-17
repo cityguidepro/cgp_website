@@ -23,6 +23,7 @@ export type Provider = {
   pending?: boolean;
   preview?: boolean;
   website?: string;
+  links?: Partial<Record<'contact' | 'services' | 'linkedin' | 'instagram' | 'facebook', string>>;
   address?: string;
   reviewedOn?: string;
   suitableFor?: string;

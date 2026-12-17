@@ -1,3 +1,4 @@
+import { FacebookLogo, InstagramLogo, LinkedinLogo } from '@phosphor-icons/react';
 import {
   BusinessFilters,
   BusinessOverview,
@@ -78,6 +79,33 @@ function communicationLanguages(p: Provider) {
   return languages.length ? languages : ['英语'];
 }
 
+function ProviderLinks({ p }: { p: Provider }) {
+  const { t } = useTranslation('common');
+  if (!p.links || p.pending) return null;
+  const items = [
+    ['contact', t('官网联系页面'), Mail],
+    ['services', t('官网服务页面'), Globe],
+    ['linkedin', 'LinkedIn', LinkedinLogo],
+    ['instagram', 'Instagram', InstagramLogo],
+    ['facebook', 'Facebook', FacebookLogo],
+  ] as const;
+  const visible = items.filter(([key]) => p.links?.[key]?.startsWith('https://'));
+  if (!visible.length) return null;
+  return (
+    <section>
+      <h3>{t('官网与社交媒体')}</h3>
+      <div className={styles.providerLinks}>
+        {visible.map(([key, label, Icon]) => (
+          <a key={key} href={p.links?.[key]} target="_blank" rel="noopener noreferrer">
+            <Icon size={19} aria-hidden="true" />
+            {label} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function ProviderAvatar({ p }: { p: Provider }) {
   const [failed, setFailed] = useState('');
   return (
@@ -134,11 +162,6 @@ export function ProviderCard({
               <small className={styles.pending}>{t('待补采')}</small>
             )}
           </h2>
-          <span>
-            {[p.category, ...(p.subcategories || [])]
-              .map((label) => t(label))
-              .join(' · ')}
-          </span>
         </div>
         {!compact && p.website && (
           <Button
@@ -283,6 +306,7 @@ function ProviderDetail({ p }: { p: Provider }) {
           ) : null,
         )}
       </dl>
+      <ProviderLinks p={p} />
       {p.reviewedOn && (
         <footer>
           {t('最近核对')} · <time dateTime={p.reviewedOn}>{p.reviewedOn}</time>{' '}

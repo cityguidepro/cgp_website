@@ -14,6 +14,7 @@ const plainText = (value = '') =>
     .trim();
 
 export const articleToDemoPost = (article: API.TArticle): DemoPost => {
+  const originalTime = Number(article.rss_original_time) || undefined;
   const contentText = plainText(article.article_content);
   const isVideo = article.cover_mime?.startsWith('video/') ?? false;
   const propertyImages = article.property_details?.images;
@@ -44,13 +45,13 @@ export const articleToDemoPost = (article: API.TArticle): DemoPost => {
           | 'image',
       }))
       .concat(importedImages.map((url) => ({ url, type: 'image' as const }))),
-    createTime: article.published_time || article.create_time,
+    createTime: originalTime || article.published_time || article.create_time,
     authorDomain: article.author_domain || 'user',
     official: article.author_type === 'official',
     region: article.region,
     topicId: article.cate_id,
     rssSource: article.rss_source_name && article.rss_source_url && /^https?:\/\//i.test(article.rss_source_url)
-      ? { name: article.rss_source_name, url: article.rss_source_url, publishedAt: article.rss_original_time || undefined }
+      ? { name: article.rss_source_name, url: article.rss_source_url, publishedAt: originalTime }
       : undefined,
     authorId: article.user_id,
     authorName: article.author_name || 'CityGuidePro User',

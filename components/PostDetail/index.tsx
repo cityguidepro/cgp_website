@@ -257,8 +257,10 @@ export default function PostDetail() {
                 </div>
               )}
               {post.createTime ? (
-                <time>
-                  {new Date(post.createTime * 1000).toLocaleDateString()}
+                <time dateTime={new Date(post.createTime * 1000).toISOString()}>
+                  {post.rssSource?.publishedAt
+                    ? new Date(post.createTime * 1000).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+                    : new Date(post.createTime * 1000).toLocaleDateString()}
                 </time>
               ) : null}
               {isServerPost && post.authorId && (
@@ -347,9 +349,6 @@ export default function PostDetail() {
                 {post.rssSource && (
                   <p>
                     来源 · {post.rssSource.name}
-                    {post.rssSource.publishedAt
-                      ? ` · ${new Date(post.rssSource.publishedAt * 1000).toLocaleDateString()}`
-                      : ''}
                     {' · '}
                     <a href={post.rssSource.url} target="_blank" rel="noopener noreferrer">查看原文</a>
                   </p>

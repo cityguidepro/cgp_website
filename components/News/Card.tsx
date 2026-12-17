@@ -12,6 +12,8 @@ export default function NewsCard({
   sample?: boolean;
 }) {
   const { t } = useTranslation('common');
+  const publishedAt = post.rssSource?.publishedAt;
+  const originalDate = publishedAt ? new Date(publishedAt * 1000) : undefined;
   return (
     <article className={feed.followCard}>
       <Link
@@ -25,6 +27,11 @@ export default function NewsCard({
             {sample && t('新闻示例') + ' · '}
             {post.tag}
           </span>
+          {originalDate && (
+            <time className={styles.tag} dateTime={originalDate.toISOString()}>
+              {originalDate.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}
+            </time>
+          )}
         </div>
         {post.image &&
           (post.mediaType === 'video' ? (
