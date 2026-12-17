@@ -96,13 +96,13 @@
   padding-left: 24px;
 }
 .main {
-  width: min(760px, calc(100% - 312px));
-  margin-left: 288px;
+  width: min(var(--max-page-width), calc(100% - 312px));
+  margin-left: max(288px, calc((100% - var(--max-page-width) + 264px) / 2));
   padding: 88px 0 48px;
 }
 .mainCollapsed {
-  width: min(760px, calc(100% - 120px));
-  margin-left: 96px;
+  width: min(var(--max-page-width), calc(100% - 120px));
+  margin-left: max(96px, calc((100% - var(--max-page-width) + 72px) / 2));
 }
 .back {
   display: inline-flex;

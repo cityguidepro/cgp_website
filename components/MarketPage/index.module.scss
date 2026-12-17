@@ -101,8 +101,12 @@
   margin-left: 264px;
   padding: 88px 24px 48px;
 }
+.main > .categoryIcons, .main > .filters, .main > .products {
+  margin-inline: auto;
+}
+.main > .products { width: min(100%, var(--max-page-width)); }
 .categoryIcons {
-  width: min(1032px, 100%);
+  width: min(var(--max-page-width), 100%);
   display: grid;
   grid-template-columns: repeat(10, minmax(72px, 1fr));
   gap: 8px;
@@ -129,7 +133,7 @@
   background: var(--color-main-content-bg);
 }
 .filters {
-  width: min(1032px, 100%);
+  width: min(var(--max-page-width), 100%);
   margin: 20px 0 24px;
 }
 .filterControls {

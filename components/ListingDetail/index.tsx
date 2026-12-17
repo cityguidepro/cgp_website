@@ -5,7 +5,6 @@ import { useState } from 'react';
 
 import { useTranslation } from 'next-i18next';
 import {
-  ArrowLeft,
   BookmarkSimple,
   CalendarBlank,
   ChatCircle,
@@ -39,7 +38,6 @@ export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
         actionHref={kind === 'pal' ? '/pal' : '/market'}
       />
     );
-  const activeHref = kind === 'pal' ? '/pal' : '/market';
 
   return (
     <div className={styles.shell}>
@@ -48,10 +46,6 @@ export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
           !sidebarExpanded ? styles.mainCollapsed : ''
         }`}
       >
-        <Link href={activeHref} className={styles.back}>
-          <ArrowLeft size={18} />
-          {kind === 'pal' ? t('返回找搭子') : t('返回二手好物')}
-        </Link>
         {kind === 'pal' && activity ? (
           <article className={styles.detailCard}>
             <ContentTag className={styles.badge}>

@@ -11,7 +11,7 @@ const pending = new Map<string, ReturnType<typeof article.getArticleList>>();
 const recent = new Map<string, { posts: DemoPost[]; updated: number }>();
 
 export default function usePublishedPosts(
-  kind: 'post' | 'pal' | 'feed',
+  kind: 'post' | 'pal' | 'feed' | 'home',
   limit: number,
   topicId?: number,
   cacheNews = false,
@@ -62,7 +62,8 @@ export default function usePublishedPosts(
         const request = () =>
           article.getArticleList({
             limit,
-            content_kind: kind,
+            content_kind: kind === 'home' ? 'feed' : kind,
+            ...(kind === 'home' ? { exclude_rss: 1 as const } : {}),
             ...(topicId ? { cate_id: topicId } : {}),
           });
         if (guest && !pending.has(key))
@@ -79,7 +80,9 @@ export default function usePublishedPosts(
           setFailed(true);
           return;
         }
-        const next = response.data.article_list.map(articleToDemoPost);
+        const next = response.data.article_list
+          .filter((item) => kind !== 'home' || !item.rss_source_url)
+          .map(articleToDemoPost);
         if (guest && !isLogin()) {
           recent.set(key, { posts: next, updated: Date.now() });
           if (persist) {

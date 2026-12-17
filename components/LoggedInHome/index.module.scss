@@ -427,3 +427,20 @@
     white-space: normal;
   }
 }
+
+.modules {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+  @media (max-width: 1120px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 600px) {
+    gap: 8px;
+    font-size: 1.4rem;
+    a { padding: 12px; }
+  }
+}

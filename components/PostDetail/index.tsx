@@ -1,3 +1,4 @@
+import Breadcrumbs from '@/components/Dock/Breadcrumbs';
 import usePublishedPosts from '@/hooks/usePublishedPosts';
 import ManagePost from '@/components/PostComments/ManagePost';
 import OfficialBadge from '@/components/OfficialBadge';
@@ -9,7 +10,6 @@ import { useAtomValue } from 'jotai';
 import { useTranslation } from 'next-i18next';
 import {
   BookmarkSimple,
-  ArrowLeft,
   CaretUp,
   ChatCircle,
   Play,
@@ -71,29 +71,6 @@ export default function PostDetail() {
     post,
     t('社区用户'),
   );
-  const sourcePath = Array.isArray(router.query.from)
-    ? router.query.from[0]
-    : router.query.from;
-  const safeSourcePath =
-    sourcePath && /^\/[a-zA-Z0-9_-]+\/?$/.test(sourcePath) ? sourcePath : null;
-  const backHref =
-    safeSourcePath ||
-    (post?.publicationKind === 'pal'
-      ? '/pal'
-      : post?.publicationKind === 'market'
-        ? '/market'
-        : post?.publicationKind === 'property'
-          ? '/real-estate'
-          : '/explore');
-  const activeNavHref =
-    post?.publicationKind === 'pal'
-      ? '/pal'
-      : post?.publicationKind === 'market'
-        ? '/market'
-        : post?.publicationKind === 'property'
-          ? '/real-estate'
-          : '/explore';
-
   useEffect(() => {
     if (!router.isReady) return;
     let active = true;
@@ -216,15 +193,16 @@ export default function PostDetail() {
   };
 
   return (
-    <div className={styles.page}>
-      <main
-        className={`${styles.article} ${
-          !sidebarExpanded ? styles.articleCollapsed : ''
-        }`}
-      >
-        <Link href={backHref} className={styles.backButton}>
-          <ArrowLeft size={18} /> {t('返回')}
-        </Link>
+    <div className={sidebarExpanded ? styles.page : styles.pageCollapsed}>
+      <main className={styles.article}>
+        <Breadcrumbs
+          title={post?.title || t('帖子详情')}
+          parent={typeof router.query.from === 'string' ? router.query.from.replace(/\/$/, '') :
+            post?.publicationKind === 'pal' ? '/pal' :
+            post?.publicationKind === 'market' ? '/market' :
+            post?.publicationKind === 'property' ? '/real-estate' :
+            post?.rssSource ? '/news' : '/explore'}
+        />
         {isLoadingPost ? (
           <div className={styles.loadingCard} aria-label={t('正在加载帖子')}>
             <Skeleton width="62%" height={30} />

@@ -1,3 +1,5 @@
+import { communityModules } from '@/utils/community-navigation';
+import channels from '@/styles/channels.module.scss';
 import OfficialBadge from '@/components/OfficialBadge';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
@@ -132,7 +134,7 @@ export default function LoggedInHome() {
     loading: isFeedLoading,
     failed,
     retry,
-  } = usePublishedPosts('feed', 24);
+  } = usePublishedPosts('home', 24);
   const sidebarExpanded = useSidebarExpanded();
 
   useEffect(() => {
@@ -177,7 +179,15 @@ export default function LoggedInHome() {
           !sidebarExpanded ? styles.contentCollapsed : ''
         }`}
       >
-        <div className="mx-auto w-full max-w-[1920px]">
+        <div className="community-content">
+          <nav className={styles.modules} aria-label={t('本地生活')}>
+            {communityModules.local.entries.filter(([href]) => href !== '/explore').map(([href, label, Icon]) => (
+              <Link key={href} href={href} className={channels.serviceCard}>
+                <span className={channels.serviceIcon}><Icon size={22} aria-hidden /></span>
+                <strong>{t(label)}</strong>
+              </Link>
+            ))}
+          </nav>
           <PillTabs label={t('信息流切换')}>
             <PillTab
               active={activeFeed === 'follow'}

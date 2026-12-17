@@ -1,5 +1,5 @@
 @use '../Card/surface' as cards;
-.page {
+.page, .pageCollapsed {
   min-height: 100vh;
   padding: 88px 24px 48px 288px;
   background: var(--color-main-bg);
@@ -114,14 +114,11 @@
 
 .article {
   width: 100%;
-  max-width: 1032px;
-  margin: 0;
+  max-width: var(--max-page-width);
+  margin-inline: auto;
   padding: 0;
 }
-.articleCollapsed {
-  max-width: 1032px;
-  margin-left: -216px;
-}
+.pageCollapsed { padding-left: 96px; }
 .detailCard {
   @include cards.surface(24px);
   overflow: hidden;
@@ -339,8 +336,8 @@
 }
 
 @media (max-width: 800px) {
-  .page {
-    padding: 72px 12px 24px;
+  .page, .pageCollapsed {
+    padding: 72px 16px 24px;
   }
 
   .sidebar {
@@ -352,13 +349,7 @@
     padding: 0 16px;
   }
 
-  .article {
-    padding: 18px;
-  }
 
-  .articleCollapsed {
-    margin-left: 0;
-  }
 
   .article h1 {
     font-size: 2rem;
@@ -375,16 +366,6 @@
     flex-wrap: wrap;
   }
 }
-.backButton {
-  margin-bottom: 20px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--color-gray600);
-  font-size: 1.4rem;
-  font-weight: 400;
-}
-.backButton:hover { color: var(--color-blue600); }
 .mediaGallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

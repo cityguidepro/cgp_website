@@ -5,12 +5,14 @@ import styles from './index.module.scss';
 export function PillTabs({
   children,
   label,
+  variant,
 }: {
   children: React.ReactNode;
   label: string;
+  variant?: 'underline';
 }) {
   return (
-    <div className={styles.tabs} role="tablist" aria-label={label}>
+    <div className={variant === 'underline' ? styles.underline : styles.tabs} role="tablist" aria-label={label}>
       {children}
     </div>
   );

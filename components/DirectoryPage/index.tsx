@@ -401,7 +401,7 @@ export default function DirectoryPage({
       <main
         className={market.main + ' ' + (expanded ? '' : market.mainCollapsed)}
       >
-        <div className="mx-auto w-full max-w-[1032px]">
+        <div className="community-content">
           <div
             className={market.categoryIcons + ' ' + styles.categories}
             role="group"

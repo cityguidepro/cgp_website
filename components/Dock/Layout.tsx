@@ -1,3 +1,4 @@
+import Breadcrumbs from './Breadcrumbs';
 import TopbarSurface from '@/components/TopbarActions/TopbarSurface';
 import { communityModuleFor, communityModules, isCommunityEntryActive } from '@/utils/community-navigation';
 import React, { useEffect, useState } from 'react';
@@ -26,6 +27,8 @@ type Props = { children?: React.ReactNode; size?: number };
 const Sidebar = React.createContext<boolean | null>(null);
 export const useSidebarExpanded = () => React.useContext(Sidebar) ?? true;
 export function CommunityFrame({ children }: Props) {
+  const { pathname } = useRouter();
+  const showCrumbs = pathname !== '/explore' && !pathname.startsWith('/post/');
   const [expanded, setExpanded] = useState(true);
 
   return (
@@ -38,6 +41,12 @@ export function CommunityFrame({ children }: Props) {
         expanded={expanded}
         onToggle={() => setExpanded((v) => !v)}
       />
+      {showCrumbs && (
+        <div className={expanded ? styles.trail : styles.trailCollapsed} data-route={pathname}
+          data-level={pathname.split('/').filter(Boolean).length === 1 ? 2 : 3}>
+          <Breadcrumbs />
+        </div>
+      )}
       <Sidebar.Provider value={expanded}>{children}</Sidebar.Provider>
       <div className={`${styles.siteFooter} ${expanded ? '' : styles.siteFooterCollapsed}`}>
         <LegalFooterLinks />

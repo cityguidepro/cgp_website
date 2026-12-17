@@ -1,3 +1,4 @@
+import { AdColumns } from '@/components/News/AdRail';
 import Skeleton from '@/components/Skeleton';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
@@ -146,6 +147,7 @@ export default function PalPage() {
           </PillTabs>
         </div>
 
+        <AdColumns page="pal">
         <div className={styles.list}>
           {loading && !publishedActivities.length && !DEMO_CONTENT_ENABLED && (
             <div role="status" aria-label={t('正在加载帖子')}>
@@ -227,6 +229,7 @@ export default function PalPage() {
             <PalActivityCard key={activity.id} activity={activity} />
           ))}
         </div>
+        </AdColumns>
       </main>
     </div>
   );

@@ -1,17 +1,5 @@
-.content {
-  width: min(1092px, 100%);
-  margin-inline: auto;
-}
 .topics {
-  margin-bottom: 24px;
-  button[aria-selected='true'] {
-    background: #000;
-    color: #fff;
-  }
-}
-.time {
-  font-size: 1.2rem;
-  color: var(--color-gray600);
+  margin-bottom: 20px;
 }
 .source {
   display: inline-flex;
@@ -64,5 +52,94 @@
   .story > video {
     width: 100%;
     aspect-ratio: 16 / 9;
+  }
+}
+
+.columns {
+  container-type: inline-size;
+  > div:first-child {
+    min-width: 0;
+    margin-inline: 0;
+    width: 100%;
+  }
+  @container (min-width: 1004px) {
+    > div:first-child:has(+ .rail:not(:empty)) {
+      width: 680px;
+    }
+  }
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+.rail {
+  display: none;
+}
+@container (min-width: 1004px) {
+  .rail:not(:empty) {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    max-width: 360px;
+    gap: 16px;
+  }
+}
+.ad {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #183437;
+  color: white;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+
+  img,
+  &::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  &::before {
+    content: '';
+    z-index: -1;
+    background: linear-gradient(transparent 25%, rgb(7 22 31 / 88%));
+  }
+  &:focus-visible {
+    outline: 3px solid var(--color-blue600);
+    outline-offset: 3px;
+  }
+  &:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  span {
+    font-size: 1.3rem;
+  }
+  strong {
+    display: block;
+    font-size: 2rem;
+    line-height: 1.35;
+    margin-top: 4px;
+  }
+  svg {
+    flex: none;
+    margin-bottom: 4px;
+  }
+  .label {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgb(0 0 0 / 62%);
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: 1.2rem;
   }
 }

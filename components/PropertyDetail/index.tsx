@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { article } from '@api';
 import {
-  ArrowLeft, Bed, Buildings, Bus, Car, CaretDown, Coffee, Copy,
+  Bed, Buildings, Bus, Car, CaretDown, Coffee, Copy,
   ForkKnife, GraduationCap, Heart, MapPin, Ruler, ShareNetwork,
   ShoppingBag, Shower, SpeakerSlash, Tree, UserCircle,
 } from '@/components/icons';
@@ -67,7 +67,6 @@ export default function PropertyDetail() {
   return (
     <DockLayout>
       <div className={styles.detailNav}><RealEstateNav /></div>
-      <div className={styles.breadcrumb}><Link href="/real-estate"><ArrowLeft size={16} /> MLS房源</Link><span>/</span>{!listing && <span>Richmond</span>}</div>
       <div className={styles.layout}>
         <div className={styles.primary}>
           <section className={styles.gallery}>

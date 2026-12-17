@@ -244,7 +244,7 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 68fr) minmax(320px, 43fr);
+  grid-template-columns: minmax(0, 1fr) 390px;
   gap: 24px;
   align-items: start;
 }

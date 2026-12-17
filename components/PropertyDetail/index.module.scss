@@ -1,10 +1,10 @@
 @use '../Card/surface' as cards;
-.realEstateNav { position: sticky; z-index: 6; top: 64px; width: min(1032px, 100%); height: 42px; margin-top: -24px; display: flex; align-items: center; gap: 22px; border-bottom: 1px solid var(--color-gray300); background: transparent; }
+.realEstateNav { position: sticky; z-index: 6; top: 64px; width: min(var(--max-page-width), 100%); height: 42px; margin-top: -24px; display: flex; align-items: center; gap: 22px; border-bottom: 1px solid var(--color-gray300); background: transparent; }
 .realEstateNav a { height: 42px; display: flex; align-items: center; color: var(--color-gray600); font-size: 1.4rem; }
 .realEstateNav .navActive { border-bottom: 3px solid var(--color-gray800); color: var(--color-gray800); font-weight: 600; }
-.breadcrumb { width: min(1032px, 100%); margin: 16px 0; display: flex; align-items: center; gap: 8px; color: var(--color-gray500); font-size: 1.3rem; }
+.breadcrumb { width: min(var(--max-page-width), 100%); margin: 16px 0; display: flex; align-items: center; gap: 8px; color: var(--color-gray500); font-size: 1.3rem; }
 .breadcrumb a { display: inline-flex; align-items: center; gap: 5px; color: var(--color-gray600); }
-.layout { width: min(1032px, 100%); display: grid; grid-template-columns: minmax(0, 680px) 328px; gap: 24px; align-items: start; }
+.layout { width: min(var(--max-page-width), 100%); display: grid; grid-template-columns: minmax(0, 1fr) 328px; gap: 24px; align-items: start; }
 .primary { display: flex; flex-direction: column; gap: 24px; }
 .gallery { overflow: hidden; border-radius: 8px; background: var(--color-gray300); }
 .hero { width: 100%; height: 382px; display: block; object-fit: cover; }
@@ -60,7 +60,8 @@
 .contactActions { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }.contactActions a,.contactActions button { padding: 10px; border: 0; border-radius: 8px; text-align: center; }.contactActions a { background: #1f73b7; color: white; }.contactActions button { background: var(--color-gray100); color: var(--color-gray600); }
 .contactCard hr { margin: 24px 0; border: 0; border-top: 1px solid var(--color-gray300); }.contactCard > strong { font-size: 1.7rem; }.contactCard > p { margin-top: 12px; color: var(--color-gray600); line-height: 24px; }.contactCard > a { display: block; margin-top: 12px; color: var(--color-blue600); }
 .utility { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }.utility button { padding: 9px; display: flex; justify-content: center; align-items: center; gap: 6px; border: 1px solid var(--color-gray300); border-radius: 6px; background: transparent; color: var(--color-gray600); }
-.similar { width: min(1032px,100%); margin-top: 24px; }.similar > div { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }.similar a { overflow: hidden; border-radius: 8px; background: var(--color-main-content-bg); color: var(--color-gray800); }.similar img { width: 100%; height: 244px; object-fit: cover; }.similar section { padding: 18px 24px; }.similar strong { font-size: 2.4rem; }.similar p,.similar span { display: block; margin-top: 8px; color: var(--color-gray600); font-size: 1.3rem; }
+.similar { width: min(var(--max-page-width),100%); margin-top: 24px; }.similar > div { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }.similar a { overflow: hidden; border-radius: 8px; background: var(--color-main-content-bg); color: var(--color-gray800); }.similar img { width: 100%; height: 244px; object-fit: cover; }.similar section { padding: 18px 24px; }.similar strong { font-size: 2.4rem; }.similar p,.similar span { display: block; margin-top: 8px; color: var(--color-gray600); font-size: 1.3rem; }
 @media (max-width: 1050px) { .layout { grid-template-columns: minmax(0,680px); }.contactCard { position: static; }.similar > div { grid-template-columns: repeat(2,1fr); } }
 @media (max-width: 720px) { .realEstateNav { top: 56px; gap: 14px; overflow-x: auto; }.layout { display: block; }.primary { gap: 16px; }.hero { height: 56vw; max-height: 382px; }.headingCard { grid-template-columns: 1fr; }.price { align-items: flex-start; }.features { overflow-x: auto; }.summary,.equipment,.verification { grid-template-columns: 1fr; }.contactCard { margin-top: 16px; }.similar > div { grid-template-columns: 1fr; }.card,.contactCard { padding: 18px; } }
-.detailNav { margin:-24px 0 18px; }
+.detailNav, .layout, .similar { max-width: var(--max-page-width); margin-inline: auto; }
+.detailNav { margin-bottom: 18px; }

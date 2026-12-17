@@ -7,6 +7,7 @@ import { PillTab, PillTabs } from '@/components/PillTabs';
 import usePostTopics from '@/hooks/usePostTopics';
 import usePublishedPosts from '@/hooks/usePublishedPosts';
 import DockLayout from '@/components/Dock/Layout';
+import { AdColumns } from '@/components/News/AdRail';
 import NewsCard from '@/components/News/Card';
 import EmptyState from '@/components/EmptyState';
 import Skeleton from '@/components/Skeleton';
@@ -50,9 +51,9 @@ export default function News() {
       <Head>
         <title>{t('新闻')} · CityGuidePro</title>
       </Head>
-      <div className={styles.content}>
+      <div className="community-content">
         <div className={styles.topics}>
-          <PillTabs label={t('主题')}>
+          <PillTabs variant="underline" label={t('主题')}>
             <PillTab active={!selected} onClick={() => setActive(0)}>
               {t('全部')}
             </PillTab>
@@ -67,24 +68,28 @@ export default function News() {
             ))}
           </PillTabs>
         </div>
-        <div className={feed.followFeed} aria-busy={loading}>
-          {failed ? (
-            <div role="alert">
-              {t('加载失败')}{' '}
-              <button className={styles.source} onClick={retry}>
-                {t('重试')}
-              </button>
-            </div>
-          ) : loading && !items.length ? (
-            <Skeleton height={176} radius={12} />
-          ) : items.length ? (
-            items.map((post) => <NewsCard post={post} key={post.id} />)
-          ) : samples.length ? (
-            samples.map((post) => <NewsCard post={post} key={post.id} sample />)
-          ) : (
-            <EmptyState title={t('暂无新闻')} />
-          )}
-        </div>
+        <AdColumns page="news">
+          <div className={feed.followFeed} aria-busy={loading}>
+            {failed ? (
+              <div role="alert">
+                {t('加载失败')}{' '}
+                <button className={styles.source} onClick={retry}>
+                  {t('重试')}
+                </button>
+              </div>
+            ) : loading && !items.length ? (
+              <Skeleton height={176} radius={12} />
+            ) : items.length ? (
+              items.map((post) => <NewsCard post={post} key={post.id} />)
+            ) : samples.length ? (
+              samples.map((post) => (
+                <NewsCard post={post} key={post.id} sample />
+              ))
+            ) : (
+              <EmptyState title={t('暂无新闻')} />
+            )}
+          </div>
+        </AdColumns>
       </div>
     </DockLayout>
   );

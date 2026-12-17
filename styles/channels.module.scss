@@ -1,6 +1,6 @@
 @use '../components/Card/surface' as cards;
 .channel {
-  max-width: 1032px;
+  max-width: var(--max-page-width);
   margin: 0 auto;
   padding: 0 0 var(--space-4);
   color: var(--color-gray800);

@@ -391,6 +391,15 @@ input[type='search']::-webkit-search-decoration {
   cursor: not-allowed;
 }
 
+@media (min-width: 1920px) {
+  :root { --max-page-width: 1280px; }
+}
+
+.community-content {
+  width: min(100%, var(--max-page-width));
+  margin-inline: auto;
+}
+
 .page-content {
   width: calc(100% - 40px);
   max-width: var(--max-page-width);

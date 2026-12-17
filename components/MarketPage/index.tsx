@@ -1,3 +1,4 @@
+import { AdColumns } from '@/components/News/AdRail';
 import Skeleton from '@/components/Skeleton';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
@@ -222,6 +223,7 @@ export default function MarketPage() {
             </label>
           </div>
         </div>
+        <AdColumns page="market">
         <div className={styles.products}>
           {visiblePublished.map((product) => (
             <article className={styles.card} key={`published-${product.id}`}>
@@ -289,6 +291,7 @@ export default function MarketPage() {
             <MarketProductCard key={product.id} product={product} />
           ))}
         </div>
+        </AdColumns>
       </main>
     </div>
   );

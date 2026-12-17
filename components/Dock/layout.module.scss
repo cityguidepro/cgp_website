@@ -45,3 +45,39 @@
 .shell > :not(header, aside, .siteFooter) {
   min-height: 0;
 }
+
+.trail, .trailCollapsed {
+  position: relative;
+  top: 84px;
+  margin-left: 264px;
+  padding-inline: 24px;
+  height: 36px;
+  .crumbs { max-width: var(--max-page-width); margin-inline: auto; }
+  @media (min-width: 801px) {
+    &[data-level='2'] { display: none; }
+  }
+  &[data-route='/real-estate'], &[data-route='/real-estate/mls'], &[data-route='/real-estate/rent'] {
+    top: 116px;
+  }
+}
+.trailCollapsed { margin-left: 72px; }
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.4rem;
+  line-height: 20px;
+  margin-bottom: 16px;
+  color: var(--color-gray600);
+  a, svg { flex: none; }
+  a:hover { color: var(--color-blue600); }
+  span {
+    color: var(--color-gray800);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 800px) {
+  .trail, .trailCollapsed { top: 72px; margin-left: 0; padding-inline: 16px; }
+}

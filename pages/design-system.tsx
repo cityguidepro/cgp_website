@@ -39,6 +39,7 @@ import SecondaryNav from '@/components/SecondaryNav';
 import styles from '@/styles/design-system.module.scss';
 
 export default function DesignSystem() {
+  const [topic, setTopic] = useState('全部');
   const [tab, setTab] = useState('all');
   const [showToast, setShowToast] = useState(true);
   const [title, setTitle] = useState('');
@@ -272,6 +273,15 @@ export default function DesignSystem() {
                     onClick={() => setTab(id)}
                   >
                     {label}
+                  </PillTab>
+                ))}
+              </PillTabs>
+            </Demo>
+            <Demo title="新闻主题" description="16px 文字，选中项显示底线，窄屏横向滚动">
+              <PillTabs variant="underline" label="新闻主题">
+                {['全部', '本地资讯', '生活指南'].map((name) => (
+                  <PillTab key={name} active={topic === name} onClick={() => setTopic(name)}>
+                    {name}
                   </PillTab>
                 ))}
               </PillTabs>

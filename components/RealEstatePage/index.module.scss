@@ -121,7 +121,7 @@
   right: 0;
   left: 72px;
   height: 48px;
-  padding-left: max(24px, calc((100vw - 1104px) / 2));
+  padding-left: max(24px, calc((100vw - var(--max-page-width) - 72px) / 2));
   padding-right: 24px;
   display: flex;
   gap: 16px;
@@ -129,7 +129,7 @@
   border-bottom: 1px solid var(--color-gray300);
 }
 .secondaryNav > nav {
-  width: min(1032px, 100%);
+  width: min(var(--max-page-width), 100%);
 }
 .secondaryNav button {
   padding: 8px 0;
@@ -144,16 +144,16 @@
 }
 .secondaryNavExpanded {
   left: 264px;
-  padding-left: max(24px, calc((100vw - 1296px) / 2));
+  padding-left: max(24px, calc((100vw - var(--max-page-width) - 264px) / 2));
 }
 .main {
-  width: min(1032px, calc(100% - 120px));
-  margin-left: max(96px, calc((100% - 1032px + 72px) / 2));
+  width: min(var(--max-page-width), calc(100% - 120px));
+  margin-left: max(96px, calc((100% - var(--max-page-width) + 72px) / 2));
   padding: 136px 0 48px;
 }
 .mainExpanded {
-  width: min(1032px, calc(100% - 312px));
-  margin-left: max(288px, calc((100% - 1032px + 264px) / 2));
+  width: min(var(--max-page-width), calc(100% - 312px));
+  margin-left: max(288px, calc((100% - var(--max-page-width) + 264px) / 2));
 }
 .searchSection h1 {
   margin-bottom: 24px;
