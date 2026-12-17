@@ -377,7 +377,7 @@ export default function DirectoryPage({
     if (!selectedProvider && selected !== undefined) setSelected(undefined);
   }, [selectedProvider, selected]);
   useEffect(() => {
-    const media = window.matchMedia('(min-width:1024px)');
+    const media = window.matchMedia('(min-width:1288px)');
     const close = () => {
       if (media.matches) dialog.current?.close();
     };
@@ -396,39 +396,50 @@ export default function DirectoryPage({
     setSub('');
     setQuery('');
   }
+  const categoryMenu = (
+    <div
+      className={market.categoryIcons + ' ' + styles.categories}
+      role="group"
+      aria-label={t('服务商一级分类')}
+    >
+      {['', ...categories].map((label, i) => {
+        const Icon = icons[i];
+        return (
+          <button
+            type="button"
+            key={label}
+            aria-label={t(label || '全部')}
+            title={t(label || '全部')}
+            aria-pressed={category === label}
+            className={category === label ? market.categoryActive : ''}
+            onClick={() => {
+              setFilters({});
+              setCategory(label);
+              panel.current?.scrollTo(0, 0);
+              window.scrollTo(0, 0);
+              setSub('');
+            }}
+          >
+            <Icon size={22} aria-hidden="true" />
+            <span>{t(label || '全部')}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
   return (
     <div className={market.shell}>
       <main
-        className={market.main + ' ' + (expanded ? '' : market.mainCollapsed)}
+        className={
+          market.main +
+          ' ' +
+          styles.directory +
+          ' ' +
+          (expanded ? '' : market.mainCollapsed + ' ' + styles.collapsed)
+        }
       >
         <div className="community-content">
-          <div
-            className={market.categoryIcons + ' ' + styles.categories}
-            role="group"
-            aria-label={t('服务商一级分类')}
-          >
-            {['', ...categories].map((label, i) => {
-              const Icon = icons[i];
-              return (
-                <button
-                  type="button"
-                  key={label}
-                  aria-pressed={category === label}
-                  className={category === label ? market.categoryActive : ''}
-                  onClick={() => {
-                    setFilters({});
-                    setCategory(label);
-                    panel.current?.scrollTo(0, 0);
-                    window.scrollTo(0, 0);
-                    setSub('');
-                  }}
-                >
-                  <Icon size={22} aria-hidden="true" />
-                  <span>{t(label || '全部')}</span>
-                </button>
-              );
-            })}
-          </div>
+          {categoryMenu}
           <div className={styles.filters}>
             {category && catalog[category]?.length > 0 && (
               <div className={styles.secondary}>
@@ -540,7 +551,7 @@ export default function DirectoryPage({
                     onSelect={() => {
                       setSelected(p.id ?? p.name);
                       panel.current?.scrollTo(0, 0);
-                      if (window.matchMedia('(max-width:1023px)').matches) {
+                      if (window.matchMedia('(max-width:1287px)').matches) {
                         dialog.current?.showModal();
                         dialog.current?.scrollTo(0, 0);
                       }

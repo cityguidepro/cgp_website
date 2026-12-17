@@ -1,3 +1,4 @@
+@use '../../styles/secondary-navigation' as secondary;
 @use '../Card/surface' as cards;
 
 .filters {
@@ -139,7 +140,7 @@
 .tags {
   margin-top: 14px;
 }
-@media (max-width: 639px) {
+@media (max-width: 639px), (min-width: 801px) and (max-width: 1099px) {
   .categories.categories {
     font-size: 1.3rem;
   }
@@ -255,8 +256,8 @@
   position: sticky;
   grid-column: 2;
   grid-row: 1;
-  top: 180px;
-  max-height: calc(100vh - 196px);
+  top: 88px;
+  max-height: calc(100vh - 104px);
   overflow: auto;
 }
 .desktopDetail:not(:empty) {
@@ -338,7 +339,7 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1288px) {
   .provider.active {
     border-color: var(--color-gray300);
     background: color-mix(
@@ -348,7 +349,7 @@
     );
   }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1287px) {
   .layout {
     display: block;
   }
@@ -514,7 +515,7 @@
     width: 120px;
   }
 }
-@media (min-width: 1024px) and (max-width: 1250px) {
+@media (min-width: 1288px) and (max-width: 1514px) {
   .layout {
     grid-template-columns: minmax(0, 1.4fr) minmax(302px, 1fr);
     gap: 14px;
@@ -547,4 +548,30 @@
 
 .avatar img[src*='white' i] {
   background: #263744;
+}
+
+@media (min-width: 801px) {
+  .directory.directory {
+    --sidebar-width: 264px;
+    padding-left: secondary.$width + 24px;
+  }
+  .directory.collapsed {
+    --sidebar-width: 72px;
+  }
+  .categories.categories {
+    position: fixed;
+    inset: 64px auto 0 var(--sidebar-width);
+    @include secondary.panel;
+    flex-flow: column nowrap;
+    gap: 2px;
+    transition: left 0.2s ease;
+  }
+  .categories.categories button {
+    @include secondary.item;
+    white-space: normal;
+  }
+  .categories.categories button:hover,
+  .categories.categories button[aria-pressed='true'] {
+    @include secondary.active;
+  }
 }

@@ -1,0 +1,30 @@
+$width: 264px;
+
+@mixin panel {
+  width: $width;
+  padding: 16px;
+  border-right: 1px solid var(--color-gray200);
+  background: var(--color-main-bg);
+  overflow: auto;
+}
+
+@mixin item {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-gray600);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+@mixin active {
+  background: var(--color-nav-hover);
+  color: var(--color-gray800);
+}
