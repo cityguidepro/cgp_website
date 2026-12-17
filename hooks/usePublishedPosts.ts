@@ -9,14 +9,14 @@ import { isLogin } from '@util';
 // Reuse public lists only on client navigations. Always revalidate on mount.
 const recent = new Map<string, { posts: DemoPost[]; updated: number }>();
 
-export default function usePublishedPosts(kind: 'post' | 'pal' | 'feed', limit: number) {
+export default function usePublishedPosts(kind: 'post' | 'pal' | 'feed', limit: number, topicId?: number) {
   const router = useRouter();
-  const key = `${router.locale}:${kind}:${limit}`;
-  const [posts, setPosts] = useState<DemoPost[]>(() => {
+  const key = `${router.locale}:${kind}:${limit}:${topicId ?? 0}`;
+  const [loaded, setLoaded] = useState<{ key: string; posts: DemoPost[] }>(() => {
     if (typeof window === 'undefined' || !router.isReady || isLogin())
-      return [];
+      return { key, posts: [] };
     const cached = recent.get(key);
-    return cached && Date.now() - cached.updated < 30000 ? cached.posts : [];
+    return { key, posts: cached && Date.now() - cached.updated < 30000 ? cached.posts : [] };
   });
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -37,6 +37,7 @@ export default function usePublishedPosts(kind: 'post' | 'pal' | 'feed', limit: 
         const response = await article.getArticleList({
           limit,
           content_kind: kind,
+          ...(topicId ? { cate_id: topicId } : {}),
         });
         if (!current) return;
         if (
@@ -49,7 +50,7 @@ export default function usePublishedPosts(kind: 'post' | 'pal' | 'feed', limit: 
         const next = response.data.article_list.map(articleToDemoPost);
         if (guest && !isLogin())
           recent.set(key, { posts: next, updated: Date.now() });
-        setPosts(next);
+        setLoaded({ key, posts: next });
       } catch {
         if (current) setFailed(true);
       } finally {
@@ -60,7 +61,7 @@ export default function usePublishedPosts(kind: 'post' | 'pal' | 'feed', limit: 
     return () => {
       current = false;
     };
-  }, [key, kind, limit, attempt]);
+  }, [key, kind, limit, topicId, attempt]);
 
-  return { posts, loading, failed, retry: () => setAttempt((n) => n + 1) };
+  return { posts: loaded.key === key ? loaded.posts : [], loading, failed, retry: () => setAttempt((n) => n + 1) };
 }

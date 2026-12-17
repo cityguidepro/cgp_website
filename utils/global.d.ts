@@ -172,6 +172,8 @@ declare namespace API {
   type TCategory = {
     category_id: number;
     cate_name: string;
+    topic_name_en?: string | null;
+    topic_key?: string | null;
   };
   type GetArticleCategoryResp = {
     category_list: (TCategory & {

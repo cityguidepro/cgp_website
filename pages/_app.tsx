@@ -37,7 +37,7 @@ const MyApp = ({ Component, pageProps, userInfo, proInfo }: AppPropsCustom) => {
     return () => router.events.off('routeChangeComplete', syncLanguage);
   }, [router.events, router.locale]);
   const shared =
-    /^\/(explore|pal|market|directory|post|real-estate|local-service)(\/|$)/.test(
+    /^\/(explore|news|pal|market|directory|post|real-estate|local-service)(\/|$)/.test(
       router.pathname,
     ) ||
     /^\/dock\/(settings|notifications|publications(?:\/|$))/.test(router.pathname);

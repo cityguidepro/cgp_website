@@ -95,7 +95,7 @@ export const img = {
 
 export const article = {
   /** Explore 公开帖子列表 */
-  getArticleList(params: { limit?: number; content_kind?: string; author_domain?: string; keyword?: string } = {}) {
+  getArticleList(params: { limit?: number; content_kind?: string; author_domain?: string; keyword?: string; cate_id?: number } = {}) {
     const path = '/article/getArticleList';
     return get<API.GetArticleListResp>(path, params);
   },

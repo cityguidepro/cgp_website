@@ -1,5 +1,6 @@
 import {
   AddressBook,
+  Article,
   BookOpen,
   Books,
   Buildings,
@@ -14,6 +15,7 @@ export const communityModules = {
     label: '本地生活',
     entries: [
       ['/explore', '首页', HouseLine],
+      ['/news', '新闻', Article],
       ['/pal', '找搭子', GameController],
       ['/market', '二手好物', ShoppingBag],
       ['/real-estate', '地产', Buildings],

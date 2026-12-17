@@ -48,6 +48,7 @@ export const articleToDemoPost = (article: API.TArticle): DemoPost => {
     authorDomain: article.author_domain || 'user',
     official: article.author_type === 'official',
     region: article.region,
+    topicId: article.cate_id,
     rssSource: article.rss_source_name && article.rss_source_url && /^https?:\/\//i.test(article.rss_source_url)
       ? { name: article.rss_source_name, url: article.rss_source_url, publishedAt: article.rss_original_time || undefined }
       : undefined,

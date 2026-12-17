@@ -4,7 +4,7 @@ import {
   CategoryAttributes,
 } from './BusinessInfo';
 import { matchesBusiness, orderedResults, type Filters } from './business';
-import { List, Grid2x2, X } from '@keyline-icons/react';
+import { X } from '@keyline-icons/react';
 import { useTranslation } from 'next-i18next';
 import {
   coverageOptions,
@@ -327,10 +327,8 @@ export default function DirectoryPage({
   const [lang, setLang] = useState('');
   const [sub, setSub] = useState('');
   const [filters, setFilters] = useState<Filters>({});
-  const [view, setView] = useState<'list' | 'card'>('list');
   const [sort, setSort] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
-  const Result = view === 'list' ? ProviderListItem : ProviderCard;
   const result = orderedResults(
     data.filter(
       (p) =>
@@ -403,7 +401,7 @@ export default function DirectoryPage({
       <main
         className={market.main + ' ' + (expanded ? '' : market.mainCollapsed)}
       >
-        <div className="mx-auto w-full max-w-[1920px]">
+        <div className="mx-auto w-full max-w-[1032px]">
           <header className={styles.introHeader}>
             <h1>{t('服务商目录')}</h1>
             <p>{t('按服务能力、覆盖范围和沟通语言查找合作伙伴')}</p>
@@ -435,7 +433,7 @@ export default function DirectoryPage({
               );
             })}
           </div>
-          <div className={market.filters}>
+          <div className={styles.filters}>
             {category && catalog[category]?.length > 0 && (
               <div className={styles.secondary}>
                 <PillTabs key={category} label={t('二级分类')}>
@@ -536,31 +534,11 @@ export default function DirectoryPage({
                     { value: 'review', text: t('最近核对') },
                   ]}
                 />
-                <div role="group" aria-label={t('视图')}>
-                  <Button
-                    size="small"
-                    aria-pressed={view === 'list'}
-                    filled={view === 'list'}
-                    onClick={() => setView('list')}
-                  >
-                    <List size={16} />
-                    {t('列表')}
-                  </Button>
-                  <Button
-                    size="small"
-                    aria-pressed={view === 'card'}
-                    filled={view === 'card'}
-                    onClick={() => setView('card')}
-                  >
-                    <Grid2x2 size={16} />
-                    {t('卡片')}
-                  </Button>
-                </div>
               </div>
               {pendingError && <p role="alert">{t('暂时无法加载你的申请')}</p>}
               {result.map((p) => (
                 <div key={p.id ?? p.name} className={styles.entry}>
-                  <Result
+                  <ProviderCard
                     p={p}
                     active={p === current}
                     onSelect={() => {

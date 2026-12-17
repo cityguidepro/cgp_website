@@ -2,7 +2,7 @@ export const main = 'cityguidepro.ca';
 export const local = 'local.' + main;
 export const trade = 'trade.' + main;
 export const channels: Record<string, string[]> = {
-  [main]: ['explore', 'docs'],
+  [main]: ['explore', 'news', 'docs'],
   [local]: ['local-service', 'pal', 'market', 'real-estate'],
   [trade]: ['directory', 'knowledge'],
 };

@@ -1,7 +1,10 @@
 @use '../Card/surface' as cards;
 
+.filters {
+  margin: 4px 0 12px;
+}
 .secondary {
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 .tools {
   display: grid;
@@ -53,8 +56,8 @@
   z-index: 9;
   background: var(--color-main-bg);
   flex-wrap: nowrap;
-  gap: 8px;
-  padding: 8px 3px;
+  gap: 2px;
+  padding: 8px 0;
   overflow-x: auto;
   scrollbar-width: thin;
   font-size: 1.4rem;
@@ -63,8 +66,8 @@
   flex: none;
   flex-direction: row;
   min-height: 44px;
-  padding: 8px 10px;
-  gap: 6px;
+  padding: 8px 5px;
+  gap: 5px;
   white-space: nowrap;
 }
 .categories button svg {
@@ -405,7 +408,6 @@
   margin: 0;
 }
 .toolbar,
-.toolbar > div[role='group'],
 .highlights,
 .businessFilters {
   display: flex;
@@ -413,21 +415,14 @@
   gap: 8px;
   flex-wrap: wrap;
 }
-.toolbar {
-  justify-content: space-between;
-}
-.toolbar button svg {
-  vertical-align: middle;
-  margin-right: 5px;
-}
 .toolbar > div:first-child {
   width: 142px;
 }
 .businessFilters:not(:empty) {
-  margin: 0 0 20px;
+  margin: 0 0 12px;
 }
 .businessFilters > div {
-  flex: 0 1 172px;
+  flex: 0 1 164px;
   min-width: 0;
 }
 .highlights {
@@ -556,7 +551,7 @@
 @media (max-width: 767px) {
   .moreFilters {
     display: block;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     color: var(--color-link);
     font-size: 1.4rem;
   }

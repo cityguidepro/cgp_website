@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import NewsCard from '../News/Card';
 import Card from './index';
 import styles from './index.module.scss';
 import { ProviderCard, ProviderListItem } from '../DirectoryPage';
@@ -28,6 +29,11 @@ export default function CardExamples() {
           post={demoPosts.find((post) => post.type === 'text') ?? demoPosts[0]}
         />
       ),
+    },
+    {
+      title: '新闻',
+      layout: 'wideExample',
+      card: <NewsCard post={demoPosts[1]} sample />,
     },
     {
       title: '找搭子',
