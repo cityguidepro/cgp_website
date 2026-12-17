@@ -1,6 +1,5 @@
 .content {
-  width: fit-content;
-  max-width: 100%;
+  width: min(1092px, 100%);
   margin-inline: auto;
 }
 .topics {
