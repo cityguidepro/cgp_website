@@ -26,7 +26,7 @@ export function BusinessFilters({
   const { t } = useTranslation('common');
   const [open, setOpen] = useState(false);
   if (!dimensions[category]) return null;
-  const records = data.filter((p) => p.category === category);
+  const records = data.map(p => p.profilesByCategory?.[category] ?? p).filter(p => p.category === category);
   return (
     <>
       <button

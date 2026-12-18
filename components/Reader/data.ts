@@ -28,6 +28,7 @@ export type Settings = {
 
 export type Props = {
   knowledge: boolean;
+  readerApi: string | null;
   navigation: Doc[];
   initialDocument: Doc | null;
   initialSections: Section[];
@@ -47,17 +48,16 @@ export const getStaticPaths: GetStaticPaths = async ({ locales }) => ({
 export const loadReader =
   (knowledge: boolean): GetStaticProps<Props> =>
   async ({ params, locale }) => {
-    const api = !knowledge && process.env.NEXT_PUBLIC_API_URL;
     const parts = params?.slug || [];
     if (!Array.isArray(parts) || parts.length > 1) return { notFound: true };
     // The local Laravel editor continues to use its own API. Production reads only published documents.
     const hub = knowledge
       ? process.env.CGP_KNOWLEDGE_HUB_URL || 'https://admin.cityguidepro.ca'
-      : !api &&
-        (process.env.CGP_DOCS_HUB_URL ||
-          (process.env.VERCEL_ENV === 'production'
-            ? 'https://admin.cityguidepro.ca'
-            : ''));
+      : process.env.CGP_DOCS_HUB_URL ||
+        (process.env.VERCEL_ENV === 'production'
+          ? 'https://admin.cityguidepro.ca'
+          : undefined);
+    const api = !knowledge && !hub ? process.env.NEXT_PUBLIC_API_URL : undefined;
     let sections: Section[] = published.sections;
     let entries: Doc[] = published.documents;
     if (hub) {
@@ -121,6 +121,7 @@ export const loadReader =
         navigation: entries.map(({ content, ...metadata }) => metadata),
         initialSections: sections,
         knowledge,
+        readerApi: api || null,
         initialSettings: knowledge
           ? {
               ...published.settings,

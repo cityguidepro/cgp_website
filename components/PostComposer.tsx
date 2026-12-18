@@ -386,22 +386,6 @@ export default function PostComposer({
           </label>
         </>
       )}
-      {!!availableTopics?.length && (
-        <label>
-          {t('主题')}
-          <select
-            value={category}
-            onChange={(event) => setCategory(Number(event.target.value))}
-          >
-            {!availableTopics.some((topic) => topic.id === category) && (
-              <option value={category}>{t('原有主题')}</option>
-            )}
-            {availableTopics.map((topic) => (
-              <option key={topic.id} value={topic.id}>{topic.cate_name}</option>
-            ))}
-          </select>
-        </label>
-      )}
       <fieldset>
         <legend>{t('帖子类型')}</legend>
         <div className={styles.types}>
@@ -892,6 +876,7 @@ export default function PostComposer({
           ) : (
             <>
               {icons?.[1]}
+              <strong>{t('选择文件')}</strong>
               <span>
                 {guestMode
                   ? '最多 12 张，每张不超过 4 MB'
@@ -930,6 +915,22 @@ export default function PostComposer({
           placeholder={t('描述内容、时间、地点或物品详情')}
         />
       </label>
+      {!!availableTopics?.length && (
+        <label>
+          {t('主题')}
+          <select
+            value={category}
+            onChange={(event) => setCategory(Number(event.target.value))}
+          >
+            {!availableTopics.some((topic) => topic.id === category) && (
+              <option value={category}>{t('原有主题')}</option>
+            )}
+            {availableTopics.map((topic) => (
+              <option key={topic.id} value={topic.id}>{topic.cate_name}</option>
+            ))}
+          </select>
+        </label>
+      )}
       <div>
         <label>
           {official ? '主题标签' : t('标签')}

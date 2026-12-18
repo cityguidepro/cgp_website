@@ -24,6 +24,8 @@ import { accountLink } from '@/utils/account-navigation';
 
 type Props = { children?: React.ReactNode; size?: number };
 
+const hideSidebarEntries = process.env.NEXT_PUBLIC_HIDE_SIDEBAR_ENTRIES === 'true';
+
 const Sidebar = React.createContext<boolean | null>(null);
 export const useSidebarExpanded = () => React.useContext(Sidebar) ?? true;
 export function CommunityFrame({ children }: Props) {
@@ -83,7 +85,7 @@ export function CommunitySidebar({
   const [unread, setUnread] = useState(0);
   useEffect(() => {
     setUnread(0);
-    if (!user?.id) return;
+    if (hideSidebarEntries || !user?.id) return;
     let current = true;
     const load = async () => {
       const result = await notifications.unread();
@@ -102,7 +104,10 @@ export function CommunitySidebar({
     `/${user?.domain || user?.nickname || 'vincent'}`,
   );
   const currentModule = communityModuleFor(router.pathname);
-  const nav = communityModules[currentModule].entries;
+  const entries = [...communityModules[currentModule].entries];
+  const nav = hideSidebarEntries
+    ? entries.filter(([href]) => href !== '/real-estate' && href !== '/local-service')
+    : entries;
   return (
     <aside className={`${styles.sidebar} ${!expanded ? styles.collapsed : ''}`}>
       <nav>
@@ -131,35 +136,37 @@ export function CommunitySidebar({
         <PlusCircle size={22} />
         <span>{t('创建帖子')}</span>
       </Link>}
-      <nav className={styles.accountNav}>
-        <Link
-          aria-label={t('通知')}
-          href={accountLink(loggedIn, '/dock/notifications')}
-          className={
-            router.asPath.startsWith('/dock/notifications') ? styles.active : ''
-          }
-        >
-          <Bell size={22} />
-          <span>{t('通知')}</span>
-          {unread > 0 && (
-            <b className={styles.badge}>{unread > 99 ? '99+' : unread}</b>
-          )}
-        </Link>
-        <Link
-          aria-label={t('设置')}
-          href={accountLink(loggedIn, '/dock/settings/profile')}
-          className={
-            router.asPath.startsWith('/dock/settings') ? styles.active : ''
-          }
-        >
-          <Sliders size={22} />
-          <span>{t('设置')}</span>
-        </Link>
-        <Link aria-label={t('个人主页')} href={profileHref}>
-          <UserSquare size={22} />
-          <span>{t('个人主页')}</span>
-        </Link>
-      </nav>
+      {!hideSidebarEntries && (
+        <nav className={styles.accountNav}>
+          <Link
+            aria-label={t('通知')}
+            href={accountLink(loggedIn, '/dock/notifications')}
+            className={
+              router.asPath.startsWith('/dock/notifications') ? styles.active : ''
+            }
+          >
+            <Bell size={22} />
+            <span>{t('通知')}</span>
+            {unread > 0 && (
+              <b className={styles.badge}>{unread > 99 ? '99+' : unread}</b>
+            )}
+          </Link>
+          <Link
+            aria-label={t('设置')}
+            href={accountLink(loggedIn, '/dock/settings/profile')}
+            className={
+              router.asPath.startsWith('/dock/settings') ? styles.active : ''
+            }
+          >
+            <Sliders size={22} />
+            <span>{t('设置')}</span>
+          </Link>
+          <Link aria-label={t('个人主页')} href={profileHref}>
+            <UserSquare size={22} />
+            <span>{t('个人主页')}</span>
+          </Link>
+        </nav>
+      )}
       <button
         type="button"
         className={styles.toggle}

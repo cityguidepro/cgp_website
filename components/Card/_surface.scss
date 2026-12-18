@@ -3,9 +3,9 @@
   min-width: 0;
   padding: $padding;
   background: var(--color-main-content-bg);
-  border: 1px solid var(--color-gray200);
+  border: 0;
   border-radius: 12px;
-  box-shadow: 0 2px 5px rgba(20, 42, 46, 0.035);
+  box-shadow: 0 2px 5px rgba(20, 42, 46, 0.08);
   color: var(--color-gray800);
 }
 

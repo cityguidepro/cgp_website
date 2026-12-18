@@ -35,6 +35,10 @@
     color: var(--color-blue600);
   }
 }
+.timestamp {
+  color: var(--color-gray600);
+  font-size: 1.2rem;
+}
 .tag {
   align-self: flex-start;
   padding: 4px 8px;
@@ -76,6 +80,8 @@
 }
 @container (min-width: 1004px) {
   .rail:not(:empty) {
+    position: sticky;
+    top: 88px;
     display: grid;
     flex: 1;
     min-width: 0;

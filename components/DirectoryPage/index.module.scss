@@ -5,20 +5,10 @@
   margin: 4px 0 12px;
 }
 .secondary {
-  margin-bottom: 8px;
+  margin-top: 8px;
 }
-.tools {
-  display: grid;
-  grid-template-columns: minmax(150px, 1fr) minmax(150px, 0.9fr) minmax(
-      200px,
-      2fr
-    );
-  align-items: center;
-  gap: 12px;
-  max-width: 680px;
-}
-.tools > * {
-  min-width: 0;
+.filters > label {
+  max-width: 340px;
 }
 .provider.provider {
   @include cards.hover-lift;
@@ -144,19 +134,6 @@
   .categories.categories {
     font-size: 1.3rem;
   }
-  .tools {
-    gap: 6px;
-  }
-  .tools {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  }
-  .tools > div {
-    min-width: 0;
-  }
-  .tools > label {
-    grid-column: 1 / -1;
-  }
 }
 
 .intro {
@@ -188,17 +165,6 @@
   vertical-align: middle;
 }
 
-.actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  max-width: 820px;
-}
-.actions .tools {
-  flex: 1 1 550px;
-  min-width: 0;
-}
 @media (max-width: 800px) {
   .categories.categories {
     position: static;
@@ -269,10 +235,6 @@
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
-.detail header {
-  color: var(--color-gray600);
-  font-size: 1.35rem;
-}
 .detail h2 {
   margin: 12px 0;
   font-size: 2.1rem;
@@ -280,13 +242,13 @@
   line-height: 1.4;
 }
 .detail dl {
-  margin-top: 18px;
+  margin-top: 10px;
 }
 .detail dl div {
   display: grid;
   grid-template-columns: minmax(70px, 26%) 1fr;
   gap: 14px;
-  padding: 12px 0;
+  padding: 8px 0;
   border-top: 1px solid var(--color-gray200);
 }
 .detail dt {
@@ -340,8 +302,11 @@
 }
 
 @media (min-width: 1288px) {
+  :global(html.dark-theme) .provider.active {
+    background: var(--color-nav-hover);
+  }
+
   .provider.active {
-    border-color: var(--color-gray300);
     background: color-mix(
       in srgb,
       var(--color-kale100) 55%,
@@ -408,7 +373,6 @@
 .results .count {
   margin: 0;
 }
-.toolbar,
 .highlights,
 .businessFilters {
   display: flex;
@@ -416,15 +380,27 @@
   gap: 8px;
   flex-wrap: wrap;
 }
-.toolbar > div:first-child {
-  width: 142px;
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
 }
 .businessFilters:not(:empty) {
   margin: 0 0 12px;
 }
+.toolbar > div,
 .businessFilters > div {
-  flex: 0 1 164px;
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: 100%;
   min-width: 0;
+}
+.toolbar > div > button,
+.businessFilters > div > button {
+  width: auto;
+  max-width: 100%;
 }
 .highlights {
   font-size: 1.35rem;
@@ -445,8 +421,11 @@
 }
 .detailIdentity .avatar,
 .detailIdentity .avatar img {
-  width: 64px;
-  height: 64px;
+  width: 84px;
+  height: 84px;
+}
+.detailIdentity .avatar {
+  border: 0;
 }
 .compact.provider {
   padding: 14px 16px;

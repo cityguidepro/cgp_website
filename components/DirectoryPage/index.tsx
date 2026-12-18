@@ -17,7 +17,6 @@ import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
 import {
   MapPin,
-  Translate,
   PhoneCall,
   Mail,
   Globe,
@@ -162,6 +161,7 @@ export function ProviderCard({
               <small className={styles.pending}>{t('待补采')}</small>
             )}
           </h2>
+          <ProviderCoverage p={p} />
         </div>
         {!compact && p.website && (
           <Button
@@ -176,7 +176,7 @@ export function ProviderCard({
       </div>
       {!compact && p.intro && <p className={styles.intro}>{p.intro}</p>}
       <CategoryAttributes p={p} compact={compact} />
-      <div className={styles.meta}>
+      {((!compact && (p.minimumOrder || p.turnaround)) || p.pending) && <div className={styles.meta}>
         {!compact && p.minimumOrder && (
           <span>
             {t('最低数量')} · {p.minimumOrder}
@@ -188,17 +188,7 @@ export function ProviderCard({
           </span>
         )}
         {p.pending && <span>{t('仅你可见')}</span>}
-        {p.coverage && (
-          <span>
-            {t('覆盖')} · {t(p.coverage)}
-          </span>
-        )}
-        <span>
-          {communicationLanguages(p)
-            .map((language) => t(language))
-            .join(' / ')}
-        </span>
-      </div>
+      </div>}
       <div className={styles.tags}>
         {p.services.slice(0, compact ? 3 : 4).map((s) => (
           <ContentTag key={s} showHash={false}>
@@ -218,6 +208,17 @@ export function ProviderCard({
     </Card>
   );
 }
+function ProviderCoverage({ p }: { p: Provider }) {
+  const { t } = useTranslation('common');
+  const languages = communicationLanguages(p).map((language) => t(language)).join(' / ');
+  if (!p.coverage && !languages) return null;
+  return (
+    <div className={styles.meta}>
+      {p.coverage && <span>{t('覆盖')} · {t(p.coverage)}</span>}
+      {languages && <span>{languages}</span>}
+    </div>
+  );
+}
 function ProviderDetail({ p }: { p: Provider }) {
   const { t } = useTranslation('common');
   const rows = [
@@ -231,19 +232,13 @@ function ProviderDetail({ p }: { p: Provider }) {
         p.services.map((v) => t(v)).join('、'),
     ],
     ['服务范围', p.coverage && t(p.coverage)],
+    ['沟通语言', communicationLanguages(p).map((language) => t(language)).join(' / ')],
     ['适用业务', p.suitableFor],
     ['服务限制', p.restrictions],
     ['最低数量', p.minimumOrder],
     ['处理时效', p.turnaround],
   ] as const;
   const contacts = [
-    [
-      '沟通语言',
-      Translate,
-      communicationLanguages(p)
-        .map((v) => t(v))
-        .join(' / '),
-    ],
     ['营业地址', MapPin, publicAddress(p)],
     [
       '电话',
@@ -266,18 +261,15 @@ function ProviderDetail({ p }: { p: Provider }) {
   ] as const;
   return (
     <Card className={styles.detail}>
-      <header>
-        {t('服务商详情')}
-        {p.preview && <small className={styles.pending}>{t('本地预览')}</small>}
-        {p.pending && (
-          <small className={styles.pending}>
-            {t('待审核')} · {t('仅你可见')}
-          </small>
-        )}
-      </header>
       <div className={styles.detailIdentity}>
         <ProviderAvatar p={p} />
-        <h2>{p.name}</h2>
+        <div>
+          <h2>{p.name}</h2>
+          {p.preview && <small className={styles.pending}>{t('本地预览')}</small>}
+          {p.pending && (
+            <small className={styles.pending}>{t('待审核')} · {t('仅你可见')}</small>
+          )}
+        </div>
       </div>
       {p.intro && <p>{p.intro}</p>}
       <h3>{t('服务与合作条件')}</h3>
@@ -354,7 +346,7 @@ export default function DirectoryPage({
   const [sort, setSort] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
   const result = orderedResults(
-    data.filter(
+    data.map(p => p.profilesByCategory?.[category] ?? p).filter(
       (p) =>
         (!category || category === p.category) &&
         matchesBusiness(p, filters) &&
@@ -465,6 +457,12 @@ export default function DirectoryPage({
         <div className="community-content">
           {categoryMenu}
           <div className={styles.filters}>
+            <SearchInput
+              value={query}
+              onChange={setQuery}
+              placeholder={t('搜索服务商、服务范围或服务项目')}
+              aria-label={t('搜索服务商')}
+            />
             {category && catalog[category]?.length > 0 && (
               <div className={styles.secondary}>
                 <PillTabs key={category} label={t('二级分类')}>
@@ -480,40 +478,6 @@ export default function DirectoryPage({
                 </PillTabs>
               </div>
             )}
-            <div className={styles.actions}>
-              <div className={styles.tools}>
-                <Select
-                  aria-label={t('服务范围')}
-                  value={area}
-                  onChange={setArea}
-                  options={[
-                    ...coverageOptions.map(([value]) => ({
-                      value,
-                      text: t(value),
-                    })),
-                    { value: '', text: t('全部服务范围') },
-                  ]}
-                />
-                <Select
-                  aria-label={t('沟通语言')}
-                  value={lang}
-                  onChange={setLang}
-                  options={[
-                    { value: '', text: t('全部语言') },
-                    ...languageOptions.map(([value]) => ({
-                      value,
-                      text: t(value),
-                    })),
-                  ]}
-                />
-                <SearchInput
-                  value={query}
-                  onChange={setQuery}
-                  placeholder={t('搜索服务商、服务范围或服务项目')}
-                  aria-label={t('搜索服务商')}
-                />
-              </div>
-            </div>
           </div>
           <BusinessFilters
             key={category}
@@ -554,6 +518,30 @@ export default function DirectoryPage({
                   </Button>
                 )}
                 <div className={styles.toolbar}>
+                  <Select
+                    aria-label={t('服务范围')}
+                    value={area}
+                    onChange={setArea}
+                    options={[
+                      ...coverageOptions.map(([value]) => ({
+                        value,
+                        text: t(value),
+                      })),
+                      { value: '', text: t('全部服务范围') },
+                    ]}
+                  />
+                  <Select
+                    aria-label={t('沟通语言')}
+                    value={lang}
+                    onChange={setLang}
+                    options={[
+                      { value: '', text: t('全部语言') },
+                      ...languageOptions.map(([value]) => ({
+                        value,
+                        text: t(value),
+                      })),
+                    ]}
+                  />
                   <Select
                     aria-label={t('排序')}
                     value={sort}

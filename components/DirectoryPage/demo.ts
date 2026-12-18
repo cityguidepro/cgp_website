@@ -12,6 +12,7 @@ export const categories = [
 ] as const;
 type Category = (typeof categories)[number];
 export type Provider = {
+  profilesByCategory?: Record<string, Provider>;
   categoryCode?: string;
   subcategoryCodes?: string[];
   serviceCodes?: string[];

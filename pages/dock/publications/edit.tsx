@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useTranslation } from 'next-i18next';
-import { ArrowLeft, ImageSquare, X } from '@/components/icons';
+import { ImageSquare, X } from '@/components/icons';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import { article, img } from '@api';
 import styles from './edit.module.scss';
@@ -78,9 +78,6 @@ export default function CreatePost() {
           !sidebarExpanded ? styles.mainCollapsed : ''
         }`}
       >
-        <Link href="/explore" className={styles.back}>
-          <ArrowLeft size={18} /> {t('返回 Explore')}
-        </Link>
         <div className={styles.heading}>
           <h1>{receipt ? '帖子已提交' : id ? '编辑帖子' : t('创建帖子')}</h1>
           <p>

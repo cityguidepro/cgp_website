@@ -22,13 +22,13 @@ import styles from '@/styles/docs.module.scss';
 
 export default function Documentation({
   knowledge,
+  readerApi: api,
   navigation,
   initialDocument,
   initialSections,
   initialSettings,
 }: Props) {
   const router = useRouter();
-  const api = knowledge ? undefined : process.env.NEXT_PUBLIC_API_URL;
   const root = knowledge ? '/knowledge' : '/docs';
   const { t } = useTranslation('common');
   const noun = knowledge ? '知识' : '文档';

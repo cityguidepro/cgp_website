@@ -9,6 +9,7 @@ const nextConfig = {
     },
   },
   env: {
+    NEXT_PUBLIC_HIDE_SIDEBAR_ENTRIES: String(process.env.VERCEL_ENV === 'production'),
     NEXT_PUBLIC_ENABLE_DEMO_CONTENT: String(
       !process.env.VERCEL_ENV &&
       (process.env.NEXT_PUBLIC_ENABLE_DEMO_CONTENT === 'true' ||
