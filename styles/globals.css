@@ -392,7 +392,7 @@ input[type='search']::-webkit-search-decoration {
 }
 
 @media (min-width: 1920px) {
-  :root { --max-page-width: 1280px; }
+  :root { --max-page-width: 1360px; }
 }
 
 .community-content {

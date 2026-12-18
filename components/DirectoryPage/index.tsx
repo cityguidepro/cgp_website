@@ -403,15 +403,6 @@ export default function DirectoryPage({
   useEffect(() => {
     if (!selectedProvider) dialog.current?.close();
   }, [selectedProvider]);
-  function reset() {
-    setFilters({});
-    setSelected(undefined);
-    setCategory('');
-    setArea('');
-    setLang('');
-    setSub('');
-    setQuery('');
-  }
   const categoryMenu = (
     <div
       className={market.categoryIcons + ' ' + styles.categories}
@@ -455,7 +446,17 @@ export default function DirectoryPage({
         }
       >
         <div className="community-content">
-          {categoryMenu}
+          <div className={styles.categoryRail}>
+            {categoryMenu}
+            <Submit
+              onSaved={async () => {
+                await router.replace(router.asPath, undefined, {
+                  scroll: true,
+                });
+                window.scrollTo(0, 0);
+              }}
+            />
+          </div>
           <div className={styles.filters}>
             <SearchInput
               value={query}
@@ -488,15 +489,6 @@ export default function DirectoryPage({
           />
           <div className={styles.layout}>
             <aside className={styles.panel} ref={panel}>
-              <Submit
-                onSaved={async () => {
-                  reset();
-                  await router.replace(router.asPath, undefined, {
-                    scroll: true,
-                  });
-                  window.scrollTo(0, 0);
-                }}
-              />
               <div className={styles.desktopDetail} aria-live="polite">
                 {current && (
                   <ProviderDetail
@@ -512,11 +504,6 @@ export default function DirectoryPage({
                   {t(sub || category || '全部服务商')} · {result.length}{' '}
                   {t('家')}
                 </span>
-                {(category || area || lang || query) && (
-                  <Button type="button" light onClick={reset}>
-                    {t('清空筛选')}
-                  </Button>
-                )}
                 <div className={styles.toolbar}>
                   <Select
                     aria-label={t('服务范围')}

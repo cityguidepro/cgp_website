@@ -170,6 +170,12 @@
     position: static;
   }
 }
+.categoryRail {
+  margin-bottom: 12px;
+}
+.categoryRail .submit {
+  margin-top: 12px;
+}
 .submit {
   display: grid;
   gap: 10px;
@@ -190,13 +196,16 @@
   color: var(--color-gray600);
 }
 .application form {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
-  flex-wrap: wrap;
   margin-top: 12px;
 }
+.application form > button {
+  width: 100%;
+}
 .application input {
-  flex: 1 1 150px;
+  width: 100%;
   min-width: 0;
   padding: 0 12px;
   height: var(--control-height-md);
@@ -211,8 +220,11 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 390px;
-  gap: 24px;
+  --directory-column-gap: 24px;
+  grid-template-columns:
+    min(618px, calc(100% - 302px - var(--directory-column-gap)))
+    minmax(302px, 1fr);
+  gap: var(--directory-column-gap);
   align-items: start;
 }
 .layout > div {
@@ -225,9 +237,6 @@
   top: 88px;
   max-height: calc(100vh - 104px);
   overflow: auto;
-}
-.desktopDetail:not(:empty) {
-  margin-top: 16px;
 }
 .detail.detail {
   padding: 24px;
@@ -319,12 +328,6 @@
     display: block;
   }
   .panel {
-    position: static;
-    max-height: none;
-    margin: 0 0 20px;
-    overflow: visible;
-  }
-  .desktopDetail {
     display: none;
   }
 }
@@ -496,8 +499,7 @@
 }
 @media (min-width: 1288px) and (max-width: 1514px) {
   .layout {
-    grid-template-columns: minmax(0, 1.4fr) minmax(302px, 1fr);
-    gap: 14px;
+    --directory-column-gap: 14px;
   }
   .identity {
     flex-wrap: wrap;
@@ -532,18 +534,38 @@
 @media (min-width: 801px) {
   .directory.directory {
     --sidebar-width: 264px;
-    padding-left: secondary.$width + 24px;
+    --directory-gutter: 24px;
+    --directory-secondary-width: #{secondary.$width};
+    padding-inline: calc(var(--directory-secondary-width) + var(--directory-gutter))
+      var(--directory-gutter);
   }
   .directory.collapsed {
     --sidebar-width: 72px;
   }
-  .categories.categories {
+  .categoryRail {
     position: fixed;
-    inset: 64px auto 0 var(--sidebar-width);
+    z-index: 9;
+    margin: 0;
+    inset-block: 64px 0;
+    inset-inline-start: calc(
+      var(--sidebar-width) + max(
+        0px,
+        (100% - var(--sidebar-width) - var(--directory-secondary-width) -
+          2 * var(--directory-gutter) - var(--max-page-width)) / 2
+      )
+    );
     @include secondary.panel;
+    border-right: 0;
+    transition: inset-inline-start 0.2s ease;
+  }
+  .categoryRail .application.application {
+    padding: 16px;
+  }
+  .categories.categories {
+    position: static;
+    padding: 0;
     flex-flow: column nowrap;
     gap: 2px;
-    transition: left 0.2s ease;
   }
   .categories.categories button {
     @include secondary.item;
