@@ -12,21 +12,33 @@ import type { Provider } from './demo';
 import Select from '@/components/Select';
 import styles from './index.module.scss';
 
+export function availableFilters(data: Provider[], category: string) {
+  const records = data
+    .map((p) => p.profilesByCategory?.[category] ?? p)
+    .filter((p) => p.category === category);
+  return (dimensions[category] || [])
+    .map((key) => ({
+      key,
+      options: Array.from(
+        new Set(records.flatMap((p) => values(p, key)).filter((v) => v?.trim())),
+      ).sort(),
+    }))
+    .filter(({ options }) => options.length > 0);
+
+}
+
 export function BusinessFilters({
-  category,
-  data,
+  available,
   filters,
   change,
 }: {
-  category: string;
-  data: Provider[];
+  available: ReturnType<typeof availableFilters>;
   filters: Filters;
   change: (filters: Filters) => void;
 }) {
   const { t } = useTranslation('common');
   const [open, setOpen] = useState(false);
-  if (!dimensions[category]) return null;
-  const records = data.map(p => p.profilesByCategory?.[category] ?? p).filter(p => p.category === category);
+  if (!available.length) return null;
   return (
     <>
       <button
@@ -41,16 +53,11 @@ export function BusinessFilters({
       <div
         className={styles.businessFilters + ' ' + (open ? '' : styles.folded)}
       >
-        {dimensions[category].map((k) => {
-          const all = Array.from(
-            new Set(records.flatMap((p) => values(p, k))),
-          ).sort();
-
+        {available.map(({ key: k, options: all }) => {
           return (
             <Select
               key={k}
               fullWidth
-              disabled={!all.length && !filters[k]}
               aria-label={t(labels[k])}
               value={filters[k] || ''}
               onChange={(value) => change({ ...filters, [k]: value })}

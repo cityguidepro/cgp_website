@@ -1,5 +1,6 @@
 import { FacebookLogo, InstagramLogo, LinkedinLogo } from '@phosphor-icons/react';
 import {
+  availableFilters,
   BusinessFilters,
   BusinessOverview,
   CategoryAttributes,
@@ -14,6 +15,10 @@ import {
 } from './filters';
 import Submit from './Submit';
 import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
+import Head from 'next/head';
+import { canonical } from '@/utils/seo';
+import { readDirectoryUrl, directoryHref, categorySuffix, type DirectorySelection } from './directoryUrl';
 import { useRouter } from 'next/router';
 import {
   MapPin,
@@ -150,7 +155,11 @@ export function ProviderCard({
         <ProviderAvatar p={p} />
         <div>
           <h2>
-            {p.name}
+            {p.slug && !p.pending ? (
+              <Link href={`/directory/${encodeURIComponent(p.slug)}/`} prefetch={false}>
+                {p.name}
+              </Link>
+            ) : p.name}
             {p.preview && (
               <small className={styles.pending}>{t('本地预览')}</small>
             )}
@@ -219,7 +228,7 @@ function ProviderCoverage({ p }: { p: Provider }) {
     </div>
   );
 }
-function ProviderDetail({ p }: { p: Provider }) {
+export function ProviderDetail({ p, standalone = false }: { p: Provider; standalone?: boolean }) {
   const { t } = useTranslation('common');
   const rows = [
     [
@@ -264,7 +273,12 @@ function ProviderDetail({ p }: { p: Provider }) {
       <div className={styles.detailIdentity}>
         <ProviderAvatar p={p} />
         <div>
-          <h2>{p.name}</h2>
+          {standalone ? <h1>{p.name}</h1> : <h2>{p.name}</h2>}
+          {!standalone && p.slug && !p.pending && (
+            <Link href={`/directory/${encodeURIComponent(p.slug)}/`} prefetch={false}>
+              {t('打开独立页')} →
+            </Link>
+          )}
           {p.preview && <small className={styles.pending}>{t('本地预览')}</small>}
           {p.pending && (
             <small className={styles.pending}>{t('待审核')} · {t('仅你可见')}</small>
@@ -337,14 +351,39 @@ export default function DirectoryPage({
     };
   }, [router, hasPending, pendingError]);
   const expanded = useSidebarExpanded();
-  const [category, setCategory] = useState('');
-  const [query, setQuery] = useState('');
-  const [area, setArea] = useState('');
-  const [lang, setLang] = useState('');
-  const [sub, setSub] = useState('');
-  const [filters, setFilters] = useState<Filters>({});
-  const [sort, setSort] = useState('');
+  const url = readDirectoryUrl(router.query);
+  const { area, lang, sort } = url;
+  const [query, setQuery] = useState(url.q);
+  const timer = useRef<ReturnType<typeof setTimeout>>();
+  useEffect(() => {
+    setQuery(url.q);
+    return () => clearTimeout(timer.current);
+  }, [router.asPath, url.q]);
   const dialog = useRef<HTMLDialogElement>(null);
+  const counts = new Map<string, number>([['', data.length]]);
+  for (const label of categories) {
+    counts.set(label, data.filter(
+      p => (p.profilesByCategory?.[label] ?? p).category === label,
+    ).length);
+  }
+  const category = counts.get(url.category) ? url.category : '';
+  const sub = category && catalog[category]?.includes(url.sub) ? url.sub : '';
+  const available = availableFilters(data, category);
+  const filters: Filters = {};
+  for (const { key, options } of available) {
+    const value = router.query['f_' + key];
+    if (typeof value === 'string' && options.includes(value)) filters[key] = value;
+  }
+  const state: DirectorySelection = { category, sub, area, lang, sort, filters, q: query };
+  const href = (patch: Partial<typeof state>) =>
+    directoryHref(router.query, { ...state, ...patch });
+  const update = (patch: Partial<typeof state>, replace = false) => {
+    clearTimeout(timer.current);
+    const options = { shallow: true, scroll: false };
+    if (replace) void router.replace(href(patch), undefined, options);
+    else void router.push(href(patch), undefined, options);
+  };
+  const canonicalUrl = canonical('/directory', router.locale) + categorySuffix(category);
   const result = orderedResults(
     data.map(p => p.profilesByCategory?.[category] ?? p).filter(
       (p) =>
@@ -410,32 +449,38 @@ export default function DirectoryPage({
       aria-label={t('服务商一级分类')}
     >
       {['', ...categories].map((label, i) => {
+        const count = counts.get(label) ?? 0;
+        if (label && !count) return null;
         const Icon = icons[i];
         return (
-          <button
-            type="button"
+          <Link
             key={label}
-            aria-label={t(label || '全部')}
-            title={t(label || '全部')}
-            aria-pressed={category === label}
+            href={href({ category: label, sub: '', filters: {} })}
+            shallow
+            scroll={false}
+            aria-current={category === label ? 'page' : undefined}
             className={category === label ? market.categoryActive : ''}
-            onClick={() => {
-              setFilters({});
-              setCategory(label);
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              clearTimeout(timer.current);
               panel.current?.scrollTo(0, 0);
               window.scrollTo(0, 0);
-              setSub('');
             }}
           >
             <Icon size={22} aria-hidden="true" />
-            <span>{t(label || '全部')}</span>
-          </button>
+            <span>{t(label || '全部')} ({count})</span>
+          </Link>
         );
       })}
     </div>
   );
   return (
     <div className={market.shell}>
+      <Head>
+        <title>{[category && t(category), t('加拿大跨境电商服务商目录'), 'CityGuidePro'].filter(Boolean).join(' · ')}</title>
+        <link key="canonical" rel="canonical" href={canonicalUrl} />
+        <meta key="og:url" property="og:url" content={canonicalUrl} />
+      </Head>
       <main
         className={
           market.main +
@@ -445,7 +490,11 @@ export default function DirectoryPage({
           (expanded ? '' : market.mainCollapsed + ' ' + styles.collapsed)
         }
       >
-        <div className="community-content">
+        <div className={`community-content ${styles.content}`}>
+          <header className={styles.heading}>
+            <h1>{t('加拿大跨境电商服务商目录')}</h1>
+            <p>{t('帮在加拿大的华人卖家和进口商查找物流、仓储、配送与电商服务，优先标注支持中文沟通的服务商。')}</p>
+          </header>
           <div className={styles.categoryRail}>
             {categoryMenu}
             <Submit
@@ -460,7 +509,12 @@ export default function DirectoryPage({
           <div className={styles.filters}>
             <SearchInput
               value={query}
-              onChange={setQuery}
+              onChange={(q) => {
+                setQuery(q);
+                clearTimeout(timer.current);
+                timer.current = setTimeout(() => update({ q }, true), 300);
+              }}
+              onSubmit={() => update({ q: query }, true)}
               placeholder={t('搜索服务商、服务范围或服务项目')}
               aria-label={t('搜索服务商')}
             />
@@ -471,7 +525,7 @@ export default function DirectoryPage({
                     <PillTab
                       key={tag}
                       active={sub === tag}
-                      onClick={() => setSub(tag)}
+                      onClick={() => update({ sub: tag })}
                     >
                       {t(tag || '全部')}
                     </PillTab>
@@ -482,10 +536,9 @@ export default function DirectoryPage({
           </div>
           <BusinessFilters
             key={category}
-            category={category}
-            data={data}
+            available={available}
             filters={filters}
-            change={setFilters}
+            change={(filters) => update({ filters })}
           />
           <div className={styles.layout}>
             <aside className={styles.panel} ref={panel}>
@@ -508,7 +561,7 @@ export default function DirectoryPage({
                   <Select
                     aria-label={t('服务范围')}
                     value={area}
-                    onChange={setArea}
+                    onChange={(area) => update({ area })}
                     options={[
                       ...coverageOptions.map(([value]) => ({
                         value,
@@ -520,7 +573,7 @@ export default function DirectoryPage({
                   <Select
                     aria-label={t('沟通语言')}
                     value={lang}
-                    onChange={setLang}
+                    onChange={(lang) => update({ lang })}
                     options={[
                       { value: '', text: t('全部语言') },
                       ...languageOptions.map(([value]) => ({
@@ -532,7 +585,7 @@ export default function DirectoryPage({
                   <Select
                     aria-label={t('排序')}
                     value={sort}
-                    onChange={setSort}
+                    onChange={(sort) => update({ sort })}
                     options={[
                       { value: '', text: t('默认排序') },
                       { value: 'name', text: t('按名称') },

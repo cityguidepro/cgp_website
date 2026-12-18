@@ -54,7 +54,12 @@
   overflow: visible;
   font-size: 1.4rem;
 }
-.categories.categories button {
+.categories.categories a {
+  display: flex;
+  align-items: center;
+  color: var(--color-gray600);
+  text-decoration: none;
+  border-radius: 8px;
   flex: none;
   flex-direction: row;
   min-height: 44px;
@@ -62,7 +67,14 @@
   gap: 5px;
   white-space: nowrap;
 }
-.categories button svg {
+.categories.categories a:hover,
+.categories.categories a[aria-current='page'] {
+  background: var(--color-main-content-bg);
+}
+.categories.categories a[aria-current='page'] {
+  color: #ef3f28;
+}
+.categories a svg {
   flex: none;
 }
 .meta,
@@ -173,8 +185,32 @@
 .categoryRail {
   margin-bottom: 12px;
 }
-.categoryRail .submit {
-  margin-top: 12px;
+.heading {
+  margin-bottom: 20px;
+  h1 {
+    font-size: clamp(2rem, 2vw, 2.6rem);
+    font-weight: 650;
+    line-height: 1.35;
+  }
+  p {
+    margin-top: 6px;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: var(--color-gray600);
+  }
+}
+@media (max-width: 800px) {
+  .content.content {
+    display: flex;
+    flex-direction: column;
+  }
+  .categoryRail {
+    display: contents;
+  }
+  .submit {
+    order: 1;
+    margin-top: 24px;
+  }
 }
 .submit {
   display: grid;
@@ -555,6 +591,15 @@
       )
     );
     @include secondary.panel;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    > * {
+      flex: none;
+    }
+    .submit {
+      margin-top: auto;
+    }
     border-right: 0;
     transition: inset-inline-start 0.2s ease;
   }
@@ -567,12 +612,12 @@
     flex-flow: column nowrap;
     gap: 2px;
   }
-  .categories.categories button {
+  .categories.categories a {
     @include secondary.item;
     white-space: normal;
   }
-  .categories.categories button:hover,
-  .categories.categories button[aria-pressed='true'] {
+  .categories.categories a:hover,
+  .categories.categories a[aria-current='page'] {
     @include secondary.active;
   }
 }
@@ -598,5 +643,31 @@
 
     &:hover, &:focus-visible { background: var(--color-nav-hover); }
     span { color: var(--color-gray600); }
+  }
+}
+
+.profilePage {
+  max-width: 860px;
+  margin-inline: auto;
+  > a {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-size: 1.4rem;
+    color: var(--color-link);
+  }
+  .detailIdentity {
+    margin-top: 0;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 3vw, 3rem);
+    line-height: 1.3;
+    font-weight: 650;
+  }
+}
+.identity h2 a {
+  color: inherit;
+  &:hover, &:focus-visible {
+    color: var(--color-link);
+    text-decoration: underline;
   }
 }
