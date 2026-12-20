@@ -1,0 +1,1 @@
+import type{GetServerSideProps}from'next';import{serverSideTranslations}from'next-i18next/serverSideTranslations';import SkiIndustryDetail from '@/components/SkiIndustryDetail';export default SkiIndustryDetail;export const getServerSideProps:GetServerSideProps=async({locale})=>({props:{...(await serverSideTranslations(locale??'en',['common']))}});

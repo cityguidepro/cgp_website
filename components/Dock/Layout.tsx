@@ -32,7 +32,7 @@ export function CommunityFrame({ children }: Props) {
   const { pathname } = useRouter();
   const showCrumbs =
     pathname !== '/explore' &&
-    !['/local-service/community'].includes(pathname) &&
+    !['/ski-guide/resorts', '/ski-guide/rentals', '/ski-guide/coaches', '/local-service/community'].includes(pathname) &&
     !pathname.startsWith('/post/');
   const [expanded, setExpanded] = useState(true);
 

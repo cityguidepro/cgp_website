@@ -25,7 +25,7 @@ import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import { DemoPost, demoPosts, postAuthor } from '@/utils/demo-posts';
 import { getLocalPosts } from '@/utils/local-posts';
 import { article, interaction, moderation } from '@api';
-import { articleToDemoPost } from '@/utils/article-post';
+import { localizedArticleToDemoPost } from '@/utils/article-post';
 import styles from './index.module.scss';
 import PostComments from '@/components/PostComments';
 import Skeleton, { SlowLoad } from '@/components/Skeleton';
@@ -93,7 +93,7 @@ export default function PostDetail() {
         .then((response) => {
           if (!active) return;
           if (response.code === 0) {
-            setPost(articleToDemoPost(response.data.article_info));
+            setPost(localizedArticleToDemoPost(response.data.article_info, router.locale));
             setIsServerPost(true);
             setServerArticleId(Number(id));
           } else {
@@ -122,7 +122,7 @@ export default function PostDetail() {
     return () => {
       active = false;
     };
-  }, [router.isReady, router.query.id]);
+  }, [router.isReady, router.query.id, router.locale]);
 
   useEffect(() => {
     if (!serverArticleId) return;
@@ -201,7 +201,7 @@ export default function PostDetail() {
             post?.publicationKind === 'pal' ? '/pal' :
             post?.publicationKind === 'market' ? '/market' :
             post?.publicationKind === 'property' ? '/real-estate' :
-            post?.rssSource ? '/news' : '/explore'}
+            post?.rssSource ? (post.newsSection === 'commerce' ? '/commerce-news' : '/news') : '/explore'}
         />
         {isLoadingPost ? (
           <SlowLoad>

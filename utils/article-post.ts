@@ -14,8 +14,13 @@ const plainText = (value = '') =>
     .trim();
 
 export const articleToDemoPost = (article: API.TArticle): DemoPost => {
+  return localizedArticleToDemoPost(article);
+};
+
+export const localizedArticleToDemoPost = (article: API.TArticle, locale?: string): DemoPost => {
+  const chinese = /^(cn|tc|zh)(-|$)/i.test(locale || "") && !!article.rss_source_url;
   const originalTime = Number(article.rss_original_time) || undefined;
-  const contentText = plainText(article.article_content);
+  const contentText = (chinese && article.rss_body_zh) || plainText(article.article_content);
   const isVideo = article.cover_mime?.startsWith('video/') ?? false;
   const propertyImages = article.property_details?.images;
   const importedImages = Array.isArray(propertyImages)
@@ -50,16 +55,17 @@ export const articleToDemoPost = (article: API.TArticle): DemoPost => {
     official: article.author_type === 'official',
     region: article.region,
     topicId: article.cate_id,
+    newsSection: article.news_section,
     rssSource: article.rss_source_name && article.rss_source_url && /^https?:\/\//i.test(article.rss_source_url)
       ? { name: article.rss_source_name, url: article.rss_source_url, publishedAt: originalTime }
       : undefined,
     authorId: article.user_id,
     authorName: article.author_name || 'CityGuidePro User',
     authorAvatar: article.author_avatar_url || '/placeholder.svg',
-    title: article.article_title || '未命名帖子',
-    description: article.article_desc || contentText.slice(0, 180),
+    title: (chinese && article.rss_title_zh) || article.article_title || '未命名帖子',
+    description: (chinese && article.rss_summary_zh) || article.article_desc || contentText.slice(0, 180),
     tag: article.tag || article.cate_name || '社区',
-    content: contentText.split(/\n+/).filter(Boolean),
+    content: contentText.split(/\r?\n+/).filter(Boolean),
     price: Number(article.price || 0),
     propertyDetails: article.property_details || {},
   };

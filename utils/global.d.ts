@@ -121,7 +121,11 @@ declare namespace API {
   type TArticle = {
     rss_source_name?: string | null;
     rss_source_url?: string | null;
+    rss_title_zh?: string | null;
+    rss_summary_zh?: string | null;
+    rss_body_zh?: string | null;
     rss_original_time?: number | null;
+    news_section?: 'local' | 'commerce';
     article_desc: string;
     article_title: string;
     article_type: number;

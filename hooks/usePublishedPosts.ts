@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { article } from '@api';
-import { articleToDemoPost } from '@/utils/article-post';
+import { localizedArticleToDemoPost } from '@/utils/article-post';
 import type { DemoPost } from '@/utils/demo-posts';
 
 import { useRouter } from 'next/router';
@@ -79,7 +79,7 @@ export default function usePublishedPosts(
         }
         const next = response.data.article_list
           .filter((item) => kind !== 'home' || !item.rss_source_url)
-          .map(articleToDemoPost);
+          .map((row) => localizedArticleToDemoPost(row, router.locale));
         if (guest && !keyword && !isLogin()) {
           recent.set(key, { posts: next, updated: Date.now() });
           if (persist) {

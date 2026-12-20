@@ -8,6 +8,8 @@ const metadata: Record<string, [string, string]> = {
   '/directory': ['跨境电商与全球贸易服务商目录 · CGP Global Trade', '按服务类别和覆盖地区查找海外仓、国际物流、本地配送、电商技术与营销服务商。'],
   '/pal': ['找搭子 · CGP Local', '发现本地活动和兴趣伙伴。'],
   '/market': ['二手好物 · CGP Local', '浏览本地社区的二手物品。'],
+  '/ski-guide': ['滑雪指南 Ski Guide · CGP Local', '浏览加拿大雪场、装备租赁与滑雪课程。'],
+  '/ski-guide/resorts': ['雪场 Resorts · 滑雪指南', '按地区查找加拿大滑雪场。'],
   '/real-estate': ['地产 · CGP Local', '浏览社区地产信息。'],
 };
 export default function SearchMetadata() {

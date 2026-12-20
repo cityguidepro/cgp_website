@@ -1,0 +1,55 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-gray200);
+  border-radius: 14px;
+  background: var(--color-main-content-bg);
+  color: var(--color-gray800);
+  box-shadow: 0 3px 12px #102b4209;
+  &:hover { box-shadow: 0 5px 18px #102b4217; }
+  a { color: inherit; text-decoration: none; }
+  h2 { font-size: 1.9rem; line-height: 1.25; margin: 7px 0 3px; }
+  h2 a::after { position: absolute; inset: 0; content: ''; }
+  small, p, footer, .location { font-size: 1.3rem; color: var(--color-gray600); }
+  p { margin: 12px 0 16px; line-height: 1.65; font-size: 1.4rem; }
+  footer { display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between; }
+  footer a, .stats a:hover { color: var(--color-blue600); }
+  footer a, .stats a, button { position: relative; z-index: 1; }
+}
+.cover {
+  position:relative;
+  aspect-ratio: 5/2;
+  background: linear-gradient(#afd5e8,#f4f8fb);
+  img, svg { display:block; width:100%; height:100%; object-fit:cover; }
+  span, button { position:absolute; top:12px; border-radius:20px; }
+  span { left:12px; background:#102c40bc; color:white; padding:5px 10px; font-size:1.2rem; }
+  button { right:12px; display:grid; place-items:center; width:34px; height:34px; border:none; background:white; color:#193b51; cursor:pointer; }
+  button[aria-pressed=true] { color:#cf3451; }
+}
+.body { display:flex; flex:1; flex-direction:column; padding:16px; }
+.location,.tags { display:flex; align-items:center; gap:5px; }
+.stats {
+  display:grid; grid-template-columns:repeat(3,1fr); margin-top:auto;
+  padding:13px 0; border-block:1px solid var(--color-gray200);
+  a { text-align:center; font-size:1.2rem; color:var(--color-gray600); }
+  a+a { border-left:1px solid var(--color-gray200); }
+  strong { display:block; margin-bottom:4px; font-size:1.7rem; color:var(--color-gray800); }
+}
+.tags {
+  flex-wrap:wrap; margin:14px 0 18px;
+  span { background:var(--color-gray100); padding:4px 7px; font-size:1.2rem; border-radius:6px; }
+}
+.terrain { margin-top:14px; }
+.bar { display:flex; gap:2px; height:6px; border-radius:6px; overflow:hidden; margin-bottom:8px; }
+.legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 10px;
+  font-size:1.2rem;
+  color:var(--color-gray600);
+  span { display:inline-flex; align-items:center; gap:4px; }
+  i { width:7px; height:7px; border-radius:50%; }
+}
