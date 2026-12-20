@@ -1,6 +1,5 @@
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
-import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useRouter } from 'next/router';
@@ -52,7 +51,6 @@ export default function ProviderPage({ provider }: Props) {
       </Head>
       <main className={market.main + (expanded ? '' : ' ' + market.mainCollapsed)}>
         <div className={styles.profilePage}>
-          <Link href="/directory/">← {t('服务商目录')}</Link>
           {provider ? <ProviderDetail p={provider} standalone /> : (
             <h1>{t('暂时无法加载服务商目录')}</h1>
           )}

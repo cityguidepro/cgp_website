@@ -60,19 +60,6 @@ export default function TopbarActions({
 
   return (
     <>
-      {showMobileMenu && (
-        <button
-          type="button"
-          className={styles.mobileMenuButton}
-          aria-label={t(mobileNavOpen ? '关闭菜单' : '打开菜单')}
-          aria-expanded={mobileNavOpen}
-          aria-controls={mobileNavOpen ? "community-mobile-nav" : undefined}
-          onClick={() => setMobileNavOpen((open) => !open)}
-        >
-          {mobileNavOpen ? <X size={24} /> : <List size={24} />}
-        </button>
-      )}
-
       {mobileNavOpen && (
         <div className={styles.mobileNavLayer}>
           <button
@@ -102,7 +89,7 @@ export default function TopbarActions({
       )}
 
       <div className={styles.actions}>
-        <ThemeToggle />
+        <ThemeToggle className={styles.themeToggle} />
 
         <div
           className={styles.menuWrap}
@@ -186,6 +173,18 @@ export default function TopbarActions({
               </div>
             )}
           </div>
+        )}
+        {showMobileMenu && (
+          <button
+            type="button"
+            className={styles.mobileMenuButton}
+            aria-label={t(mobileNavOpen ? '关闭菜单' : '打开菜单')}
+            aria-expanded={mobileNavOpen}
+            aria-controls={mobileNavOpen ? "community-mobile-nav" : undefined}
+            onClick={() => setMobileNavOpen((open) => !open)}
+          >
+            {mobileNavOpen ? <X size={24} /> : <List size={24} />}
+          </button>
         )}
       </div>
     </>

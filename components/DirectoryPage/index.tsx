@@ -27,6 +27,7 @@ import {
   Globe,
   ChatCircle,
   AddressBook,
+  ArrowSquareOut,
   Warehouse,
   AirplaneTilt,
   Truck,
@@ -274,16 +275,21 @@ export function ProviderDetail({ p, standalone = false }: { p: Provider; standal
         <ProviderAvatar p={p} />
         <div>
           {standalone ? <h1>{p.name}</h1> : <h2>{p.name}</h2>}
-          {!standalone && p.slug && !p.pending && (
-            <Link href={`/directory/${encodeURIComponent(p.slug)}/`} prefetch={false}>
-              {t('打开独立页')} →
-            </Link>
-          )}
           {p.preview && <small className={styles.pending}>{t('本地预览')}</small>}
           {p.pending && (
             <small className={styles.pending}>{t('待审核')} · {t('仅你可见')}</small>
           )}
         </div>
+        {!standalone && p.slug && !p.pending && (
+          <Link
+            href={`/directory/${encodeURIComponent(p.slug)}/`}
+            prefetch={false}
+            aria-label={t('打开独立页') + ' · ' + p.name}
+            title={t('打开独立页')}
+          >
+            <ArrowSquareOut size={20} aria-hidden="true" />
+          </Link>
+        )}
       </div>
       {p.intro && <p>{p.intro}</p>}
       <h3>{t('服务与合作条件')}</h3>
@@ -468,7 +474,7 @@ export default function DirectoryPage({
             }}
           >
             <Icon size={22} aria-hidden="true" />
-            <span>{t(label || '全部')} ({count})</span>
+            <span>{t(label || '全部')}<span className={styles.categoryCount}> ({count})</span></span>
           </Link>
         );
       })}

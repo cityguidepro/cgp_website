@@ -1,6 +1,6 @@
 export const origin = 'https://cityguidepro.ca';
 export const channels = [
-  'explore', 'news', 'docs', 'local-service', 'pal', 'market', 'real-estate', 'directory', 'knowledge',
+  'explore', 'news', 'commerce-news', 'docs', 'local-service', 'pal', 'market', 'real-estate', 'directory', 'knowledge',
 ];
 
 export function canonical(path: string, locale = 'cn') {

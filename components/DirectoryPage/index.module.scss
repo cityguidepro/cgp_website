@@ -180,7 +180,13 @@
 @media (max-width: 800px) {
   .categories.categories {
     position: static;
+    padding-block: 4px;
+    margin-bottom: 12px;
+    gap: 6px;
+    a { min-height: 36px; padding: 6px 10px; }
+    svg, .categoryCount { display: none; }
   }
+  .heading.heading { margin-bottom: 10px; }
 }
 .categoryRail {
   margin-bottom: 12px;
@@ -386,7 +392,19 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 16px 0;
+  margin: 0 0 16px;
+  > div { min-width: 0; }
+  > a {
+    margin-inline-start: auto;
+    align-self: flex-start;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    &:hover, &:focus-visible { background: var(--color-nav-hover); }
+  }
 }
 .detailIdentity h2 {
   margin: 0;
@@ -460,8 +478,8 @@
 }
 .detailIdentity .avatar,
 .detailIdentity .avatar img {
-  width: 84px;
-  height: 84px;
+  width: 48px;
+  height: 48px;
 }
 .detailIdentity .avatar {
   border: 0;
@@ -649,12 +667,6 @@
 .profilePage {
   max-width: 860px;
   margin-inline: auto;
-  > a {
-    display: inline-block;
-    margin-bottom: 16px;
-    font-size: 1.4rem;
-    color: var(--color-link);
-  }
   .detailIdentity {
     margin-top: 0;
   }

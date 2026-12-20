@@ -56,15 +56,7 @@ export default function ReaderTopbar({
       <CommunityTopbarStart activeModule={knowledge ? 'commerce' : 'local'} />
       <ReaderSearch {...search} />
       <div className={styles.actions}>
-        <Link
-          href={
-            knowledge
-              ? 'https://admin.cityguidepro.ca/admin/collections/cgp-knowledge'
-              : '/docs-admin'
-          }
-        >
-          {t(knowledge ? '知识管理后台' : '文档管理后台')}
-        </Link>
+        {!knowledge && <Link href="/docs-admin">{t('文档管理后台')}</Link>}
         {onOpenDirectory && (
           <button
             type="button"

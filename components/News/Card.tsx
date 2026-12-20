@@ -8,9 +8,11 @@ import styles from './index.module.scss';
 export default function NewsCard({
   post,
   sample,
+  from = '/news',
 }: {
   post: DemoPost;
   sample?: boolean;
+  from?: string;
 }) {
   const { t, i18n } = useTranslation('common');
   const [now, setNow] = useState<number>();
@@ -42,7 +44,7 @@ export default function NewsCard({
   return (
     <article className={feed.followCard}>
       <Link
-        href={{ pathname: '/post/[id]', query: { id: post.id, from: '/news' } }}
+        href={{ pathname: '/post/[id]', query: { id: post.id, from } }}
         className={styles.story}
       >
         <div className={feed.followContent}>

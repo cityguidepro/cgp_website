@@ -1,3 +1,4 @@
+import { AdColumns } from '@/components/News/AdRail';
 import { useTranslation } from 'next-i18next';
 import LegalFooterLinks from '@/components/LegalFooterLinks';
 import { CommunitySidebar } from '@/components/Dock/Layout';
@@ -156,30 +157,33 @@ export default function Documentation({
     const expanded = query
       ? true
       : open[section.id] ?? ancestors.has(section.id);
+    const hideRoot = depth === 0 && roots.length > 0;
     const RootIcon = depth === 0 ? BookOpen : Folder;
     return (
       <section
         className={styles.navGroup}
         key={section.id}
         style={
-          { '--indent': `${Math.min(depth, 2) * 8}px` } as React.CSSProperties
+          { '--indent': `${Math.min(Math.max(0, depth - 1), 2) * 8}px` } as React.CSSProperties
         }
       >
-        <button
-          type="button"
-          className={styles.sectionToggle}
-          onClick={() => setOpen((v) => ({ ...v, [section.id]: !expanded }))}
-          aria-expanded={expanded}
-        >
-          <span className={styles.sectionName}>
-            <RootIcon size={depth === 0 ? 22 : 18} />
-            <span>{t(section.title)}</span>
-          </span>
-          {(nested.length > 0 || ownDocs.length > 0) && (
-            <CaretRight className={styles.chevron} size={15} />
-          )}
-        </button>
-        {expanded && (
+        {!hideRoot && (
+          <button
+            type="button"
+            className={styles.sectionToggle}
+            onClick={() => setOpen((v) => ({ ...v, [section.id]: !expanded }))}
+            aria-expanded={expanded}
+          >
+            <span className={styles.sectionName}>
+              <RootIcon size={depth === 0 ? 22 : 18} />
+              <span>{t(section.title)}</span>
+            </span>
+            {(nested.length > 0 || ownDocs.length > 0) && (
+              <CaretRight className={styles.chevron} size={15} />
+            )}
+          </button>
+        )}
+        {(hideRoot || expanded) && (
           <div className={styles.sectionChildren}>
             {nested.map((s) => renderSection(s, depth + 1))}
             {ownDocs.map((d) => (
@@ -219,9 +223,69 @@ export default function Documentation({
     };
   }, [drawer]);
 
+  const breadcrumb = document && (
+    <div className={styles.breadcrumb}>
+      <Link href={root}>{knowledge ? settings.site_title : t('文档中心')}</Link>
+      <span>/</span>
+      <span>{document.section_title}</span>
+    </div>
+  );
+  const pagination = (previousDocument || nextDocument) && (
+    <nav className={styles.pageNavigation} aria-label={t(knowledge ? '知识翻页' : '文档翻页')}>
+      {previousDocument ? (
+        <Link
+          href={`${root}/${previousDocument.slug}`}
+          className={styles.previousLink}
+        >
+          <CaretLeft />
+          <span>
+            <small>{t('上一篇')}</small>
+            <strong>{previousDocument.title}</strong>
+          </span>
+        </Link>
+      ) : (
+        <span />
+      )}
+      {nextDocument ? (
+        <Link
+          href={`${root}/${nextDocument.slug}`}
+          className={styles.nextLink}
+        >
+          <span>
+            <small>{t('下一篇')}</small>
+            <strong>{nextDocument.title}</strong>
+          </span>
+          <CaretRight />
+        </Link>
+      ) : (
+        <span />
+      )}
+    </nav>
+  );
+  const article = document && (
+    <article>
+      <h1>{document.title}</h1>
+      {document.summary && (
+        <p className={styles.summary}>{document.summary}</p>
+      )}
+      <div className={styles.meta}>
+        {t('最后更新')}{' · '}
+        {new Date(document.update_time * 1000).toLocaleDateString(
+          language === 'en' ? 'en-CA' : language,
+          { timeZone: 'America/Vancouver' },
+        )}
+      </div>
+      <div
+        className={styles.prose}
+        dangerouslySetInnerHTML={{ __html: document.content || '' }}
+      />
+    </article>
+  );
+
   return (
     <div
-      className={styles.page}
+      className={`${styles.page} ${styles.readerLayout}`}
+      data-knowledge={knowledge}
       data-expanded={expanded}
       data-categories={roots.length > 0}
     >
@@ -331,60 +395,12 @@ export default function Documentation({
               </div>
             </SlowLoad>
           ) : document ? (
-            <article>
-              <div className={styles.breadcrumb}>
-                <Link href={root}>
-                  {knowledge ? settings.site_title : t('文档中心')}
-                </Link>
-                <span>/</span>
-                <span>{document.section_title}</span>
-              </div>
-              <h1>{document.title}</h1>
-              {document.summary && (
-                <p className={styles.summary}>{document.summary}</p>
-              )}
-              <div className={styles.meta}>
-                {t('最后更新')}{' · '}
-                {new Date(document.update_time * 1000).toLocaleDateString(
-                  language === 'en' ? 'en-CA' : language,
-                  { timeZone: 'America/Vancouver' },
-                )}
-              </div>
-              <div
-                className={styles.prose}
-                dangerouslySetInnerHTML={{ __html: document.content || '' }}
-              />
-              <nav className={styles.pageNavigation} aria-label={t(knowledge ? '知识翻页' : '文档翻页')}>
-                {previousDocument ? (
-                  <Link
-                    href={`${root}/${previousDocument.slug}`}
-                    className={styles.previousLink}
-                  >
-                    <CaretLeft />
-                    <span>
-                      <small>{t('上一篇')}</small>
-                      <strong>{previousDocument.title}</strong>
-                    </span>
-                  </Link>
-                ) : (
-                  <span />
-                )}
-                {nextDocument ? (
-                  <Link
-                    href={`${root}/${nextDocument.slug}`}
-                    className={styles.nextLink}
-                  >
-                    <span>
-                      <small>{t('下一篇')}</small>
-                      <strong>{nextDocument.title}</strong>
-                    </span>
-                    <CaretRight />
-                  </Link>
-                ) : (
-                  <span />
-                )}
-              </nav>
-            </article>
+            <div className={styles.readerContent}>
+              {breadcrumb}
+              <AdColumns page={knowledge ? 'knowledge' : 'docs'}>
+                <div>{article}{pagination}</div>
+              </AdColumns>
+            </div>
           ) : (
             <div className={styles.empty}>
               <h1>

@@ -146,3 +146,26 @@
     font-size: 1.2rem;
   }
 }
+
+.columns[data-page='docs'],
+.columns[data-page='knowledge'] {
+  > div:first-child { flex: 1; }
+  @container (min-width: 1004px) {
+    .rail:not(:empty) {
+      flex: 0 0 clamp(300px, 100cqw - 704px, 360px);
+      top: calc(var(--reader-header-height) + var(--category-bar-height) + 24px);
+    }
+  }
+}
+
+.previewSlot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-gray300);
+  background: var(--color-main-content-bg);
+  color: var(--color-gray600);
+  font-size: 1.4rem;
+}

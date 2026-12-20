@@ -16,7 +16,7 @@ type Campaign = {
 };
 type Slots = Partial<Record<'A' | 'B', Campaign>>;
 
-type Page = 'news' | 'pal' | 'market';
+type Page = 'news' | 'pal' | 'market' | 'knowledge' | 'docs';
 const examples: Slots = {
   A: {
     advertiser: 'CityGuidePro',
@@ -38,6 +38,11 @@ const examples: Slots = {
 
 const previews: Record<Page, Slots> = {
   news: examples,
+  docs: {}, 
+  knowledge: {
+    A: { ...examples.A!, title: '服务商目录', href: '/directory/' },
+    B: { ...examples.B!, title: '本地服务' },
+  },
   pal: {
     A: {
       ...examples.A!,
@@ -73,7 +78,7 @@ export function AdColumns({
   children: ReactNode;
 }) {
   return (
-    <div className={'community-content ' + styles.columns}>
+    <div className={'community-content ' + styles.columns} data-page={page}>
       {children}
       <AdRail key={page} page={page} />
     </div>
@@ -144,8 +149,14 @@ function AdRail({ page }: { page: Page }) {
       {visible &&
         (['A', 'B'] as const).map((slot) => {
           const ad = slots[slot];
-          if (!ad || broken.includes(ad.image) || !active(ad, Date.now()))
-            return null;
+          if (!ad || broken.includes(ad.image) || !active(ad, Date.now())) {
+            if ((page !== 'knowledge' && page !== 'docs') || process.env.NODE_ENV !== 'development') return null;
+            return (
+              <div key={slot} className={styles.previewSlot}>
+                {t('广告')} · {slot}
+              </div>
+            );
+          }
           return (
             <a
               key={slot}

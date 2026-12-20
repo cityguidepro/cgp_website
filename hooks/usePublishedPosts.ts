@@ -15,9 +15,10 @@ export default function usePublishedPosts(
   limit: number,
   topicId?: number,
   keyword = '',
+  section?: 'local' | 'commerce',
 ) {
   const router = useRouter();
-  const key = `${router.locale}:${kind}:${limit}:${topicId ?? 0}:${keyword}`;
+  const key = (section ? section + ":" : "") + `${router.locale}:${kind}:${limit}:${topicId ?? 0}:${keyword}`;
   const [loaded, setLoaded] = useState<{ key: string; posts: DemoPost[] }>(
     { key: '', posts: [] },
   );
@@ -56,6 +57,7 @@ export default function usePublishedPosts(
         const request = () =>
           article.getArticleList({
             limit,
+            ...(section ? {news_section:section} : {}),
             content_kind: kind === 'home' ? 'feed' : kind,
             ...(kind === 'home' ? { exclude_rss: 1 as const } : {}),
             ...(keyword ? { keyword } : {}),
@@ -102,7 +104,7 @@ export default function usePublishedPosts(
     return () => {
       current = false;
     };
-  }, [key, kind, limit, topicId, attempt, keyword]);
+  }, [key, kind, limit, topicId, attempt, keyword, section]);
 
   return {
     posts: loaded.key === key ? loaded.posts : [],

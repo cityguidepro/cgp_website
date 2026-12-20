@@ -30,7 +30,10 @@ const Sidebar = React.createContext<boolean | null>(null);
 export const useSidebarExpanded = () => React.useContext(Sidebar) ?? true;
 export function CommunityFrame({ children }: Props) {
   const { pathname } = useRouter();
-  const showCrumbs = pathname !== '/explore' && !pathname.startsWith('/post/');
+  const showCrumbs =
+    pathname !== '/explore' &&
+    !['/local-service/community'].includes(pathname) &&
+    !pathname.startsWith('/post/');
   const [expanded, setExpanded] = useState(true);
 
   return (
