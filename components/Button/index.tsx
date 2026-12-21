@@ -1,3 +1,4 @@
+import { Button as StandardButton } from '@/shared/cgp/Button';
 import React from 'react';
 import Link from 'next/link';
 import classnames from 'classnames';
@@ -59,6 +60,13 @@ const Button: React.FC<Props> = ({
   } as React.CSSProperties;
   const content = inlineAction ? children : <span className={styles.box}>{loading && <span className={styles.spinner} aria-hidden="true" />}{children}</span>;
   if (href) return <Link href={href} target={target} rel={rel} className={customClassName} style={style}>{content}</Link>;
+  if (filled && !inlineAction && !danger && !light && !bg && !color && !border) {
+    const native = { ...props, type: props.type ?? 'submit', disabled: props.disabled || loading };
+    return <StandardButton {...native} aria-busy={loading || undefined}
+      className={customClassName} size={size === 'small' ? 'sm' : size === 'large' ? 'lg' : 'md'}>
+      {loading && <span className={styles.spinner} aria-hidden="true" />}{children}
+    </StandardButton>;
+  }
   return <button {...props} disabled={props.disabled || loading} aria-busy={loading || undefined} className={customClassName} style={style}>{content}</button>;
 };
 

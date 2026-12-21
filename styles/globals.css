@@ -113,8 +113,8 @@
   --space-3: 24px;
   --space-4: 32px;
   --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-md: var(--cgp-radius-md, 8px);
+  --radius-lg: var(--cgp-radius-lg, 12px);
   --shadow-sm: 0 1px 2px rgba(20, 32, 38, 0.06);
   --shadow-md: 0 8px 24px rgba(20, 32, 38, 0.1);
   --focus-ring: 0 0 0 3px
@@ -908,3 +908,19 @@ input[type='search']::-webkit-search-decoration {
 }
 
 /* note end */
+
+/* Keep community brand colors on the shared controls. */
+:root, .dark-theme {
+  --ds-action: var(--color-blue600);
+  --ds-action-hover: var(--color-blueok);
+  --ds-on-action: #fff;
+  --ds-action-soft: var(--color-blue100);
+  --ds-border: var(--color-gray300);
+  --ds-text: var(--color-gray800);
+  --ds-text-muted: var(--color-gray600);
+  --ds-canvas: var(--color-gray100);
+  --ds-surface: var(--color-main-content-bg);
+  --ds-surface-raised: var(--color-main-content-bg);
+  --ds-focus: var(--color-blue600);
+  --ds-danger: var(--cgp-danger);
+}

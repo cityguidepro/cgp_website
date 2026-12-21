@@ -3,7 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 4000",
+    "ui:sync": "node scripts/cgp-ui.mjs sync",
+    "ui:watch": "node scripts/cgp-ui.mjs watch",
+    "ui:check": "node scripts/cgp-ui.mjs check",
+    "prebuild": "node scripts/cgp-ui.mjs ensure",
+    "dev": "node scripts/cgp-ui.mjs dev -p 4000",
     "build": "next build",
     "start": "next start",
     "format": "prettier --check --ignore-path .gitignore .",
@@ -11,6 +15,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@headlessui/react": "2.2.9",
     "@keyline-icons/react": "3.5.0",
     "@phosphor-icons/react": "^2.0.10",
     "@tailwindcss/forms": "^0.5.6",

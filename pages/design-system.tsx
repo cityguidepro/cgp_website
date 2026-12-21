@@ -38,6 +38,7 @@ import TextArea from '@/components/TextArea';
 import Select from '@/components/Select';
 import SearchInput from '@/components/SearchInput';
 import SecondaryNav from '@/components/SecondaryNav';
+import ui from '@/shared/cgp/manifest.json';
 import styles from '@/styles/design-system.module.scss';
 
 function TokenValue({ token }: { token: string }) {
@@ -168,6 +169,7 @@ export default function DesignSystem() {
             设计系统
           </span>
           <h1>CGP Design System</h1>
+          <small>UI {ui.version} · {ui.revision.slice(0, 12)}</small>
           <p>CityGuidePro 的视觉语言、UI Kit、交互状态与可访问性规范。</p>
           <small>Version 1.1 · 2026 · 约 8 分钟阅读</small>
         </section>
