@@ -1,3 +1,4 @@
+import Button from '@/components/Button';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -146,14 +147,14 @@ export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
               <p>支持本地当面验货，交易时间和地点请通过站内消息确认。</p>
             </section>
             <div className={styles.marketActions}>
-              <button type="button" onClick={() => setSaved((value) => !value)}>
+              <Button type="button" onClick={() => setSaved((value) => !value)}>
                 <BookmarkSimple size={19} weight={saved ? 'fill' : 'regular'} />
                 {saved ? t('已收藏') : t('收藏')}
-              </button>
-              <button type="button" className={styles.primaryAction}>
+              </Button>
+              <Button filled type="button" className={styles.primaryAction}>
                 <ChatCircle size={19} />
                 {t('联系卖家')}
-              </button>
+              </Button>
             </div>
           </article>
         ) : null}

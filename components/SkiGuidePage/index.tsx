@@ -1,3 +1,4 @@
+import Button from '@/components/Button';
 import ResortDirectory from './ResortDirectory';
 import useSavedResorts from '@/hooks/useSavedResorts';
 import sidebar from './Filters.module.scss';
@@ -467,9 +468,9 @@ export default function SkiGuidePage({
                   placeholder={t('搜索雪场、城市或省份')}
                   aria-label={t('搜索雪场')}
                 />
-                <button type="button" onClick={() => setActiveDropdown(null)}>
+                <Button type="button" filled onClick={() => setActiveDropdown(null)}>
                   {t('搜索')}
-                </button>
+                </Button>
               </div>
               <div className={styles.searchFilters}>
                 {Object.entries(resortFilters).map(([label, options]) => (

@@ -2,7 +2,7 @@
   border: 2px dashed var(--color-gray300);
   height: 40vh;
   max-height: 400px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;

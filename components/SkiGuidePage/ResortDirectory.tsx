@@ -26,7 +26,7 @@ export default function ResortDirectory({items, saved, toggleSaved}:{
             <div>
               <h2><Link href={href} onClick={event=>{
                 if(event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-                if(window.matchMedia('(min-width: 1101px)').matches){
+                if(window.matchMedia('(min-width: 1288px)').matches){
                   event.preventDefault();
                   select(r.id);
                 }

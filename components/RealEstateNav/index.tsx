@@ -22,6 +22,7 @@ export default function RealEstateNav() {
       ariaLabel={t('地产频道导航')}
       isActive={(href, currentPath) =>
         currentPath === href ||
+        (href !== '/real-estate' && currentPath.startsWith(href + '/')) ||
         (href === '/real-estate/mls' && /^\/real-estate\/\d+/.test(currentPath))
       }
     />

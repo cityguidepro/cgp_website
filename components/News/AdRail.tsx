@@ -113,10 +113,13 @@ function AdRail({ page }: { page: Page }) {
   const [broken, setBroken] = useState<string[]>([]);
   const [demo, setDemo] = useState(false);
   useEffect(() => {
-    const observer = new ResizeObserver(([entry]) =>
-      setVisible(entry.contentRect.width >= 1004),
-    );
-    observer.observe(rail.current!.parentElement!);
+    const element = rail.current;
+    if (!element?.parentElement) return;
+    // The same container query governs layout and whether to request adverts.
+    const observer = new ResizeObserver(() => {
+      setVisible(getComputedStyle(element).getPropertyValue('--rail-enabled').trim() === '1');
+    });
+    observer.observe(element.parentElement);
     return () => observer.disconnect();
   }, []);
   useEffect(() => {

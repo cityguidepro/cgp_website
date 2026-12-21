@@ -1,3 +1,4 @@
+import Button from '@/components/Button';
 import { useGuestDialog } from '@/components/PostComments/useGuestDialog';
 import { guest } from '@/utils/guest';
 import Link from 'next/link';
@@ -194,9 +195,9 @@ export default function PostComments({
           />
           <div className={styles.composerFooter}>
             <span>{content.length}/2000</span>
-            <button type="submit" disabled={!content.trim() || submitting}>
+            <Button type="submit" filled size="small" disabled={!content.trim() || submitting}>
               {submitting ? '发布中…' : replyTo ? '发布回复' : '发布评论'}
-            </button>
+            </Button>
           </div>
         </div>
       </form>

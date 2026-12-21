@@ -1,3 +1,4 @@
+import { FeedError } from '@/components/FeedFeedback';
 import { useState } from 'react';
 import Head from 'next/head';
 
@@ -77,12 +78,11 @@ export function NewsFeed({section}:{section:'local'|'commerce'}) {
         <Columns commerce={commerce}>
           <div className={feed.followFeed} aria-busy={loading}>
             {failed && !items.length ? (
-              <div role="alert">
-                {samples.length ? '新闻接口暂不可用，以下为本地示例。' : t('加载失败')}{' '}
-                <button className={styles.source} onClick={retry}>
-                  {t('重试')}
-                </button>
-              </div>
+              <FeedError
+                retry={retry}
+                className={styles.source}
+                message={samples.length ? '新闻接口暂不可用，以下为本地示例。' : undefined}
+              />
             ) : null}
             {loading && !items.length ? (
               <SlowLoad>

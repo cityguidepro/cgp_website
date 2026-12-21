@@ -1,10 +1,12 @@
+import Dialog from '@/components/Dialog';
+import PageNavigation from '@/components/PageNavigation';
 import type { GetStaticProps } from 'next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import TopbarSurface from '@/components/TopbarActions/TopbarSurface';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import CardExamples from '@/components/Card/Examples';
 import ReaderTopbar from '@/components/Reader/ReaderTopbar';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import {
@@ -38,7 +40,19 @@ import SearchInput from '@/components/SearchInput';
 import SecondaryNav from '@/components/SecondaryNav';
 import styles from '@/styles/design-system.module.scss';
 
+function TokenValue({ token }: { token: string }) {
+  const [value, setValue] = useState('');
+  useEffect(() => {
+    const read = () => setValue(getComputedStyle(document.documentElement).getPropertyValue(token).trim());
+    read();
+    window.addEventListener('resize', read);
+    return () => window.removeEventListener('resize', read);
+  }, [token]);
+  return <code>{token} · {value}</code>;
+}
+
 export default function DesignSystem() {
+  const demoDialog = useRef<HTMLDialogElement>(null);
   const [topic, setTopic] = useState('全部');
   const [tab, setTab] = useState('all');
   const [showToast, setShowToast] = useState(true);
@@ -185,20 +199,25 @@ export default function DesignSystem() {
           <span id="spacing" className={styles.docAnchor} />
           <div className={styles.spacingScale} aria-label="间距标尺">
             {[
-              ['Space 1', '--space-1', '8px'],
-              ['Space 2', '--space-2', '16px'],
-              ['Space 3', '--space-3', '24px'],
-              ['Space 4', '--space-4', '32px'],
-            ].map(([name, token, value]) => (
+              ['Space 1', '--space-1'],
+              ['Space 2', '--space-2'],
+              ['Space 3', '--space-3'],
+              ['Space 4', '--space-4'],
+            ].map(([name, token]) => (
               <article key={token}>
                 <i style={{ width: `var(${token})` }} />
                 <strong>{name}</strong>
-                <code>
-                  {token} · {value}
-                </code>
+                <TokenValue token={token} />
               </article>
             ))}
           </div>
+          <Demo title="页面与控件尺寸" description="当前视口下的主站样式变量">
+            {['--max-page-width', '--home-max-width', '--page-gutter', '--sidebar-expanded',
+              '--sidebar-folded', '--control-height-sm', '--control-height-md',
+              '--control-height-lg', '--control-radius', '--tab-height'].map((token) => (
+              <p key={token}><TokenValue token={token} /></p>
+            ))}
+          </Demo>
           <span id="typography" className={styles.docAnchor} />
           <div className={styles.typeScale}>
             <p className={styles.display}>Display 社区与生活</p>
@@ -391,7 +410,7 @@ export default function DesignSystem() {
             <span id="select" className={styles.docAnchor} />
             <Demo
               title="Select 下拉选择"
-              description="默认高度 40px，与中号按钮和搜索框一致。选择作业地后可重置，右侧展示禁用状态。"
+              description="默认高度与中号按钮和搜索框一致。选择作业地后可重置，右侧展示禁用状态。"
             >
               <div className={styles.row}>
                 <Select
@@ -466,6 +485,22 @@ export default function DesignSystem() {
             <Callout tone="danger" title="上传失败">
               请检查文件大小和格式。
             </Callout>
+            <Demo title="弹窗" description="使用与访客操作相同的原生弹窗">
+              <Button type="button" onClick={() => demoDialog.current?.showModal()}>
+                打开弹窗
+              </Button>
+              <Dialog ref={demoDialog} aria-label="弹窗示例">
+                <p>按 Esc 或点击关闭返回。</p>
+                <Button type="button" onClick={() => demoDialog.current?.close()}>关闭</Button>
+              </Dialog>
+            </Demo>
+            <Demo title="文档翻页" description="文档和知识中心共用的前后篇导航">
+              <PageNavigation
+                label="翻页示例"
+                previous={{ title: '文档中心', href: '/docs/' }}
+                next={{ title: '知识中心', href: '/knowledge/' }}
+              />
+            </Demo>
             <span id="empty-states" className={styles.docAnchor} />
             <EmptyState
               compact

@@ -1,3 +1,4 @@
+@use '../../styles/controls';
 .custom {
   position: relative;
   display: inline-block;
@@ -11,35 +12,23 @@
 
 .trigger {
   width: 100%;
-  border-radius: var(--radius-md);
   padding: 0 var(--space-2);
   height: var(--control-height-md);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  border: 1px solid var(--color-custom-select-border);
   color: var(--color-gray800);
-  background-color: var(--color-main-content-bg);
-  font-size: 1.4rem;
+  font-size: var(--text-body);
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  @include controls.field(var(--color-custom-select-border));
+  @include controls.states(focus-visible);
 }
-.trigger:hover {
-  border-color: var(--color-gray400);
-}
-.trigger:focus-visible,
 .open {
-  border-color: var(--color-blue600);
+  @include controls.focus;
   outline: 0;
-  box-shadow: var(--focus-ring);
-}
-.trigger:disabled {
-  background-color: var(--color-gray100);
-  color: var(--color-gray500);
-  cursor: not-allowed;
 }
 
 .menu {
@@ -70,7 +59,7 @@
   border-radius: 4px;
   background: transparent;
   color: var(--color-gray800);
-  font-size: 1.4rem;
+  font-size: var(--text-body);
   text-align: left;
   white-space: nowrap;
   cursor: pointer;

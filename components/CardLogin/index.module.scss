@@ -1,6 +1,6 @@
 @use '../Card/surface' as cards;
 .card {
-  @include cards.surface(24px);
+  @include cards.surface(var(--space-3));
   width: 100%;
 }
 
@@ -72,7 +72,7 @@
 
 .agreement {
   margin-bottom: 1.6rem;
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
 }
 
 .other {
@@ -115,13 +115,13 @@
   width: 100%;
   border-radius: 4px;
   font-weight: bold;
-  font-size: 1.4rem;
+  font-size: var(--text-body);
 }
 
 .formError {
   margin-bottom: 1.2rem;
   color: #b42318;
-  font-size: 1.4rem;
+  font-size: var(--text-body);
 }
 
 .hidden {
@@ -146,7 +146,7 @@
     border: none !important;
     height: 40px;
     margin-left: 1px;
-    font-size: 1.6rem;
+    font-size: var(--text-lg);
     box-shadow: inset 2px 0 0 var(--color-gray300);
     border-radius: 0 !important;
   }
@@ -162,7 +162,7 @@
     padding: 0 1.4rem;
     height: 40px;
     border-radius: 4px;
-    font-size: 1.6rem;
+    font-size: var(--text-lg);
   }
   & :global(button) {
     --button-height: 40px;
@@ -179,7 +179,7 @@
 .register label {
   display: block;
   font-weight: bold;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-1);
 }
 
 .register input {
@@ -188,7 +188,7 @@
   padding: 0 1.4rem;
   border-radius: 4px;
   border: 2px solid var(--color-gray300);
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
 }
 
 .register .pwdInput {
@@ -197,7 +197,7 @@
 
 @media screen and (min-width: 40em) {
   .expand {
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     display: flex;
   }
   .expand .form {

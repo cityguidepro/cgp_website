@@ -2,7 +2,7 @@
   max-width: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-1);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -12,7 +12,7 @@
 }
 
 .tab {
-  min-height: 34px;
+  min-height: var(--tab-height);
   padding: 6px 15px;
   display: inline-flex;
   flex: 0 0 auto;
@@ -20,15 +20,15 @@
   justify-content: center;
   gap: 6px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-main-content-bg);
   color: var(--color-gray600);
-  font-size: 1.4rem;
+  font-size: var(--text-body);
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease;
+  transition: background-color var(--duration-ui) ease, color var(--duration-ui) ease;
 }
 
 .tab:hover {
@@ -64,20 +64,20 @@
   .tab {
     min-height: 32px;
     padding: 5px 13px;
-    font-size: 1.3rem;
+    font-size: var(--text-sm);
   }
 }
 
 .underline {
   composes: tabs;
-  gap: 24px;
+  gap: var(--space-3);
 
   .tab {
     min-height: 44px;
     padding: 0;
     background: transparent;
     border-radius: 0;
-    font-size: 1.6rem;
+    font-size: var(--text-lg);
     font-weight: 400;
     color: var(--color-gray600);
     transition: none;
@@ -85,9 +85,29 @@
     &:hover,
     &[aria-selected='true'] {
       color: var(--color-gray800);
-      box-shadow: inset 0 -3px currentColor;
+      box-shadow: inset 0 calc(-1 * var(--tab-indicator)) currentColor;
     }
     &[aria-selected='true'] { font-weight: 600; }
     &:focus-visible { outline-offset: -2px; }
   }
+}
+
+.sectionLinks {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-gray200);
+
+  a {
+    white-space: nowrap;
+    padding: var(--space-1-half) 0;
+    border-bottom: var(--tab-indicator) solid transparent;
+    color: var(--color-gray600);
+    font-size: var(--text-lg);
+  }
+  a:hover, a[aria-current] {
+    border-color: currentColor;
+    color: var(--color-gray800);
+  }
+  a[aria-current] { font-weight: 650; }
 }

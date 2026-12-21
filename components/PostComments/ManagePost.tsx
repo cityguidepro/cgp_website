@@ -1,3 +1,4 @@
+import Dialog from '@/components/Dialog';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { guest } from '@/utils/guest';
@@ -38,7 +39,7 @@ export default function ManagePost({ id }: { id: number }) {
       <button type="button" onClick={() => dialog.current?.showModal()}>
         Manage Post · 管理帖子
       </button>
-      <dialog
+      <Dialog aria-label="管理帖子"
         onClose={() => setDeleting(false)}
         ref={dialog}
         className={styles.manage}
@@ -118,7 +119,7 @@ export default function ManagePost({ id }: { id: number }) {
         >
           关闭
         </button>
-      </dialog>
+      </Dialog>
     </div>
   );
 }

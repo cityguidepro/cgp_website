@@ -1,3 +1,4 @@
+import Button from '@/components/Button';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -542,9 +543,9 @@ export default function RealEstatePage({
                   placeholder={t('城市、地址、邮编或 MLS® #')}
                   aria-label={t('搜索房源')}
                 />
-                <button type="button" onClick={() => setActiveDropdown(null)}>
+                <Button type="button" filled onClick={() => setActiveDropdown(null)}>
                   {t('搜索')}
-                </button>
+                </Button>
               </div>
               <div className={styles.searchFilters}>
                 {Object.entries(mlsFilters).map(([label, options]) => (

@@ -1,3 +1,4 @@
+@use '../../styles/layout' as site;
 @use '../Card/surface' as cards;
 .shell {
   min-height: 100vh;
@@ -29,8 +30,8 @@
   top: 64px;
   bottom: 0;
   left: 0;
-  width: 264px;
-  padding: 16px;
+  width: var(--sidebar-expanded);
+  padding: var(--space-2);
   display: flex;
   flex-direction: column;
   background: var(--color-gray100);
@@ -43,13 +44,13 @@
 }
 .sidebar a {
   min-height: 40px;
-  padding: 8px;
+  padding: var(--space-1);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-1);
   border-radius: 4px;
   color: var(--color-gray600);
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   font-weight: 600;
 }
 .sidebar a:hover,
@@ -84,7 +85,7 @@
 }
 .sidebarCollapsed {
   width: 72px;
-  padding-inline: 16px;
+  padding-inline: var(--space-2);
 }
 .sidebarCollapsed a {
   width: 40px;
@@ -96,35 +97,33 @@
   padding-left: 24px;
 }
 .main {
-  width: min(var(--max-page-width), calc(100% - 312px));
-  margin-left: max(288px, calc((100% - var(--max-page-width) + 264px) / 2));
+  @include site.centered(var(--sidebar-expanded));
   padding: 88px 0 48px;
 }
 .mainCollapsed {
-  width: min(var(--max-page-width), calc(100% - 120px));
-  margin-left: max(96px, calc((100% - var(--max-page-width) + 72px) / 2));
+  @include site.centered(var(--sidebar-folded));
 }
 .back {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-2-half);
   color: var(--color-gray600);
-  font-size: 1.4rem;
+  font-size: var(--text-body);
 }
 .detailCard {
-  @include cards.surface(24px);
+  @include cards.surface(var(--space-3));
 }
 .badge {
   align-self: flex-start;
 }
 .detailCard h1 {
-  margin-top: 12px;
+  margin-top: var(--space-1-half);
   font-size: 2.8rem;
   line-height: 1.35;
 }
 .author {
-  margin-top: 16px;
+  margin-top: var(--space-2);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -141,7 +140,7 @@
 }
 .author span {
   color: var(--color-gray600);
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
 }
 .author a {
   color: var(--color-gray800);
@@ -150,17 +149,17 @@
   color: var(--color-blue600);
 }
 .description {
-  margin-top: 24px;
+  margin-top: var(--space-3);
   font-size: 1.7rem;
   line-height: 1.65;
 }
 .infoBox {
-  margin-top: 24px;
-  padding: 16px;
+  margin-top: var(--space-3);
+  padding: var(--space-2);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  border-radius: 8px;
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
   background: var(--color-gray100);
 }
 .infoBox p {
@@ -171,7 +170,7 @@
 .infoBox span {
   display: flex;
   flex-direction: column;
-  font-size: 1.3rem;
+  font-size: var(--text-sm);
 }
 .infoBox small {
   color: var(--color-gray600);
@@ -181,36 +180,18 @@
 }
 .copy h2 {
   margin-bottom: 10px;
-  font-size: 1.8rem;
+  font-size: var(--text-title);
 }
 .copy p {
-  margin-top: 8px;
-  font-size: 1.5rem;
+  margin-top: var(--space-1);
+  font-size: var(--text-md);
   line-height: 1.65;
-}
-.primaryAction {
-  min-height: 42px;
-  padding: 8px 20px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--color-blue600);
-  color: #fff;
-  font-weight: 600;
-  cursor: pointer;
-}
-.detailCard > .primaryAction {
-  width: 100%;
-  margin-top: 28px;
 }
 .marketGallery {
   position: relative;
   width: min(520px, 100%);
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 .marketGallery img {
   width: 100%;
@@ -223,12 +204,12 @@
   right: 12px;
   bottom: 12px;
   padding: 4px 8px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: rgb(0 0 0 / 55%);
   color: #fff;
 }
 .marketTitle {
-  margin-top: 20px;
+  margin-top: var(--space-2-half);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -252,25 +233,14 @@
 .marketActions {
   margin-top: 28px;
   display: flex;
-  gap: 12px;
+  gap: var(--space-1-half);
 }
 .marketActions button {
-  min-height: 42px;
-  padding: 8px 20px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  border: 1px solid var(--color-gray300);
-  border-radius: 6px;
-  background: var(--color-main-content-bg);
-  cursor: pointer;
+  --button-height: calc(var(--control-height-md) + 2px);
+  border-radius: var(--radius-sm);
 }
 .marketActions .primaryAction {
   flex: 1;
-  border: 0;
-  background: var(--color-blue600);
-  color: #fff;
 }
 @media (max-width: 800px) {
   .topbar {
@@ -291,7 +261,7 @@
     display: none;
   }
   .detailCard {
-    padding: 16px;
+    padding: var(--space-2);
   }
   .detailCard h1 {
     font-size: 2.2rem;

@@ -1,3 +1,4 @@
+import Button from '@/components/Button';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'next-i18next';
@@ -86,7 +87,7 @@ export function RealEstateAgentCard({
       <p>
         {agent.specialty} · {agent.business} · {agent.language}
       </p>
-      <button>{t('联系经纪')}</button>
+      <Button type="button" filled fullWidth className={styles.primary}>{t('联系经纪')}</Button>
     </article>
   );
 }

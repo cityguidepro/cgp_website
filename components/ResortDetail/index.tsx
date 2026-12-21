@@ -1,3 +1,4 @@
+import SectionLinks from '@/components/PillTabs/SectionLinks';
 import { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -100,9 +101,15 @@ function GuidePage({resort:r}:{resort:ResortInfo}){
    <div className={css.metrics}>
     {[[r.totalTrails,'雪道总数'],[r.totalLifts,'缆车总数'],[r.verticalDrop+' m','垂直落差'],[r.nightSkiing?'有':'无','夜滑设施']].map(([value,label])=><div key={label}><strong>{value}</strong>{label}</div>)}
    </div>
-   <nav className={css.tabs} aria-label="雪场详情">
-    {tabs.map(([key,zh,en])=><Link key={key} href={key==='overview'?path:path+'?tab='+key} scroll={false} shallow aria-current={active[0]===key?'page':undefined}>{english?en:zh}</Link>)}
-   </nav>
+   <SectionLinks
+     className={css.tabs}
+     label="雪场详情"
+     items={tabs.map(([key, zh, en]) => ({
+       href: key === 'overview' ? path : path + '?tab=' + key,
+       title: english ? en : zh,
+       active: active[0] === key,
+     }))}
+   />
    <div className={css.columns}>
     <section className={css.panel}><h2>{active[1]} <small>{active[2]}</small></h2>{panel()}</section>
     <aside>

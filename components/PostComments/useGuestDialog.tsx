@@ -1,3 +1,4 @@
+import Dialog from '@/components/Dialog';
 import { useEffect, useRef, useState } from 'react';
 import { guest } from '@/utils/guest';
 import styles from './index.module.scss';
@@ -43,7 +44,7 @@ export function useGuestDialog() {
   }
   const accepted = useRef<string | null>(null);
   const modal = (
-    <dialog
+    <Dialog
       ref={dialog}
       className={styles.manage}
       aria-label={question?.title}
@@ -101,7 +102,7 @@ export function useGuestDialog() {
           </div>
         </form>
       )}
-    </dialog>
+    </Dialog>
   );
   return { ask, challenge, modal };
 }

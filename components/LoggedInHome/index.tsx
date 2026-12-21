@@ -1,3 +1,4 @@
+import { FeedError } from '@/components/FeedFeedback';
 import { communityModules } from '@/utils/community-navigation';
 import channels from '@/styles/channels.module.scss';
 import OfficialBadge from '@/components/OfficialBadge';
@@ -205,12 +206,7 @@ export default function LoggedInHome() {
 
           <div className={styles.feedContent}>
             {failed && !DEMO_CONTENT_ENABLED ? (
-              <div role="alert">
-                {t('加载失败')}{' '}
-                <button type="button" onClick={retry}>
-                  {t('重试')}
-                </button>
-              </div>
+              <FeedError retry={retry} />
             ) : isFeedLoading &&
               !serverPosts.length &&
               !DEMO_CONTENT_ENABLED ? (

@@ -28,8 +28,8 @@
   top: 64px;
   bottom: 0;
   left: 0;
-  width: 264px;
-  padding: 16px;
+  width: var(--sidebar-expanded);
+  padding: var(--space-2);
   display: flex;
   flex-direction: column;
   background: var(--color-gray100);
@@ -42,13 +42,13 @@
 }
 .sidebar a {
   min-height: 40px;
-  padding: 8px;
+  padding: var(--space-1);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-1);
   border-radius: 4px;
   color: var(--color-gray600);
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   font-weight: 600;
 }
 .sidebar a:hover,
@@ -83,7 +83,7 @@
 }
 .sidebarCollapsed {
   width: 72px;
-  padding-inline: 16px;
+  padding-inline: var(--space-2);
 }
 .sidebarCollapsed a {
   width: 40px;
@@ -96,10 +96,10 @@
   font-size: 0;
 }
 .main.mainCollapsed {
-  margin-left: 72px;
+  margin-left: var(--sidebar-folded);
 }
 .main {
-  margin-left: 264px;
+  margin-left: var(--sidebar-expanded);
   padding: 64px 24px 48px;
 }
 .filters {
@@ -108,27 +108,31 @@
   top: 64px;
   margin-inline: auto;
   width: min(var(--max-page-width), 100%);
-  padding-block: 24px;
+  padding-block: var(--space-3);
   background: transparent;
 }
 .list {
-  margin-inline: auto;
-  width: min(var(--max-page-width), 100%);
+  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-3);
 }
 .card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
   @include cards.hover-lift;
-  @include cards.surface(24px);
+  @include cards.surface(var(--space-3));
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-2);
 }
 .cardContent {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-1-half);
   color: var(--color-gray800);
 }
 .categoryTag {
@@ -140,7 +144,7 @@
   line-height: 1.4;
 }
 .card p {
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   line-height: 1.65;
 }
 .authorRow {
@@ -158,25 +162,25 @@
   display: flex;
   flex-direction: column;
   color: var(--color-gray600);
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
 }
 .authorRow strong {
   color: var(--color-gray800);
-  font-size: 1.4rem;
+  font-size: var(--text-body);
 }
 .infoBox {
-  padding: 16px;
+  padding: var(--space-2);
   display: flex;
-  gap: 16px;
+  gap: var(--space-2);
   flex-wrap: wrap;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-gray100);
 }
 .infoBox span {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 1.4rem;
+  gap: var(--space-1);
+  font-size: var(--text-body);
 }
 .people {
   display: flex;
@@ -224,7 +228,7 @@
   }
   .filters {
     top: 56px;
-    padding-block: 16px;
+    padding-block: var(--space-2);
   }
 }
 @media (max-width: 520px) {
@@ -235,9 +239,9 @@
     white-space: nowrap;
   }
   .card p {
-    font-size: 1.5rem;
+    font-size: var(--text-md);
   }
   .card {
-    padding: 16px;
+    padding: var(--space-2);
   }
 }

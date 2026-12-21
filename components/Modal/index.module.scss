@@ -8,7 +8,7 @@
   }
   header :global(h3) {
     margin: 0;
-    font-size: 1.6rem;
+    font-size: var(--text-lg);
   }
 }
 .modal,
@@ -23,7 +23,7 @@
 }
 
 .overlay {
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--dialog-overlay);
   z-index: 1;
 }
 

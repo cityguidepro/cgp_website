@@ -1,0 +1,25 @@
+// Common field chrome. Compound controls own their layout and focus target.
+@mixin field($border: var(--color-gray300)) {
+  border: 1px solid $border;
+  border-radius: var(--control-radius);
+  background-color: var(--color-main-content-bg);
+  transition: border-color var(--duration-ui) ease, box-shadow var(--duration-ui) ease;
+}
+
+@mixin focus {
+  border-color: var(--control-accent);
+  box-shadow: var(--focus-ring);
+}
+
+@mixin states($focus: focus) {
+  &:hover { border-color: var(--color-gray400); }
+  &:#{$focus} {
+    @include focus;
+    outline: 0;
+  }
+  &:disabled {
+    background-color: var(--color-gray100);
+    color: var(--color-gray500);
+    cursor: not-allowed;
+  }
+}

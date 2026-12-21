@@ -1,0 +1,8 @@
+// Use for pages whose main element is also the centered content column.
+@mixin centered($sidebar) {
+  width: min(var(--max-page-width), calc(100% - #{$sidebar} - 2 * var(--page-gutter)));
+  margin-left: max(
+    calc(#{$sidebar} + var(--page-gutter)),
+    calc((100% - var(--max-page-width) + #{$sidebar}) / 2)
+  );
+}

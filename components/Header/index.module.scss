@@ -1,6 +1,6 @@
 .headerWrap {
   position: relative;
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
 }
 .header {
   height: var(--main-nav-height);
@@ -86,7 +86,7 @@
 }
 
 .navMobile a {
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   padding: 1.6rem 20px;
   position: relative;
   display: flex;

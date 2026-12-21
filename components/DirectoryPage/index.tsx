@@ -1,3 +1,4 @@
+import Dialog from '@/components/Dialog';
 import { FacebookLogo, InstagramLogo, LinkedinLogo } from '@phosphor-icons/react';
 import {
   availableFilters,
@@ -639,7 +640,7 @@ export default function DirectoryPage({
             </div>
           </div>
         </div>
-        <dialog
+        <Dialog variant="drawer"
           ref={dialog}
           className={styles.drawer}
           aria-label={t('服务商详情')}
@@ -654,7 +655,7 @@ export default function DirectoryPage({
             </Button>
           </div>
           {selectedProvider && <ProviderDetail p={selectedProvider} />}
-        </dialog>
+        </Dialog>
       </main>
     </div>
   );

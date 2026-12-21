@@ -1,3 +1,5 @@
+import { useRouter } from 'next/router';
+import Breadcrumbs, { breadcrumbPlacement } from '@/components/Dock/Breadcrumbs';
 import Link from 'next/link';
 import styles from './index.module.scss';
 
@@ -10,14 +12,14 @@ type Props = {
   isActive?: (href: string, activePath: string) => boolean;
 };
 
-export default function SecondaryNav({
+function TabLinks({
   items,
   activePath,
   ariaLabel,
   isActive,
 }: Props) {
   return (
-    <nav className={styles.nav} aria-label={ariaLabel}>
+    <nav data-channel-tabs="" className={styles.nav} aria-label={ariaLabel}>
       {items.map(([href, label]) => (
         <Link
           key={href}
@@ -32,5 +34,19 @@ export default function SecondaryNav({
         </Link>
       ))}
     </nav>
+  );
+}
+
+export default function SecondaryNav(props: Props) {
+  const { pathname } = useRouter();
+  return (
+    <>
+      <TabLinks {...props} />
+      {breadcrumbPlacement(pathname) === 'below-tabs' && (
+        <div className={styles.trail}>
+          <Breadcrumbs />
+        </div>
+      )}
+    </>
   );
 }

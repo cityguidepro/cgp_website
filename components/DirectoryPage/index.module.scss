@@ -5,7 +5,7 @@
   margin: 4px 0 12px;
 }
 .secondary {
-  margin-top: 8px;
+  margin-top: var(--space-1);
 }
 .filters > label {
   max-width: 340px;
@@ -16,7 +16,7 @@
   overflow-wrap: anywhere;
 }
 .identity h2 {
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   line-height: 1.4;
   font-weight: 650;
   margin-bottom: 3px;
@@ -52,14 +52,14 @@
   gap: 4px 8px;
   padding: 8px 0;
   overflow: visible;
-  font-size: 1.4rem;
+  font-size: var(--text-body);
 }
 .categories.categories a {
   display: flex;
   align-items: center;
   color: var(--color-gray600);
   text-decoration: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   flex: none;
   flex-direction: row;
   min-height: 44px;
@@ -83,13 +83,13 @@
 .count {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-1);
 }
 .meta,
 .tags,
 .count {
   flex-wrap: wrap;
-  font-size: 1.4rem;
+  font-size: var(--text-body);
 }
 .toolbar {
   margin-inline-start: auto;
@@ -103,11 +103,11 @@
 .identity div > span {
   font-weight: 400;
   color: var(--color-gray600);
-  font-size: 1.4rem;
+  font-size: var(--text-body);
 }
 .identity {
-  margin-bottom: 16px;
-  gap: 12px;
+  margin-bottom: var(--space-2);
+  gap: var(--space-1-half);
 }
 .avatar {
   overflow: hidden;
@@ -116,11 +116,11 @@
   place-items: center;
   width: 46px;
   height: 46px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: #fff;
   border: 1px solid var(--color-divider);
   color: var(--color-kale700);
-  font-size: 2rem;
+  font-size: var(--text-heading);
   font-weight: 700;
 }
 .meta {
@@ -144,21 +144,21 @@
 }
 @media (max-width: 639px), (min-width: 801px) and (max-width: 1099px) {
   .categories.categories {
-    font-size: 1.3rem;
+    font-size: var(--text-sm);
   }
 }
 
 .intro {
-  margin-bottom: 12px;
+  margin-bottom: var(--space-1-half);
   font-size: 1.45rem;
   line-height: 1.6;
 }
 .contacts {
   display: flex;
-  gap: 12px;
+  gap: var(--space-1-half);
   flex-wrap: wrap;
   margin-bottom: 14px;
-  font-size: 1.4rem;
+  font-size: var(--text-body);
   overflow-wrap: anywhere;
 }
 .contacts a {
@@ -170,18 +170,18 @@
   display: inline-block;
   margin-left: 8px;
   padding: 2px 8px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: #fff1d6;
   color: #854b00;
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
   vertical-align: middle;
 }
 
 @media (max-width: 800px) {
   .categories.categories {
     position: static;
-    padding-block: 4px;
-    margin-bottom: 12px;
+    padding-block: var(--space-half);
+    margin-bottom: var(--space-1-half);
     gap: 6px;
     a { min-height: 36px; padding: 6px 10px; }
     svg, .categoryCount { display: none; }
@@ -189,10 +189,10 @@
   .heading.heading { margin-bottom: 10px; }
 }
 .categoryRail {
-  margin-bottom: 12px;
+  margin-bottom: var(--space-1-half);
 }
 .heading {
-  margin-bottom: 20px;
+  margin-bottom: var(--space-2-half);
   h1 {
     font-size: clamp(2rem, 2vw, 2.6rem);
     font-weight: 650;
@@ -200,7 +200,7 @@
   }
   p {
     margin-top: 6px;
-    font-size: 1.4rem;
+    font-size: var(--text-body);
     line-height: 1.6;
     color: var(--color-gray600);
   }
@@ -215,7 +215,7 @@
   }
   .submit {
     order: 1;
-    margin-top: 24px;
+    margin-top: var(--space-3);
   }
 }
 .submit {
@@ -226,7 +226,7 @@
   padding: 20px 24px;
   min-width: 0;
   overflow-wrap: anywhere;
-  font-size: 1.4rem;
+  font-size: var(--text-body);
 }
 .application strong {
   font-size: 1.7rem;
@@ -240,8 +240,8 @@
 .application form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-  margin-top: 12px;
+  gap: var(--space-1);
+  margin-top: var(--space-1-half);
 }
 .application form > button {
   width: 100%;
@@ -281,7 +281,7 @@
   overflow: auto;
 }
 .detail.detail {
-  padding: 24px;
+  padding: var(--space-3);
   font-size: 1.45rem;
   line-height: 1.65;
   overflow-wrap: anywhere;
@@ -318,7 +318,7 @@
   align-items: flex-start;
   gap: 6px;
   margin: 0 0 12px;
-  font-size: 1.4rem;
+  font-size: var(--text-body);
 }
 .address svg {
   flex: none;
@@ -391,7 +391,7 @@
 .detailIdentity {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-1-half);
   margin: 0 0 16px;
   > div { min-width: 0; }
   > a {
@@ -402,7 +402,7 @@
     place-items: center;
     width: 36px;
     height: 36px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     &:hover, &:focus-visible { background: var(--color-nav-hover); }
   }
 }
@@ -411,7 +411,7 @@
 }
 .detail .business > div {
   grid-template-columns: minmax(88px, 30%) minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--space-1-half);
 }
 .business dt {
   display: flex;
@@ -425,7 +425,7 @@
 
 .results.results {
   width: 100%;
-  gap: 16px;
+  gap: var(--space-2);
 }
 .results .count {
   margin: 0;
@@ -434,7 +434,7 @@
 .businessFilters {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-1);
   flex-wrap: wrap;
 }
 .toolbar {
@@ -503,24 +503,9 @@
 }
 .route {
   background: var(--color-main-bg);
-  padding: 12px;
-  border-radius: 8px;
-  margin-top: 8px;
-}
-.drawer {
-  background: var(--color-main-bg);
-  color: var(--color-gray800);
-  border: 0;
-  margin: 0 0 0 auto;
-  padding: 0;
-  width: min(520px, 100%);
-  height: 100dvh;
-  max-height: 100dvh;
-  max-width: 100%;
-  overscroll-behavior: contain;
-}
-.drawer::backdrop {
-  background: rgba(0, 0, 0, 0.38);
+  padding: var(--space-1-half);
+  border-radius: var(--radius-md);
+  margin-top: var(--space-1);
 }
 .drawerBar {
   position: sticky;
@@ -538,14 +523,11 @@
   overflow: hidden;
 }
 @media (max-width: 767px) {
-  .drawer {
-    width: 100%;
-  }
   .businessFilters > div {
     flex: 1 1 44%;
   }
   .detail.detail {
-    padding: 16px;
+    padding: var(--space-2);
   }
   .toolbar > div:first-child {
     width: 120px;
@@ -562,7 +544,7 @@
     min-width: 120px;
   }
   .detail.detail {
-    padding: 16px;
+    padding: var(--space-2);
   }
 }
 
@@ -572,9 +554,9 @@
 @media (max-width: 767px) {
   .moreFilters {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-1);
     color: var(--color-link);
-    font-size: 1.4rem;
+    font-size: var(--text-body);
   }
   .businessFilters.folded {
     display: none;
@@ -587,14 +569,14 @@
 
 @media (min-width: 801px) {
   .directory.directory {
-    --sidebar-width: 264px;
+    --sidebar-width: var(--sidebar-expanded);
     --directory-gutter: 24px;
     --directory-secondary-width: #{secondary.$width};
     padding-inline: calc(var(--directory-secondary-width) + var(--directory-gutter))
       var(--directory-gutter);
   }
   .directory.collapsed {
-    --sidebar-width: 72px;
+    --sidebar-width: var(--sidebar-folded);
   }
   .categoryRail {
     position: fixed;
@@ -611,7 +593,7 @@
     @include secondary.panel;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: var(--space-3);
     > * {
       flex: none;
     }
@@ -622,7 +604,7 @@
     transition: inset-inline-start 0.2s ease;
   }
   .categoryRail .application.application {
-    padding: 16px;
+    padding: var(--space-2);
   }
   .categories.categories {
     position: static;
@@ -643,7 +625,7 @@
 .providerLinks {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-1);
   margin-block: 10px 16px;
 
   a {
@@ -652,11 +634,11 @@
     gap: 6px;
     padding: 8px 12px;
     border: 1px solid var(--color-divider);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--color-main-content-bg);
     color: var(--color-gray800);
     text-decoration: none;
-    font-size: 1.4rem;
+    font-size: var(--text-body);
     font-weight: 600;
 
     &:hover, &:focus-visible { background: var(--color-nav-hover); }
@@ -665,7 +647,7 @@
 }
 
 .profilePage {
-  max-width: 860px;
+  max-width: var(--max-page-width);
   margin-inline: auto;
   .detailIdentity {
     margin-top: 0;

@@ -9,11 +9,11 @@
 .banners .more {
   font-weight: bold;
   display: flex;
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
 }
 @media screen and (max-width: 420px) {
   .banners .more {
-    font-size: 1.4rem;
+    font-size: var(--text-body);
   }
 }
 .banners .more :global(button) {
@@ -26,7 +26,7 @@
 }
 
 .title {
-  font-size: 2.4rem;
+  font-size: var(--text-display);
   display: flex;
   align-items: center;
 }
@@ -46,7 +46,7 @@
 
 .moreLink {
   margin-left: auto;
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   font-weight: bold;
   color: var(--color-blueok);
   padding: 6px 12px;
@@ -59,10 +59,10 @@
 
 @media screen and (max-width: 47em) {
   .title {
-    font-size: 1.8rem;
+    font-size: var(--text-title);
   }
   .moreLink {
-    font-size: 1.4rem;
+    font-size: var(--text-body);
   }
 }
 

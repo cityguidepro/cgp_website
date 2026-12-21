@@ -9,7 +9,7 @@
   margin-right: 1.6rem;
 }
 .name {
-  font-size: 2rem;
+  font-size: var(--text-heading);
   font-weight: bold;
 }
 
@@ -28,7 +28,7 @@
 }
 .count {
   margin-left: 1rem;
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
   line-height: 1;
   color: var(--color-text-gray-light);
 }

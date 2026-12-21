@@ -14,12 +14,12 @@
   color: #fff;
 }
 .brand {
-  padding: 8px;
+  padding: var(--space-1);
   display: flex;
   align-items: center;
   gap: 10px;
   color: #fff;
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
 }
 .page > aside nav {
   margin-top: 28px;
@@ -74,12 +74,12 @@
 .content {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 32px;
+  padding: var(--space-4);
 }
 .toolbar {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-2);
 }
 .toolbar label {
   width: 300px;
@@ -87,9 +87,9 @@
   padding: 0 10px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-1);
   border: 1px solid var(--color-gray300);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-main-content-bg);
 }
 .toolbar input {
@@ -107,7 +107,7 @@
   align-items: center;
   gap: 7px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-blue600);
   color: #fff;
   font-weight: 700;
@@ -116,7 +116,7 @@
 .sections,
 .editor {
   border: 1px solid var(--color-divider);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--color-main-content-bg);
   overflow: hidden;
 }
@@ -157,8 +157,8 @@
 .published,
 .draft {
   padding: 4px 8px;
-  border-radius: 999px;
-  font-size: 1.2rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 .published {
@@ -170,10 +170,10 @@
   color: var(--color-gray600);
 }
 .sections {
-  margin-top: 24px;
+  margin-top: var(--space-3);
 }
 .sections > header {
-  padding: 20px;
+  padding: var(--space-2-half);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -181,19 +181,19 @@
 }
 .sections p,
 .editor header p {
-  margin-top: 4px;
+  margin-top: var(--space-half);
   color: var(--color-gray500);
 }
 .sections form {
   display: flex;
-  gap: 8px;
+  gap: var(--space-1);
 }
 .sections input,
 .fields input,
 .fields select,
 .fields textarea {
   border: 1px solid var(--color-gray300);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px;
   background: var(--color-main-content-bg);
   color: var(--color-gray800);
@@ -205,7 +205,7 @@
   background: var(--color-divider);
 }
 .sections article {
-  padding: 16px;
+  padding: var(--space-2);
   display: flex;
   justify-content: space-between;
   background: var(--color-main-content-bg);
@@ -235,7 +235,7 @@
   padding: 22px;
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  gap: 16px;
+  gap: var(--space-2);
 }
 .fields label {
   display: grid;
@@ -254,13 +254,13 @@
 .composer > div {
   padding: 22px;
   display: grid;
-  gap: 8px;
+  gap: var(--space-1);
 }
 .composer textarea {
   min-height: 520px;
-  padding: 16px;
+  padding: var(--space-2);
   border: 1px solid var(--color-gray300);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: #102f33;
   color: #eef7f7;
   font: 1.35rem/1.65 ui-monospace, monospace;
@@ -272,9 +272,9 @@
   font-weight: 700;
 }
 .composer article {
-  padding: 20px;
+  padding: var(--space-2-half);
   border: 1px solid var(--color-divider);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   line-height: 1.75;
   overflow: auto;
 }
@@ -305,7 +305,7 @@
   width: min(440px, calc(100% - 32px));
   padding: 36px;
   display: grid;
-  gap: 16px;
+  gap: var(--space-2);
   border-radius: 14px;
   background: var(--color-main-content-bg);
 }
@@ -346,7 +346,7 @@
   }
   .page > aside nav {
     display: flex;
-    margin-top: 12px;
+    margin-top: var(--space-1-half);
   }
   .page > aside > div {
     display: none;
@@ -355,13 +355,13 @@
     margin-left: 0;
   }
   .content {
-    padding: 16px;
+    padding: var(--space-2);
   }
   .toolbar,
   .sections > header {
     align-items: stretch;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--space-1-half);
   }
   .toolbar label {
     width: 100%;
@@ -417,7 +417,7 @@
   height: 32px;
   padding: 0 9px;
   border: 1px solid var(--color-gray300);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-main-content-bg);
   color: var(--color-gray700);
 }
@@ -425,7 +425,7 @@
   min-height: 520px;
   padding: 18px;
   border: 1px solid var(--color-gray300);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-main-content-bg);
   color: var(--color-gray800);
   line-height: 1.75;
@@ -447,7 +447,7 @@
 .sectionActions {
   display: flex !important;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-half);
 }
 .sectionActions button:first-child {
   color: var(--color-blue600);
@@ -463,7 +463,7 @@
 .sectionEditor label {
   display: grid;
   gap: 5px;
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 .sectionEditor input,
@@ -491,11 +491,11 @@
 }
 .settingsPanel {
   max-width: 720px;
-  padding: 24px;
+  padding: var(--space-3);
   display: grid;
   gap: 18px;
   border: 1px solid var(--color-divider);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--color-main-content-bg);
 }
 .settingsPanel header p {
@@ -512,7 +512,7 @@
 .settingsPanel select {
   padding: 11px;
   border: 1px solid var(--color-gray300);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-main-content-bg);
   color: var(--color-gray800);
 }
@@ -528,7 +528,7 @@
   align-items: center;
   gap: 7px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-blue600);
   color: #fff;
   font-weight: 700;
@@ -544,8 +544,8 @@
 }
 .sections > div {
   grid-template-columns: 1fr;
-  padding: 12px;
-  gap: 8px;
+  padding: var(--space-1-half);
+  gap: var(--space-1);
   background: var(--color-gray100);
 }
 .sections article {
@@ -553,14 +553,14 @@
   padding: 12px 14px;
   align-items: center;
   border: 1px solid var(--color-divider);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 .sections article:hover {
   border-color: var(--color-gray300);
   background: var(--color-gray100);
 }
 .sections article span:first-child {
-  gap: 4px;
+  gap: var(--space-half);
 }
 .sections article small {
   font-size: 1.15rem;
@@ -568,7 +568,7 @@
 .sectionActions button {
   height: 32px;
   padding: 0 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 .sectionActions button:hover {
   background: var(--color-blue100);
@@ -583,7 +583,7 @@
 .editorHeading {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-1-half);
 }
 .editorHeading > span {
   width: 40px;
@@ -603,18 +603,18 @@
 }
 .editorTabs {
   margin: 0 22px;
-  padding: 4px;
+  padding: var(--space-half);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
+  gap: var(--space-half);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-gray100);
 }
 .editorTabs button {
   padding: 9px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 .editorTabs .selectedTab {
   border: 0;
@@ -648,7 +648,7 @@
   margin: 14px 22px 22px;
   min-height: 360px;
   border: 1px solid var(--color-divider);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-main-content-bg);
 }
 .previewPane article {
@@ -656,7 +656,7 @@
 }
 .editor footer {
   justify-content: flex-end;
-  gap: 12px;
+  gap: var(--space-1-half);
 }
 .editor footer > span {
   margin-right: auto;
@@ -670,13 +670,13 @@
 .preferencesPanel {
   max-width: 900px;
   border: 1px solid var(--color-divider);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--color-main-content-bg);
   overflow: hidden;
 }
 .profilePanel > header,
 .preferencesPanel > header {
-  padding: 24px;
+  padding: var(--space-3);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -697,7 +697,7 @@
   color: var(--color-blue600);
 }
 .profileGrid {
-  padding: 24px;
+  padding: var(--space-3);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
@@ -713,7 +713,7 @@
 .preferenceGrid select {
   padding: 11px;
   border: 1px solid var(--color-gray300);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-main-content-bg);
   color: var(--color-gray800);
 }
@@ -736,25 +736,25 @@
   align-items: center;
   gap: 7px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-blue600);
   color: #fff;
   font-weight: 700;
 }
 .preferencesPanel > section {
-  padding: 24px;
+  padding: var(--space-3);
   border-top: 1px solid var(--color-divider);
 }
 .preferencesPanel > section:first-of-type {
   border-top: 0;
 }
 .preferencesPanel h3 {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-2);
 }
 .preferenceGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: var(--space-2);
 }
 .preferenceGrid label > span {
   height: 42px;
@@ -800,7 +800,7 @@
 
 .visualComposer {
   display: grid;
-  gap: 8px;
+  gap: var(--space-1);
 }
 .visualComposer > small {
   color: var(--color-gray500);
@@ -817,7 +817,7 @@
   top: 0;
   z-index: 5;
   margin: 0;
-  padding: 8px;
+  padding: var(--space-1);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -843,10 +843,10 @@
   height: 32px;
   padding: 0 8px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-gray700);
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
 }
 .toolbarGroup button:hover,
 .toolbarGroup select:hover {
@@ -860,9 +860,9 @@
 }
 .tiptapContent {
   min-height: 500px;
-  padding: 24px;
+  padding: var(--space-3);
   color: var(--color-gray800);
-  font-size: 1.5rem;
+  font-size: var(--text-md);
   line-height: 1.75;
   outline: 0;
 }
@@ -889,8 +889,8 @@
 }
 .tiptapContent pre {
   margin: 16px 0;
-  padding: 16px;
-  border-radius: 8px;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
   background: #102f33;
   color: #eff8f8;
   overflow-x: auto;
@@ -949,7 +949,7 @@
   top: 50px;
   left: 16px;
   width: min(420px, calc(100% - 32px));
-  padding: 16px;
+  padding: var(--space-2);
   display: grid;
   gap: 10px;
   border: 1px solid var(--color-divider);
@@ -969,7 +969,7 @@
 .editorPopover > div {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--space-1);
 }
 .editorPopover button {
   height: 36px;
@@ -985,11 +985,11 @@
   color: #fff;
 }
 .imageUploadField {
-  padding: 12px;
+  padding: var(--space-1-half);
   display: grid;
   gap: 7px;
   border: 1px dashed var(--color-gray300);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-gray50);
   cursor: pointer;
 }
@@ -999,15 +999,15 @@
 }
 .imageUploadField input {
   width: 100%;
-  padding: 8px;
+  padding: var(--space-1);
   border: 1px solid var(--color-gray300);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-main-content-bg);
 }
 .imageUploadField small,
 .imageOr {
   color: var(--color-gray500);
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
 }
 .imageOr {
   display: block;
@@ -1020,7 +1020,7 @@
 }
 .editorLoading {
   min-height: 500px;
-  padding: 24px;
+  padding: var(--space-3);
   color: var(--color-gray500);
 }
 
@@ -1035,6 +1035,6 @@
   }
   .tiptapContent {
     min-height: 380px;
-    padding: 16px;
+    padding: var(--space-2);
   }
 }

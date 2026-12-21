@@ -6,28 +6,28 @@
   color: var(--color-gray800);
 }
 .channelNav {
-  margin: calc(var(--space-3) * -1) 0 var(--space-3);
-  background: transparent;
+  display: contents;
+  > :last-child { margin-bottom: var(--space-3); }
 }
 .panel {
   padding: var(--space-3);
   border: 1px solid var(--color-gray200);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-main-content-bg);
 }
 .title {
   margin: 0 0 8px;
-  font-size: 2.4rem;
+  font-size: var(--text-display);
   line-height: 1.4;
 }
 .subtle {
   color: var(--color-gray600);
-  font-size: 1.4rem;
+  font-size: var(--text-body);
 }
 .filters {
   margin-top: var(--space-2);
   display: flex;
-  gap: 8px;
+  gap: var(--space-1);
   flex-wrap: wrap;
 }
 .filters > * {
@@ -49,7 +49,7 @@
 }
 .agent {
   @include cards.hover-lift;
-  @include cards.surface(24px);
+  @include cards.surface(var(--space-3));
 }
 .agentHead {
   display: flex;
@@ -68,30 +68,24 @@
 .agent p {
   margin: var(--space-1) 0;
   color: var(--color-gray600);
-  font-size: 1.3rem;
+  font-size: var(--text-sm);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .agentMeta {
   display: flex;
-  gap: 8px;
-  font-size: 1.2rem;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
   color: var(--color-blue600);
 }
-.agent button,
-.primary {
+.channel .primary {
+  --button-height: calc(var(--control-height-md) - 2px);
   margin-top: var(--space-2);
-  width: 100%;
-  height: 38px;
-  border: 0;
-  border-radius: 4px;
-  background: var(--color-blue600);
-  color: #fff;
-  font-weight: 600;
+  border-radius: var(--radius-xs);
 }
 .newsList {
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--color-main-content-bg);
 }
@@ -106,7 +100,7 @@
 .news img {
   width: 160px;
   height: 108px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   object-fit: cover;
 }
 .newsBody {
@@ -114,13 +108,13 @@
   flex: 1;
 }
 .news h2 {
-  font-size: 1.8rem;
+  font-size: var(--text-title);
   line-height: 2.8rem;
 }
 .news p {
   margin: var(--space-1) 0;
   color: var(--color-gray600);
-  font-size: 1.4rem;
+  font-size: var(--text-body);
   line-height: 1.8rem;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -132,7 +126,7 @@
 }
 .article {
   padding: var(--space-4);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-main-content-bg);
 }
 .article h1 {
@@ -147,10 +141,10 @@
   width: 100%;
   max-height: 430px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 .articleContent {
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   line-height: 2;
 }
 .articleContent p {
@@ -158,7 +152,7 @@
 }
 .serviceHero {
   padding: var(--space-4);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-main-content-bg);
 }
 .serviceHero h1 {
@@ -172,14 +166,14 @@
 }
 .serviceCard {
   @include cards.hover-lift;
-  @include cards.surface(24px);
+  @include cards.surface(var(--space-3));
 }
 .serviceIcon {
   width: 42px;
   height: 42px;
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: #eaf3fa;
   color: var(--color-blue600);
 }
@@ -188,25 +182,25 @@
   margin-top: var(--space-2);
 }
 .serviceCard span {
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
   color: var(--color-gray600);
 }
 .section {
   margin-top: var(--space-4);
 }
 .sectionTitle {
-  margin-bottom: 16px;
-  font-size: 2.4rem;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-display);
 }
 .projects {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  gap: var(--space-2);
 }
 .project {
   @include cards.hover-lift;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-main-content-bg);
   text-align: center;
 }
@@ -217,16 +211,16 @@
 }
 .project strong {
   display: block;
-  padding: 16px;
+  padding: var(--space-2);
 }
 .contractors {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: var(--space-2);
 }
 .contractor {
   @include cards.hover-lift;
-  @include cards.surface(16px);
+  @include cards.surface(var(--space-2));
 }
 .contractorHead {
   display: flex;
@@ -236,14 +230,14 @@
 .contractorHead img {
   width: 54px;
   height: 54px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   object-fit: cover;
 }
 .rating {
   color: #e88a00;
 }
 .workSamples {
-  margin-top: 16px;
+  margin-top: var(--space-2);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-1);
@@ -269,7 +263,7 @@
     grid-template-columns: 1fr;
   }
   .news {
-    padding: 16px;
+    padding: var(--space-2);
   }
   .news img {
     width: 112px;

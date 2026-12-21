@@ -1,10 +1,10 @@
 .topics {
-  margin-bottom: 20px;
+  margin-bottom: var(--space-2-half);
 }
 .source {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-half);
   margin-left: auto;
   white-space: nowrap;
   color: var(--color-blue600);
@@ -12,7 +12,7 @@
 .story {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: var(--space-2);
   overflow-wrap: anywhere;
   > div {
     flex: 1;
@@ -37,7 +37,7 @@
 }
 .timestamp {
   color: var(--color-gray600);
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
 }
 .tag {
   align-self: flex-start;
@@ -45,12 +45,12 @@
   background: var(--color-gray200);
   color: var(--color-gray700);
   border-radius: var(--radius-sm);
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
 }
 @media (max-width: 540px) {
   .story {
     flex-direction: column-reverse;
-    gap: 12px;
+    gap: var(--space-1-half);
   }
   .story > img,
   .story > video {
@@ -59,34 +59,39 @@
   }
 }
 
+$rail-breakpoint: 1004px;
+
 .columns {
+  --rail-gap: var(--space-3);
+  --rail-width: clamp(300px, 100cqw - 680px - var(--rail-gap), 360px);
   container-type: inline-size;
   > div:first-child {
     min-width: 0;
     margin-inline: 0;
     width: 100%;
   }
-  @container (min-width: 1004px) {
+  @container (min-width: #{$rail-breakpoint}) {
     > div:first-child {
-      width: 680px;
+      width: calc(100% - var(--rail-gap) - var(--rail-width));
     }
   }
   display: flex;
-  gap: 24px;
+  gap: var(--rail-gap);
   align-items: flex-start;
 }
 .rail {
+  --rail-enabled: 0;
   display: none;
 }
-@container (min-width: 1004px) {
+@container (min-width: #{$rail-breakpoint}) {
+  .rail { --rail-enabled: 1; }
   .rail:not(:empty) {
     position: sticky;
     top: 88px;
     display: grid;
-    flex: 1;
+    flex: 0 0 var(--rail-width);
     min-width: 0;
-    max-width: 360px;
-    gap: 16px;
+    gap: var(--space-2);
   }
 }
 .ad {
@@ -95,8 +100,8 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
-  padding: 20px;
+  gap: var(--space-1-half);
+  padding: var(--space-2-half);
   aspect-ratio: 3 / 2;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -128,13 +133,13 @@
   }
   strong {
     display: block;
-    font-size: 1.6rem;
+    font-size: var(--text-lg);
     line-height: 1.4;
     text-shadow: 0 1px 3px rgb(0 0 0 / 65%);
   }
   svg {
     flex: none;
-    margin-bottom: 4px;
+    margin-bottom: var(--space-half);
   }
   .label {
     position: absolute;
@@ -143,16 +148,15 @@
     background: rgb(0 0 0 / 62%);
     border-radius: 5px;
     padding: 3px 8px;
-    font-size: 1.2rem;
+    font-size: var(--text-xs);
   }
 }
 
 .columns[data-page='docs'],
 .columns[data-page='knowledge'] {
   > div:first-child { flex: 1; }
-  @container (min-width: 1004px) {
+  @container (min-width: #{$rail-breakpoint}) {
     .rail:not(:empty) {
-      flex: 0 0 clamp(300px, 100cqw - 704px, 360px);
       top: calc(var(--reader-header-height) + var(--category-bar-height) + 24px);
     }
   }
@@ -167,5 +171,5 @@
   border: 1px dashed var(--color-gray300);
   background: var(--color-main-content-bg);
   color: var(--color-gray600);
-  font-size: 1.4rem;
+  font-size: var(--text-body);
 }

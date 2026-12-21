@@ -1,5 +1,6 @@
+import EmptyState from '@/components/EmptyState';
 import { AdColumns } from '@/components/News/AdRail';
-import Skeleton, { SlowLoad } from '@/components/Skeleton';
+import { FeedLoading, FeedError } from '@/components/FeedFeedback';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -251,23 +252,20 @@ export default function MarketPage() {
             </article>
           ))}
           {searching && !DEMO_CONTENT_ENABLED && !publishedProducts.length && (
-            <SlowLoad>
-              <div role="status" aria-label={t('正在加载帖子')}>
-                <Skeleton height={120} />
-              </div>
-            </SlowLoad>
+            <FeedLoading />
           )}
           {failed && !publishedProducts.length && !DEMO_CONTENT_ENABLED && (
-            <div role="alert">{t('加载失败')} <button onClick={retry}>{t('重试')}</button></div>
+            <FeedError retry={retry} />
           )}
           {!searching && !failed &&
             visiblePublished.length === 0 &&
             visibleProducts.length === 0 && (
-              <div className={styles.empty}>
-                <ShoppingBag size={28} />
-                <strong>{t('暂无该分类商品')}</strong>
-                <span>{t('可以切换到其他分类继续浏览')}</span>
-              </div>
+              <EmptyState
+                minimal
+                icon={<ShoppingBag size={28} />}
+                title={t('暂无该分类商品')}
+                description={t('可以切换到其他分类继续浏览')}
+              />
             )}
           {visibleProducts.map((product) => (
             <MarketProductCard key={product.id} product={product} />

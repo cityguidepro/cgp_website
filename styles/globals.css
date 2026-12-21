@@ -75,7 +75,39 @@
   --main-nav-height: 64px;
   --secondary-nav-height: 48px;
 
-  /* UI Kit foundations */
+  /* Shared foundations for the site and its component gallery. */
+  --font-ui: system-ui, 'PingFang SC', 'Helvetica Neue', Helvetica,
+    'Nimbus Sans L', Arial, 'Liberation Sans', 'Hiragino Sans GB',
+    'Source Han Sans CN', 'Source Han Sans SC', 'Microsoft YaHei',
+    'Wenquanyi Micro Hei', 'WenQuanYi Zen Hei', 'ST Heiti', SimHei,
+    'WenQuanYi Zen Hei Sharp', sans-serif;
+  --text-xs: 1.2rem;
+  --text-sm: 1.3rem;
+  --text-body: 1.4rem;
+  --text-md: 1.5rem;
+  --text-lg: 1.6rem;
+  --text-title: 1.8rem;
+  --text-heading: 2rem;
+  --text-display: 2.4rem;
+  --radius-xs: 4px;
+  --space-half: 4px;
+  --space-1-half: 12px;
+  --space-2-half: 20px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 5px rgba(20, 42, 46, 0.08);
+  --duration-ui: 150ms;
+  --dialog-backdrop: rgba(0, 0, 0, 0.38);
+  --dialog-overlay: rgba(0, 0, 0, 0.5);
+  --sidebar-expanded: 264px;
+  --sidebar-folded: 72px;
+  --page-gutter: var(--space-3);
+  --home-max-width: var(--max-page-width);
+  --tab-indicator: 3px;
+  --tab-height: 34px;
+  --action-danger: #b42318;
+  --control-radius: var(--radius-md);
+  --control-accent: var(--color-blue600);
+
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -92,7 +124,12 @@
   --control-height-lg: 46px;
 }
 
+@media (max-width: 800px) {
+  :root { --page-gutter: var(--space-2); --main-nav-height: 56px; }
+}
+
 html.dark-theme {
+  --control-accent: var(--color-blue600);
   color-scheme: dark;
   --color-gray100: #222d31;
   --color-gray200: #2b383d;
@@ -191,12 +228,8 @@ body {
   background: var(--color-main-bg);
   color: var(--color-main-text);
   line-height: 1.4;
-  font-size: 1.4rem;
-  font-family: system-ui, 'PingFang SC', 'Helvetica Neue', Helvetica,
-    'Nimbus Sans L', Arial, 'Liberation Sans', 'Hiragino Sans GB',
-    'Source Han Sans CN', 'Source Han Sans SC', 'Microsoft YaHei',
-    'Wenquanyi Micro Hei', 'WenQuanYi Zen Hei', 'ST Heiti', SimHei,
-    'WenQuanYi Zen Hei Sharp', sans-serif;
+  font-size: var(--text-body);
+  font-family: var(--font-ui);
 }
 
 :global(body.noscroll) {
@@ -332,7 +365,7 @@ input[type='search']::-webkit-search-decoration {
     textarea
   ) {
   border: 1px solid var(--color-gray300);
-  border-radius: var(--radius-md);
+  border-radius: var(--control-radius);
   background-color: var(--color-main-content-bg);
   color: var(--color-gray800);
   transition: border-color 150ms ease, box-shadow 150ms ease,
@@ -392,11 +425,14 @@ input[type='search']::-webkit-search-decoration {
 }
 
 @media (min-width: 1920px) {
-  :root { --max-page-width: 1360px; }
+  :root { --max-page-width: 1280px; --home-max-width: 1824px; }
 }
 
 .community-content {
-  width: min(100%, var(--max-page-width));
+  width: 100%;
+  max-width: var(--max-page-width);
+  min-width: 0;
+  box-sizing: border-box;
   margin-inline: auto;
 }
 

@@ -1,3 +1,4 @@
+@use '../../styles/controls';
 .search {
   width: 100%;
   min-height: var(--control-height-md);
@@ -5,19 +6,13 @@
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  border: 1px solid var(--color-gray300);
-  border-radius: var(--radius-md);
-  background: var(--color-main-content-bg);
   color: var(--color-gray500);
-  transition: border-color 150ms ease, box-shadow 150ms ease;
-}
-.search:hover {
-  border-color: var(--color-gray400);
-}
-.search:focus-within {
-  border-color: var(--color-blue600);
-  box-shadow: var(--focus-ring);
-  color: var(--color-blue600);
+  @include controls.field;
+  &:hover { border-color: var(--color-gray400); }
+  &:focus-within {
+    @include controls.focus;
+    color: var(--control-accent);
+  }
 }
 .search input {
   width: 100%;
@@ -43,7 +38,7 @@
   place-items: center;
   flex: 0 0 auto;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-gray500);
   cursor: pointer;

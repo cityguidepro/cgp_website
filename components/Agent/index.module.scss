@@ -48,8 +48,8 @@
 
 .profile h6 {
   color: var(--color-gray600);
-  margin-bottom: 8px;
-  font-size: 1.2rem;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-xs);
 }
 
 .profile p {
@@ -112,12 +112,12 @@
     background: var(--color-main-content-bg);
     box-shadow: 0px 1px 1px rgba(47, 57, 65, 0.25),
       0px 0px 1px rgba(47, 57, 65, 0.32);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     overflow: hidden;
   }
 
   h3 {
-    font-size: 2rem;
+    font-size: var(--text-heading);
     font-weight: bold;
   }
 
@@ -127,7 +127,7 @@
 
   footer p {
     color: var(--color-gray400);
-    font-size: 1.2rem;
+    font-size: var(--text-xs);
   }
 }
 
@@ -138,4 +138,4 @@
     }
   }
 }
-.profileState{min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--color-gray600)}.profileState strong{font-size:2rem;color:var(--color-gray800)}.profileState a{margin-top:8px;color:var(--color-blue600);font-weight:700}
+.profileState{min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--color-gray600)}.profileState strong{font-size:var(--text-heading);color:var(--color-gray800)}.profileState a{margin-top:var(--space-1);color:var(--color-blue600);font-weight:700}

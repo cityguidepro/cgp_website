@@ -28,8 +28,8 @@
   top: 64px;
   bottom: 0;
   left: 0;
-  width: 264px;
-  padding: 16px;
+  width: var(--sidebar-expanded);
+  padding: var(--space-2);
   display: flex;
   flex-direction: column;
   background: var(--color-gray100);
@@ -42,13 +42,13 @@
 }
 .sidebar a {
   min-height: 40px;
-  padding: 8px;
+  padding: var(--space-1);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-1);
   border-radius: 4px;
   color: var(--color-gray600);
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   font-weight: 600;
 }
 .sidebar a:hover,
@@ -83,7 +83,7 @@
 }
 .sidebarCollapsed {
   width: 72px;
-  padding-inline: 16px;
+  padding-inline: var(--space-2);
 }
 .sidebarCollapsed a {
   width: 40px;
@@ -95,11 +95,11 @@
   padding-left: 24px;
 }
 .main.mainCollapsed {
-  margin-left: 72px;
+  margin-left: var(--sidebar-folded);
 }
 .main {
-  margin-left: 264px;
-  padding: 88px 24px 48px;
+  margin-left: var(--sidebar-expanded);
+  padding: calc(var(--main-nav-height) + var(--page-gutter)) var(--page-gutter) 48px;
 }
 .main > .categoryIcons, .main > .filters, .main > .products {
   margin-inline: auto;
@@ -109,7 +109,7 @@
   width: min(var(--max-page-width), 100%);
   display: grid;
   grid-template-columns: repeat(10, minmax(72px, 1fr));
-  gap: 8px;
+  gap: var(--space-1);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -125,7 +125,7 @@
   background: transparent;
   color: var(--color-gray600);
   cursor: pointer;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 .categoryIcons button:hover { background: var(--color-main-content-bg); }
 .categoryIcons button.categoryActive {
@@ -150,52 +150,34 @@
   align-items: center;
   gap: 6px;
   color: var(--color-gray600);
-  font-size: 1.4rem;
+  font-size: var(--text-body);
   white-space: nowrap;
 }
 .products {
-  width: min(680px, 100%);
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-}
-.empty {
-  min-height: 180px;
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border: 1px dashed var(--color-gray300);
-  border-radius: 8px;
-  background: var(--color-main-content-bg);
-  color: var(--color-gray500);
-  text-align: center;
-}
-.empty strong {
-  margin-top: 6px;
-  color: var(--color-gray800);
+  gap: var(--space-3);
 }
 .card {
   @include cards.hover-lift;
-  @include cards.surface(16px);
+  @include cards.surface(var(--space-2));
   overflow: hidden;
 }
 .priceRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-1-half);
 }
 .priceRow div {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-1);
 }
 .priceRow strong {
   color: #d92d20;
-  font-size: 2rem;
+  font-size: var(--text-heading);
 }
 .priceRow del {
   color: var(--color-gray400);
@@ -203,14 +185,14 @@
 }
 .priceRow span {
   color: var(--color-gray600);
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   font-weight: 600;
 }
 .priceRow mark {
   padding: 0 3px;
   background: linear-gradient(transparent 52%, #cff9fe 52%);
   color: #088ab2;
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -220,31 +202,31 @@
 }
 .card h2 {
   margin-top: 2px;
-  font-size: 2rem;
+  font-size: var(--text-heading);
   line-height: 28px;
 }
 .productLink > p {
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   line-height: 24px;
 }
 .productImage {
   width: 320px;
   height: 320px;
-  margin-top: 16px;
+  margin-top: var(--space-2);
   display: block;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   object-fit: cover;
 }
 .author {
-  margin-top: 12px;
+  margin-top: var(--space-1-half);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-1);
 }
 .authorProfile {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-1);
   color: var(--color-gray800);
 }
 .authorProfile:hover strong {
@@ -257,13 +239,13 @@
 }
 .author span {
   color: var(--color-gray600);
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
 }
 .actions {
-  margin-top: 12px;
+  margin-top: var(--space-1-half);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--space-1);
 }
 .actions button {
   min-height: 36px;
@@ -273,10 +255,10 @@
   justify-content: center;
   gap: 6px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--color-gray600);
-  font-size: 1.4rem;
+  font-size: var(--text-body);
   font-weight: 600;
   cursor: pointer;
   transition: color 160ms ease, background 160ms ease, transform 120ms ease;
@@ -340,6 +322,6 @@
     align-items: flex-start;
   }
   .priceRow mark {
-    font-size: 1.3rem;
+    font-size: var(--text-sm);
   }
 }

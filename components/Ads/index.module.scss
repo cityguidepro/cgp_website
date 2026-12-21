@@ -13,12 +13,12 @@
   border-radius: 4px;
 }
 .h6 {
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   color: #012b30;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-1);
 }
 .a {
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   font-weight: bold;
   height: 40px;
   display: inline-block;

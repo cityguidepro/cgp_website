@@ -1,4 +1,4 @@
-import Breadcrumbs from './Breadcrumbs';
+import Breadcrumbs, { breadcrumbPlacement } from './Breadcrumbs';
 import TopbarSurface from '@/components/TopbarActions/TopbarSurface';
 import { communityModuleFor, communityModules, isCommunityEntryActive } from '@/utils/community-navigation';
 import React, { useEffect, useState } from 'react';
@@ -30,14 +30,18 @@ const Sidebar = React.createContext<boolean | null>(null);
 export const useSidebarExpanded = () => React.useContext(Sidebar) ?? true;
 export function CommunityFrame({ children }: Props) {
   const { pathname } = useRouter();
-  const showCrumbs =
-    pathname !== '/explore' &&
-    !['/ski-guide/resorts', '/ski-guide/rentals', '/ski-guide/coaches', '/local-service/community'].includes(pathname) &&
-    !pathname.startsWith('/post/');
+  const showCrumbs = breadcrumbPlacement(pathname) === 'frame';
   const [expanded, setExpanded] = useState(true);
+  const shell = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const update = () => shell.current?.toggleAttribute('data-scrolled', window.scrollY > 0);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
   return (
-    <div className={styles.shell}>
+    <div ref={shell} className={styles.shell}>
       <TopbarSurface className={styles.topbar}>
         <CommunityTopbarStart />
         <TopbarActions />
@@ -47,8 +51,7 @@ export function CommunityFrame({ children }: Props) {
         onToggle={() => setExpanded((v) => !v)}
       />
       {showCrumbs && (
-        <div className={expanded ? styles.trail : styles.trailCollapsed} data-route={pathname}
-          data-level={pathname.split('/').filter(Boolean).length === 1 ? 2 : 3}>
+        <div className={expanded ? styles.trail : styles.trailCollapsed}>
           <Breadcrumbs />
         </div>
       )}
@@ -70,7 +73,7 @@ export default function DockLayout({ children }: Props) {
     );
   return (
     <main className={`${styles.main} ${!expanded ? styles.mainCollapsed : ''}`}>
-      {children}
+      <div className="community-content">{children}</div>
     </main>
   );
 }

@@ -1,3 +1,4 @@
+import PageNavigation from '@/components/PageNavigation';
 import { AdColumns } from '@/components/News/AdRail';
 import { useTranslation } from 'next-i18next';
 import LegalFooterLinks from '@/components/LegalFooterLinks';
@@ -11,7 +12,6 @@ import {
   BookOpen,
   Car,
   Warehouse,
-  CaretLeft,
   CaretRight,
   Folder,
   X,
@@ -230,37 +230,18 @@ export default function Documentation({
       <span>{document.section_title}</span>
     </div>
   );
-  const pagination = (previousDocument || nextDocument) && (
-    <nav className={styles.pageNavigation} aria-label={t(knowledge ? '知识翻页' : '文档翻页')}>
-      {previousDocument ? (
-        <Link
-          href={`${root}/${previousDocument.slug}`}
-          className={styles.previousLink}
-        >
-          <CaretLeft />
-          <span>
-            <small>{t('上一篇')}</small>
-            <strong>{previousDocument.title}</strong>
-          </span>
-        </Link>
-      ) : (
-        <span />
-      )}
-      {nextDocument ? (
-        <Link
-          href={`${root}/${nextDocument.slug}`}
-          className={styles.nextLink}
-        >
-          <span>
-            <small>{t('下一篇')}</small>
-            <strong>{nextDocument.title}</strong>
-          </span>
-          <CaretRight />
-        </Link>
-      ) : (
-        <span />
-      )}
-    </nav>
+  const pagination = (
+    <PageNavigation
+      label={t(knowledge ? '知识翻页' : '文档翻页')}
+      previous={previousDocument && {
+        title: previousDocument.title,
+        href: `${root}/${previousDocument.slug}`,
+      }}
+      next={nextDocument && {
+        title: nextDocument.title,
+        href: `${root}/${nextDocument.slug}`,
+      }}
+    />
   );
   const article = document && (
     <article>

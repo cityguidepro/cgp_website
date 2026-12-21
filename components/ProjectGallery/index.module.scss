@@ -1,5 +1,5 @@
 .title {
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   font-weight: bold;
   margin: 8px 0;
 }
@@ -39,5 +39,5 @@
 
 .footer p {
   color: var(--color-gray400);
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
 }

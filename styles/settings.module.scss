@@ -2,7 +2,7 @@
 .help {
   padding: 6.4rem;
   min-height: 65vh;
-  font-size: 1.6rem;
+  font-size: var(--text-lg);
   h2 {
     font-weight: bold;
   }
@@ -15,7 +15,7 @@
     line-height: 1.6;
   }
 }
-.helpLinks { margin-top: 36px; }.helpLinks > h2 { margin-bottom: 14px; font-size: 2rem; }.helpLinks > div { display: flex; flex-direction: column; gap: 8px; }.helpLinks a { padding: 14px 16px; display: grid; grid-template-columns: 24px 1fr 18px; align-items: center; gap: 12px; border: 1px solid var(--color-gray200); border-radius: 8px; color: var(--color-gray700); }.helpLinks a:hover { border-color: var(--color-blue600); background: var(--color-gray100); }.helpLinks span { display: flex; flex-direction: column; }.helpLinks strong { font-size: 1.5rem; }.helpLinks small { margin-top: 3px; color: var(--color-gray500); font-size: 1.2rem; }
+.helpLinks { margin-top: 36px; }.helpLinks > h2 { margin-bottom: 14px; font-size: var(--text-heading); }.helpLinks > div { display: flex; flex-direction: column; gap: var(--space-1); }.helpLinks a { padding: 14px 16px; display: grid; grid-template-columns: 24px 1fr 18px; align-items: center; gap: var(--space-1-half); border: 1px solid var(--color-gray200); border-radius: var(--radius-md); color: var(--color-gray700); }.helpLinks a:hover { border-color: var(--color-blue600); background: var(--color-gray100); }.helpLinks span { display: flex; flex-direction: column; }.helpLinks strong { font-size: var(--text-md); }.helpLinks small { margin-top: 3px; color: var(--color-gray500); font-size: var(--text-xs); }
 
 // profile
 .forms {
@@ -23,7 +23,7 @@
   width: min(560px, 100%);
   margin-bottom: 56px;
   h3 {
-    font-size: 1.4rem;
+    font-size: var(--text-body);
     margin-bottom: 0.8rem;
   }
   form + form,
@@ -59,7 +59,7 @@
 .actions {
   --button-height: 40px;
 }
-.status { margin-top: 12px; color: var(--color-blue600); font-size: 1.4rem; }
+.status { margin-top: var(--space-1-half); color: var(--color-blue600); font-size: var(--text-body); }
 
 @media screen and (max-width: 860px) {
   .form {
@@ -94,7 +94,7 @@
   }
 }
 .title {
-  font-size: 1.4rem;
+  font-size: var(--text-body);
   margin-bottom: 0.8rem;
 }
 
@@ -125,7 +125,7 @@
     border: none !important;
     height: 40px;
     margin-left: 1px;
-    font-size: 1.6rem;
+    font-size: var(--text-lg);
     box-shadow: inset 2px 0 0 var(--color-gray300);
     border-radius: 0 !important;
   }
@@ -156,7 +156,7 @@
     padding: 0 1.4rem;
     height: 40px;
     border-radius: 4px;
-    font-size: 1.6rem;
+    font-size: var(--text-lg);
   }
   & :global(button) {
     --button-height: 40px;
@@ -197,7 +197,7 @@
   margin-bottom: 56px;
   h3 {
     @apply font-semibold;
-    font-size: 1.4rem;
+    font-size: var(--text-body);
     margin-bottom: 0.8rem;
   }
 

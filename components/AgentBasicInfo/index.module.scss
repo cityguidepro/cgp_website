@@ -15,7 +15,7 @@
 }
 
 .name {
-  font-size: 2rem;
+  font-size: var(--text-heading);
   font-weight: bold;
 }
 .name span {
@@ -36,7 +36,7 @@
 }
 .count {
   margin-left: 1rem;
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
   line-height: 1;
   color: var(--color-text-gray-light);
 }

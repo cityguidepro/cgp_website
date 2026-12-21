@@ -6,8 +6,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-md);
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+  border-radius: var(--control-radius);
+  transition: background-color var(--duration-ui) ease, border-color var(--duration-ui) ease, color var(--duration-ui) ease, box-shadow var(--duration-ui) ease, opacity var(--duration-ui) ease;
   vertical-align: middle;
   text-decoration: none;
   font-weight: 600;
@@ -48,8 +48,8 @@
 
 /* primary button */
 .button.filled {
-  background-color: var(--color-blue600);
-  border-color: var(--color-blue600);
+  background-color: var(--control-accent);
+  border-color: var(--control-accent);
   color: #fff;
   &:hover {
     background-color: var(--color-blueok);
@@ -61,9 +61,9 @@
 
 /* danger button */
 .button.danger {
-  color: #b42318;
-  border-color: color-mix(in srgb, #b42318 35%, var(--color-gray300));
-  &:hover { background: color-mix(in srgb, #b42318 8%, var(--color-main-content-bg)); border-color: #b42318; }
+  color: var(--action-danger);
+  border-color: color-mix(in srgb, var(--action-danger) 35%, var(--color-gray300));
+  &:hover { background: color-mix(in srgb, var(--action-danger) 8%, var(--color-main-content-bg)); border-color: var(--action-danger); }
 }
 
 .button.noBorder {
@@ -78,9 +78,9 @@
 .button.light {
   background-color: transparent;
   border: transparent;
-  color: var(--color-blue600);
+  color: var(--control-accent);
   a {
-    color: var(--color-blue600);
+    color: var(--control-accent);
   }
   &:hover {
     background-color: var(--color-blue100);
@@ -98,4 +98,11 @@
 .button.loading :global(.icon) {
   display: none;
 }
-.small{--button-height:var(--control-height-sm);font-size:1.25rem}.small .box{padding:4px 10px}.large{--button-height:var(--control-height-lg);font-size:1.5rem}.large .box{padding:8px 18px}.fullWidth{width:100%}.spinner{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:buttonSpin .7s linear infinite}@keyframes buttonSpin{to{transform:rotate(360deg)}}
+.small{--button-height:var(--control-height-sm);font-size:1.25rem}.small .box{padding:4px 10px}.large{--button-height:var(--control-height-lg);font-size:var(--text-md)}.large .box{padding:8px 18px}.fullWidth{width:100%}.spinner{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:buttonSpin .7s linear infinite}@keyframes buttonSpin{to{transform:rotate(360deg)}}
+
+.inlineAction {
+  font: inherit;
+  cursor: pointer;
+  &:hover { text-decoration: underline; }
+  &:disabled { opacity: .48; }
+}

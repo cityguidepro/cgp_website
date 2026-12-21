@@ -19,6 +19,7 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   border?: string;
   size?: 'small' | 'medium' | 'large';
   fullWidth?: boolean;
+  inlineAction?: boolean;
 };
 
 const Button: React.FC<Props> = ({
@@ -36,11 +37,12 @@ const Button: React.FC<Props> = ({
   color,
   border,
   size = 'medium',
+  inlineAction,
   fullWidth,
   ...props
 }) => {
   const customClassName = classnames(
-    styles.button,
+    inlineAction ? styles.inlineAction : styles.button,
     className ? className : '',
     filled ? styles.filled : '',
     loading ? styles.loading : '',
@@ -55,7 +57,7 @@ const Button: React.FC<Props> = ({
     '--button-bg': bg || undefined,
     '--button-border': border || undefined,
   } as React.CSSProperties;
-  const content = <span className={styles.box}>{loading && <span className={styles.spinner} aria-hidden="true" />}{children}</span>;
+  const content = inlineAction ? children : <span className={styles.box}>{loading && <span className={styles.spinner} aria-hidden="true" />}{children}</span>;
   if (href) return <Link href={href} target={target} rel={rel} className={customClassName} style={style}>{content}</Link>;
   return <button {...props} disabled={props.disabled || loading} aria-busy={loading || undefined} className={customClassName} style={style}>{content}</button>;
 };

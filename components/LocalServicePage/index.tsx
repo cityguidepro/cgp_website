@@ -1,3 +1,4 @@
+import Button from '@/components/Button';
 import { useTranslation } from 'next-i18next';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import Link from 'next/link';
@@ -42,7 +43,7 @@ export default function LocalServicePage() {
           <div className={styles.filters}>
             <input placeholder={t('需要什么服务？')} />
             <input placeholder={t('城市或邮编')} />
-            <button className={styles.primary}>{t('搜索服务')}</button>
+            <Button type="button" filled fullWidth className={styles.primary}>{t('搜索服务')}</Button>
           </div>
         </section>
         <section className={styles.section}>
@@ -92,18 +93,9 @@ export default function LocalServicePage() {
           </div>
         </section>
         <section className={styles.section}>
-          <Link
-            className={styles.primary}
-            style={{
-              display: 'inline-flex',
-              width: 'auto',
-              padding: '0 20px',
-              alignItems: 'center',
-            }}
-            href="/local-service/contractors"
-          >
+          <Button filled className={styles.primary} href="/local-service/contractors">
             {t('浏览全部本地承包商')}
-          </Link>
+          </Button>
         </section>
       </div>
     </DockLayout>

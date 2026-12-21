@@ -1,3 +1,4 @@
+import Button from '@/components/Button';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
@@ -78,7 +79,7 @@ export function ContractorCard({
         <img src="/figma/home/bathroom.jpg" alt="浴室翻新" />
         <img src="/figma/home/house.jpg" alt="房屋项目" />
       </div>
-      <button className={styles.primary}>{t('获取报价')}</button>
+      <Button type="button" filled fullWidth className={styles.primary}>{t('获取报价')}</Button>
     </article>
   );
 }
