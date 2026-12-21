@@ -1,0 +1,163 @@
+/* Generated from tokens.json. Run pnpm tokens; do not edit directly. */
+:root, [data-theme="light"] {
+  --cgp-canvas: #ffffff;
+  --cgp-surface: #ffffff;
+  --cgp-surface-raised: #fafafa;
+  --cgp-text: #17191D;
+  --cgp-text-muted: #60646B;
+  --cgp-border: #E3E5E2;
+  --cgp-action: #347356;
+  --cgp-action-hover: #285D43;
+  --cgp-on-action: #ffffff;
+  --cgp-action-soft: #CEF4CE;
+  --cgp-success: #047857;
+  --cgp-warning: #92400e;
+  --cgp-danger: #be123c;
+  --cgp-info: #0369a1;
+  --cgp-focus: #0284c7;
+  --cgp-brand: #347356;
+  --cgp-radius-none: 0px;
+  --cgp-radius-sm: 4px;
+  --cgp-radius-md: 8px;
+  --cgp-radius-lg: 12px;
+  --cgp-radius-xl: 16px;
+  --cgp-radius-2xl: 24px;
+  --cgp-radius-feature: 28px;
+  --cgp-radius-3xl: 32px;
+  --cgp-radius-full: 9999px;
+}
+[data-theme="dark"] {
+  --cgp-canvas: #121316;
+  --cgp-surface: #1C1E22;
+  --cgp-surface-raised: #25272C;
+  --cgp-text: #F5F5F2;
+  --cgp-text-muted: #B2B6BD;
+  --cgp-border: #35383E;
+  --cgp-action: #8DD6AD;
+  --cgp-action-hover: #a7f3d0;
+  --cgp-on-action: #14271D;
+  --cgp-action-soft: #244735;
+  --cgp-success: #6ee7b7;
+  --cgp-warning: #fcd34d;
+  --cgp-danger: #fda4af;
+  --cgp-info: #7dd3fc;
+  --cgp-focus: #38bdf8;
+  --cgp-brand: #8DD6AD;
+  --cgp-radius-none: 0px;
+  --cgp-radius-sm: 4px;
+  --cgp-radius-md: 8px;
+  --cgp-radius-lg: 12px;
+  --cgp-radius-xl: 16px;
+  --cgp-radius-2xl: 24px;
+  --cgp-radius-feature: 28px;
+  --cgp-radius-3xl: 32px;
+  --cgp-radius-full: 9999px;
+}
+
+/* Opt-in component profiles; no Tailwind dependency. */
+.cgp-theme-cgp, [data-cgp-theme="cgp"] {
+  --cgp-canvas: #ffffff;
+  --cgp-surface: #ffffff;
+  --cgp-surface-raised: #fafafa;
+  --cgp-text: #17191D;
+  --cgp-text-muted: #60646B;
+  --cgp-border: #E3E5E2;
+  --cgp-action: #347356;
+  --cgp-action-hover: #285D43;
+  --cgp-on-action: #ffffff;
+  --cgp-action-soft: #CEF4CE;
+  --cgp-success: #047857;
+  --cgp-warning: #92400e;
+  --cgp-danger: #be123c;
+  --cgp-info: #0369a1;
+  --cgp-focus: #0284c7;
+  --cgp-font-family: 'PingFang SC', 'PingFang TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cgp-font-size: 14px;
+  --cgp-line-height: 1.6;
+  --cgp-radius-button: 8px;
+  --cgp-radius-input: 8px;
+  --cgp-radius-card: 8px;
+  --cgp-border-button: 1px;
+  --cgp-shadow-button: none;
+  --cgp-shadow-card: 0 2px 3px rgb(0 0 0 / 0.04);
+  --cgp-button-min-height: 0px;
+  --cgp-input-min-height: 40px;
+  --cgp-input-padding: 8px 12px;
+  --cgp-card-padding: 16px;
+  --cgp-motion-duration: 150ms;
+  --cgp-motion-easing: ease;
+  --cgp-content-gutter: 24px;
+  --cgp-breakpoint-mobile: 767px;
+}
+.dark .cgp-theme-cgp, .cgp-theme-cgp.dark, .cgp-theme-cgp.theme-dark, .theme-dark .cgp-theme-cgp, [data-theme="dark"] [data-cgp-theme="cgp"], [data-cgp-theme="cgp"][data-theme="dark"] {
+  --cgp-canvas: #121316;
+  --cgp-surface: #1C1E22;
+  --cgp-surface-raised: #25272C;
+  --cgp-text: #F5F5F2;
+  --cgp-text-muted: #B2B6BD;
+  --cgp-border: #35383E;
+  --cgp-action: #8DD6AD;
+  --cgp-action-hover: #a7f3d0;
+  --cgp-on-action: #14271D;
+  --cgp-action-soft: #244735;
+  --cgp-success: #6ee7b7;
+  --cgp-warning: #fcd34d;
+  --cgp-danger: #fda4af;
+  --cgp-info: #7dd3fc;
+  --cgp-focus: #38bdf8;
+  --cgp-font-family: 'PingFang SC', 'PingFang TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cgp-font-size: 14px;
+  --cgp-line-height: 1.6;
+  --cgp-radius-button: 8px;
+  --cgp-radius-input: 8px;
+  --cgp-radius-card: 8px;
+  --cgp-border-button: 1px;
+  --cgp-shadow-button: none;
+  --cgp-shadow-card: 0 2px 3px rgb(0 0 0 / 0.04);
+  --cgp-button-min-height: 0px;
+  --cgp-input-min-height: 40px;
+  --cgp-input-padding: 8px 12px;
+  --cgp-card-padding: 16px;
+  --cgp-motion-duration: 150ms;
+  --cgp-motion-easing: ease;
+  --cgp-content-gutter: 24px;
+  --cgp-breakpoint-mobile: 767px;
+}
+:root {
+  --cgp-font-family: 'PingFang SC', 'PingFang TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cgp-font-size: 14px;
+  --cgp-line-height: 1.6;
+  --cgp-radius-button: 8px;
+  --cgp-radius-input: 8px;
+  --cgp-radius-card: 8px;
+  --cgp-border-button: 1px;
+  --cgp-shadow-button: none;
+  --cgp-shadow-card: 0 2px 3px rgb(0 0 0 / 0.04);
+  --cgp-button-min-height: 0px;
+  --cgp-input-min-height: 40px;
+  --cgp-input-padding: 8px 12px;
+  --cgp-card-padding: 16px;
+  --cgp-motion-duration: 150ms;
+  --cgp-motion-easing: ease;
+  --cgp-content-gutter: 24px;
+  --cgp-breakpoint-mobile: 767px;
+}
+:root.dark-theme, :root[data-theme="dark"] {
+  --cgp-font-family: 'PingFang SC', 'PingFang TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cgp-font-size: 14px;
+  --cgp-line-height: 1.6;
+  --cgp-radius-button: 8px;
+  --cgp-radius-input: 8px;
+  --cgp-radius-card: 8px;
+  --cgp-border-button: 1px;
+  --cgp-shadow-button: none;
+  --cgp-shadow-card: 0 2px 3px rgb(0 0 0 / 0.04);
+  --cgp-button-min-height: 0px;
+  --cgp-input-min-height: 40px;
+  --cgp-input-padding: 8px 12px;
+  --cgp-card-padding: 16px;
+  --cgp-motion-duration: 150ms;
+  --cgp-motion-easing: ease;
+  --cgp-content-gutter: 24px;
+  --cgp-breakpoint-mobile: 767px;
+}

@@ -1,3 +1,4 @@
+import { CgpTextarea } from '@/shared/cgp/controls';
 import React from 'react';
 import styles from './index.module.scss';
 
@@ -13,7 +14,7 @@ const TextArea: React.FC<Props> = ({ children, value, onUpdate, ...props }) => {
     onUpdate(value);
   };
   return (
-    <textarea
+    <CgpTextarea
       className={styles.textarea}
       value={value}
       onChange={handleChange}

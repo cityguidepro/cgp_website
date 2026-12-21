@@ -1,3 +1,4 @@
+import { CgpInput } from '@/shared/cgp/controls';
 import React from 'react';
 import styles from './index.module.scss';
 
@@ -25,7 +26,7 @@ const TextInput: React.FC<Props> = ({
     return (
       <div className={styles.box}>
         <span>{label}</span>
-        <input
+        <CgpInput
           className={styles.input}
           type="text"
           value={value}
@@ -36,7 +37,7 @@ const TextInput: React.FC<Props> = ({
     );
   }
   return (
-    <input
+    <CgpInput
       className={styles.input}
       type="text"
       value={value}
