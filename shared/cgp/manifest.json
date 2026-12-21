@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "version": "0.1.0",
-  "revision": "11b0df3cf6c3452cd88afc7f22a6acd05a20d2cf789492a4d04711a223fba738",
+  "revision": "13dca350c4c4c80d3048f492e287fc35f079353079dc75d838048a68cc120205",
   "files": {
     "Admin.tsx": "257909d6f6338a596bbf54281ce6186918e19fe381219f2171a24499bf4811b5",
     "Button.tsx": "90cd46475841122bdbe13e74106722f7edc83a438bfd90972bd3e9db263f9a76",
     "admin.css": "738fd2b2fb33fb409e410ec17e6182829f622e8da4b0fedb6a76c29df8ee667f",
     "controls.tsx": "8deacd869d8244bc346747568c168b0b913193f3e8d944e9bda254d7a79bee0b",
     "controls.css": "ca641cecaf12c17ad96224048efad0afb711bb246733e2f147998ad2acf24814",
-    "theme.css": "680e73b9105df684c2c8af8a89569b76e49f5c91567e74e0fcc5ecad9f47bd19"
+    "theme.css": "fb7658122a5aecf17a62eeb5015f22cdfccd11da78b2fef96c949591cea9a8b7"
   }
 }
