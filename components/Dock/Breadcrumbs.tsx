@@ -29,6 +29,7 @@ const labels: Record<string, string> = {
 
 // Channel tabs are peers, even when their URLs contain multiple segments.
 export function breadcrumbPlacement(pathname: string) {
+  if (pathname.startsWith('/ski-guide/learn/')) return 'none';
   if (pathname.startsWith('/post/')) return 'article';
   if (/^\/(real-estate|ski-guide|local-service)(?:\/|$)/.test(pathname)) {
     return pathname.includes('[') ? 'below-tabs' : 'none';

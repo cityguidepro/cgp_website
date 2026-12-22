@@ -5,6 +5,7 @@ import SecondaryNav from '@/components/SecondaryNav';
 const items = [
   ['/ski-guide', '滑雪指南'],
   ['/ski-guide/resorts', '雪场'],
+  ['/ski-guide/learn', '滑雪知识'],
   ['/ski-guide/rentals', '装备租赁'],
   ['/ski-guide/coaches', '滑雪教练'],
   ['/ski-guide/industry', '滑雪行业'],

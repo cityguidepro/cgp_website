@@ -2,29 +2,10 @@ import Button from '@/components/Button';
 import { useTranslation } from 'next-i18next';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import Link from 'next/link';
-import {
-  AirplaneTilt,
-  Car,
-  Drop,
-  House,
-  Lightning,
-  PaintBrush,
-  Tree,
-  Wind,
-} from '@/components/icons';
+import { services } from './services';
 import DockLayout from '@/components/Dock/Layout';
 import LocalServiceNav from '@/components/LocalServiceNav';
 import styles from '@/styles/channels.module.scss';
-const services = [
-  ['水管维修', Drop],
-  ['电工服务', Lightning],
-  ['暖气空调', Wind],
-  ['房屋装修', House],
-  ['油漆粉刷', PaintBrush],
-  ['园艺维护', Tree],
-  ['汽车服务', Car],
-  ['搬家清洁', AirplaneTilt],
-] as const;
 const projects = ['厨房翻新', '浴室翻新', '地下室装修', '新屋建造'];
 export default function LocalServicePage() {
   const { t } = useTranslation('common');

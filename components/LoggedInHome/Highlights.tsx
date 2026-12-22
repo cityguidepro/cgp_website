@@ -1,3 +1,4 @@
+import { services } from '@/components/LocalServicePage/services';
 import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
 import usePublishedPosts from '@/hooks/usePublishedPosts';
@@ -32,8 +33,17 @@ export function LocalLinks() {
     {!!posts.length && <Group title="找搭子" href="/pal">{posts.map(p =>
       <Link key={p.id} href={'/pal/'+p.id}>{p.title}</Link>)}</Group>}
     <Group title="本地服务" href="/local-service">
+      <div className={styles.serviceGrid}>
+        {services.map(([label, Icon]) => (
+          <Link key={label} href={{pathname:'/local-service/contractors',query:{service:label}}}>
+            <Icon size={19} aria-hidden="true" />{t(label)}
+          </Link>
+        ))}
+      </div>
+      <div className={styles.moreLinks}>
       <Link href="/local-service/contractors">{t('本地承包商')} →</Link>
       <Link href="/local-service/community">{t('装修帖子')} →</Link>
+      </div>
     </Group>
   </>;
 }
@@ -42,13 +52,26 @@ export function CommunityHighlights({ posts }: {posts:DemoPost[]}) {
   const { t } = useTranslation('common');
   return <>
     {!!posts.length && <Group title="社区动态" href="/explore?tab=latest">
-      {posts.slice(0,3).map(p => <Link key={p.id} href={'/post/'+p.id}>{p.title}</Link>)}
+      {posts.slice(0,3).map(p => <Link key={p.id} href={'/post/'+p.id} className={styles.activity}>
+        <strong>{p.title}</strong>
+        {p.tag && <small>#{p.tag}</small>}
+        {p.description && p.description !== p.title && <span>{p.description}</span>}
+      </Link>)}
     </Group>}
     <Group title="滑雪指南" href="/ski-guide/resorts">
       <div className={styles.mountains}>
-        {resortCards.slice(0,3).map(r => <Link key={r.id} href={'/ski-guide/resorts/'+r.id}>
-          <strong>{r.name}</strong><small>{r.totalTrails} {t('雪道')} · {r.totalLifts} {t('缆车')}</small>
+        {resortCards.slice(0,3).map(r => <Link key={r.id} href={'/ski-guide/resorts/'+r.slug}>
+          <strong>{r.name}</strong>
+          <small>{r.nameZh} · {r.city}</small>
+          <small>{r.totalTrails} {t('雪道')} · {r.totalLifts} {t('缆车')}</small>
+          <small>{t('垂直落差')} {r.verticalDrop} m</small>
+          {r.beginnerPercentage != null && <span className={styles.terrain}>{t('初级雪道')} {r.beginnerPercentage}%</span>}
         </Link>)}
+      </div>
+      <div className={styles.moreLinks}>
+        <Link href="/ski-guide/learn/">{t('滑雪知识')} →</Link>
+        <Link href="/ski-guide/rentals/">{t('装备租赁')} →</Link>
+        <Link href="/ski-guide/coaches/">{t('滑雪教练')} →</Link>
       </div>
     </Group>
   </>;
