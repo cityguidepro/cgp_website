@@ -155,10 +155,18 @@
 
 .reading {
   display: grid;
-  grid-template-columns: 252px minmax(0, 1fr);
+  grid-template-columns: minmax(196px, 21%) minmax(0, 1fr) minmax(164px, 17%);
   gap: var(--space-3);
   align-items: start;
-  @media (max-width: 1050px) {
+  @media (min-width: 1201px) {
+    > aside {
+      grid-area: 1 / 3;
+    }
+    > article {
+      grid-area: 1 / 2;
+    }
+  }
+  @media (max-width: 1200px) {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
     article {
@@ -169,7 +177,7 @@
 .directory {
   @include cards.surface(var(--space-2));
   font-size: var(--text-body);
-  @media (min-width: 1051px) {
+  @media (min-width: 1201px) {
     position: sticky;
     top: 128px;
     max-height: calc(100dvh - 152px);
@@ -217,13 +225,5 @@
   }
   details summary {
     padding: 8px 0;
-  }
-}
-.outline {
-  margin-top: var(--space-2);
-  border-top: 1px solid var(--color-gray200);
-  padding-top: var(--space-2);
-  @media (max-width: 1050px) {
-    display: none;
   }
 }

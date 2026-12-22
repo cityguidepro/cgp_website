@@ -84,10 +84,12 @@ function Rich({ node: n }: { node: Block }): JSX.Element {
 export default function Learn({ data, chapter }: LearnProps) {
   const cat = data?.categories.find((c) => c.slug === chapter);
   const d = data?.detail;
+  const outline = useRef<HTMLDetailsElement>(null);
   const catalog = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    const screen = window.matchMedia('(min-width: 1051px)');
+    const screen = window.matchMedia('(min-width: 1201px)');
     const sync = () => {
+      if (outline.current) outline.current.open = screen.matches;
       if (catalog.current) catalog.current.open = screen.matches;
     };
     sync();
@@ -262,18 +264,22 @@ export default function Learn({ data, chapter }: LearnProps) {
                       })}
                     </div>
                   </details>
-                  <div className={css.outline}>
-                    <strong>本篇目录</strong>
-                    {d.content.root.children?.map(
-                      (node, i) =>
-                        node.type === 'heading' && (
-                          <a key={i} href={'#part-' + i}>
-                            <Rich node={{ ...node, type: 'root' }} />
-                          </a>
-                        ),
-                    )}
-                  </div>
                 </nav>
+                <aside aria-label="本篇目录" className={css.directory}>
+                  <details ref={outline} className={css.catalog} key={d.slug}>
+                    <summary>本篇目录</summary>
+                    <div>
+                      {d.content.root.children?.map(
+                        (node, i) =>
+                          node.type === 'heading' && (
+                            <a key={i} href={'#part-' + i}>
+                              <Rich node={{ ...node, type: 'root' }} />
+                            </a>
+                          ),
+                      )}
+                    </div>
+                  </details>
+                </aside>
                 <article>
                   {d.coverImage && <img alt={title} src={d.coverImage} />}
                   {d.content.root.children?.map((node, i) =>
