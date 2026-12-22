@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import DockLayout from '@/components/Dock/Layout';
@@ -83,6 +84,16 @@ function Rich({ node: n }: { node: Block }): JSX.Element {
 export default function Learn({ data, chapter }: LearnProps) {
   const cat = data?.categories.find((c) => c.slug === chapter);
   const d = data?.detail;
+  const catalog = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const screen = window.matchMedia('(min-width: 1051px)');
+    const sync = () => {
+      if (catalog.current) catalog.current.open = screen.matches;
+    };
+    sync();
+    screen.addEventListener('change', sync);
+    return () => screen.removeEventListener('change', sync);
+  }, [d?.slug]);
   const items = data?.articles.filter((a) => a.category === cat?.id) || [];
   const index = items.findIndex((a) => a.id === d?.id);
   const title = d?.titleZh || cat?.titleZh || '滑雪知识';
@@ -212,6 +223,57 @@ export default function Learn({ data, chapter }: LearnProps) {
               </div>
             ) : (
               <div className={css.reading}>
+                <nav
+                  className={css.directory}
+                  aria-label="滑雪知识目录"
+                  key={d.slug}
+                >
+                  <details ref={catalog} className={css.catalog}>
+                    <summary>章节目录</summary>
+                    <div>
+                      {data.categories.map((section) => {
+                        const entries = data.articles.filter(
+                          (a) => a.category === section.id,
+                        );
+                        if (!entries.length) return null;
+                        return (
+                          <details
+                            key={section.id}
+                            open={section.id === cat.id}
+                          >
+                            <summary>
+                              {section.titleZh}
+                              <span>{entries.length}</span>
+                            </summary>
+                            {entries.map((a) => (
+                              <Link
+                                key={a.id}
+                                href={href(a)}
+                                prefetch={false}
+                                aria-current={
+                                  a.id === d.id ? 'page' : undefined
+                                }
+                              >
+                                {a.titleZh}
+                              </Link>
+                            ))}
+                          </details>
+                        );
+                      })}
+                    </div>
+                  </details>
+                  <div className={css.outline}>
+                    <strong>本篇目录</strong>
+                    {d.content.root.children?.map(
+                      (node, i) =>
+                        node.type === 'heading' && (
+                          <a key={i} href={'#part-' + i}>
+                            <Rich node={{ ...node, type: 'root' }} />
+                          </a>
+                        ),
+                    )}
+                  </div>
+                </nav>
                 <article>
                   {d.coverImage && <img alt={title} src={d.coverImage} />}
                   {d.content.root.children?.map((node, i) =>
@@ -314,18 +376,6 @@ export default function Learn({ data, chapter }: LearnProps) {
                     )}
                   </footer>
                 </article>
-                <aside>
-                  <strong>本篇目录</strong>
-                  {d.content.root.children?.map(
-                    (node, i) =>
-                      node.type === 'heading' && (
-                        <a key={i} href={'#part-' + i}>
-                          <Rich node={{ ...node, type: 'root' }} />
-                        </a>
-                      ),
-                  )}
-                  <Link href={base + chapter + '/'}>← {cat.titleZh}</Link>
-                </aside>
               </div>
             )}
           </>
