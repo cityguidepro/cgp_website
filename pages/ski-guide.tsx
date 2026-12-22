@@ -1,13 +1,7 @@
-import type { GetServerSideProps } from 'next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { resortProps } from '@/server/resorts';
+import type { ResortInfo } from '@/data/public-resorts';
+export const getServerSideProps = resortProps;
 import SkiGuidePage from '@/components/SkiGuidePage';
-
-type Props = {};
-export default function SkiGuide() {
-  return <SkiGuidePage />;
+export default function Guide({ catalog }: { catalog: ResortInfo[] | null }) {
+  return <SkiGuidePage catalog={catalog} initialSection="home" />;
 }
-export const getServerSideProps: GetServerSideProps<Props> = async ({
-  locale,
-}) => ({
-  props: { ...(await serverSideTranslations(locale ?? 'en', ['common'])) },
-});

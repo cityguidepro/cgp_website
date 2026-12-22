@@ -1,4 +1,3 @@
-import { resortCards } from './resort-cards';
 export const quickFilters = ['Overall All', 'Terrain Expert', 'Terrain Park', 'Beginner', 'Family Friendly'] as const;
 export type QuickFilter = typeof quickFilters[number];
 
@@ -17,10 +16,3 @@ const rentalExamples = destinations.map(([name,city,regions,features],index)=>({
  numericPrice:60+index*20,price:'$'+(60+index*20),night:index<3,
 }));
 export const rentalProperties=rentalExamples.map(r=>({...r,id:r.id+100,numericPrice:r.numericPrice/2,price:'$'+r.numericPrice/2+'/天'}));
-
-// Keep the existing listing and rental views compatible with the directory.
-export const resorts = resortCards.map(r=>({
- ...r, country:r.countryCode,province:r.provinceCode,regions:r.regionIds,
- address:r.name+' · '+r.city+', '+r.provinceCode,
- night:r.nightSkiing,
-}));

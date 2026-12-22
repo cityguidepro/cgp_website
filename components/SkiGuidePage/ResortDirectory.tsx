@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
-import type { ResortInfo } from '@/data/resort-cards';
-import { guides } from '@/data/resort-guides';
+import type { ResortInfo } from '@/data/public-resorts';
 import { Heart, Mountains } from '@/components/icons';
 import ResortCard from './ResortCard';
 import css from './Filters.module.scss';
@@ -12,7 +11,7 @@ export default function ResortDirectory({items, saved, toggleSaved}:{
   const [selected,select]=useState<number>();
   const current=items.find(item=>item.id===selected) ?? items[0];
   if(!current)return null;
-  const guide=guides[current.slug];
+  const guide=current.guide;
   const path='/ski-guide/resorts/'+current.slug;
   return <div className={css.directory}>
     <section className={css.list} aria-label="雪场列表">
@@ -39,8 +38,8 @@ export default function ResortDirectory({items, saved, toggleSaved}:{
           </div>
           <p>{r.summary}</p>
           <div className={css.meta}>
-            <span>雪道 {r.totalTrails} 条</span><span>缆车 {r.totalLifts} 部</span>
-            <span>落差 {r.verticalDrop} m</span>{r.nightSkiing && <span>夜滑</span>}
+            <span>雪道 {r.totalTrails ?? '—'} 条</span><span>缆车 {r.totalLifts ?? '—'} 部</span>
+            <span>落差 {r.verticalDrop ?? '—'} m</span>{r.nightSkiing && <span>夜滑</span>}
             <Link href={href}>完整详情 →</Link>
           </div>
         </article>;

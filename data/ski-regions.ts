@@ -1,7 +1,7 @@
 import { CANADA_LOCATIONS } from '@/utils/canada-locations';
-import type { resorts } from './ski-guide';
+import type { listing } from './public-resorts';
 
-export type Resort = Pick<(typeof resorts)[number], 'province'|'country'|'regions'|'city'>;
+export type Resort = Pick<ReturnType<typeof listing>, 'province'|'country'|'regions'|'city'>;
 export const defaultRegion = 'BC:greater-vancouver';
 
 // Approximate recommendation centres, with a maximum radius in kilometres.

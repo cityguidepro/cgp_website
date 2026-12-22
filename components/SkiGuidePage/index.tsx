@@ -29,7 +29,8 @@ import { RegionSelector, useRegion } from './RegionSelector';
 import { matchesRegion } from '@/data/ski-regions';
 import { CANADA_LOCATIONS } from '@/utils/canada-locations';
 
-import {resorts as properties,rentalProperties} from '@/data/ski-guide';
+import { listing, recommended, type ResortInfo } from '@/data/public-resorts';
+import {rentalProperties} from '@/data/ski-guide';
 
 const resortFilters = {
   雪道总数: ['不限','30+','50+','100+'],
@@ -94,9 +95,9 @@ export function PropertyCard({
 }
 
 export default function SkiGuidePage({
-  initialSection = 'home',
+  initialSection = 'home', catalog = [],
 }: {
-  initialSection?: Section;
+  initialSection?: Section; catalog?:ResortInfo[]|null;
 }) {
   const router = useRouter();
 
@@ -134,6 +135,7 @@ export default function SkiGuidePage({
   useEffect(()=>setLocation(locationFromUrl),[locationFromUrl]);
 
 
+  const properties = (activeSection==='home' ? recommended(catalog ?? []) : catalog ?? []).map(listing);
   type Listing = (typeof properties)[number] | (typeof rentalProperties)[number];
   const activeProperties: Listing[] = activeSection === 'rent'
     ? (DEMO_CONTENT_ENABLED ? rentalProperties : []) : properties;
@@ -145,10 +147,10 @@ export default function SkiGuidePage({
 
         if (!matchesRegion(property, region.value)) return false;
       } else if (location && !property.address.includes(locationCity || location)) return false;
-      if (!(property.address + ('nameZh' in property ? ' '+property.nameZh : '')).toLowerCase().includes(query.trim().toLowerCase()))
+      if (!(property.address + ('nameZh' in property ? ' '+property.nameZh+' '+property.aliases.join(' ') : '')).toLowerCase().includes(query.trim().toLowerCase()))
         return false;
       if ('slug' in property) {
-        return property.totalTrails >= (parseInt(selectedFilters['雪道总数'],10)||0);
+        return (property.totalTrails ?? 0) >= (parseInt(selectedFilters['雪道总数'],10)||0);
       }
       const selectedType = selectedFilters['雪道类型'];
       const selectedBedrooms = selectedFilters['雪区'];
@@ -165,8 +167,8 @@ export default function SkiGuidePage({
     })
     .sort((a, b) =>
       'slug' in a && 'slug' in b ? (
-        selectedFilters['筛选']==='雪道从多到少' ? b.totalTrails-a.totalTrails :
-        selectedFilters['筛选']==='落差从大到小' ? b.verticalDrop-a.verticalDrop : 0
+        selectedFilters['筛选']==='雪道从多到少' ? (b.totalTrails??-1)-(a.totalTrails??-1) :
+        selectedFilters['筛选']==='落差从大到小' ? (b.verticalDrop??-1)-(a.verticalDrop??-1) : 0
       ) : 'slug' in a || 'slug' in b ? 0 : selectedFilters['筛选'] === '价格从低到高'
         ? a.numericPrice - b.numericPrice
         : selectedFilters['筛选']==='雪区从多到少'? b.zones-a.zones:b.id - a.id,
@@ -185,6 +187,7 @@ export default function SkiGuidePage({
     />
   );
 
+  if (catalog===null) return <div className={styles.shell}><SkiGuideNav/><p role="alert">雪场资料暂时无法加载。<button onClick={()=>window.location.reload()}>重试</button></p></div>;
   return (
     <div className={styles.shell}>
       <div

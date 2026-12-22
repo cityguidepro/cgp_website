@@ -1,9 +1,3 @@
-import type { GetServerSideProps } from 'next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import ResortDetail from '@/components/ResortDetail';
-
-export default ResortDetail;
-
-export const getServerSideProps: GetServerSideProps = async ({ locale }) => ({
-  props: { ...(await serverSideTranslations(locale ?? 'en', ['common'])) },
-});
+import { resortProps } from '@/server/resorts';
+export const getServerSideProps = resortProps;
+export { default } from '@/components/ResortDetail';

@@ -1,7 +1,7 @@
-import { guides } from '@/data/resort-guides';
+import {statusLabel} from '@/data/public-resorts';
 import Link from 'next/link';
 import { Heart, MapPin } from '@/components/icons';
-import type { ResortInfo } from '@/data/resort-cards';
+import type { ResortInfo } from '@/data/public-resorts';
 import css from './ResortCard.module.scss';
 
 const tags: Record<string,string> = {
@@ -28,7 +28,7 @@ export default function ResortCard({resort:r,saved,onToggleSaved}:{
           <path fill="#31566e" d="M0 77L126 122 178 97 222 113 360 75V144H0Z"/>
           <path fill="#193b51" d="M0 111L108 132 186 120 240 129 360 99V144H0Z"/>
         </svg>}
-      <span>Status Unknown</span>
+      <span>{statusLabel[r.operatingStatus]}</span>
       <button type="button" aria-label={(saved?'取消收藏 ':'收藏 ')+r.name} aria-pressed={saved} onClick={onToggleSaved}>
         <Heart size={18} weight={saved?'fill':'regular'}/>
       </button>
@@ -39,9 +39,9 @@ export default function ResortCard({resort:r,saved,onToggleSaved}:{
       <small>{r.nameZh}</small>
       <p>{r.summary}</p>
       <div className={css.stats}>
-        <a href={r.statsUrl} target="_blank" rel="noreferrer"><strong>{r.totalTrails}</strong>雪道</a>
-        <a href={r.statsUrl} target="_blank" rel="noreferrer"><strong>{r.totalLifts}</strong>缆车</a>
-        <a href={r.elevationUrl} target="_blank" rel="noreferrer"><strong>{r.verticalDrop.toLocaleString('en-CA')} m</strong>垂直落差</a>
+        <a href={r.statsUrl || undefined} target="_blank" rel="noreferrer"><strong>{r.totalTrails ?? '—'}</strong>雪道</a>
+        <a href={r.statsUrl || undefined} target="_blank" rel="noreferrer"><strong>{r.totalLifts ?? '—'}</strong>缆车</a>
+        <a href={r.elevationUrl || undefined} target="_blank" rel="noreferrer"><strong>{r.verticalDrop?.toLocaleString('en-CA') ?? '—'} m</strong>垂直落差</a>
       </div>
       {terrain.length > 0 && (
         <div className={css.terrain}>
@@ -59,9 +59,9 @@ export default function ResortCard({resort:r,saved,onToggleSaved}:{
       )}
       <div className={css.tags}>
         {r.nightSkiing && <span>夜滑</span>}
-        {r.features.map(key=><span key={key}>{tags[key]}</span>)}
+        {r.features.map(key=><span key={key}>{Object.hasOwn(tags,key)?tags[key]:key}</span>)}
       </div>
-      <footer>暂无评价<a href={new URL(guides[r.slug].links.tickets, r.official).href} target="_blank" rel="noreferrer">View Official Pricing ↗</a></footer>
+      <footer>暂无评价{r.guide.links.tickets && <a href={r.guide.links.tickets} target="_blank" rel="noreferrer">View Official Pricing ↗</a>}</footer>
     </div>
   </article>;
 }

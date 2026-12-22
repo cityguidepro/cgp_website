@@ -10,7 +10,8 @@ import DockLayout from '@/components/Dock/Layout';
 import styles from '@/components/PropertyDetail/index.module.scss';
 import SkiGuideNav from '@/components/SkiGuideNav';
 
-import {resorts,rentalProperties} from '@/data/ski-guide';
+import type {listing} from '@/data/public-resorts';
+import {rentalProperties} from '@/data/ski-guide';
  const listingPhotos=['/figma/real-estate/north-vancouver.jpg'];
  import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 
@@ -21,7 +22,7 @@ const neighbourhood = [
   ['Transit friendly', 3, Bus], ['Shopping', 2, ShoppingBag],
 ] as const;
 
-export default function ResortDetail() {
+export default function ResortDetail({resorts}:{resorts:ReturnType<typeof listing>[]}) {
   const router = useRouter();
   const [activePhoto, setActivePhoto] = useState(0);
   const [saved, setSaved] = useState(false);

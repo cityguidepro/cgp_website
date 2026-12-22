@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
 import usePublishedPosts from '@/hooks/usePublishedPosts';
 import { demoPosts, type DemoPost } from '@/utils/demo-posts';
-import { resortCards } from '@/data/resort-cards';
+import { useEffect, useState } from 'react';
+import type { ResortInfo } from '@/data/public-resorts';
 import styles from './index.module.scss';
 
 function Group({title, href, children}: {title:string; href:string; children:React.ReactNode}) {
@@ -49,6 +50,12 @@ export function LocalLinks() {
 }
 
 export function CommunityHighlights({ posts }: {posts:DemoPost[]}) {
+  const [resortCards,setCards]=useState<Pick<ResortInfo,'id'|'slug'|'name'|'nameZh'|'city'|'totalTrails'|'totalLifts'|'verticalDrop'|'beginnerPercentage'>[]>([]);
+  useEffect(()=>{
+    const controller=new AbortController();
+    fetch('/api/ski-highlights',{signal:controller.signal}).then(r=>r.ok?r.json():[]).then(setCards).catch(()=>{});
+    return ()=>controller.abort();
+  },[]);
   const { t } = useTranslation('common');
   return <>
     {!!posts.length && <Group title="社区动态" href="/explore?tab=latest">
@@ -63,8 +70,8 @@ export function CommunityHighlights({ posts }: {posts:DemoPost[]}) {
         {resortCards.slice(0,3).map(r => <Link key={r.id} href={'/ski-guide/resorts/'+r.slug}>
           <strong>{r.name}</strong>
           <small>{r.nameZh} · {r.city}</small>
-          <small>{r.totalTrails} {t('雪道')} · {r.totalLifts} {t('缆车')}</small>
-          <small>{t('垂直落差')} {r.verticalDrop} m</small>
+          <small>{r.totalTrails ?? '—'} {t('雪道')} · {r.totalLifts ?? '—'} {t('缆车')}</small>
+          <small>{t('垂直落差')} {r.verticalDrop ?? '—'} m</small>
           {r.beginnerPercentage != null && <span className={styles.terrain}>{t('初级雪道')} {r.beginnerPercentage}%</span>}
         </Link>)}
       </div>
