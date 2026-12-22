@@ -23,6 +23,7 @@ export default function NewsCard({
     return () => window.clearInterval(timer);
   }, []);
   const locale = i18n.language === 'tc' ? 'zh-TW' : i18n.language === 'en' ? 'en' : 'zh-CN';
+  const sourceName = post.rssSource?.name.trim();
   const publishedAt = post.rssSource?.publishedAt;
   const originalDate = publishedAt ? new Date(publishedAt * 1000) : undefined;
   const dateLabel = originalDate
@@ -52,7 +53,10 @@ export default function NewsCard({
           {post.description && <p>{post.description}</p>}
           <span className={styles.tag}>
             {sample && t('新闻示例') + ' · '}
-            {post.tag}
+            {sourceName || post.tag}
+            {sourceName && post.tag && post.tag !== '行业资讯' && post.tag !== sourceName && (
+              <> · {post.tag}</>
+            )}
           </span>
           {originalDate && (
             <time className={styles.timestamp} dateTime={originalDate.toISOString()}>

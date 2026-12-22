@@ -30,7 +30,7 @@ function Columns({children, commerce}:{children:React.ReactNode;commerce:boolean
 export function NewsFeed({section}:{section:'local'|'commerce'}) {
   const commerce = section === 'commerce';
   const { t } = useTranslation('common');
-  const topics = usePostTopics();
+  const topics = usePostTopics(section);
   const [active, setActive] = useState(0);
   const selected = topics.find((topic) => topic.id === active);
   const { posts, loading, failed, retry } = usePublishedPosts(
@@ -56,7 +56,7 @@ export function NewsFeed({section}:{section:'local'|'commerce'}) {
   return (
     <DockLayout>
       <Head>
-        <title>{t(commerce ? '跨境电商资讯' : '新闻')} · CityGuidePro</title>
+        <title>{t(commerce ? '跨境电商资讯' : '新闻') + ' · CityGuidePro'}</title>
       </Head>
       <div className="community-content">
         <div className={styles.topics}>

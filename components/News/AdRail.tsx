@@ -16,7 +16,7 @@ type Campaign = {
 };
 type Slots = Partial<Record<'A' | 'B', Campaign>>;
 
-type Page = 'news' | 'pal' | 'market' | 'knowledge' | 'docs';
+type Page = 'home' | 'news' | 'pal' | 'market' | 'knowledge' | 'docs';
 const examples: Slots = {
   A: {
     advertiser: 'CityGuidePro',
@@ -37,6 +37,7 @@ const examples: Slots = {
 };
 
 const previews: Record<Page, Slots> = {
+  home: examples,
   news: examples,
   docs: {}, 
   knowledge: {
@@ -73,14 +74,16 @@ const previews: Record<Page, Slots> = {
 export function AdColumns({
   page,
   children,
+  sidebar,
 }: {
   page: Page;
   children: ReactNode;
+  sidebar?: ReactNode;
 }) {
   return (
     <div className={'community-content ' + styles.columns} data-page={page}>
       {children}
-      <AdRail key={page} page={page} />
+      <AdRail key={page} page={page} sidebar={sidebar} />
     </div>
   );
 }
@@ -105,7 +108,7 @@ function active(ad: Campaign, now: number) {
   }
 }
 
-function AdRail({ page }: { page: Page }) {
+function AdRail({ page, sidebar }: { page: Page; sidebar?: ReactNode }) {
   const { t } = useTranslation('common');
   const rail = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
@@ -148,7 +151,8 @@ function AdRail({ page }: { page: Page }) {
     };
   }, [page, visible]);
   return (
-    <aside ref={rail} className={styles.rail} aria-label={t('广告')}>
+    <aside ref={rail} className={styles.rail} aria-label={sidebar ? t('本地生活') : t('广告')}>
+      {sidebar}
       {visible &&
         (['A', 'B'] as const).map((slot) => {
           const ad = slots[slot];

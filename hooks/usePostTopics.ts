@@ -3,9 +3,9 @@ import { useRouter } from 'next/router';
 import { category } from '@api';
 
 let pending: ReturnType<typeof category.getArticleCateories> | undefined;
-const cacheKey = 'cgp:topics:v1';
+const cacheKey = 'cgp:topics:v2';
 
-export default function usePostTopics() {
+export default function usePostTopics(section: 'local' | 'commerce' = 'local') {
   const { locale } = useRouter();
   const [topics, setTopics] = useState<API.TCategory[]>([]);
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function usePostTopics() {
     };
   }, []);
 
-  return topics.map((topic) => ({
+  return topics.filter(topic => topic.topic_key?.startsWith('commerce-') === (section === 'commerce')).map((topic) => ({
     id: topic.category_id,
     topic_key: topic.topic_key,
     cate_name:

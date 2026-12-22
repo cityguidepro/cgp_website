@@ -40,6 +40,8 @@
   font-size: var(--text-xs);
 }
 .tag {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   align-self: flex-start;
   padding: 4px 8px;
   background: var(--color-gray200);

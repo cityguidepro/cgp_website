@@ -1,3 +1,6 @@
+import { AdColumns } from '@/components/News/AdRail';
+import { Highlights, LocalLinks, Recommendations } from './Highlights';
+import { useRouter } from 'next/router';
 import { FeedError } from '@/components/FeedFeedback';
 import { communityModules } from '@/utils/community-navigation';
 import channels from '@/styles/channels.module.scss';
@@ -126,16 +129,20 @@ export function FollowCard({ post }: { post: DemoPost }) {
 
 export default function LoggedInHome() {
   const { t } = useTranslation('common');
-  const [activeFeed, setActiveFeed] = useState<'follow' | 'discover'>(
-    'discover',
+  const [activeFeed, setActiveFeed] = useState<'follow' | 'discover' | 'recommended'>(
+    'recommended',
   );
+  const { query } = useRouter();
+  useEffect(() => {
+    if (query.tab === 'latest') setActiveFeed('discover');
+  }, [query.tab]);
   const [localPosts, setLocalPosts] = useState<DemoPost[]>([]);
   const {
     posts: serverPosts,
     loading: isFeedLoading,
     failed,
     retry,
-  } = usePublishedPosts('home', 24);
+  } = usePublishedPosts('home', 24, undefined, '', 'local');
   const sidebarExpanded = useSidebarExpanded();
 
   useEffect(() => {
@@ -152,7 +159,7 @@ export default function LoggedInHome() {
   }, []);
 
   const discoverColumns = useMemo(() => {
-    const columns = Array.from({ length: wide ? 6 : 4 }, (): DemoPost[] => []);
+    const columns = Array.from({ length: wide ? 3 : 2 }, (): DemoPost[] => []);
     const posts = [...serverPosts, ...localPosts];
     if (DEMO_CONTENT_ENABLED) {
       // Read the sample masonry layout row by row before redistributing it.
@@ -165,8 +172,8 @@ export default function LoggedInHome() {
     posts.forEach((post, index) => columns[index % columns.length].push(post));
     return columns;
   }, [serverPosts, localPosts, wide]);
-  const grid = wide ? 'grid-cols-6' : 'grid-cols-4';
-  const followPosts = [
+  const grid = wide ? 'grid-cols-3' : 'grid-cols-2';
+  const recommendedPosts = [
     ...serverPosts,
     ...(DEMO_CONTENT_ENABLED
       ? [...localPosts, demoPosts[2], demoPosts[0], demoPosts[1], demoPosts[6]]
@@ -189,7 +196,13 @@ export default function LoggedInHome() {
               </Link>
             ))}
           </nav>
+          <AdColumns page="home" sidebar={<LocalLinks />}>
+          <div>
+          <Highlights />
           <PillTabs label={t('信息流切换')}>
+            <PillTab active={activeFeed === 'recommended'} onClick={() => setActiveFeed('recommended')}>
+              {t('推荐')}
+            </PillTab>
             <PillTab
               active={activeFeed === 'follow'}
               onClick={() => setActiveFeed('follow')}
@@ -200,12 +213,14 @@ export default function LoggedInHome() {
               active={activeFeed === 'discover'}
               onClick={() => setActiveFeed('discover')}
             >
-              {t('发现')}
+              {t('最新')}
             </PillTab>
           </PillTabs>
 
           <div className={styles.feedContent}>
-            {failed && !DEMO_CONTENT_ENABLED ? (
+            {activeFeed === 'recommended' ? (
+              <Recommendations posts={recommendedPosts.filter(p => !p.rssSource && p.publicationKind !== "industry")} />
+            ) : failed && !DEMO_CONTENT_ENABLED ? (
               <FeedError retry={retry} />
             ) : isFeedLoading &&
               !serverPosts.length &&
@@ -244,25 +259,23 @@ export default function LoggedInHome() {
                   ))}
                 </div>
               )
-            ) : followPosts.length === 0 ? (
-              <EmptyState
-                title={t('关注列表还是空的')}
-                description={t(
-                  '关注感兴趣的用户后，他们的新内容会出现在这里。',
-                )}
-                actionLabel={t('去发现')}
-                actionHref="/explore"
-              />
-            ) : (
-              <div className={styles.followFeed}>
-                {followPosts.map((post) => (
-                  <FollowCard post={post} key={post.id} />
-                ))}
-              </div>
-            )}
+            ) : <Following /> }
           </div>
+          </div>
+          </AdColumns>
         </div>
       </main>
     </div>
   );
+}
+
+function Following() {
+  const { t } = useTranslation('common');
+  const { posts, loading, failed, retry } = usePublishedPosts('following', 24, undefined, '', 'local');
+  if (failed) return <FeedError retry={retry} />;
+  if (loading && !posts.length) return null;
+  if (!posts.length) return <EmptyState title={t('关注列表还是空的')}
+    description={t('关注感兴趣的用户后，他们的新内容会出现在这里。')}
+    actionLabel={t('去发现')} actionHref="/explore?tab=latest" />;
+  return <div className={styles.followFeed}>{posts.map(post => <FollowCard post={post} key={post.id} />)}</div>;
 }
