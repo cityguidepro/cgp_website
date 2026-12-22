@@ -1,5 +1,5 @@
 import { AdColumns } from '@/components/News/AdRail';
-import { Highlights, LocalLinks, Recommendations } from './Highlights';
+import { CommunityHighlights, Highlights, LocalLinks, Recommendations } from './Highlights';
 import { useRouter } from 'next/router';
 import { FeedError } from '@/components/FeedFeedback';
 import { communityModules } from '@/utils/community-navigation';
@@ -199,6 +199,7 @@ export default function LoggedInHome() {
           <AdColumns page="home" sidebar={<LocalLinks />}>
           <div>
           <Highlights />
+          <CommunityHighlights posts={recommendedPosts.filter(p => !p.rssSource && p.publicationKind !== "industry")} />
           <PillTabs label={t('信息流切换')}>
             <PillTab active={activeFeed === 'recommended'} onClick={() => setActiveFeed('recommended')}>
               {t('推荐')}
@@ -219,7 +220,7 @@ export default function LoggedInHome() {
 
           <div className={styles.feedContent}>
             {activeFeed === 'recommended' ? (
-              <Recommendations posts={recommendedPosts.filter(p => !p.rssSource && p.publicationKind !== "industry")} />
+              <Recommendations />
             ) : failed && !DEMO_CONTENT_ENABLED ? (
               <FeedError retry={retry} />
             ) : isFeedLoading &&

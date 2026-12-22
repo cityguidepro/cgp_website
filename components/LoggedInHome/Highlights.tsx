@@ -38,19 +38,12 @@ export function LocalLinks() {
   </>;
 }
 
-export function Recommendations({ posts }: {posts:DemoPost[]}) {
+export function CommunityHighlights({ posts }: {posts:DemoPost[]}) {
   const { t } = useTranslation('common');
-  const market = usePublishedPosts('market', 2);
-  const homes = usePublishedPosts('property', 2);
   return <>
     {!!posts.length && <Group title="社区动态" href="/explore?tab=latest">
       {posts.slice(0,3).map(p => <Link key={p.id} href={'/post/'+p.id}>{p.title}</Link>)}
     </Group>}
-    {([[market.posts, '二手好物', '/market'], [homes.posts, '地产', '/real-estate']] as const).map(([items,title,href]) => items.length ? (
-      <Group key={href} title={title} href={href}>
-        {items.map(p => <Link key={p.id} href={href+'/'+p.id}>{p.title}</Link>)}
-      </Group>
-    ) : null)}
     <Group title="滑雪指南" href="/ski-guide/resorts">
       <div className={styles.mountains}>
         {resortCards.slice(0,3).map(r => <Link key={r.id} href={'/ski-guide/resorts/'+r.id}>
@@ -58,5 +51,17 @@ export function Recommendations({ posts }: {posts:DemoPost[]}) {
         </Link>)}
       </div>
     </Group>
+  </>;
+}
+
+export function Recommendations() {
+  const market = usePublishedPosts('market', 2);
+  const homes = usePublishedPosts('property', 2);
+  return <>
+    {([[market.posts, '二手好物', '/market'], [homes.posts, '地产', '/real-estate']] as const).map(([items,title,href]) => items.length ? (
+      <Group key={href} title={title} href={href}>
+        {items.map(p => <Link key={p.id} href={href+'/'+p.id}>{p.title}</Link>)}
+      </Group>
+    ) : null)}
   </>;
 }
