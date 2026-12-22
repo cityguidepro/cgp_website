@@ -1,0 +1,40 @@
+/* Generated from CGP Design System: src/components/reader.css. Do not edit. */
+.cgp-reader-layout {
+  display: grid;
+  grid-template-columns: minmax(196px,21%) minmax(0,1fr) minmax(164px,17%);
+  gap: var(--space-3,24px);
+  align-items: start;
+}
+.cgp-reader-layout > * {min-width:0}
+.cgp-reader-layout > :is(nav,aside) {
+  position:sticky;
+  top:var(--reader-offset,128px);
+  max-height:calc(100dvh - var(--reader-offset,128px) - 24px);
+  overflow-y:auto;
+  scrollbar-width:thin;
+}
+@media(max-width:1200px) {
+  .cgp-reader-layout {grid-template-columns:minmax(0,1fr);gap:16px}
+  .cgp-reader-layout > :is(nav,aside) {position:static;max-height:none;overflow:visible}
+  .cgp-reader-layout > article {order:1}
+}
+.cgp-reader-group .cgp-reader-group {padding-inline-start:8px}
+.cgp-reader-group > button, .cgp-reader-group a.cgp-reader-link {
+  display:flex;align-items:center;gap:8px;width:100%;min-height:40px;
+  padding:8px;border:0;border-radius:4px;text-align:start;cursor:pointer;
+  font-family:inherit;font-size:14px;font-weight:600;line-height:1.5;
+  background:transparent;color:var(--color-gray600,var(--ds-text-muted));text-decoration:none;
+}
+.cgp-reader-group > button span {flex:1}
+.cgp-reader-group span {min-width:0;overflow-wrap:anywhere}
+.cgp-reader-group svg {flex:none}
+.cgp-reader-group > button::after {
+  content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:rotate(-45deg);margin-inline:4px;
+}
+.cgp-reader-group > button[aria-expanded=true]::after {transform:rotate(45deg)}
+.cgp-reader-group > button:hover,.cgp-reader-group a.cgp-reader-link:is(:hover,[aria-current]) {
+  background:var(--color-nav-hover,var(--ds-surface-raised));color:var(--color-gray800,var(--ds-text));text-decoration:none;
+}
+.cgp-reader-group :is(button,a):focus-visible {outline:2px solid var(--color-blue600,var(--ds-action));outline-offset:-2px}
+@media(pointer:coarse){.cgp-reader-group > button,.cgp-reader-group a.cgp-reader-link{min-height:44px}}

@@ -1,8 +1,12 @@
 {
   "schema": 1,
   "version": "0.1.0",
-  "revision": "13dca350c4c4c80d3048f492e287fc35f079353079dc75d838048a68cc120205",
+  "revision": "8afab3c00a015217a3b697d6e927bc5e816677b5b4bd6fa2a18106e0602738df",
   "files": {
+    "ChannelTabs.tsx": "52dff0debfb809c4fd3ae821f1372af5a29b7424b66ef0f9601a4a48edf3cad6",
+    "channel-tabs.css": "2a32177b6709103db93681f45395dcf27d3c57d5670988beb03fc4aeb7c5b354",
+    "Reader.tsx": "aaf7ab36b00815e27ab492758cfa54a21d8dfdf16bded93a070e95ff6459c0c8",
+    "reader.css": "ef028e4a3da40973155911efcc76590b0f19d8ce937f942504b8dec0de33e1b3",
     "Admin.tsx": "257909d6f6338a596bbf54281ce6186918e19fe381219f2171a24499bf4811b5",
     "Button.tsx": "90cd46475841122bdbe13e74106722f7edc83a438bfd90972bd3e9db263f9a76",
     "admin.css": "738fd2b2fb33fb409e410ec17e6182829f622e8da4b0fedb6a76c29df8ee667f",

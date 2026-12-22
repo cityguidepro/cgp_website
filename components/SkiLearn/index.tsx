@@ -1,3 +1,5 @@
+import { ReaderGroup, ReaderLayout } from '@/shared/cgp/Reader';
+import PageNavigation from '@/components/PageNavigation';
 import { useEffect, useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -224,62 +226,60 @@ export default function Learn({ data, chapter }: LearnProps) {
                 )}
               </div>
             ) : (
-              <div className={css.reading}>
-                <nav
-                  className={css.directory}
-                  aria-label="滑雪知识目录"
-                  key={d.slug}
-                >
-                  <details ref={catalog} className={css.catalog}>
-                    <summary>章节目录</summary>
-                    <div>
-                      {data.categories.map((section) => {
-                        const entries = data.articles.filter(
-                          (a) => a.category === section.id,
-                        );
-                        if (!entries.length) return null;
-                        return (
-                          <details
-                            key={section.id}
-                            open={section.id === cat.id}
-                          >
-                            <summary>
-                              {section.titleZh}
-                              <span>{entries.length}</span>
-                            </summary>
-                            {entries.map((a) => (
-                              <Link
-                                key={a.id}
-                                href={href(a)}
-                                prefetch={false}
-                                aria-current={
-                                  a.id === d.id ? 'page' : undefined
-                                }
-                              >
-                                {a.titleZh}
-                              </Link>
-                            ))}
-                          </details>
-                        );
-                      })}
-                    </div>
-                  </details>
-                </nav>
-                <aside aria-label="本篇目录" className={css.directory}>
-                  <details ref={outline} className={css.catalog} key={d.slug}>
-                    <summary>本篇目录</summary>
-                    <div>
-                      {d.content.root.children?.map(
-                        (node, i) =>
-                          node.type === 'heading' && (
-                            <a key={i} href={'#part-' + i}>
-                              <Rich node={{ ...node, type: 'root' }} />
-                            </a>
-                          ),
-                      )}
-                    </div>
-                  </details>
-                </aside>
+              <ReaderLayout
+                directory={
+                  <nav
+                    className={css.directory}
+                    aria-label="滑雪知识目录"
+                    key={d.slug}
+                  >
+                    <details ref={catalog} className={css.catalog}>
+                      <summary>章节目录</summary>
+                      <div>
+                        {data.categories.map((section) => {
+                          const entries = data.articles.filter(
+                            (a) => a.category === section.id,
+                          );
+                          if (!entries.length) return null;
+                          return (
+                            <ReaderGroup
+                              key={section.id}
+                              title={section.titleZh}
+                              showCount
+                              items={entries.map((a) => ({
+                                id: a.id,
+                                title: a.titleZh,
+                                href: href(a),
+                                current: a.id === d.id,
+                              }))}
+                              renderLink={(props) => (
+                                <Link {...props} prefetch={false} />
+                              )}
+                            />
+                          );
+                        })}
+                      </div>
+                    </details>
+                  </nav>
+                }
+                outline={
+                  <aside aria-label="本篇目录" className={css.directory}>
+                    <details ref={outline} className={css.catalog} key={d.slug}>
+                      <summary>本篇目录</summary>
+                      <div>
+                        {d.content.root.children?.map(
+                          (node, i) =>
+                            node.type === 'heading' && (
+                              <a key={i} href={'#part-' + i}>
+                                <Rich node={{ ...node, type: 'root' }} />
+                              </a>
+                            ),
+                        )}
+                      </div>
+                    </details>
+                  </aside>
+                }
+              >
                 <article>
                   {d.coverImage && <img alt={title} src={d.coverImage} />}
                   {d.content.root.children?.map((node, i) =>
@@ -369,20 +369,25 @@ export default function Learn({ data, chapter }: LearnProps) {
                         d.lastReviewedAt?.slice(0, 10)}
                   </small>
                   <footer>
-                    {items[index - 1] && (
-                      <Link href={href(items[index - 1])}>
-                        ← {items[index - 1].titleZh}
-                      </Link>
-                    )}
                     <Link href={base + chapter + '/'}>本章目录</Link>
-                    {items[index + 1] && (
-                      <Link href={href(items[index + 1])}>
-                        {items[index + 1].titleZh} →
-                      </Link>
-                    )}
                   </footer>
+                  <PageNavigation
+                    label="章节翻页"
+                    previous={
+                      items[index - 1] && {
+                        title: items[index - 1].titleZh,
+                        href: href(items[index - 1]),
+                      }
+                    }
+                    next={
+                      items[index + 1] && {
+                        title: items[index + 1].titleZh,
+                        href: href(items[index + 1]),
+                      }
+                    }
+                  />
                 </article>
-              </div>
+              </ReaderLayout>
             )}
           </>
         )}

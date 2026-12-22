@@ -1,3 +1,4 @@
+import { ReaderGroup, ReaderLayout } from '@/shared/cgp/Reader';
 import PageNavigation from '@/components/PageNavigation';
 import { AdColumns } from '@/components/News/AdRail';
 import { useTranslation } from 'next-i18next';
@@ -12,7 +13,6 @@ import {
   BookOpen,
   Car,
   Warehouse,
-  CaretRight,
   Folder,
   X,
 } from '@/components/icons';
@@ -158,54 +158,23 @@ export default function Documentation({
       ? true
       : open[section.id] ?? ancestors.has(section.id);
     const hideRoot = depth === 0 && roots.length > 0;
-    const RootIcon = depth === 0 ? BookOpen : Folder;
     return (
-      <section
-        className={styles.navGroup}
+      <ReaderGroup
         key={section.id}
-        style={
-          { '--indent': `${Math.min(Math.max(0, depth - 1), 2) * 8}px` } as React.CSSProperties
-        }
+        title={t(section.title)}
+        hideTitle={hideRoot}
+        icon={depth === 0 ? <BookOpen size={22} /> : <Folder size={18} />}
+        itemIcon={depth !== 1 && <Folder size={18} />}
+        expanded={expanded}
+        onToggle={() => setOpen(v => ({...v, [section.id]: !expanded}))}
+        items={ownDocs.map(d => ({id:d.id,title:d.title,href:root+'/'+d.slug,current:d.slug===slug}))}
+        renderLink={props => <Link {...props} onClick={() => {
+          setDrawer(false);
+          setEmptyCategory(undefined);
+        }} />}
       >
-        {!hideRoot && (
-          <button
-            type="button"
-            className={styles.sectionToggle}
-            onClick={() => setOpen((v) => ({ ...v, [section.id]: !expanded }))}
-            aria-expanded={expanded}
-          >
-            <span className={styles.sectionName}>
-              <RootIcon size={depth === 0 ? 22 : 18} />
-              <span>{t(section.title)}</span>
-            </span>
-            {(nested.length > 0 || ownDocs.length > 0) && (
-              <CaretRight className={styles.chevron} size={15} />
-            )}
-          </button>
-        )}
-        {(hideRoot || expanded) && (
-          <div className={styles.sectionChildren}>
-            {nested.map((s) => renderSection(s, depth + 1))}
-            {ownDocs.map((d) => (
-              <Link
-                key={d.id}
-                href={`${root}/${d.slug}`}
-                className={`${styles.documentLink} ${
-                  d.slug === slug ? styles.active : ''
-                }`}
-                aria-current={d.slug === slug ? 'page' : undefined}
-                onClick={() => {
-                  setDrawer(false);
-                  setEmptyCategory(undefined);
-                }}
-              >
-                {depth !== 1 && <Folder size={18} />}
-                <span>{d.title}</span>
-              </Link>
-            ))}
-          </div>
-        )}
-      </section>
+        {nested.map(s => renderSection(s, depth+1))}
+      </ReaderGroup>
     );
   };
   useEffect(() => {
@@ -336,7 +305,7 @@ export default function Documentation({
         expanded={expanded}
         onToggle={() => setExpanded((v) => !v)}
       />
-      <div className={styles.shell}>
+      <ReaderLayout className={styles.shell} directory={<>
         {drawer && (
           <button
             className={styles.scrim}
@@ -365,7 +334,7 @@ export default function Documentation({
             {visibleRoots.map((s) => renderSection(s))}
             {!filtered.length && <p>{t(knowledge ? '没有匹配的知识' : '没有匹配的文档')}</p>}
           </nav>
-        </aside>
+        </aside></>}>
         <main className={styles.main}>
           {loading ? (
             <SlowLoad>
@@ -398,7 +367,7 @@ export default function Documentation({
           )}
           <LegalFooterLinks />
         </main>
-      </div>
+      </ReaderLayout>
     </div>
   );
 }

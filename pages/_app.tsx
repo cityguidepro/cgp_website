@@ -2,6 +2,8 @@ import SearchMetadata from '@/components/SearchMetadata';
 import '@/shared/cgp/theme.css';
 import '@/shared/cgp/controls.css';
 import '@/shared/cgp/admin.css';
+import '@/shared/cgp/reader.css';
+import '@/shared/cgp/channel-tabs.css';
 import '@/styles/globals.css';
 import { languageTag } from '@/utils/locale';
 import { useEffect, useState } from 'react';

@@ -114,9 +114,7 @@
   left: 0;
   @include secondary.panel;
 }
-.sidebar nav,
-.navGroup,
-.sectionChildren {
+.sidebar nav {
   display: grid;
   min-width: 0;
   gap: 2px;
@@ -124,51 +122,6 @@
 .sidebar nav > p {
   padding: var(--space-1);
   color: var(--color-gray600);
-}
-.sectionToggle,
-.documentLink {
-  @include secondary.item;
-}
-.sectionToggle {
-  justify-content: space-between;
-  padding-inline-start: calc(8px + var(--indent));
-  cursor: pointer;
-}
-.documentLink {
-  padding-inline-start: calc(16px + var(--indent));
-}
-.navGroup .navGroup > .sectionChildren > .documentLink:has(> span:only-child) {
-  padding-inline-start: calc(8px + var(--indent));
-  justify-content: flex-start;
-  text-align: left;
-}
-.sectionToggle:hover,
-.documentLink:hover,
-.documentLink.active {
-  @include secondary.active;
-}
-.sectionName {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  gap: var(--space-1);
-}
-.sectionName span,
-.documentLink span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.sectionName svg,
-.documentLink svg,
-.chevron {
-  flex: 0 0 auto;
-}
-.chevron {
-  color: var(--color-gray500);
-  transition: transform 0.18s ease;
-}
-.sectionToggle[aria-expanded='true'] .chevron {
-  transform: rotate(90deg);
 }
 .main {
   grid-column: 2;

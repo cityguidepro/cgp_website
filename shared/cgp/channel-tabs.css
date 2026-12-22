@@ -1,0 +1,42 @@
+/* Generated from CGP Design System: src/components/channel-tabs.css. Do not edit. */
+.cgp-channel-tabs {
+  width: 100%;
+  height: var(--secondary-nav-height, 48px);
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-3, 24px);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-gray300, var(--ds-border));
+  background: transparent;
+  scrollbar-width: none;
+}
+.cgp-channel-tabs::-webkit-scrollbar {
+  display: none;
+}
+.cgp-channel-tabs a {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex: none;
+  border-bottom: var(--tab-indicator, 3px) solid transparent;
+  color: var(--color-gray600, var(--ds-text-muted));
+  font-size: var(--text-body, 14px);
+  font-weight: 550;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color var(--duration-ui, 150ms) ease, border-color var(--duration-ui, 150ms) ease;
+}
+.cgp-channel-tabs a:hover {
+  color: var(--control-accent, var(--ds-action));
+}
+.cgp-channel-tabs a[aria-current="page"] {
+  border-bottom-color: var(--control-accent, var(--ds-action));
+  color: var(--control-accent, var(--ds-action));
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .cgp-channel-tabs {
+    gap: var(--space-2, 16px);
+  }
+}

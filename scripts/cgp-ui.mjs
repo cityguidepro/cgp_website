@@ -12,18 +12,23 @@ const linked = !artifact && (!process.env.CI || process.env.CGP_DESIGN_SYSTEM_DI
 const cli = process.argv[2] !== 'dev'
 const mode = cli ? process.argv[2] || 'check' : linked ? 'watch' : 'ensure'
 if (!['check','sync','watch','ensure'].includes(mode)) throw Error('Unsupported UI command')
-const names = ['Admin.tsx','Button.tsx','admin.css','controls.tsx','controls.css','theme.css']
+const legacy = ['Admin.tsx','Button.tsx','admin.css','controls.tsx','controls.css','theme.css']
+const readerFiles = [...legacy,'Reader.tsx','reader.css']
+const names = [...readerFiles,'ChannelTabs.tsx','channel-tabs.css']
+const currentKeys = manifest => manifest.files['ChannelTabs.tsx'] ? names :
+  manifest.files['Reader.tsx'] ? readerFiles : legacy
 const hash = text => createHash('sha256').update(text).digest('hex')
 const read = path => readFileSync(path,'utf8')
-function snapshot(dir) {
+function snapshot(dir, allowLegacy = false) {
   const manifest = JSON.parse(read(resolve(dir,'manifest.json')))
-  const files = Object.fromEntries(names.map(name => [name, read(resolve(dir,name))]))
+  const keys = allowLegacy ? currentKeys(manifest) : names
+  const files = Object.fromEntries(keys.map(name => [name, read(resolve(dir,name))]))
   return { manifest, files }
 }
-function validate({manifest,files}) {
+function validate({manifest,files}, keys = names) {
   if (manifest.schema !== 1 || hash(JSON.stringify(manifest.files)) !== manifest.revision ||
-      Object.keys(manifest.files).length !== names.length) throw Error('Invalid CGP UI manifest')
-  for (const name of names) {
+      Object.keys(manifest.files).length !== keys.length) throw Error('Invalid CGP UI manifest')
+  for (const name of keys) {
     if (!files[name] || hash(files[name]) !== manifest.files[name]) throw Error('CGP UI drift: '+name)
   }
 }
@@ -45,8 +50,8 @@ validate(next)
 const {manifest,files} = next
 if (process.env.CGP_UI_REVISION && process.env.CGP_UI_REVISION !== manifest.revision) throw Error('Unexpected CGP UI revision')
 if (existsSync(resolve(out,'manifest.json'))) {
-  const current = snapshot(out)
-  validate(current)
+  const current = snapshot(out, true)
+  validate(current, currentKeys(current.manifest))
   if (mode === 'check' && current.manifest.revision !== manifest.revision) throw Error('Outdated CGP UI. Run npm run ui:sync')
 } else if (mode === 'check') throw Error('Missing CGP UI snapshot')
 if (mode !== 'check' && (linked || artifact)) {
