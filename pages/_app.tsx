@@ -1,3 +1,4 @@
+import Head from 'next/head';
 import SearchMetadata from '@/components/SearchMetadata';
 import '@/shared/cgp/theme.css';
 import '@/shared/cgp/controls.css';
@@ -21,6 +22,7 @@ import {
   TOKEN_NAME,
 } from '@/utils/constant';
 import RouteProgress from '@/components/RouteProgress';
+import BottomNav from '@/components/Dock/BottomNav';
 import { CommunityFrame } from '@/components/Dock/Layout';
 import { store, userAtom, proAtom } from '@/utils/store';
 import { isServer } from '@util';
@@ -60,9 +62,10 @@ const MyApp = ({ Component, pageProps, userInfo, proInfo }: AppPropsCustom) => {
   }, [session, userInfo, proInfo]);
   return (
     <Provider store={session}>
+      <Head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /></Head>
       <SearchMetadata />
       <RouteProgress />
-      {shared ? <CommunityFrame>{page}</CommunityFrame> : page}
+      <BottomNav>{shared ? <CommunityFrame>{page}</CommunityFrame> : page}</BottomNav>
     </Provider>
   );
 };

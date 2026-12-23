@@ -1,3 +1,4 @@
+import Contact from '@/components/ListingDetail/Contact';
 import Breadcrumbs from '@/components/Dock/Breadcrumbs';
 import usePublishedPosts from '@/hooks/usePublishedPosts';
 import ManagePost from '@/components/PostComments/ManagePost';
@@ -349,9 +350,9 @@ export default function PostDetail() {
                 )}
                 {post.rssSource && (
                   <p>
-                    来源 · {post.rssSource.name}
+                    {t('来源')} · {post.rssSource.name}
                     {' · '}
-                    <a href={post.rssSource.url} target="_blank" rel="noopener noreferrer">查看原文</a>
+                    <a href={post.rssSource.url} target="_blank" rel="noopener noreferrer">{t('查看原文')}</a>
                   </p>
                 )}
                 <ContentTag className={styles.tag}>{post.tag}</ContentTag>
@@ -461,6 +462,10 @@ export default function PostDetail() {
           </div>
         )}
       </main>
+      {(post?.publicationKind === 'market' || post?.publicationKind === 'pal') && (
+        <Contact seller={post.publicationKind === 'market'} contact={post.contact}
+          profile={post.authorDomain === 'user' ? undefined : post.authorDomain} comments={isServerPost && !!serverArticleId} />
+      )}
     </div>
   );
 }

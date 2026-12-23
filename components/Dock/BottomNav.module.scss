@@ -1,0 +1,122 @@
+.directory {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(100%, 600px);
+  max-width: 100%;
+  max-height: 85dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  color: inherit;
+  background: var(--color-main-bg);
+  overscroll-behavior: contain;
+  &::backdrop {
+    background: rgb(10 24 40 / 38%);
+  }
+  > div {
+    padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+  }
+  button {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    width: 44px;
+    height: 44px;
+  }
+  section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  section + section {
+    margin-top: 20px;
+  }
+  h2 {
+    grid-column: 1/-1;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    min-height: 48px;
+    border-radius: 12px;
+    background: var(--color-gray100);
+    font-size: 14px;
+  }
+  svg {
+    flex: none;
+    color: var(--color-blue600);
+  }
+}
+
+@media (min-width: 801px) {
+  .directory {
+    inset: 0;
+    margin: auto;
+    border-radius: 20px;
+  }
+}
+.bar,
+.spacer {
+  display: none;
+}
+.directory .saved {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .spacer {
+    display: block;
+    height: calc(64px + env(safe-area-inset-bottom));
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 19;
+    padding: 3px 4px calc(3px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-gray200);
+    background: var(--color-main-bg);
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 4%);
+    a,
+    button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 53px;
+      font-size: clamp(11px, 3vw, 12px);
+      line-height: 1.2;
+      color: var(--color-gray600);
+      cursor: pointer;
+      touch-action: manipulation;
+      &:active,
+      &[aria-current],
+      &[data-active='true'] {
+        color: var(--color-blue600);
+        font-weight: 600;
+      }
+    }
+    .publish span {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 29px;
+      border-radius: 11px;
+      background: var(--color-blue600);
+      color: white;
+    }
+  }
+  :global(body):has(.directory[open]) {
+    overflow: hidden;
+  }
+}

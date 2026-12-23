@@ -8,13 +8,12 @@ import type { Doc, Section, Settings, Props } from './data';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   Car,
   Warehouse,
   Folder,
-  X,
 } from '@/components/icons';
 import ReaderTopbar, { ReaderSearch } from './ReaderTopbar';
 import Skeleton, { SlowLoad } from '@/components/Skeleton';
@@ -49,7 +48,7 @@ export default function Documentation({
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<Record<number, boolean>>({});
   const [expanded, setExpanded] = useState(true);
-  const [drawer, setDrawer] = useState(false);
+  const catalog = useRef<HTMLDetailsElement>(null);
   const [loading, setLoading] = useState(Boolean(api));
   const language =
     router.locale === 'en' ? 'en' : router.locale === 'tc' ? 'zh-TW' : 'zh-CN';
@@ -169,7 +168,7 @@ export default function Documentation({
         onToggle={() => setOpen(v => ({...v, [section.id]: !expanded}))}
         items={ownDocs.map(d => ({id:d.id,title:d.title,href:root+'/'+d.slug,current:d.slug===slug}))}
         renderLink={props => <Link {...props} onClick={() => {
-          setDrawer(false);
+          if (catalog.current) catalog.current.open = false;
           setEmptyCategory(undefined);
         }} />}
       >
@@ -177,20 +176,12 @@ export default function Documentation({
       </ReaderGroup>
     );
   };
-  useEffect(() => {
-    if (!drawer) return;
-    const onEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setDrawer(false);
-    };
-    window.addEventListener('keydown', onEscape);
-    const body = window.document.body;
-    const previousOverflow = body.style.overflow;
-    body.style.overflow = 'hidden';
-    return () => {
-      window.removeEventListener('keydown', onEscape);
-      body.style.overflow = previousOverflow;
-    };
-  }, [drawer]);
+  const directory = (
+    <nav>
+      {visibleRoots.map((section) => renderSection(section))}
+      {!filtered.length && <p>{t(knowledge ? '没有匹配的知识' : '没有匹配的文档')}</p>}
+    </nav>
+  );
 
   const breadcrumb = document && (
     <div className={styles.breadcrumb}>
@@ -255,8 +246,6 @@ export default function Documentation({
         noun={noun}
         query={query}
         onQueryChange={setQuery}
-        drawerOpen={drawer}
-        onOpenDirectory={() => setDrawer(true)}
       />
       {roots.length > 0 && (
         <div className={styles.categoryBar}>
@@ -282,7 +271,7 @@ export default function Documentation({
                   aria-pressed={active}
                   onClick={() => {
                     setQuery('');
-                    setDrawer(false);
+                    if (catalog.current) catalog.current.open = false;
                     setOpen({});
                     setEmptyCategory(
                       first
@@ -305,37 +294,21 @@ export default function Documentation({
         expanded={expanded}
         onToggle={() => setExpanded((v) => !v)}
       />
-      <ReaderLayout className={styles.shell} directory={<>
-        {drawer && (
-          <button
-            className={styles.scrim}
-            onClick={() => setDrawer(false)}
-            aria-label={t('关闭目录')}
-          />
-        )}
-        <aside
-          id="reader-directory"
-          className={`${styles.sidebar} ${drawer ? styles.open : ''}`}
-        >
-          <div className={styles.mobileTitle}>
-            <strong>{t(knowledge ? '知识目录' : '文档目录')}</strong>
-            <button
-              type="button"
-              onClick={() => setDrawer(false)}
-              aria-label={t('关闭目录')}
-            >
-              <X />
-            </button>
-          </div>
-          <div className={styles.drawerSearch}>
-            <ReaderSearch noun={noun} query={query} onQueryChange={setQuery} />
-          </div>
-          <nav>
-            {visibleRoots.map((s) => renderSection(s))}
-            {!filtered.length && <p>{t(knowledge ? '没有匹配的知识' : '没有匹配的文档')}</p>}
-          </nav>
-        </aside></>}>
+      <ReaderLayout className={styles.shell} directory={
+        <aside id="reader-directory" className={styles.sidebar}>{directory}</aside>
+      }>
         <main className={styles.main}>
+          <details ref={catalog} className={styles.catalog}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector('summary')?.focus();
+              }
+            }}>
+            <summary>{t(knowledge ? '知识目录' : '文档目录')}</summary>
+            <ReaderSearch noun={noun} query={query} onQueryChange={setQuery} />
+            {directory}
+          </details>
           {loading ? (
             <SlowLoad>
               <div className={styles.loading}>

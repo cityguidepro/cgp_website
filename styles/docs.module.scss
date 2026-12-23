@@ -89,8 +89,7 @@
   color: var(--color-gray800);
 }
 .search button,
-.menu,
-.mobileTitle button {
+.menu {
   display: grid;
   place-items: center;
   border: 0;
@@ -114,12 +113,12 @@
   left: 0;
   @include secondary.panel;
 }
-.sidebar nav {
+.sidebar nav, .catalog nav {
   display: grid;
   min-width: 0;
   gap: 2px;
 }
-.sidebar nav > p {
+.sidebar nav > p, .catalog nav > p {
   padding: var(--space-1);
   color: var(--color-gray600);
 }
@@ -218,9 +217,7 @@
   margin-top: 10px;
   color: var(--color-gray600);
 }
-.mobileTitle,
-.drawerSearch,
-.scrim {
+.catalog {
   display: none;
 }
 @media (max-width: 800px) {
@@ -248,50 +245,7 @@
   .shell {
     grid-template-columns: 1fr;
   }
-  .sidebar {
-    z-index: 50;
-    top: 0;
-    width: min(320px, 86vw);
-    visibility: hidden;
-    transform: translateX(-102%);
-    transition: transform 0.2s ease;
-    box-shadow: 0 20px 60px rgb(0 0 0/0.18);
-  }
-  .sidebar.open {
-    visibility: visible;
-    transform: translateX(0);
-  }
-  .mobileTitle {
-    margin-bottom: var(--space-1-half);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .mobileTitle button {
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-md);
-    background: var(--color-gray100);
-  }
-  .drawerSearch {
-    display: block;
-    margin-bottom: var(--space-1-half);
-  }
-  .drawerSearch .search {
-    width: 100%;
-    min-height: 44px;
-  }
-  .drawerSearch input {
-    font-size: 16px;
-  }
-  .scrim {
-    position: fixed;
-    z-index: 40;
-    inset: 0;
-    display: block;
-    border: 0;
-    background: rgb(15 23 42/0.44);
-  }
+  .sidebar { display: none; }
   .main {
     grid-column: 1;
     width: calc(100% - 32px);
@@ -421,4 +375,45 @@
 .readerContent {
   .breadcrumb { margin-bottom: 14px; }
 
+}
+
+
+@media (max-width: 800px) {
+  .page { --reader-header-height: var(--main-nav-height); }
+  .page .header { height: var(--reader-header-height); }
+  .page.readerLayout .main > .catalog {
+    display: block;
+    position: sticky;
+    top: calc(var(--reader-header-height) + var(--category-bar-height));
+    z-index: 12;
+    width: 100%;
+    flex: none;
+    max-height: 55dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-bottom: 12px;
+    padding: 0 16px;
+    text-align: start;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 12px;
+    background: var(--color-main-content-bg);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 5%);
+    summary {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--color-main-content-bg);
+      line-height: 48px;
+      cursor: pointer;
+      &::marker { color: var(--color-gray600); }
+    }
+    .search { width: 100%; min-height: 44px; margin-bottom: 8px; }
+    input { font-size: 16px; }
+    nav { padding-bottom: 12px; font-weight: 400; }
+  }
+  .main :is(h2,h3,h4) { scroll-margin-top: calc(var(--reader-header-height) + var(--category-bar-height) + 60px); }
+}
+@media (max-width: 800px) {
+  .page.readerLayout .main article > h1 { font-size: 20px; font-weight: 600; }
 }

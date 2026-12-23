@@ -1,3 +1,4 @@
+import { useTranslation } from 'next-i18next';
 import { ReaderGroup, ReaderLayout } from '@/shared/cgp/Reader';
 import PageNavigation from '@/components/PageNavigation';
 import { useEffect, useRef } from 'react';
@@ -84,6 +85,7 @@ function Rich({ node: n }: { node: Block }): JSX.Element {
   }
 }
 export default function Learn({ data, chapter }: LearnProps) {
+  const { t } = useTranslation('common');
   const cat = data?.categories.find((c) => c.slug === chapter);
   const d = data?.detail;
   const outline = useRef<HTMLDetailsElement>(null);
@@ -235,7 +237,7 @@ export default function Learn({ data, chapter }: LearnProps) {
                     key={d.slug}
                   >
                     <details ref={catalog} className={css.catalog}>
-                      <summary>章节目录</summary>
+                      <summary>{t('章节目录')}</summary>
                       <div>
                         {data.categories.map((section) => {
                           const entries = data.articles.filter(

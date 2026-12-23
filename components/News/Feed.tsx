@@ -24,7 +24,7 @@ const sampleTopics: Record<string, string> = {
 };
 
 function Columns({children, commerce}:{children:React.ReactNode;commerce:boolean}) {
-  return commerce ? <div className="community-content">{children}</div> : <AdColumns page="news">{children}</AdColumns>;
+  return commerce ? <div className={'community-content ' + styles.newsPage}>{children}</div> : <AdColumns page="news">{children}</AdColumns>;
 }
 
 export function NewsFeed({section}:{section:'local'|'commerce'}) {
@@ -76,12 +76,12 @@ export function NewsFeed({section}:{section:'local'|'commerce'}) {
           </PillTabs>
         </div>
         <Columns commerce={commerce}>
-          <div className={feed.followFeed} aria-busy={loading}>
+          <div className={feed.followFeed + ' ' + styles.newsList} aria-busy={loading}>
             {failed && !items.length ? (
               <FeedError
                 retry={retry}
                 className={styles.source}
-                message={samples.length ? '新闻接口暂不可用，以下为本地示例。' : undefined}
+                message={samples.length ? t('新闻接口暂不可用，以下为本地示例。') : undefined}
               />
             ) : null}
             {loading && !items.length ? (

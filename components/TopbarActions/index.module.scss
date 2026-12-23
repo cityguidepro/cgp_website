@@ -146,7 +146,7 @@
   .mobileNavLayer {
     position: fixed;
     z-index: 80;
-    inset: 56px 0 0;
+    inset: var(--main-nav-height) 0 0;
     display: block;
   }
   .mobileNavBackdrop {

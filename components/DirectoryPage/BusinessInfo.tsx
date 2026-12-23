@@ -57,7 +57,6 @@ export function BusinessFilters({
           return (
             <Select
               key={k}
-              fullWidth
               aria-label={t(labels[k])}
               value={filters[k] || ''}
               onChange={(value) => change({ ...filters, [k]: value })}

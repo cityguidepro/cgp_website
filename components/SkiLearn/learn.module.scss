@@ -188,3 +188,20 @@
     margin-top: var(--space-1);
   }
 }
+
+@media (max-width: 800px) {
+  .page .reader > nav.directory {
+    position: sticky;
+    top: calc(var(--main-nav-height) + var(--secondary-nav-height));
+    z-index: 11;
+    max-height: 55dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 16px;
+    border-radius: 12px;
+    background: var(--color-main-content-bg);
+    summary { min-height: 48px; line-height: 48px; }
+    .catalog > div { margin: 0 0 12px; }
+  }
+  .reader article :is(h2,h3,h4) { scroll-margin-top: 164px; }
+}

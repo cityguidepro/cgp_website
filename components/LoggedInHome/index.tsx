@@ -7,6 +7,7 @@ import channels from '@/styles/channels.module.scss';
 import OfficialBadge from '@/components/OfficialBadge';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
+import { useChannels } from "@/components/Dock/BottomNav";
 import { useEffect, useMemo, useState } from 'react';
 
 import { useTranslation } from 'next-i18next';
@@ -129,6 +130,7 @@ export function FollowCard({ post }: { post: DemoPost }) {
 
 export default function LoggedInHome() {
   const { t } = useTranslation('common');
+  const openChannels = useChannels();
   const [activeFeed, setActiveFeed] = useState<'follow' | 'discover' | 'recommended'>(
     'recommended',
   );
@@ -195,7 +197,17 @@ export default function LoggedInHome() {
                 <strong>{t(label)}</strong>
               </Link>
             ))}
+            <button type="button" className={styles.allModules} aria-haspopup="dialog"
+              onClick={openChannels}>
+              <span className={channels.serviceIcon}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+                  {[3,14].flatMap(x => [3,14].map(y => <rect key={x+'-'+y} x={x} y={y} width="7" height="7" rx="2" />))}
+                </svg>
+              </span>
+              <strong>{t('全部')}</strong>
+            </button>
           </nav>
+
           <AdColumns page="home" sidebar={<LocalLinks />}>
           <div>
           <Highlights />

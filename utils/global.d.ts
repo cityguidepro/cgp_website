@@ -161,6 +161,7 @@ declare namespace API {
     media?: { id: string; url: string; mime_type: string }[];
   };
   type GetArticleListResp = {
+    favorites?: boolean;
     article_list: TArticle[];
   };
   type GetUserArticleResp = {

@@ -53,6 +53,20 @@ const primaryCategories = MARKET_PRIMARY_CATEGORIES.map((label, index) => ({
   icon: categoryIcons[index],
 }));
 
+function ProductActions(props: React.ComponentProps<typeof ArticleActions>) {
+  const { t } = useTranslation('common');
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <>
+      <button type="button" className={styles.more} aria-label={t('更多')}
+        aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        <span aria-hidden="true">{expanded ? '×' : '•••'}</span>
+      </button>
+      <ArticleActions {...props} />
+    </>
+  );
+}
+
 export function MarketProductCard({
   product,
 }: {
@@ -99,7 +113,7 @@ export function MarketProductCard({
           mode="author"
         />
       </div>
-      <ArticleActions contentKey={`market-${product.id}`} compact />
+      <ProductActions contentKey={`market-${product.id}`} compact />
     </article>
   );
 }
@@ -205,9 +219,11 @@ export default function MarketPage() {
         <div className={styles.products}>
           {visiblePublished.map((product) => (
             <article className={styles.card} key={`published-${product.id}`}>
+              {product.price != null && <div className={styles.priceRow}><strong>${product.price}</strong></div>}
               <Link href={`/post/${product.id}`} className={styles.productLink}>
                 <h2>{product.title}</h2>
                 <p>{product.description}</p>
+                {!product.image && <span className={styles.missing}><ShoppingBag size={36} /></span>}
                 {product.image &&
                   (product.mediaType === 'video' ? (
                     <video
@@ -243,7 +259,7 @@ export default function MarketPage() {
                   mode="author"
                 />
               </div>
-              <ArticleActions
+              <ProductActions
                 articleId={Number(product.id)}
                 authorId={product.authorId}
                 contentKey={product.id}

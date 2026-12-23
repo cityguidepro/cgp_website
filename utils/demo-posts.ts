@@ -23,6 +23,7 @@ export type DemoPost = {
   description: string;
   tag: string;
   content: string[];
+  contact?: { phone?: string; email?: string; wechat?: string };
   price?: number;
   propertyDetails?: Record<string, unknown>;
 };

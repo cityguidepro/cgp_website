@@ -224,10 +224,10 @@
   }
   .main, .main.mainCollapsed {
     margin-left: 0;
-    padding: 56px 16px 32px;
+    padding: var(--main-nav-height) 16px 32px;
   }
   .filters {
-    top: 56px;
+    top: var(--main-nav-height);
     padding-block: var(--space-2);
   }
 }
@@ -244,4 +244,10 @@
   .card {
     padding: var(--space-2);
   }
+}
+@media (max-width: 800px) {
+  .list { gap: 12px; }
+  .card { padding: 16px; gap: 12px; border-radius: 12px; }
+  .card h2, .card p { font-size: 16px; }
+  .card [data-content-key] button, .filters [role=tab] { min-width: 44px; min-height: 44px; }
 }

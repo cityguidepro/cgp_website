@@ -1,3 +1,4 @@
+import ResortCover from '@/components/SkiGuidePage/ResortCover';
 import { services } from '@/components/LocalServicePage/services';
 import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
@@ -22,6 +23,7 @@ export function Highlights() {
   if (!news.length) return null;
   return <Group title={preview ? '今日关注 · 示例' : '今日关注'} href="/news">
     {news.slice(0,3).map(p => <Link className={styles.headline} key={p.id} href={'/post/'+p.id+'?from=/news'}>
+      {p.image && p.mediaType !== 'video' && <img className={styles.newsThumb} src={p.image} alt="" loading="lazy" />}
       <strong>{p.title}</strong><small>{p.rssSource?.name || p.tag}</small>
     </Link>)}
   </Group>;
@@ -59,15 +61,18 @@ export function CommunityHighlights({ posts }: {posts:DemoPost[]}) {
   const { t } = useTranslation('common');
   return <>
     {!!posts.length && <Group title="社区动态" href="/explore?tab=latest">
+      <div className={styles.activities}>
       {posts.slice(0,3).map(p => <Link key={p.id} href={'/post/'+p.id} className={styles.activity}>
         <strong>{p.title}</strong>
         {p.tag && <small>#{p.tag}</small>}
         {p.description && p.description !== p.title && <span>{p.description}</span>}
       </Link>)}
+      </div>
     </Group>}
     <Group title="滑雪指南" href="/ski-guide/resorts">
       <div className={styles.mountains}>
         {resortCards.slice(0,3).map(r => <Link key={r.id} href={'/ski-guide/resorts/'+r.slug}>
+          <span className={styles.resortPhoto}><ResortCover resort={r} /></span>
           <strong>{r.name}</strong>
           <small>{r.nameZh} · {r.city}</small>
           <small>{r.totalTrails ?? '—'} {t('雪道')} · {r.totalLifts ?? '—'} {t('缆车')}</small>

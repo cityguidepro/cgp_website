@@ -22,26 +22,38 @@ export default function NewsCard({
     const timer = window.setInterval(update, 15_000);
     return () => window.clearInterval(timer);
   }, []);
-  const locale = i18n.language === 'tc' ? 'zh-TW' : i18n.language === 'en' ? 'en' : 'zh-CN';
+  const locale =
+    i18n.language === 'tc' ? 'zh-TW' : i18n.language === 'en' ? 'en' : 'zh-CN';
   const sourceName = post.rssSource?.name.trim();
-  const publishedAt = post.rssSource?.publishedAt;
+  const publishedAt = post.rssSource?.publishedAt || post.createTime;
   const originalDate = publishedAt ? new Date(publishedAt * 1000) : undefined;
   const dateLabel = originalDate
     ? new Intl.DateTimeFormat('en-GB', {
-        day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Vancouver',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'America/Vancouver',
       }).format(originalDate)
     : '';
-  const elapsed = now !== undefined && originalDate
-    ? Math.max(0, now - originalDate.getTime())
-    : undefined;
-  const label = elapsed === undefined || elapsed >= 86_400_000
-    ? dateLabel
-    : elapsed < 60_000
-    ? locale === 'en' ? 'Just now' : locale === 'zh-TW' ? '剛剛' : '刚刚'
-    : new Intl.RelativeTimeFormat(locale).format(
-        elapsed < 3_600_000 ? -Math.floor(elapsed / 60_000) : -Math.floor(elapsed / 3_600_000),
-        elapsed < 3_600_000 ? 'minute' : 'hour',
-      );
+  const elapsed =
+    now !== undefined && originalDate
+      ? Math.max(0, now - originalDate.getTime())
+      : undefined;
+  const label =
+    elapsed === undefined || elapsed >= 86_400_000
+      ? dateLabel
+      : elapsed < 60_000
+      ? locale === 'en'
+        ? 'Just now'
+        : locale === 'zh-TW'
+        ? '剛剛'
+        : '刚刚'
+      : new Intl.RelativeTimeFormat(locale).format(
+          elapsed < 3_600_000
+            ? -Math.floor(elapsed / 60_000)
+            : -Math.floor(elapsed / 3_600_000),
+          elapsed < 3_600_000 ? 'minute' : 'hour',
+        );
   return (
     <article className={feed.followCard}>
       <Link
@@ -51,18 +63,24 @@ export default function NewsCard({
         <div className={feed.followContent}>
           <h2>{post.title}</h2>
           {post.description && <p>{post.description}</p>}
-          <span className={styles.tag}>
-            {sample && t('新闻示例') + ' · '}
-            {sourceName || post.tag}
-            {sourceName && post.tag && post.tag !== '行业资讯' && post.tag !== sourceName && (
-              <> · {post.tag}</>
+          <div className={styles.meta}>
+            <span className={styles.tag}>
+              {sample && t('新闻示例') + ' · '}
+              {sourceName || post.tag}
+              {sourceName &&
+                post.tag &&
+                post.tag !== '行业资讯' &&
+                post.tag !== sourceName && <span className={styles.topicLabel}> · {post.tag}</span>}
+            </span>
+            {originalDate && (
+              <time
+                className={styles.timestamp}
+                dateTime={originalDate.toISOString()}
+              >
+                {label}
+              </time>
             )}
-          </span>
-          {originalDate && (
-            <time className={styles.timestamp} dateTime={originalDate.toISOString()}>
-              {label}
-            </time>
-          )}
+          </div>
         </div>
         {post.image &&
           (post.mediaType === 'video' ? (

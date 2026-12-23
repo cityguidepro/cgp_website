@@ -665,3 +665,10 @@
     text-decoration: underline;
   }
 }
+.businessFilters > div:global(.cgp-dropdown) {
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: min(100%, 240px);
+  min-width: min(136px, 100%);
+  > button { width: 100%; }
+}

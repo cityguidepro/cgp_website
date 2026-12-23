@@ -18,7 +18,7 @@ const photos = new Map([
   }],
 ]);
 
-export default function ResortCover({resort, hero = false}: {resort: ResortInfo; hero?: boolean}) {
+export default function ResortCover({resort, hero = false}: {resort: Pick<ResortInfo, 'slug'> & Partial<Pick<ResortInfo, 'coverImage'>>; hero?: boolean}) {
   const [failed, setFailed] = useState<string[]>([]);
   const photo = photos.get(resort.slug);
   const source = [resort.coverImage, photo?.src].find(src => src && !failed.includes(src));

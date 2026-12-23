@@ -67,7 +67,8 @@ export const localizedArticleToDemoPost = (article: API.TArticle, locale?: strin
     description: (chinese && article.rss_summary_zh) || article.article_desc || contentText.slice(0, 180),
     tag: article.tag || article.cate_name || '社区',
     content: contentText.split(/\r?\n+/).filter(Boolean),
-    price: Number(article.price || 0),
+    contact: { phone: article.contact_phone, email: article.contact_email, wechat: article.contact_wechat },
+    price: article.price == null ? undefined : Number(article.price),
     propertyDetails: article.property_details || {},
   };
 };

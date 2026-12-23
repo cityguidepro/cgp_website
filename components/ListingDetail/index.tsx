@@ -1,3 +1,4 @@
+import Contact from '@/components/ListingDetail/Contact';
 import Button from '@/components/Button';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
@@ -151,7 +152,7 @@ export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
                 <BookmarkSimple size={19} weight={saved ? 'fill' : 'regular'} />
                 {saved ? t('已收藏') : t('收藏')}
               </Button>
-              <Button filled type="button" className={styles.primaryAction}>
+              <Button filled type="button" className={styles.primaryAction} onClick={() => void router.push("/" + product.authorDomain)}>
                 <ChatCircle size={19} />
                 {t('联系卖家')}
               </Button>
@@ -159,6 +160,7 @@ export default function ListingDetail({ kind }: { kind: 'pal' | 'market' }) {
           </article>
         ) : null}
       </main>
+      <Contact seller={kind === 'market'} profile={kind === 'market' ? product?.authorDomain : activity?.authorDomain} />
     </div>
   );
 }
