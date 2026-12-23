@@ -1,3 +1,4 @@
+import { filterLabels } from './filterLabels';
 import Button from '@/components/Button';
 import ResortDirectory from './ResortDirectory';
 import useSavedResorts from '@/hooks/useSavedResorts';
@@ -397,7 +398,7 @@ export default function SkiGuidePage({
                       setActiveDropdown(null);
                       setQuickFilter(filter);
                     }}>
-                    {filter}
+                    {isEnglish ? filter : filterLabels[filter]}
                   </PillTab>
                 ))}
               </PillTabs>

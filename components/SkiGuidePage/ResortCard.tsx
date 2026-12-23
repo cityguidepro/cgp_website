@@ -1,12 +1,10 @@
+import ResortCover from './ResortCover';
+import { filterLabels as tags } from './filterLabels';
 import {statusLabel} from '@/data/public-resorts';
 import Link from 'next/link';
 import { Heart, MapPin } from '@/components/icons';
 import type { ResortInfo } from '@/data/public-resorts';
 import css from './ResortCard.module.scss';
-
-const tags: Record<string,string> = {
-  'Terrain Expert':'高手挑战','Terrain Park':'地形公园',Beginner:'新手友好','Family Friendly':'亲子友好',
-};
 
 export default function ResortCard({resort:r,saved,onToggleSaved}:{
   resort:ResortInfo; saved:boolean; onToggleSaved:()=>void;
@@ -19,15 +17,7 @@ export default function ResortCard({resort:r,saved,onToggleSaved}:{
   ].filter(level => level.value !== null);
   return <article className={css.card}>
     <div className={css.cover}>
-      {r.coverImage ? <img src={r.coverImage} alt={r.name} loading="lazy"/> :
-        <svg viewBox="0 0 360 144" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <circle cx="278" cy="46" r="23" fill="#fff8df"/>
-          <path fill="#abc5d6" d="M0 94L63 42 97 76 140 52 224 94 301 59 360 90V144H0Z"/>
-          <path fill="#6288a3" d="M12 144L148 27 205 78 239 48 351 144Z"/>
-          <path fill="#f7fcff" d="M83 83L148 27 205 78 177 66 167 74 146 51 125 79 124 64ZM205 78L239 48 282 85 246 67 239 78 230 68Z"/>
-          <path fill="#31566e" d="M0 77L126 122 178 97 222 113 360 75V144H0Z"/>
-          <path fill="#193b51" d="M0 111L108 132 186 120 240 129 360 99V144H0Z"/>
-        </svg>}
+      <ResortCover resort={r}/>
       <span>{statusLabel[r.operatingStatus]}</span>
       <button type="button" aria-label={(saved?'取消收藏 ':'收藏 ')+r.name} aria-pressed={saved} onClick={onToggleSaved}>
         <Heart size={18} weight={saved?'fill':'regular'}/>

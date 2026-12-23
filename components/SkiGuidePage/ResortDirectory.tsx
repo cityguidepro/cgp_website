@@ -1,7 +1,8 @@
+import ResortCover from './ResortCover';
 import { useState } from 'react';
 import Link from 'next/link';
 import type { ResortInfo } from '@/data/public-resorts';
-import { Heart, Mountains } from '@/components/icons';
+import { Heart } from '@/components/icons';
 import ResortCard from './ResortCard';
 import css from './Filters.module.scss';
 
@@ -20,17 +21,12 @@ export default function ResortDirectory({items, saved, toggleSaved}:{
         const liked=saved.includes(r.id);
         const href='/ski-guide/resorts/'+r.slug;
         return <article className={css.item} key={r.id} data-active={active}>
+          <button className={css.previewHit} type="button" aria-label={'预览 '+r.name} aria-pressed={active} onClick={()=>select(r.id)}/>
+          <span className={css.thumbnail}><ResortCover resort={r}/></span>
           <div className={css.identity}>
-            <span className={css.icon}><Mountains size={24}/></span>
             <div>
-              <h2><Link href={href} onClick={event=>{
-                if(event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-                if(window.matchMedia('(min-width: 1288px)').matches){
-                  event.preventDefault();
-                  select(r.id);
-                }
-              }} aria-current={active?'true':undefined}>{r.name}</Link></h2>
-              <small>{r.nameZh} · {r.city}, {r.provinceCode}</small>
+              <h2><Link href={href}>{r.name}</Link></h2>
+              <small>{[r.nameZh,[r.city,r.provinceCode].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}</small>
             </div>
             <button type="button" aria-pressed={liked} aria-label={(liked?'取消收藏 ':'收藏 ')+r.name} onClick={()=>toggleSaved(r.id)}>
               <Heart size={18} weight={liked?'fill':'regular'}/>

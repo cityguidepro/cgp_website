@@ -10,12 +10,17 @@ const legacy = new Map([
   ['whistler-blackcomb', 4],
   ['sasquatch-mountain-resort', 7],
 ]);
-export async function loadResorts(): Promise<ResortInfo[]> {
+type Highlight = Pick<ResortInfo, 'id' | 'slug' | 'name' | 'nameZh' | 'city' | 'featured' | 'totalTrails' | 'totalLifts' | 'verticalDrop' | 'beginnerPercentage'>;
+export function loadResorts(): Promise<ResortInfo[]>;
+export function loadResorts(view: 'highlights'): Promise<Highlight[]>;
+export async function loadResorts(view?: 'highlights'): Promise<Highlight[]> {
   const origin =
     process.env.CGP_RESORT_HUB ||
     process.env.CGP_LEARN_HUB ||
     'https://admin.cityguidepro.ca';
-  const response = await fetch(new URL('/api/ski-directory', origin), {
+  const url = new URL('/api/ski-directory', origin);
+  if (view) url.searchParams.set('view', view);
+  const response = await fetch(url, {
     signal: AbortSignal.timeout(6000),
     redirect: 'error',
     cache: 'no-store',
@@ -34,9 +39,9 @@ export async function resortProps({
   params,
 }: GetServerSidePropsContext) {
   res.setHeader('Cache-Control', 'private, no-store');
-  const i18n = await serverSideTranslations(locale ?? 'en', ['common']);
+  const translations = serverSideTranslations(locale ?? 'en', ['common']);
   try {
-    const catalog = await loadResorts();
+    const [catalog, i18n] = await Promise.all([loadResorts(), translations]);
     const id = params?.id;
     if (
       id &&
@@ -51,6 +56,6 @@ export async function resortProps({
     return { props: { ...i18n, catalog } };
   } catch {
     res.statusCode = 503;
-    return { props: { ...i18n, catalog: null } };
+    return { props: { ...(await translations), catalog: null } };
   }
 }

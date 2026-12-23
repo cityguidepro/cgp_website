@@ -1,5 +1,6 @@
+import ResortCover from '../SkiGuidePage/ResortCover';
 import SectionLinks from '@/components/PillTabs/SectionLinks';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import {useRouter} from 'next/router';
@@ -33,9 +34,41 @@ function GuidePage({resort:r,resortCards}:{resort:ResortInfo;resortCards:ResortI
  const [message,setMessage]=useState('');
  const liked=saved.includes(r.id);
  const guide=r.guide;
- const active=tabs.find(([key])=>key===router.query.tab) || tabs[0];
+ const [active,setActive]=useState<string>('overview');
+ useEffect(()=>{
+  const sections=tabs.map(([key])=>document.getElementById(key)!);
+  const nav=document.querySelector<HTMLElement>('.'+css.tabs)!;
+  const target=sections.find(el=>el.id===(location.hash.slice(1)||router.query.tab));
+  if(target) target.scrollIntoView({block:'start'});
+  function update(){
+   const line=parseFloat(getComputedStyle(nav).top)+nav.offsetHeight+20;
+   let current=sections[0];
+   for(const section of sections){
+    if(section.getBoundingClientRect().top<=line) current=section;
+   }
+   if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2){
+    const chosen=sections.find(el=>el.id===(location.hash.slice(1)||router.query.tab));
+    current=chosen && chosen.getBoundingClientRect().top>=line-24 ? chosen : sections[sections.length-1];
+   }
+   setActive(current.id);
+  }
+  update();
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('hashchange',update);
+  window.addEventListener('resize',update);
+  return ()=>{
+   window.removeEventListener('scroll',update);
+   window.removeEventListener('hashchange',update);
+   window.removeEventListener('resize',update);
+  };
+ },[router.query.tab]);
+ useEffect(()=>{
+  const link=document.querySelector<HTMLElement>('.'+css.tabs+' [aria-current]');
+  const nav=link?.parentElement;
+  if(link && nav) nav.scrollLeft+=link.getBoundingClientRect().left-nav.getBoundingClientRect().left-(nav.clientWidth-link.offsetWidth)/2;
+ },[active]);
  const english=router.locale==='en';
- const path='/ski-guide/resorts/'+r.slug;
+
  const url=(key:keyof typeof guide.links)=>guide.links[key];
  const out=(href:string,text:string)=>href && <a href={href} target="_blank" rel="noopener noreferrer">{text} ↗</a>;
  const levels=[
@@ -49,8 +82,8 @@ function GuidePage({resort:r,resortCards}:{resort:ResortInfo;resortCards:ResortI
    else {await navigator.clipboard.writeText(window.location.href);setMessage('链接已复制');}
   } catch(error){if((error as Error).name!=='AbortError')setMessage('请复制浏览器地址栏中的链接');}
  }
- function panel(){
-  switch(active[0]){
+ function panel(key:typeof tabs[number][0]){
+  switch(key){
    case 'overview':return <>
     <p>{r.summary}</p><p>{guide.terrain}</p>
     <div className={css.tags}>
@@ -80,18 +113,12 @@ function GuidePage({resort:r,resortCards}:{resort:ResortInfo;resortCards:ResortI
   }
  }
  return <DockLayout>
-  <Head><title>{r.name} · {active[1]} | CGP 滑雪指南</title><meta name="description" content={r.summary}/></Head>
+  <Head><title>{r.name} · 雪场详情 | CGP 滑雪指南</title><meta name="description" content={r.summary}/></Head>
   <div className={'community-content '+css.page}>
    <SkiGuideNav/>
    <header className={css.hero}>
-    {r.coverImage ? <img src={r.coverImage} alt="" /> : <svg viewBox="0 0 640 240" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-     <circle cx="520" cy="66" r="34" fill="#ffedc5"/>
-     <path fill="#87acbf" d="M0 240L168 98 240 145 383 28 500 130 584 83 640 126V240Z"/>
-     <path fill="#eaf6fa" d="M284 109L383 28 500 130 420 83 429 105 376 64 344 107 344 80Z"/>
-     <path fill="#426c86" d="M0 240L140 145 271 177 356 127 408 157 533 90 640 156V240Z"/>
-     <path fill="#21465f" d="M0 240L325 203 478 141 523 163 640 113V240Z"/>
-     <path fill="#102f43" d="M0 240L434 212 640 161V240Z"/>
-    </svg>}
+    <ResortCover resort={r} hero/>
+
     <div className={css.identity}><div><MapPin size={16}/> {r.city}, {r.provinceCode} {regions && '· '+regions}</div>
      <h1>{r.name}</h1><p>{r.nameZh}</p></div>
     <div className={css.actions}>
@@ -107,13 +134,17 @@ function GuidePage({resort:r,resortCards}:{resort:ResortInfo;resortCards:ResortI
      className={css.tabs}
      label="雪场详情"
      items={tabs.map(([key, zh, en]) => ({
-       href: key === 'overview' ? path : path + '?tab=' + key,
+       href: '#' + key,
        title: english ? en : zh,
-       active: active[0] === key,
+       active: active === key,
      }))}
    />
    <div className={css.columns}>
-    <section className={css.panel}><h2>{active[1]} <small>{active[2]}</small></h2>{panel()}</section>
+    <div className={css.sections}>
+     {tabs.map(([key,zh,en])=><section key={key} id={key} tabIndex={-1} className={css.panel}>
+      <h2>{zh} <small>{en}</small></h2>{panel(key)}
+     </section>)}
+    </div>
     <aside>
      <section className={css.panel}><h3>出行信息</h3><p>{guide.base}</p>
       <small>{statusLabel[r.operatingStatus]}</small>

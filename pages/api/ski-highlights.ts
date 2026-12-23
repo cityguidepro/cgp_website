@@ -8,7 +8,7 @@ export default async function highlights(
 ) {
   res.setHeader('Cache-Control', 'no-store');
   try {
-    const resorts = recommended(await loadResorts()).slice(0, 3);
+    const resorts = recommended(await loadResorts('highlights')).slice(0, 3);
     res.json(
       resorts.map(
         ({

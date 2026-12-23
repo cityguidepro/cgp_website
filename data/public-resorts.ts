@@ -46,7 +46,7 @@ export const statusLabel: Record<string, string> = {
   upcoming: '即将开放',
   season_ended: '雪季结束',
 };
-export function recommended(items: ResortInfo[]) {
+export function recommended<T extends Pick<ResortInfo, 'featured'>>(items: T[]) {
   return [...items].sort((a, b) => Number(b.featured) - Number(a.featured));
 }
 export function listing(r: ResortInfo) {

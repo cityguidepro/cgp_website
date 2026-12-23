@@ -57,7 +57,8 @@ export const localizedArticleToDemoPost = (article: API.TArticle, locale?: strin
     topicId: article.cate_id,
     newsSection: article.news_section,
     rssSource: article.rss_source_name && article.rss_source_url && /^https?:\/\//i.test(article.rss_source_url)
-      ? { name: article.rss_source_name, url: article.rss_source_url, publishedAt: originalTime }
+      ? { name: article.rss_source_name, url: article.rss_source_url, publishedAt: originalTime,
+          translatedSummary: chinese && !article.rss_body_zh ? article.rss_summary_zh || undefined : undefined }
       : undefined,
     authorId: article.user_id,
     authorName: article.author_name || 'CityGuidePro User',

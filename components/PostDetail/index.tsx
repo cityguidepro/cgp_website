@@ -338,6 +338,7 @@ export default function PostDetail() {
 
               <div className={styles.copy}>
                 {!post.rssSource && <p>{post.description}</p>}
+                {post.rssSource?.translatedSummary && <p>{post.rssSource.translatedSummary}</p>}
                 {post.content.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}

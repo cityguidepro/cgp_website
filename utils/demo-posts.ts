@@ -15,7 +15,7 @@ export type DemoPost = {
   region?: string;
   topicId?: number;
   newsSection?: 'local' | 'commerce';
-  rssSource?: { name: string; url: string; publishedAt?: number };
+  rssSource?: { name: string; url: string; publishedAt?: number; translatedSummary?: string };
   authorId?: number;
   authorName?: string;
   authorAvatar?: string;
