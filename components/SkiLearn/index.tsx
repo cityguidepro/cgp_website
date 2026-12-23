@@ -118,6 +118,20 @@ export default function Learn({ data, chapter }: LearnProps) {
             </li>
           ),
       );
+  const heading = (
+    <header>
+      <small>
+        {data?.preview && (
+          <span className={css.preview}>本地草稿预览 · 未审核</span>
+        )}
+        {d?.title || cat?.title || 'SKI GUIDE / LEARN'}
+      </small>
+      <h1>{title}</h1>
+      {!d && (
+        <p>{cat?.summary || '选择一条学习路径，或按章节查找你关心的问题。'}</p>
+      )}
+    </header>
+  );
   return (
     <DockLayout>
       <Head>
@@ -156,21 +170,7 @@ export default function Learn({ data, chapter }: LearnProps) {
               )}
               <span aria-current="page">{title}</span>
             </nav>
-            <header>
-              <small>
-                {data.preview && (
-                  <span className={css.preview}>本地草稿预览 · 未审核</span>
-                )}
-                {d?.title || cat?.title || 'SKI GUIDE / LEARN'}
-              </small>
-              <h1>{title}</h1>
-              {!d && (
-                <p>
-                  {cat?.summary ||
-                    '选择一条学习路径，或按章节查找你关心的问题。'}
-                </p>
-              )}
-            </header>
+            {!d && heading}
             {!cat ? (
               <>
                 <h2>学习路径</h2>
@@ -227,6 +227,7 @@ export default function Learn({ data, chapter }: LearnProps) {
               </div>
             ) : (
               <ReaderLayout
+                className={`cgp-reader-layout ${css.reader}`}
                 directory={
                   <nav
                     className={css.directory}
@@ -280,97 +281,101 @@ export default function Learn({ data, chapter }: LearnProps) {
                   </aside>
                 }
               >
-                <article>
-                  {d.coverImage && <img alt={title} src={d.coverImage} />}
-                  {d.content.root.children?.map((node, i) =>
-                    node.type === 'heading' ? (
-                      <h2 key={i} id={'part-' + i}>
-                        <Rich node={{ ...node, type: 'root' }} />
-                      </h2>
-                    ) : (
-                      <Rich key={i} node={node} />
-                    ),
-                  )}
-                  {d.videoUrl && <a href={d.videoUrl}>观看教学视频 ↗</a>}
-                  {d.keyPoints &&
-                    !d.keyPoints
-                      .split('\n')
-                      .every((k) =>
-                        d.content.root.children?.some(
-                          (n) =>
-                            n.type === 'heading' && n.children?.[0]?.text === k,
-                        ),
-                      ) && (
-                      <section>
-                        <h2>核心要点</h2>
-                        <ul>
-                          {d.keyPoints.split('\n').map((k, i) => (
-                            <li key={i}>{k}</li>
-                          ))}
-                        </ul>
-                      </section>
+                <div className={css.readingColumn}>
+                  <article>
+                    {heading}
+                    {d.coverImage && <img alt={title} src={d.coverImage} />}
+                    {d.content.root.children?.map((node, i) =>
+                      node.type === 'heading' ? (
+                        <h2 key={i} id={'part-' + i}>
+                          <Rich node={{ ...node, type: 'root' }} />
+                        </h2>
+                      ) : (
+                        <Rich key={i} node={node} />
+                      ),
                     )}
-                  {Object.entries({
-                    常见错误: d.commonMistakes,
-                    安全提示: d.safetyTips,
-                  }).map(
-                    ([k, v]) =>
-                      v && (
-                        <section key={k}>
-                          <h2>{k}</h2>
+                    {d.videoUrl && <a href={d.videoUrl}>观看教学视频 ↗</a>}
+                    {d.keyPoints &&
+                      !d.keyPoints
+                        .split('\n')
+                        .every((k) =>
+                          d.content.root.children?.some(
+                            (n) =>
+                              n.type === 'heading' &&
+                              n.children?.[0]?.text === k,
+                          ),
+                        ) && (
+                        <section>
+                          <h2>核心要点</h2>
                           <ul>
-                            {v
-                              .split('\n')
-                              .filter(Boolean)
-                              .map((line, i) => (
-                                <li key={i}>{line}</li>
-                              ))}
+                            {d.keyPoints.split('\n').map((k, i) => (
+                              <li key={i}>{k}</li>
+                            ))}
                           </ul>
                         </section>
-                      ),
-                  )}
-                  {d.terms.map((t) => (
-                    <details key={t.id}>
-                      <summary>
-                        {t.titleZh} · {t.title}
-                      </summary>
-                      {t.summary}
-                    </details>
-                  ))}
-                  {!!d.relatedArticles.length && (
-                    <>
-                      <h2>相关阅读</h2>
-                      <ul>{links(d.relatedArticles)}</ul>
-                    </>
-                  )}
-                  {d.relatedResorts.map((r) => (
-                    <p key={r.slug}>
-                      <Link href={'/ski-guide/resorts/' + r.slug + '/'}>
-                        {r.name} · 查看雪场 →
-                      </Link>
-                    </p>
-                  ))}
-                  {!!d.references.length && (
-                    <>
-                      <h2>参考资料</h2>
-                      {d.references.map((s) => (
-                        <p key={s.id}>
-                          <a href={s.url}>{s.titleZh} ↗</a>
-                        </p>
-                      ))}
-                    </>
-                  )}
-                  <small>
-                    {data.preview
-                      ? '草稿 · 待专业审核'
-                      : '审核 · ' +
-                        d.reviewedBy +
-                        ' · ' +
-                        d.lastReviewedAt?.slice(0, 10)}
-                  </small>
-                  <footer>
-                    <Link href={base + chapter + '/'}>本章目录</Link>
-                  </footer>
+                      )}
+                    {Object.entries({
+                      常见错误: d.commonMistakes,
+                      安全提示: d.safetyTips,
+                    }).map(
+                      ([k, v]) =>
+                        v && (
+                          <section key={k}>
+                            <h2>{k}</h2>
+                            <ul>
+                              {v
+                                .split('\n')
+                                .filter(Boolean)
+                                .map((line, i) => (
+                                  <li key={i}>{line}</li>
+                                ))}
+                            </ul>
+                          </section>
+                        ),
+                    )}
+                    {d.terms.map((t) => (
+                      <details key={t.id}>
+                        <summary>
+                          {t.titleZh} · {t.title}
+                        </summary>
+                        {t.summary}
+                      </details>
+                    ))}
+                    {!!d.relatedArticles.length && (
+                      <>
+                        <h2>相关阅读</h2>
+                        <ul>{links(d.relatedArticles)}</ul>
+                      </>
+                    )}
+                    {d.relatedResorts.map((r) => (
+                      <p key={r.slug}>
+                        <Link href={'/ski-guide/resorts/' + r.slug + '/'}>
+                          {r.name} · 查看雪场 →
+                        </Link>
+                      </p>
+                    ))}
+                    {!!d.references.length && (
+                      <>
+                        <h2>参考资料</h2>
+                        {d.references.map((s) => (
+                          <p key={s.id}>
+                            <a href={s.url}>{s.titleZh} ↗</a>
+                          </p>
+                        ))}
+                      </>
+                    )}
+                    <small>
+                      {data.preview
+                        ? '草稿 · 待专业审核'
+                        : '审核 · ' +
+                          d.reviewedBy +
+                          ' · ' +
+                          d.lastReviewedAt?.slice(0, 10)}
+                    </small>
+                    <footer>
+                      <Link href={base + chapter + '/'}>本章目录</Link>
+                    </footer>
+                  </article>
                   <PageNavigation
                     label="章节翻页"
                     previous={
@@ -386,7 +391,7 @@ export default function Learn({ data, chapter }: LearnProps) {
                       }
                     }
                   />
-                </article>
+                </div>
               </ReaderLayout>
             )}
           </>

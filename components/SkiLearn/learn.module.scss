@@ -51,7 +51,8 @@
     h2 {
       scroll-margin-top: 120px;
     }
-    > p:first-child {
+    > header + p,
+    > header + img + p {
       color: var(--color-gray600);
       font-size: var(--text-body);
       margin-top: 0;
@@ -154,10 +155,12 @@
 }
 
 @media (max-width: 1200px) {
+  .readingColumn {order:1;}
   .page article {
     padding: var(--space-2);
   }
 }
+.reader {margin-top:var(--space-2);}
 .directory {
   @include cards.surface(var(--space-2));
   font-size: var(--text-body);

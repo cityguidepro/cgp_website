@@ -18,7 +18,7 @@ export default function ResortCard({resort:r,saved,onToggleSaved}:{
   return <article className={css.card}>
     <div className={css.cover}>
       <ResortCover resort={r}/>
-      <span>{statusLabel[r.operatingStatus]}</span>
+      {r.operatingStatus !== 'unknown' && statusLabel[r.operatingStatus] && <span>{statusLabel[r.operatingStatus]}</span>}
       <button type="button" aria-label={(saved?'取消收藏 ':'收藏 ')+r.name} aria-pressed={saved} onClick={onToggleSaved}>
         <Heart size={18} weight={saved?'fill':'regular'}/>
       </button>
