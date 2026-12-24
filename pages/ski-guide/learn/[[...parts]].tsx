@@ -21,7 +21,7 @@ export const getServerSideProps: GetServerSideProps<LearnProps> = async ({
   const hub =
     process.env.CGP_LEARN_HUB ||
     (process.env.NODE_ENV === 'development' && !process.env.VERCEL
-      ? 'http://127.0.0.1:3022'
+      ? 'http://127.0.0.1:3021'
       : 'https://admin.cityguidepro.ca');
   try {
     let data: NonNullable<LearnProps['data']>;

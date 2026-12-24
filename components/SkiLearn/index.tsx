@@ -351,7 +351,7 @@ export default function Learn({ data, chapter }: LearnProps) {
                     )}
                     {d.relatedResorts.map((r) => (
                       <p key={r.slug}>
-                        <Link href={'/ski-guide/resorts/' + r.slug + '/'}>
+                        <Link target="_blank" rel="noopener noreferrer" href={'/ski-guide/resorts/' + r.slug + '/'}>
                           {r.name} · 查看雪场 →
                         </Link>
                       </p>

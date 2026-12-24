@@ -9,6 +9,7 @@ const metadata: Record<string, [string, string]> = {
   '/pal': ['找搭子 · CGP Local', '发现本地活动和兴趣伙伴。'],
   '/market': ['二手好物 · CGP Local', '浏览本地社区的二手物品。'],
   '/ski-guide': ['滑雪指南 Ski Guide · CGP Local', '浏览加拿大雪场、装备租赁与滑雪课程。'],
+  '/ski-guide/courses': ['滑雪课程 · 滑雪指南', '按雪场与城市查找滑雪课程，前往雪场官网查看课程安排和预订信息。'],
   '/ski-guide/resorts': ['雪场 Resorts · 滑雪指南', '按地区查找加拿大滑雪场。'],
   '/real-estate': ['地产 · CGP Local', '浏览社区地产信息。'],
 };

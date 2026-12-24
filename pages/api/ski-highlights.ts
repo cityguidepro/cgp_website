@@ -8,6 +8,34 @@ export default async function highlights(
 ) {
   res.setHeader('Cache-Control', 'no-store');
   try {
+    if (_req.query.view === 'rails') {
+      const items = recommended(await loadResorts());
+      return res.json(
+        items.map(
+          ({
+            slug,
+            name,
+            nameZh,
+            city,
+            coverImage,
+            totalTrails,
+            totalLifts,
+            verticalDrop,
+            guide,
+          }) => ({
+            slug,
+            name,
+            nameZh,
+            city,
+            coverImage,
+            totalTrails,
+            totalLifts,
+            verticalDrop,
+            guide: { links: { school: guide.links.school } },
+          }),
+        ),
+      );
+    }
     const resorts = recommended(await loadResorts('highlights')).slice(0, 3);
     res.json(
       resorts.map(

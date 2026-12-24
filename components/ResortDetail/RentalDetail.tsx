@@ -60,6 +60,6 @@ const resort=[...resorts,...rentalProperties].find(r=>r.id===Number(router.query
         </aside>
       </div>
 
-<section className={styles.similar}><h2>相似雪场</h2><div>{resorts.filter(r=>r.name!==resort.name).slice(0,3).map(r=><Link key={r.id} href={'/ski-guide/resorts/'+r.slug}><img src={listingPhotos[0]} alt={r.name}/><section><strong>{r.nameZh}</strong><p>{r.address}</p><span>{r.totalTrails} 条雪道</span></section></Link>)}</div></section>    </DockLayout>
+<section className={styles.similar}><h2>相似雪场</h2><div>{resorts.filter(r=>r.name!==resort.name).slice(0,3).map(r=><Link key={r.id} target="_blank" rel="noopener noreferrer" href={'/ski-guide/resorts/'+r.slug}><img src={listingPhotos[0]} alt={r.name}/><section><strong>{r.nameZh}</strong><p>{r.address}</p><span>{r.totalTrails} 条雪道</span></section></Link>)}</div></section>    </DockLayout>
   );
 }

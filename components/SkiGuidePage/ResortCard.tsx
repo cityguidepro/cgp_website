@@ -6,9 +6,10 @@ import { Heart, MapPin } from '@/components/icons';
 import type { ResortInfo } from '@/data/public-resorts';
 import css from './ResortCard.module.scss';
 
-export default function ResortCard({resort:r,saved,onToggleSaved}:{
-  resort:ResortInfo; saved:boolean; onToggleSaved:()=>void;
+export default function ResortCard({resort:r,saved,onToggleSaved,directory=false}:{
+  directory?:boolean; resort:ResortInfo; saved:boolean; onToggleSaved:()=>void;
 }) {
+  const path='/ski-guide/resorts/'+r.slug+'/';
   const terrain = [
     {label:'初级', value:r.beginnerPercentage, color:'#22845f'},
     {label:'中级', value:r.intermediatePercentage, color:'#347fc8'},
@@ -25,7 +26,7 @@ export default function ResortCard({resort:r,saved,onToggleSaved}:{
     </div>
     <div className={css.body}>
       <div className={css.location}><MapPin size={14}/>{r.city}, {r.provinceCode}</div>
-      <h2><Link href={'/ski-guide/resorts/'+r.slug}>{r.name}</Link></h2>
+      <h2><Link target="_blank" rel="noopener noreferrer" href={path}>{r.name}</Link></h2>
       <small>{r.nameZh}</small>
       <p>{r.summary}</p>
       <div className={css.stats}>
@@ -51,7 +52,21 @@ export default function ResortCard({resort:r,saved,onToggleSaved}:{
         {r.nightSkiing && <span>夜滑</span>}
         {r.features.map(key=><span key={key}>{Object.hasOwn(tags,key)?tags[key]:key}</span>)}
       </div>
-      <footer>暂无评价{r.guide.links.tickets && <a href={r.guide.links.tickets} target="_blank" rel="noreferrer">View Official Pricing ↗</a>}</footer>
+      {directory ? <>
+        <details className={css.trip}>
+          <summary>交通与课程</summary>
+          {r.guide.base && <strong>{r.guide.base}</strong>}
+          <p>{r.guide.access || '暂无交通说明'}</p>
+          <p>{r.guide.lessons || '暂无课程说明'}</p>
+          <Link target="_blank" rel="noopener noreferrer" href={path+'#tickets'}>雪票与课程 →</Link>
+        </details>
+        <footer className={css.shortcuts}>
+          <Link target="_blank" rel="noopener noreferrer" href={path+'#snow'}>雪况</Link>
+          <Link target="_blank" rel="noopener noreferrer" href={path+'#weather'}>天气</Link>
+          <Link target="_blank" rel="noopener noreferrer" href={path+'#map'}>雪道图</Link>
+          <Link target="_blank" rel="noopener noreferrer" href={path}>完整详情 →</Link>
+        </footer>
+      </> : <footer>暂无评价{r.guide.links.tickets && <a href={r.guide.links.tickets} target="_blank" rel="noreferrer">View Official Pricing ↗</a>}</footer>}
     </div>
   </article>;
 }

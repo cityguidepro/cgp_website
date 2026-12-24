@@ -79,7 +79,7 @@ function Favorites({ loggedIn }: { loggedIn: boolean }) {
       {resorts
         .filter((r) => saved.includes(r.id))
         .map((r) => (
-          <Link key={r.slug} href={'/ski-guide/resorts/' + r.slug}>
+          <Link key={r.slug} target="_blank" rel="noopener noreferrer" href={'/ski-guide/resorts/' + r.slug}>
             {r.name}
           </Link>
         ))}

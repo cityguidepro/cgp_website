@@ -151,7 +151,7 @@ function GuidePage({resort:r,resortCards}:{resort:ResortInfo;resortCards:ResortI
       <div className={css.shortcuts}>{out(url('report'),'今日雪况')}{out(url('tickets'),'官方票价')}{out(r.official,'雪场官网')}</div>
      </section>
      <section className={css.panel}><h3>其他雪场</h3>
-      {resortCards.filter(item=>item.id!==r.id).map(item=><Link className={css.other} key={item.slug} href={'/ski-guide/resorts/'+item.slug}>{item.name}<span>›</span></Link>)}
+      {resortCards.filter(item=>item.id!==r.id).map(item=><Link className={css.other} key={item.slug} target="_blank" rel="noopener noreferrer" href={'/ski-guide/resorts/'+item.slug}>{item.name}<span>›</span></Link>)}
       <Link className={css.other} href="/ski-guide/resorts/?location=CA">全部雪场<span>→</span></Link>
      </section>
     </aside>

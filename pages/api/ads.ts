@@ -9,7 +9,7 @@ export default async function ads(req: NextApiRequest, res: NextApiResponse) {
   const hub =
     process.env.NODE_ENV === 'development' && !process.env.VERCEL
       ? (page === 'docs' ? process.env.CGP_LOCAL_DOCS_ADS_HUB : undefined) ||
-        process.env.CGP_LOCAL_ADS_HUB || 'http://127.0.0.1:3022'
+        process.env.CGP_LOCAL_ADS_HUB || 'http://127.0.0.1:3021'
       : 'https://admin.cityguidepro.ca';
   try {
     const response = await fetch(new URL('/api/ads?page=' + page, hub), {

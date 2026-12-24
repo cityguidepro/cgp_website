@@ -1,5 +1,7 @@
+import { CourseRail, SkiRail } from './SkiRail';
 import { filterLabels } from './filterLabels';
 import Button from '@/components/Button';
+import CourseDirectory from './CourseDirectory';
 import ResortDirectory from './ResortDirectory';
 import useSavedResorts from '@/hooks/useSavedResorts';
 import sidebar from './Filters.module.scss';
@@ -45,7 +47,7 @@ const mlsFilters = {
   筛选: ['最新发布', '雪区从多到少', '价格从低到高'],
 };
 
-type Section = 'home' | 'resorts' | 'rent';
+type Section = 'courses' | 'home' | 'resorts' | 'rent';
 export function PropertyCard({
   property,
   rental = false,
@@ -108,6 +110,9 @@ export default function SkiGuidePage({
   const [activeSection] = useState<Section>(initialSection);
   const [quickFilter, setQuickFilter] = useState<QuickFilter>('Overall All');
   const [query, setQuery] = useState('');
+  const [minTrails,setMinTrails]=useState(0);
+  const [minDrop,setMinDrop]=useState(0);
+  const [sortBy,setSortBy]=useState<'totalTrails'|'verticalDrop'|'beginnerPercentage'|''>('');
   const [nightSkiing, setNightSkiing] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [selectedFilters, setSelectedFilters] = useState<
@@ -136,6 +141,15 @@ export default function SkiGuidePage({
   useEffect(()=>setLocation(locationFromUrl),[locationFromUrl]);
 
 
+  function resetFilters() {
+    setQuery('');
+    setMinTrails(0);
+    setMinDrop(0);
+    setNightSkiing(false);
+    setQuickFilter('Overall All');
+    setActiveDropdown(null);
+  }
+  const filterCount = [query.trim(),minTrails,minDrop,nightSkiing,quickFilter!=='Overall All'].filter(Boolean).length;
   const properties = (activeSection==='home' ? recommended(catalog ?? []) : catalog ?? []).map(listing);
   type Listing = (typeof properties)[number] | (typeof rentalProperties)[number];
   const activeProperties: Listing[] = activeSection === 'rent'
@@ -151,6 +165,7 @@ export default function SkiGuidePage({
       if (!(property.address + ('nameZh' in property ? ' '+property.nameZh+' '+property.aliases.join(' ') : '')).toLowerCase().includes(query.trim().toLowerCase()))
         return false;
       if ('slug' in property) {
+        if (activeSection==='resorts') return (property.totalTrails??0)>=minTrails && (property.verticalDrop??0)>=minDrop;
         return (property.totalTrails ?? 0) >= (parseInt(selectedFilters['雪道总数'],10)||0);
       }
       const selectedType = selectedFilters['雪道类型'];
@@ -168,6 +183,7 @@ export default function SkiGuidePage({
     })
     .sort((a, b) =>
       'slug' in a && 'slug' in b ? (
+        sortBy ? (b[sortBy]??-1)-(a[sortBy]??-1) :
         selectedFilters['筛选']==='雪道从多到少' ? (b.totalTrails??-1)-(a.totalTrails??-1) :
         selectedFilters['筛选']==='落差从大到小' ? (b.verticalDrop??-1)-(a.verticalDrop??-1) : 0
       ) : 'slug' in a || 'slug' in b ? 0 : selectedFilters['筛选'] === '价格从低到高'
@@ -199,7 +215,11 @@ export default function SkiGuidePage({
         <SkiGuideNav />
       </div>
 
-      {activeSection !== 'home' ? (
+      {activeSection === 'courses' ? (
+        <main className={`${styles.main} ${styles.mlsMain} ${sidebarExpanded ? styles.mainExpanded : ''}`}>
+          <CourseDirectory catalog={catalog} />
+        </main>
+      ) : activeSection !== 'home' ? (
         <main
           className={`${styles.main} ${styles.mlsMain} ${
             sidebarExpanded ? styles.mainExpanded : ''
@@ -209,11 +229,12 @@ export default function SkiGuidePage({
           {activeSection === 'resorts' && (
             <button className={sidebar.mobile} type="button" aria-expanded={filtersOpen}
               onClick={()=>setFiltersOpen(!filtersOpen)}>
-              {filtersOpen ? '收起筛选' : '展开筛选'} · {isEnglish ? 'Filters' : '雪场筛选'}
+              {filtersOpen ? '收起筛选' : '筛选雪场'}{filterCount>0 && ' · '+filterCount}
             </button>
           )}
           <section className={activeSection === 'resorts' ? sidebar.panel : styles.mlsToolbar} data-open={filtersOpen}>
-            {activeSection === 'resorts' && <h2>{isEnglish ? 'Filter resorts' : '筛选雪场'}</h2>}
+            {activeSection === 'resorts' && <header><h2>{isEnglish ? 'Filter resorts' : '筛选雪场'}</h2>
+              <button type="button" disabled={!filterCount} onClick={resetFilters}>重置条件</button></header>}
             <div className={styles.mlsPrimaryFilters}>
               <SearchInput
                 className={styles.mlsSearch}
@@ -330,7 +351,24 @@ export default function SkiGuidePage({
                 )}
               </div>
               )}
-              {Object.entries(activeSection === 'resorts' ? resortFilters : mlsFilters)
+              {activeSection === 'resorts' ? <>
+                <fieldset className={sidebar.range}>
+                  <legend>雪道数量</legend>
+                  {[0,30,50,100].map(n=><label key={n}>
+                    <input type="radio" name="trails" checked={minTrails===n} onChange={()=>setMinTrails(n)}/>
+                    {n ? n+' 条以上' : '不限'}
+                  </label>)}
+                </fieldset>
+                <fieldset className={sidebar.range}>
+                  <legend>垂直落差</legend>
+                  {[0,300,500,1000].map(n=><label key={n}>
+                    <input type="radio" name="drop" checked={minDrop===n} onChange={()=>setMinDrop(n)}/>
+                    {n ? n+' 米以上' : '不限'}
+                  </label>)}
+                </fieldset>
+                <label className={sidebar.night}><input type="checkbox" checked={nightSkiing}
+                  onChange={e=>setNightSkiing(e.target.checked)}/>提供夜滑</label>
+              </> : Object.entries(mlsFilters)
                 .map(([label, options]) => (
                 <div className={styles.filterDropdown} key={label}>
                   <button
@@ -369,13 +407,13 @@ export default function SkiGuidePage({
                   )}
                 </div>
               ))}
-              <button
+              {activeSection !== 'resorts' && <button
                 type="button"
                 className={nightSkiing ? styles.filterSelected : ''}
                 onClick={() => setNightSkiing((value) => !value)}
               >
                 <span className={styles.checkbox} /> {t('提供夜滑')}
-              </button>
+              </button>}
               <button
                 type="button"
                 className={`${styles.mapButton} ${
@@ -406,6 +444,7 @@ export default function SkiGuidePage({
             )}
 
 
+          <div className={activeSection==='resorts'?sidebar.toolbar:undefined}>
           <p className={styles.resultCount} aria-live="polite">
             {t('找到')}{' '}
             <strong>
@@ -413,7 +452,17 @@ export default function SkiGuidePage({
             </strong>{' '}
             {activeSection === 'rent' ? t('个租赁点') : t('个雪场')}
           </p>
-          {mapMode ? (
+          {activeSection==='resorts' && <>
+            {filterCount>0 && <button type="button" onClick={resetFilters}>清除条件 ({filterCount})</button>}
+            <select aria-label="雪场排序" value={sortBy} onChange={e=>setSortBy(e.target.value as typeof sortBy)}>
+              <option value="">默认排序</option>
+              <option value="totalTrails">雪道从多到少</option>
+              <option value="verticalDrop">落差从大到小</option>
+              <option value="beginnerPercentage">初级雪道占比优先</option>
+            </select>
+          </>}
+          </div>
+          {mapMode && (activeSection !== 'resorts' || visibleProperties.length>0) ? (
             <section className={styles.mapView} aria-label="雪场地图模式">
               <div className={styles.mapRoadOne} />
               <div className={styles.mapRoadTwo} />
@@ -449,6 +498,8 @@ export default function SkiGuidePage({
                     description="请调整关键词或筛选条件。"
                   />
                 )}
+              {activeSection==='resorts' && !visibleProperties.length &&
+                <button type="button" onClick={()=>{resetFilters();region.select('CA');}}>查看加拿大全部雪场</button>}
               {visibleProperties.map(propertyCard)}
             </section>
           )}
@@ -527,8 +578,7 @@ export default function SkiGuidePage({
             </div>
           </section>
 
-          <section className={styles.listings}>
-            <h2>{t('推荐雪场')}</h2>
+          <>
             {
               visibleProperties.length === 0 && (
                 <EmptyState
@@ -540,9 +590,10 @@ export default function SkiGuidePage({
                 />
               )}
             {visibleProperties.length > 0 && (
-              <div className={styles.grid}>{visibleProperties.map(propertyCard)}</div>
+              <SkiRail title="推荐雪场" href="/ski-guide/resorts/">{visibleProperties.map(propertyCard)}</SkiRail>
             )}
-          </section>
+            <CourseRail items={properties}/>
+          </>
 
           <section className={styles.allCities}>
             <h2>{t('全部城市')}</h2>

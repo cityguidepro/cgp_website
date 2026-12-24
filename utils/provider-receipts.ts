@@ -5,7 +5,7 @@ const local = process.env.NODE_ENV === 'development' && !process.env.VERCEL;
 export const directoryHub = local
   ? process.env.CGP_LOCAL_SUBMIT_HUB
   : 'https://admin.cityguidepro.ca';
-export const receiptName = local ? 'cgp_review_local' : '__Host-cgp_review';
+export const receiptName = local ? 'cgp_review_local_live' : '__Host-cgp_review';
 const ttl = 90 * 86400;
 function sign(payload: string, secret: string) {
   return createHmac('sha256', secret)

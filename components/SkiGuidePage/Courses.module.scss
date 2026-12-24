@@ -1,0 +1,86 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+  > label {
+    flex: 1 1 240px;
+    min-width: 0;
+    max-width: 460px;
+  }
+  select,
+  button {
+    font: inherit;
+    font-size: var(--text-body);
+    cursor: pointer;
+    padding: 0 12px;
+    height: var(--control-height-md);
+  }
+  select {
+    border: 1px solid var(--color-gray300);
+    border-radius: var(--radius-md);
+    background: var(--color-main-content-bg);
+    color: var(--color-gray800);
+  }
+  button {
+    border: 0;
+    background: transparent;
+    color: var(--color-blue600);
+  }
+}
+.course {
+  text-decoration: none;
+  h2 a::after {
+    content: none;
+  }
+  h2 a:hover {
+    color: var(--color-blue600);
+  }
+  a:focus-visible {
+    outline: 2px solid var(--color-blue600);
+    outline-offset: -2px;
+  }
+  footer {
+    margin-top: auto;
+    border-top: 1px solid var(--color-gray200);
+    padding-top: var(--space-2);
+    color: var(--color-blue600);
+    font-weight: 600;
+  }
+}
+
+.course details {
+  margin: 0 0 16px;
+  font-size: var(--text-body);
+  color: var(--color-gray600);
+  summary {
+    cursor: pointer;
+  }
+}
+.lessons {
+  padding: 0;
+  margin: 16px 0;
+  list-style: none;
+  li {
+    border-top: 1px solid var(--color-gray200);
+  }
+  a {
+    padding: 12px 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 8px;
+    font-size: var(--text-body);
+    line-height: 1.45;
+    &:hover strong {
+      color: var(--color-blue600);
+    }
+  }
+  strong {
+    font-weight: 600;
+  }
+  span {
+    grid-area: 1/2/3/3;
+    color: var(--color-blue600);
+  }
+}
