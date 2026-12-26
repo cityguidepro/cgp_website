@@ -3,13 +3,11 @@
 .input {
   min-height: var(--control-height-md);
   padding: 8px 12px;
-  @include controls.field;
   width: 100%;
   min-width: 0;
 }
 .input {
   color: var(--color-gray800);
-  @include controls.states;
 }
 .input::placeholder {
   color: var(--color-gray400);
@@ -26,6 +24,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+  @include controls.field;
   background: var(--color-gray100);
   padding: 0;
   span {

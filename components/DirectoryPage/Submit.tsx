@@ -1,3 +1,4 @@
+import { CgpInput } from '@/shared/cgp/controls';
 import { useTranslation } from 'next-i18next';
 import { useState } from 'react';
 import Button from '@/components/Button';
@@ -58,7 +59,7 @@ export default function Submit({ onSaved }: { onSaved: () => Promise<void> }) {
             }
           }}
         >
-          <input
+          <CgpInput
             type="text"
             inputMode="url"
             autoComplete="url"

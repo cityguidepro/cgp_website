@@ -1,7 +1,7 @@
 import { communityModuleFor, communityModules, isCommunityEntryActive } from '@/utils/community-navigation';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'next-i18next';
 import { setCookie } from 'cookies-next';
@@ -20,6 +20,8 @@ export default function TopbarActions({
   const router = useRouter();
   const user = useAtomValue(userAtom);
   const { t } = useTranslation('common');
+  const languageOptionsId = useId();
+  const languageButton = useRef<HTMLButtonElement>(null);
   const [languageOpen, setLanguageOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -92,9 +94,12 @@ export default function TopbarActions({
         <ThemeToggle className={styles.themeToggle} />
 
         <div
-          className={styles.menuWrap}
+          className={`cgp-dropdown cgp-action-menu ${styles.menuWrap}`}
           onKeyDown={(event) => {
-            if (event.key === 'Escape') setLanguageOpen(false);
+            if (event.key === 'Escape' && languageOpen) {
+              setLanguageOpen(false);
+              languageButton.current?.focus();
+            }
           }}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget))
@@ -104,8 +109,10 @@ export default function TopbarActions({
           <button
             type="button"
             className={styles.iconButton}
+            ref={languageButton}
             aria-label={t('切换语言')}
             aria-expanded={languageOpen}
+            aria-controls={languageOpen ? languageOptionsId : undefined}
             onClick={() => {
               setLanguageOpen((value) => !value);
               setUserOpen(false);
@@ -114,11 +121,13 @@ export default function TopbarActions({
             <Globe size={22} />
           </button>
           {languageOpen && (
-            <div className={styles.dropdown}>
+            <div id={languageOptionsId} className={`cgp-dropdown-options ${styles.dropdown}`}>
               {languages.map((language) => (
                 <button
                   type="button"
                   key={language.locale}
+                  lang={language.locale === 'en' ? 'en' : language.locale === 'tc' ? 'zh-Hant' : 'zh-Hans'}
+                  aria-pressed={router.locale === language.locale}
                   className={
                     router.locale === language.locale
                       ? styles.languageSelected
@@ -138,7 +147,7 @@ export default function TopbarActions({
 
         {hasLogin && (
           <div
-            className={styles.menuWrap}
+            className={`cgp-dropdown cgp-action-menu ${styles.menuWrap}`}
             onMouseEnter={() => {
               setUserOpen(true);
               setLanguageOpen(false);
@@ -159,7 +168,7 @@ export default function TopbarActions({
               <CaretDown size={13} />
             </button>
             {userOpen && (
-              <div className={`${styles.dropdown} ${styles.userMenu}`}>
+              <div className={`cgp-dropdown-options ${styles.dropdown} ${styles.userMenu}`}>
                 <Link href={`/${user?.domain || user?.nickname || 'vincent'}`}>
                   {t('个人主页')}
                 </Link>

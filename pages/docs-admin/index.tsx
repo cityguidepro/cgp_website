@@ -1,3 +1,4 @@
+import { CgpChoiceInput, CgpInput, CgpNativeSelect, CgpTextarea } from '@/shared/cgp/controls';
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -163,7 +164,7 @@ export default function DocsAdmin({ authenticated }: Props) {
           <p>原文档后台使用 CGP 管理员账号登录</p>
           <label>
             管理员账号
-            <input
+            <CgpInput
               required
               value={credentials.username}
               onChange={(e) =>
@@ -173,7 +174,7 @@ export default function DocsAdmin({ authenticated }: Props) {
           </label>
           <label>
             密码
-            <input
+            <CgpInput
               required
               type="password"
               value={credentials.password}
@@ -286,7 +287,7 @@ export default function DocsAdmin({ authenticated }: Props) {
               </header>
               <label>
                 站点名称
-                <input
+                <CgpInput
                   value={settings.site_title}
                   onChange={(e) =>
                     setSettings({ ...settings, site_title: e.target.value })
@@ -295,7 +296,7 @@ export default function DocsAdmin({ authenticated }: Props) {
               </label>
               <label>
                 站点说明
-                <textarea
+                <CgpTextarea
                   rows={3}
                   value={settings.site_description}
                   onChange={(e) =>
@@ -308,7 +309,7 @@ export default function DocsAdmin({ authenticated }: Props) {
               </label>
               <label>
                 默认语言
-                <select
+                <CgpNativeSelect
                   value={settings.default_language}
                   onChange={(e) =>
                     setSettings({
@@ -322,7 +323,7 @@ export default function DocsAdmin({ authenticated }: Props) {
                   <option value="en">English</option>
                   <option value="ja">日本語</option>
                   <option value="ko">한국어</option>
-                </select>
+                </CgpNativeSelect>
               </label>
               <footer>
                 <span>{state}</span>
@@ -352,7 +353,7 @@ export default function DocsAdmin({ authenticated }: Props) {
               <div className={styles.profileGrid}>
                 <label>
                   显示名称
-                  <input
+                  <CgpInput
                     value={settings.admin_name}
                     onChange={(e) =>
                       setSettings({ ...settings, admin_name: e.target.value })
@@ -361,7 +362,7 @@ export default function DocsAdmin({ authenticated }: Props) {
                 </label>
                 <label>
                   邮箱地址
-                  <input
+                  <CgpInput
                     type="email"
                     value={settings.admin_email}
                     onChange={(e) =>
@@ -372,7 +373,7 @@ export default function DocsAdmin({ authenticated }: Props) {
                 </label>
                 <label className={styles.wide}>
                   个人简介
-                  <textarea
+                  <CgpTextarea
                     rows={4}
                     value={settings.admin_bio}
                     onChange={(e) =>
@@ -412,7 +413,7 @@ export default function DocsAdmin({ authenticated }: Props) {
                   </label>
                   <label>
                     语言
-                    <select
+                    <CgpNativeSelect
                       value={settings.default_language}
                       onChange={(e) =>
                         setSettings({
@@ -426,11 +427,11 @@ export default function DocsAdmin({ authenticated }: Props) {
                       <option value="en">English</option>
                       <option value="ja">日本語</option>
                       <option value="ko">한국어</option>
-                    </select>
+                    </CgpNativeSelect>
                   </label>
                   <label>
                     时区
-                    <select
+                    <CgpNativeSelect
                       value={settings.timezone}
                       onChange={(e) =>
                         setSettings({ ...settings, timezone: e.target.value })
@@ -445,7 +446,7 @@ export default function DocsAdmin({ authenticated }: Props) {
                       <option value="America/New_York">Eastern Time</option>
                       <option value="Europe/London">London</option>
                       <option value="Asia/Tokyo">Tokyo</option>
-                    </select>
+                    </CgpNativeSelect>
                   </label>
                 </div>
               </section>
@@ -463,7 +464,7 @@ export default function DocsAdmin({ authenticated }: Props) {
                         <strong>{title}</strong>
                         <small>{description}</small>
                       </span>
-                      <input
+                      <CgpChoiceInput
                         type="checkbox"
                         checked={settings[key as keyof Settings] === '1'}
                         onChange={(e) =>
@@ -510,7 +511,7 @@ export default function DocsAdmin({ authenticated }: Props) {
               <div className={styles.fields}>
                 <label>
                   Document Title
-                  <input
+                  <CgpInput
                     required
                     value={editing.title || ''}
                     onChange={(e) =>
@@ -521,7 +522,7 @@ export default function DocsAdmin({ authenticated }: Props) {
                 </label>
                 <label>
                   Icon (optional)
-                  <select
+                  <CgpNativeSelect
                     value={editing.icon || ''}
                     onChange={(e) =>
                       setEditing({ ...editing, icon: e.target.value })
@@ -536,11 +537,11 @@ export default function DocsAdmin({ authenticated }: Props) {
                     <option value="Settings">Settings</option>
                     <option value="Database">Database</option>
                     <option value="Globe">Globe</option>
-                  </select>
+                  </CgpNativeSelect>
                 </label>
                 <label>
                   Parent Section
-                  <select
+                  <CgpNativeSelect
                     required
                     value={editing.section_id || ''}
                     onChange={(e) =>
@@ -557,11 +558,11 @@ export default function DocsAdmin({ authenticated }: Props) {
                         {s.title}
                       </option>
                     ))}
-                  </select>
+                  </CgpNativeSelect>
                 </label>
                 <label>
                   Position
-                  <input
+                  <CgpInput
                     type="number"
                     min="0"
                     value={editing.sort_order || 0}
@@ -575,7 +576,7 @@ export default function DocsAdmin({ authenticated }: Props) {
                 </label>
                 <label>
                   URL Path
-                  <input
+                  <CgpInput
                     value={editing.slug || ''}
                     onChange={(e) =>
                       setEditing({ ...editing, slug: e.target.value })
@@ -585,7 +586,7 @@ export default function DocsAdmin({ authenticated }: Props) {
                 </label>
                 <label>
                   Publish Status
-                  <select
+                  <CgpNativeSelect
                     value={editing.status}
                     onChange={(e) =>
                       setEditing({
@@ -596,11 +597,11 @@ export default function DocsAdmin({ authenticated }: Props) {
                   >
                     <option value="draft">Draft</option>
                     <option value="published">Published</option>
-                  </select>
+                  </CgpNativeSelect>
                 </label>
                 <label>
                   Language
-                  <select
+                  <CgpNativeSelect
                     value={editing.language || 'zh-CN'}
                     onChange={(e) =>
                       setEditing({ ...editing, language: e.target.value })
@@ -611,11 +612,11 @@ export default function DocsAdmin({ authenticated }: Props) {
                     <option value="en">English</option>
                     <option value="ja">日本語</option>
                     <option value="ko">한국어</option>
-                  </select>
+                  </CgpNativeSelect>
                 </label>
                 <label className={styles.wide}>
                   Summary
-                  <textarea
+                  <CgpTextarea
                     rows={2}
                     value={editing.summary || ''}
                     onChange={(e) =>
@@ -651,7 +652,7 @@ export default function DocsAdmin({ authenticated }: Props) {
               <div className={styles.composer}>
                 {editorMode === 'html' ? (
                   <label>
-                    <textarea
+                    <CgpTextarea
                       required
                       value={editing.content || ''}
                       onChange={(e) =>
@@ -705,7 +706,7 @@ export default function DocsAdmin({ authenticated }: Props) {
               >
                 <label>
                   <MagnifyingGlass />
-                  <input
+                  <CgpInput
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="搜索文档"
@@ -818,7 +819,7 @@ export default function DocsAdmin({ authenticated }: Props) {
                         setSectionTitle('');
                     }}
                   >
-                    <input
+                    <CgpInput
                       required
                       value={sectionTitle}
                       onChange={(e) => setSectionTitle(e.target.value)}
@@ -878,7 +879,7 @@ export default function DocsAdmin({ authenticated }: Props) {
                   >
                     <label>
                       分类名称
-                      <input
+                      <CgpInput
                         value={editingSection.title || ''}
                         onChange={(e) =>
                           setEditingSection({
@@ -890,7 +891,7 @@ export default function DocsAdmin({ authenticated }: Props) {
                     </label>
                     <label>
                       路径
-                      <input
+                      <CgpInput
                         value={editingSection.slug || ''}
                         onChange={(e) =>
                           setEditingSection({
@@ -902,7 +903,7 @@ export default function DocsAdmin({ authenticated }: Props) {
                     </label>
                     <label>
                       父级分类
-                      <select
+                      <CgpNativeSelect
                         value={editingSection.parent_id || 0}
                         onChange={(e) =>
                           setEditingSection({
@@ -921,11 +922,11 @@ export default function DocsAdmin({ authenticated }: Props) {
                               {s.title}
                             </option>
                           ))}
-                      </select>
+                      </CgpNativeSelect>
                     </label>
                     <label>
                       排序
-                      <input
+                      <CgpInput
                         type="number"
                         value={editingSection.sort_order || 0}
                         onChange={(e) =>

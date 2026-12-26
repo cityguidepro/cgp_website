@@ -1,3 +1,5 @@
+import { Tent as OutlineTent } from "@keyline-icons/react";
+import { Tent as SolidTent } from "@keyline-icons/react/fill";
 import {
   IdCard as SolidAddressBook,
   PlaneTakeoff as SolidAirplaneTilt,
@@ -244,3 +246,4 @@ export const WarningCircle = withWeight(
 );
 export const Wrench = withWeight(OutlineWrench, SolidWrench);
 export const X = withWeight(OutlineX, SolidX);
+export const Tent = withWeight(OutlineTent, SolidTent);

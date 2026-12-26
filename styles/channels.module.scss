@@ -190,7 +190,8 @@
 }
 .sectionTitle {
   margin-bottom: var(--space-2);
-  font-size: var(--text-display);
+  font-size: var(--text-module-heading);
+  font-weight: var(--font-weight-module-heading);
 }
 .projects {
   display: grid;

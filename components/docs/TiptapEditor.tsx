@@ -1,3 +1,4 @@
+import { CgpInput, CgpNativeSelect } from '@/shared/cgp/controls';
 import { useEffect, useState, type ReactNode } from 'react';
 import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
@@ -89,7 +90,7 @@ export default function TiptapEditor({ content, onChange }: Props) {
           )}
         </div>
         <div className={styles.toolbarGroup}>
-          <select
+          <CgpNativeSelect
             aria-label="段落样式"
             value={
               editor.isActive('heading', { level: 1 })
@@ -120,7 +121,7 @@ export default function TiptapEditor({ content, onChange }: Props) {
             <option value="h2">标题 2</option>
             <option value="h3">标题 3</option>
             <option value="h4">标题 4</option>
-          </select>
+          </CgpNativeSelect>
         </div>
         <div className={styles.toolbarGroup}>
           {toolbarButton(
@@ -247,7 +248,7 @@ export default function TiptapEditor({ content, onChange }: Props) {
           aria-label="插入链接"
         >
           <strong>插入链接</strong>
-          <input
+          <CgpInput
             autoFocus
             value={linkUrl}
             onChange={(event) => setLinkUrl(event.target.value)}
@@ -307,12 +308,12 @@ export default function TiptapEditor({ content, onChange }: Props) {
             <small>{imageFile ? imageFile.name : 'JPG、PNG、WebP 或 GIF，最大 10MB'}</small>
           </label>
           <span className={styles.imageOr}>或者使用图片 URL</span>
-          <input
+          <CgpInput
             value={imageUrl}
             onChange={(event) => setImageUrl(event.target.value)}
             placeholder="图片 URL"
           />
-          <input
+          <CgpInput
             value={imageAlt}
             onChange={(event) => setImageAlt(event.target.value)}
             placeholder="图片说明（可选）"

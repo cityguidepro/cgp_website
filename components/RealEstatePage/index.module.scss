@@ -204,12 +204,6 @@
 .allCities {
   margin-top: var(--space-4);
 }
-.publishedGrid {
-  margin-bottom: var(--space-3);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-}
 .publishedProperty {
   @include cards.hover-lift;
   @include cards.surface(0);
@@ -248,16 +242,12 @@
   color: var(--color-blue600);
   font-size: var(--text-sm);
 }
-.listings h2,
+.listings > h2,
 .citySection h2,
 .allCities h2 {
   margin-bottom: var(--space-3);
-  font-size: var(--text-display);
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-3);
+  font-size: var(--text-module-heading);
+  font-weight: var(--font-weight-module-heading);
 }
 .property {
   @include cards.hover-lift;
@@ -407,7 +397,10 @@
   flex: 0 1 320px;
 }
 .locationMenu {
+  right: auto;
   left: 0;
+  min-width: 0;
+  max-width: calc(100vw - 32px);
   width: 440px;
   max-height: 420px;
   padding: var(--space-1);
@@ -550,28 +543,29 @@
   cursor: pointer;
   transform: translate(-50%, -50%);
 }
-.cityHero {
-  position: relative;
-  height: 168px;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-}
-.cityHero img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.cityHero div {
-  position: absolute;
-  inset: auto 0 0;
-  padding: var(--space-3);
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(transparent, rgb(0 0 0 / 70%));
-  color: #fff;
-}
-.cityHero strong {
-  font-size: var(--text-heading);
+.popularCities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+
+  a {
+    @include cards.hover-lift;
+    @include cards.surface(var(--space-2));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-1);
+    color: inherit;
+  }
+  small {
+    grid-column: 1;
+    color: var(--color-gray600);
+  }
+  span {
+    grid-area: 1 / 2 / 3 / 3;
+    color: var(--color-blue600);
+  }
 }
 .provinces {
   display: flex;
@@ -644,9 +638,6 @@
     width: calc(100% - 296px);
     margin-left: 280px;
   }
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .mlsGrid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -655,7 +646,7 @@
   }
 }
 @media (min-width: 801px) and (max-width: 1366px) {
-  .grid, .mlsGrid {
+  .mlsGrid {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
   }
   .mlsPrimaryFilters {
@@ -705,9 +696,6 @@
     width: auto;
     margin: 0 16px;
   }
-  .grid {
-    grid-template-columns: 1fr;
-  }
   .mlsGrid {
     grid-template-columns: 1fr;
   }
@@ -727,4 +715,9 @@
   .account span {
     display: none;
   }
+}
+
+.sharedFilterSelected > :global(.cgp-dropdown-trigger) {
+  background: var(--ds-action-soft);
+  color: var(--ds-action-hover);
 }

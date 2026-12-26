@@ -1,3 +1,4 @@
+import { CgpInput, CgpTextarea } from '@/shared/cgp/controls';
 import Button from '@/components/Button';
 import { useGuestDialog } from '@/components/PostComments/useGuestDialog';
 import { guest } from '@/utils/guest';
@@ -176,7 +177,7 @@ export default function PostComments({
             </div>
           )}
           {!currentUser && (
-            <input
+            <CgpInput
               aria-label="昵称"
               maxLength={30}
               placeholder="昵称（选填）"
@@ -184,7 +185,7 @@ export default function PostComments({
               onChange={(event) => setNickname(event.target.value)}
             />
           )}
-          <textarea
+          <CgpTextarea
             value={content}
             onChange={(event) => setContent(event.target.value)}
             placeholder={

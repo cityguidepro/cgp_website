@@ -8,9 +8,7 @@
   gap: var(--space-1);
   color: var(--color-gray500);
   @include controls.field;
-  &:hover { border-color: var(--color-gray400); }
   &:focus-within {
-    @include controls.focus;
     color: var(--control-accent);
   }
 }

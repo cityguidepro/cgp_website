@@ -28,6 +28,10 @@
     font-size: var(--text-heading);
     margin: var(--space-3) 0 var(--space-2);
   }
+  > .moduleHeading {
+    font-size: var(--text-module-heading);
+    font-weight: var(--font-weight-module-heading);
+  }
   h3 {
     font-size: var(--text-title);
   }

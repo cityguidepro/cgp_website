@@ -1,3 +1,4 @@
+import { CgpChoiceInput } from '@/shared/cgp/controls';
 const notificationMethods = [
   { id: 'email', title: 'Email' },
   { id: 'sms', title: 'Phone (SMS)' },
@@ -32,7 +33,7 @@ const RadioGroup: React.FC<Props> = ({ label, value, list = [], onChange }) => {
         <div className="space-y-2 pl-10 sm:flex sm:items-center sm:space-y-0 flex-wrap">
           {list.map((item) => (
             <div key={item.id} className="flex items-center mr-10 mb-2">
-              <input
+              <CgpChoiceInput
                 id={`radio-${item.id}`}
                 name="notification-method"
                 type="radio"

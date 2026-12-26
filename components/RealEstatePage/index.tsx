@@ -1,3 +1,5 @@
+import { CgpSelect } from '@/shared/cgp/controls';
+import { SkiRail as ListingRail } from '@/components/SkiGuidePage/SkiRail';
 import Button from '@/components/Button';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
@@ -307,10 +309,11 @@ export default function RealEstatePage({
                 }
                 aria-label={t('搜索房源')}
               />
-              <div className={styles.filterDropdown}>
+              <div className={`cgp-dropdown cgp-action-menu ${styles.filterDropdown}`}>
                 <button
                   type="button"
-                  className={location ? styles.filterSelected : ''}
+                  className={`cgp-dropdown-trigger ${location ? styles.filterSelected : ''}`}
+                  aria-expanded={activeDropdown === '位置'}
                   onClick={() =>
                     setActiveDropdown(activeDropdown === '位置' ? null : '位置')
                   }
@@ -325,7 +328,7 @@ export default function RealEstatePage({
                 </button>
                 {activeDropdown === '位置' && (
                   <div
-                    className={`${styles.dropdownMenu} ${styles.locationMenu}`}
+                    className={`cgp-dropdown-options ${styles.dropdownMenu} ${styles.locationMenu}`}
                   >
                     <div className={styles.provinceColumn}>
                       <button
@@ -405,42 +408,18 @@ export default function RealEstatePage({
                 )}
               </div>
               {Object.entries(mlsFilters).map(([label, options]) => (
-                <div className={styles.filterDropdown} key={label}>
-                  <button
-                    type="button"
-                    className={
-                      selectedFilters[label] &&
-                      selectedFilters[label] !== '不限'
-                        ? styles.filterSelected
-                        : ''
-                    }
-                    onClick={() =>
-                      setActiveDropdown(activeDropdown === label ? null : label)
-                    }
-                  >
-                    {t(selectedFilters[label] || label)}
-                    <CaretDown size={15} />
-                  </button>
-                  {activeDropdown === label && (
-                    <div className={styles.dropdownMenu}>
-                      {options.map((option) => (
-                        <button
-                          type="button"
-                          key={option}
-                          onClick={() => {
-                            setSelectedFilters((value) => ({
-                              ...value,
-                              [label]: option,
-                            }));
-                            setActiveDropdown(null);
-                          }}
-                        >
-                          {t(option)}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                <CgpSelect
+                  key={label}
+                  label={t(label)}
+                  placeholder={t(label)}
+                  className={selectedFilters[label] && selectedFilters[label] !== '不限' ? styles.sharedFilterSelected : undefined}
+                  value={selectedFilters[label] || ''}
+                  options={options.map((option) => ({ value: option, label: t(option) }))}
+                  onChange={(option) => {
+                    setSelectedFilters((value) => ({ ...value, [label]: option }));
+                    setActiveDropdown(null);
+                  }}
+                />
               ))}
               <button
                 type="button"
@@ -549,69 +528,39 @@ export default function RealEstatePage({
               </div>
               <div className={styles.searchFilters}>
                 {Object.entries(mlsFilters).map(([label, options]) => (
-                  <div className={styles.filterDropdown} key={label}>
-                    <button
-                      type="button"
-                      className={
-                        selectedFilters[label] &&
-                        selectedFilters[label] !== '不限'
-                          ? styles.filterSelected
-                          : ''
-                      }
-                      onClick={() =>
-                        setActiveDropdown(
-                          activeDropdown === label ? null : label,
-                        )
-                      }
-                      aria-expanded={activeDropdown === label}
-                    >
-                      {t(selectedFilters[label] || label)}
-                      <CaretDown size={15} />
-                    </button>
-                    {activeDropdown === label && (
-                      <div className={styles.dropdownMenu}>
-                        {options.map((option) => (
-                          <button
-                            type="button"
-                            key={option}
-                            className={
-                              selectedFilters[label] === option
-                                ? styles.menuActive
-                                : ''
-                            }
-                            onClick={() => {
-                              setSelectedFilters((value) => ({
-                                ...value,
-                                [label]: option,
-                              }));
-                              setActiveDropdown(null);
-                            }}
-                          >
-                            {t(option)}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                  <CgpSelect
+                    key={label}
+                    label={t(label)}
+                    placeholder={t(label)}
+                    className={selectedFilters[label] && selectedFilters[label] !== '不限' ? styles.sharedFilterSelected : undefined}
+                    value={selectedFilters[label] || ''}
+                    options={options.map((option) => ({ value: option, label: t(option) }))}
+                    onChange={(option) => {
+                      setSelectedFilters((value) => ({ ...value, [label]: option }));
+                      setActiveDropdown(null);
+                    }}
+                  />
                 ))}
               </div>
             </div>
           </section>
 
           <section className={styles.listings}>
-            <h2>{t('推荐房源')}</h2>
             {filteredPublishedProperties.length === 0 &&
-              visibleProperties.length === 0 && (
-                <EmptyState
-                  compact
-                  title="没有匹配的房源"
-                  description="请调整关键词、房型、价格或卧室筛选条件。"
-                  actionLabel="清除筛选"
-                  actionHref="/real-estate"
-                />
+              (!DEMO_CONTENT_ENABLED || properties.length === 0) && (
+                <>
+                  <h2>{t('推荐房源')}</h2>
+                  <EmptyState
+                    compact
+                    title="没有匹配的房源"
+                    description="请调整关键词、房型、价格或卧室筛选条件。"
+                    actionLabel="清除筛选"
+                    actionHref="/real-estate"
+                  />
+                </>
               )}
-            {filteredPublishedProperties.length > 0 && (
-              <div className={styles.publishedGrid}>
+            {(filteredPublishedProperties.length > 0 || (DEMO_CONTENT_ENABLED && properties.length > 0)) && (
+              <ListingRail title="推荐房源" href="/real-estate/mls/">
                 {filteredPublishedProperties.map((property) => (
                   <div className={styles.publishedProperty} key={property.id}>
                     <Link href={`/real-estate/${property.id}`}>
@@ -632,28 +581,29 @@ export default function RealEstatePage({
                     />
                   </div>
                 ))}
-              </div>
-            )}
-            {DEMO_CONTENT_ENABLED && (
-              <div className={styles.grid}>{properties.map(propertyCard)}</div>
+                {DEMO_CONTENT_ENABLED && properties.map(propertyCard)}
+              </ListingRail>
             )}
           </section>
 
           <section className={styles.citySection}>
             <h2>{t('热门城市')}</h2>
-            <Link
-              href="/real-estate/mls?location=BC%3ANorth%20Vancouver"
-              className={styles.cityHero}
-            >
-              <img
-                src="/figma/real-estate/north-vancouver.jpg"
-                alt="North Vancouver"
-              />
-              <div>
-                <strong>North Vancouver</strong>
-                <span>北温哥华</span>
-              </div>
-            </Link>
+            <div className={styles.popularCities}>
+              {CANADA_LOCATIONS.find(({ code }) => code === 'BC')?.cities
+                .filter(({ en }) =>
+                  ['Vancouver', 'Burnaby', 'Richmond', 'Surrey', 'Coquitlam', 'North Vancouver'].includes(en),
+                )
+                .map(({ en, zh }) => (
+                  <Link
+                    key={en}
+                    href={{ pathname: '/real-estate/mls', query: { location: `BC:${en}` } }}
+                  >
+                    <strong>{en}</strong>
+                    <small>{zh}</small>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                ))}
+            </div>
           </section>
           <section className={styles.allCities}>
             <h2>{t('全部城市')}</h2>

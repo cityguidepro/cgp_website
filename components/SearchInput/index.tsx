@@ -7,5 +7,5 @@ type Props = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'|'value'|'o
 };
 export default function SearchInput({value,onChange,loading,onSubmit,className='',...props}:Props){
  const { t } = useTranslation('common');
- return <label className={`${styles.search} ${className}`}><MagnifyingGlass aria-hidden="true"/><input {...props} type="search" value={value} onChange={e=>onChange(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();onSubmit?.();}}}/>{loading?<SpinnerGap className={styles.spin} aria-label={t('搜索中')}/>:value?<button type="button" onClick={()=>onChange('')} aria-label={t('清空搜索')}><X/></button>:null}</label>;
+ return <label className={`cgp-input-group ${styles.search} ${className}`}><MagnifyingGlass aria-hidden="true"/><input {...props} type="search" value={value} onChange={e=>onChange(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();onSubmit?.();}}}/>{loading?<SpinnerGap className={styles.spin} aria-label={t('搜索中')}/>:value?<button type="button" onClick={()=>onChange('')} aria-label={t('清空搜索')}><X/></button>:null}</label>;
 }

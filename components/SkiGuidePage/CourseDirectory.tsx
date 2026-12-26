@@ -1,4 +1,6 @@
+import { CgpNativeSelect } from '@/shared/cgp/controls';
 import { useState } from 'react';
+import { useTranslation } from 'next-i18next';
 import SearchInput from '@/components/SearchInput';
 import EmptyState from '@/components/EmptyState';
 import { MapPin } from '@/components/icons';
@@ -17,6 +19,7 @@ function CourseCard({
   resort: ResortInfo;
   lessons: Course[];
 }) {
+  const { t } = useTranslation('common');
   const school = resort.guide.links.school;
   return (
     <article className={card.card + ' ' + css.course}>
@@ -25,10 +28,10 @@ function CourseCard({
         href={school}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={resort.name + ' 官网课程'}
+        aria-label={t('{{name}} 官网课程', { name: resort.name })}
       >
         <ResortCover resort={resort} />
-        <span>滑雪课程</span>
+        <span>{t('滑雪课程')}</span>
       </a>
       <div className={card.body}>
         <div className={card.location}>
@@ -60,13 +63,13 @@ function CourseCard({
         )}
         {resort.guide.lessons && (
           <details open={!lessons.length}>
-            <summary>选课提示</summary>
+            <summary>{t('选课提示')}</summary>
             <p>{resort.guide.lessons}</p>
           </details>
         )}
         <footer>
           <a href={school} target="_blank" rel="noopener noreferrer">
-            查看官网课程 ↗
+            {t('查看官网课程')} ↗
           </a>
         </footer>
       </div>
@@ -79,6 +82,7 @@ export default function CourseDirectory({
 }: {
   catalog: ResortInfo[];
 }) {
+  const { t } = useTranslation('common');
   const [query, setQuery] = useState('');
   const [city, setCity] = useState('');
   const courses = catalog.filter((r) =>
@@ -124,21 +128,21 @@ export default function CourseDirectory({
       <div className={layout.mlsToolbar}>
         <div className={css.controls}>
           <SearchInput
-            aria-label="搜索滑雪课程"
-            placeholder="搜索雪场或课程，如私教、双板"
+            aria-label={t('搜索滑雪课程')}
+            placeholder={t('搜索雪场或课程，如私教、双板')}
             value={query}
             onChange={setQuery}
           />
-          <select
-            aria-label="选择城市"
+          <CgpNativeSelect
+            aria-label={t('选择城市')}
             value={city}
             onChange={(e) => setCity(e.target.value)}
           >
-            <option value="">全部城市</option>
+            <option value="">{t('全部城市')}</option>
             {cities.map((c) => (
               <option key={c}>{c}</option>
             ))}
-          </select>
+          </CgpNativeSelect>
           {(city || query) && (
             <button
               type="button"
@@ -147,23 +151,23 @@ export default function CourseDirectory({
                 setCity('');
               }}
             >
-              清除筛选
+              {t('清除筛选')}
             </button>
           )}
         </div>
       </div>
       <p className={layout.resultCount} aria-live="polite">
-        共 <strong>{results.length}</strong> 家雪场 ·
-        课程安排、价格及余位以官网为准
+        {t('课程雪场数量', { count: results.length })} ·{' '}
+        {t('课程安排、价格及余位以官网为准')}
       </p>
       {results.length ? (
-        <section className={layout.mlsGrid} aria-label="滑雪课程">
+        <section className={layout.mlsGrid} aria-label={t('滑雪课程')}>
           {results.map(({ resort, lessons }) => (
             <CourseCard lessons={lessons} key={resort.slug} resort={resort} />
           ))}
         </section>
       ) : (
-        <EmptyState title={courses.length ? '没有匹配的课程' : '暂无课程'} />
+        <EmptyState title={t(courses.length ? '没有匹配的课程' : '暂无课程')} />
       )}
     </>
   );

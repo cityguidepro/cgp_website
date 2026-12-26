@@ -102,7 +102,7 @@ export default function Learn({ data, chapter }: LearnProps) {
   }, [d?.slug]);
   const items = data?.articles.filter((a) => a.category === cat?.id) || [];
   const index = items.findIndex((a) => a.id === d?.id);
-  const title = d?.titleZh || cat?.titleZh || '滑雪知识';
+  const title = d?.titleZh || cat?.titleZh || t('滑雪知识');
   const href = (a: Article) =>
     base +
     data?.categories.find((c) => c.id === a.category)?.slug +
@@ -124,24 +124,24 @@ export default function Learn({ data, chapter }: LearnProps) {
     <header>
       <small>
         {data?.preview && (
-          <span className={css.preview}>本地草稿预览 · 未审核</span>
+          <span className={css.preview}>{t('本地草稿预览 · 未审核')}</span>
         )}
         {d?.title || cat?.title || 'SKI GUIDE / LEARN'}
       </small>
       <h1>{title}</h1>
       {!d && (
-        <p>{cat?.summary || '选择一条学习路径，或按章节查找你关心的问题。'}</p>
+        <p>{cat?.summary || t('选择一条学习路径，或按章节查找你关心的问题。')}</p>
       )}
     </header>
   );
   return (
     <DockLayout>
       <Head>
-        <title>{title} · CGP 滑雪指南</title>
+        <title>{title} · CGP {t('滑雪指南')}</title>
         <meta
           name="description"
           content={
-            d?.summary || cat?.summary || '按章节探索滑雪装备、雪场和出行知识。'
+            d?.summary || cat?.summary || t('按章节探索滑雪装备、雪场和出行知识。')
           }
         />
       </Head>
@@ -149,20 +149,20 @@ export default function Learn({ data, chapter }: LearnProps) {
         <SkiGuideNav />
         {!data ? (
           <p role="alert">
-            暂时无法加载滑雪知识。
-            <button onClick={() => location.reload()}>重新加载</button>
+            {t('暂时无法加载滑雪知识。')}
+            <button onClick={() => location.reload()}>{t('重新加载')}</button>
           </p>
         ) : (
           <>
             <nav
               className={cat ? css.trail : css.mobileTrail}
-              aria-label="面包屑导航"
+              aria-label={t('面包屑导航')}
             >
-              <Link href="/explore/">首页</Link> ›{' '}
-              <Link href="/ski-guide/">滑雪指南</Link> ›
+              <Link href="/explore/">{t('首页')}</Link> ›{' '}
+              <Link href="/ski-guide/">{t('滑雪指南')}</Link> ›
               {cat && (
                 <>
-                  <Link href={base}>滑雪知识</Link> ›{' '}
+                  <Link href={base}>{t('滑雪知识')}</Link> ›{' '}
                 </>
               )}
               {cat && d && (
@@ -175,7 +175,7 @@ export default function Learn({ data, chapter }: LearnProps) {
             {!d && heading}
             {!cat ? (
               <>
-                <h2>学习路径</h2>
+                <h2>{t('学习路径')}</h2>
                 <div className={css.grid}>
                   {data.paths.map((p) => (
                     <section key={p.id}>
@@ -184,12 +184,12 @@ export default function Learn({ data, chapter }: LearnProps) {
                       {p.articles.length ? (
                         <ol>{links(p.articles)}</ol>
                       ) : (
-                        <small>内容筹备中</small>
+                        <small>{t('内容筹备中')}</small>
                       )}
                     </section>
                   ))}
                 </div>
-                <h2>全部章节</h2>
+                <h2>{t('全部章节')}</h2>
                 <div className={css.grid}>
                   {data.categories.map((c, i) => (
                     <Link key={c.id} href={base + c.slug + '/'}>
@@ -199,11 +199,9 @@ export default function Learn({ data, chapter }: LearnProps) {
                       <h3>{c.titleZh}</h3>
                       <p>{c.summary}</p>
                       <small>
-                        {
-                          data.articles.filter((a) => a.category === c.id)
-                            .length
-                        }{' '}
-                        篇文章 →
+                        {t('章节文章数量', {
+                          count: data.articles.filter((a) => a.category === c.id).length,
+                        })} →
                       </small>
                     </Link>
                   ))}
@@ -223,7 +221,7 @@ export default function Learn({ data, chapter }: LearnProps) {
                   ))
                 ) : (
                   <section>
-                    本章文章正在编写中。<Link href={base}>查看其他章节 →</Link>
+                    {t('本章文章正在编写中。')}<Link href={base}>{t('查看其他章节')} →</Link>
                   </section>
                 )}
               </div>
@@ -233,7 +231,7 @@ export default function Learn({ data, chapter }: LearnProps) {
                 directory={
                   <nav
                     className={css.directory}
-                    aria-label="滑雪知识目录"
+                    aria-label={t('滑雪知识目录')}
                     key={d.slug}
                   >
                     <details ref={catalog} className={css.catalog}>
@@ -266,9 +264,9 @@ export default function Learn({ data, chapter }: LearnProps) {
                   </nav>
                 }
                 outline={
-                  <aside aria-label="本篇目录" className={css.directory}>
+                  <aside aria-label={t('本篇目录')} className={css.directory}>
                     <details ref={outline} className={css.catalog} key={d.slug}>
-                      <summary>本篇目录</summary>
+                      <summary>{t('本篇目录')}</summary>
                       <div>
                         {d.content.root.children?.map(
                           (node, i) =>
@@ -296,7 +294,7 @@ export default function Learn({ data, chapter }: LearnProps) {
                         <Rich key={i} node={node} />
                       ),
                     )}
-                    {d.videoUrl && <a href={d.videoUrl}>观看教学视频 ↗</a>}
+                    {d.videoUrl && <a href={d.videoUrl}>{t('观看教学视频')} ↗</a>}
                     {d.keyPoints &&
                       !d.keyPoints
                         .split('\n')
@@ -308,7 +306,7 @@ export default function Learn({ data, chapter }: LearnProps) {
                           ),
                         ) && (
                         <section>
-                          <h2>核心要点</h2>
+                          <h2>{t('核心要点')}</h2>
                           <ul>
                             {d.keyPoints.split('\n').map((k, i) => (
                               <li key={i}>{k}</li>
@@ -323,7 +321,7 @@ export default function Learn({ data, chapter }: LearnProps) {
                       ([k, v]) =>
                         v && (
                           <section key={k}>
-                            <h2>{k}</h2>
+                            <h2>{t(k)}</h2>
                             <ul>
                               {v
                                 .split('\n')
@@ -345,20 +343,20 @@ export default function Learn({ data, chapter }: LearnProps) {
                     ))}
                     {!!d.relatedArticles.length && (
                       <>
-                        <h2>相关阅读</h2>
+                        <h2>{t('相关阅读')}</h2>
                         <ul>{links(d.relatedArticles)}</ul>
                       </>
                     )}
                     {d.relatedResorts.map((r) => (
                       <p key={r.slug}>
                         <Link target="_blank" rel="noopener noreferrer" href={'/ski-guide/resorts/' + r.slug + '/'}>
-                          {r.name} · 查看雪场 →
+                          {r.name} · {t('查看雪场')} →
                         </Link>
                       </p>
                     ))}
                     {!!d.references.length && (
                       <>
-                        <h2>参考资料</h2>
+                        <h2>{t('参考资料')}</h2>
                         {d.references.map((s) => (
                           <p key={s.id}>
                             <a href={s.url}>{s.titleZh} ↗</a>
@@ -375,11 +373,11 @@ export default function Learn({ data, chapter }: LearnProps) {
                           d.lastReviewedAt?.slice(0, 10)}
                     </small>
                     <footer>
-                      <Link href={base + chapter + '/'}>本章目录</Link>
+                      <Link href={base + chapter + '/'}>{t('本章目录')}</Link>
                     </footer>
                   </article>
                   <PageNavigation
-                    label="章节翻页"
+                    label={t('章节翻页')}
                     previous={
                       items[index - 1] && {
                         title: items[index - 1].titleZh,

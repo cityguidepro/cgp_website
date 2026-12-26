@@ -1,3 +1,4 @@
+import { CgpInput, CgpNativeSelect, CgpTextarea } from '@/shared/cgp/controls';
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -133,7 +134,7 @@ export default function Admin({ authenticated }: Props) {
           <form onSubmit={login}>
             <label>
               管理员账号
-              <input
+              <CgpInput
                 required
                 value={credentials.username}
                 onChange={(e) =>
@@ -143,7 +144,7 @@ export default function Admin({ authenticated }: Props) {
             </label>
             <label>
               密码
-              <input
+              <CgpInput
                 required
                 type="password"
                 value={credentials.password}
@@ -352,10 +353,10 @@ export default function Admin({ authenticated }: Props) {
             <div className={styles.panel}>
               <div className={styles.panelHeading}><div><h2>发布地产行业文章</h2><p>内容将以管理员身份发布到地产行业频道</p></div></div>
               <form className={styles.noticeForm} onSubmit={publishIndustry}>
-                <label>文章标题<input required maxLength={200} value={industry.title} onChange={(e) => setIndustry({...industry,title:e.target.value})}/></label>
-                <label>摘要<textarea rows={3} maxLength={500} value={industry.summary} onChange={(e) => setIndustry({...industry,summary:e.target.value})}/></label>
-                <label>正文<textarea required rows={12} value={industry.content} onChange={(e) => setIndustry({...industry,content:e.target.value})}/></label>
-                <label>栏目<select value={industry.tag} onChange={(e) => setIndustry({...industry,tag:e.target.value})}><option>市场动态</option><option>政策法规</option><option>交易数据</option><option>行业观点</option></select></label>
+                <label>文章标题<CgpInput required maxLength={200} value={industry.title} onChange={(e) => setIndustry({...industry,title:e.target.value})}/></label>
+                <label>摘要<CgpTextarea rows={3} maxLength={500} value={industry.summary} onChange={(e) => setIndustry({...industry,summary:e.target.value})}/></label>
+                <label>正文<CgpTextarea required rows={12} value={industry.content} onChange={(e) => setIndustry({...industry,content:e.target.value})}/></label>
+                <label>栏目<CgpNativeSelect value={industry.tag} onChange={(e) => setIndustry({...industry,tag:e.target.value})}><option>市场动态</option><option>政策法规</option><option>交易数据</option><option>行业观点</option></CgpNativeSelect></label>
                 <footer><span>{industryState}</span><button type="submit"><Article/>发布文章</button></footer>
               </form>
             </div>
@@ -371,7 +372,7 @@ export default function Admin({ authenticated }: Props) {
               <form className={styles.noticeForm} onSubmit={sendNotice}>
                 <label>
                   通知标题
-                  <input
+                  <CgpInput
                     required
                     maxLength={160}
                     value={notice.title}
@@ -383,7 +384,7 @@ export default function Admin({ authenticated }: Props) {
                 </label>
                 <label>
                   通知内容
-                  <textarea
+                  <CgpTextarea
                     required
                     maxLength={500}
                     rows={5}
@@ -397,7 +398,7 @@ export default function Admin({ authenticated }: Props) {
                 <div>
                   <label>
                     跳转链接（可选）
-                    <input
+                    <CgpInput
                       maxLength={255}
                       value={notice.link}
                       onChange={(e) =>
@@ -408,7 +409,7 @@ export default function Admin({ authenticated }: Props) {
                   </label>
                   <label>
                     指定用户 ID（可选）
-                    <input
+                    <CgpInput
                       type="number"
                       min="1"
                       value={notice.user_id}
@@ -454,7 +455,7 @@ export default function Admin({ authenticated }: Props) {
                 <div className={styles.importBar}>
                   <label>
                     房源链接
-                    <input
+                    <CgpInput
                       type="url"
                       value={propertyUrl}
                       onChange={(e) => setPropertyUrl(e.target.value)}
@@ -487,7 +488,7 @@ export default function Admin({ authenticated }: Props) {
                     <div className={styles.propertyFields}>
                       <label>
                         标题
-                        <input
+                        <CgpInput
                           required
                           value={property.title}
                           onChange={(e) =>
@@ -497,7 +498,7 @@ export default function Admin({ authenticated }: Props) {
                       </label>
                       <label>
                         地址
-                        <input
+                        <CgpInput
                           required
                           value={property.address}
                           onChange={(e) =>
@@ -511,7 +512,7 @@ export default function Admin({ authenticated }: Props) {
                       <div>
                         <label>
                           售价（CAD）
-                          <input
+                          <CgpInput
                             required
                             value={property.price}
                             onChange={(e) =>
@@ -524,7 +525,7 @@ export default function Admin({ authenticated }: Props) {
                         </label>
                         <label>
                           MLS 编号
-                          <input
+                          <CgpInput
                             value={property.mls}
                             onChange={(e) =>
                               setProperty({ ...property, mls: e.target.value })
@@ -534,7 +535,7 @@ export default function Admin({ authenticated }: Props) {
                       </div>
                       <label>
                         房源描述
-                        <textarea
+                        <CgpTextarea
                           rows={6}
                           value={property.description}
                           onChange={(e) =>
@@ -624,11 +625,11 @@ export default function Admin({ authenticated }: Props) {
                   <p>操作将直接写入 Laravel 数据库</p>
                 </div>
                 <div className={styles.adminFilters}>
-                  <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索 ID、标题、用户或内容" />
-                  <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+                  <CgpInput value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索 ID、标题、用户或内容" />
+                  <CgpNativeSelect value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
                     <option value="all">全部状态</option>
                     {view === 'reports' ? <><option value="pending">待审核</option><option value="resolved">已处理</option><option value="rejected">已驳回</option></> : <><option value="active">正常 / 展示中</option><option value="inactive">停用 / 已下架</option></>}
-                  </select>
+                  </CgpNativeSelect>
                   <button type="button" onClick={load}>刷新</button>
                 </div>
               </div>

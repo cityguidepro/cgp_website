@@ -1,3 +1,4 @@
+import { CgpChoiceInput } from '@/shared/cgp/controls';
 import EmptyState from '@/components/EmptyState';
 import { AdColumns } from '@/components/News/AdRail';
 import { FeedLoading, FeedError } from '@/components/FeedFeedback';
@@ -206,7 +207,7 @@ export default function MarketPage() {
               aria-label={t('搜索标题或描述')}
             />
             <label>
-              <input
+              <CgpChoiceInput
                 type="checkbox"
                 checked={onlyWithMedia}
                 onChange={(event) => setOnlyWithMedia(event.target.checked)}

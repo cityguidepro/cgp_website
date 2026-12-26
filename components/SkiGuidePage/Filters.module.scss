@@ -169,6 +169,9 @@
     color: var(--color-blue600);
   }
 }
+.range label {
+  white-space: nowrap;
+}
 .panel .night {
   border-top: 1px solid var(--color-gray200);
   padding-top: 10px;

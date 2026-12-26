@@ -1,6 +1,7 @@
 import ResortCover from '../SkiGuidePage/ResortCover';
 import SectionLinks from '@/components/PillTabs/SectionLinks';
-import { useEffect, useState } from 'react';
+import useGuideSections from '@/hooks/useGuideSections';
+import { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import {useRouter} from 'next/router';
@@ -18,6 +19,7 @@ const tabs = [
  ['map','雪道图','Trail Map'],['travel','交通','Getting Here'],['tickets','雪票与课程','Tickets & Lessons'],
  ['webcams','摄像头','Webcams'],['community','社区','Community'],
 ] as const;
+const sectionKeys=tabs.map(([key])=>key);
 
 export default function ResortDetail({catalog:resortCards}:{catalog:ResortInfo[]|null}){
  const router=useRouter();
@@ -34,39 +36,7 @@ function GuidePage({resort:r,resortCards}:{resort:ResortInfo;resortCards:ResortI
  const [message,setMessage]=useState('');
  const liked=saved.includes(r.id);
  const guide=r.guide;
- const [active,setActive]=useState<string>('overview');
- useEffect(()=>{
-  const sections=tabs.map(([key])=>document.getElementById(key)!);
-  const nav=document.querySelector<HTMLElement>('.'+css.tabs)!;
-  const target=sections.find(el=>el.id===(location.hash.slice(1)||router.query.tab));
-  if(target) target.scrollIntoView({block:'start'});
-  function update(){
-   const line=parseFloat(getComputedStyle(nav).top)+nav.offsetHeight+20;
-   let current=sections[0];
-   for(const section of sections){
-    if(section.getBoundingClientRect().top<=line) current=section;
-   }
-   if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2){
-    const chosen=sections.find(el=>el.id===(location.hash.slice(1)||router.query.tab));
-    current=chosen && chosen.getBoundingClientRect().top>=line-24 ? chosen : sections[sections.length-1];
-   }
-   setActive(current.id);
-  }
-  update();
-  window.addEventListener('scroll',update,{passive:true});
-  window.addEventListener('hashchange',update);
-  window.addEventListener('resize',update);
-  return ()=>{
-   window.removeEventListener('scroll',update);
-   window.removeEventListener('hashchange',update);
-   window.removeEventListener('resize',update);
-  };
- },[router.query.tab]);
- useEffect(()=>{
-  const link=document.querySelector<HTMLElement>('.'+css.tabs+' [aria-current]');
-  const nav=link?.parentElement;
-  if(link && nav) nav.scrollLeft+=link.getBoundingClientRect().left-nav.getBoundingClientRect().left-(nav.clientWidth-link.offsetWidth)/2;
- },[active]);
+ const active=useGuideSections(sectionKeys,router.query.tab);
  const english=router.locale==='en';
 
  const url=(key:keyof typeof guide.links)=>guide.links[key];

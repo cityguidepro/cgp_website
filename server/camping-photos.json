@@ -1,0 +1,110 @@
+{
+  "golden-ears-alouette": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/RS_2761_DSC_0484_2_gal_ea07ecebb3.jpg",
+    "photoSource": "https://bcparks.ca/golden-ears-park/",
+    "coverAlt": "Mountains appear to rise from the calm waters of Alouette Lake. Canoes await visitors at the shore. Golden Ears Park.",
+    "credit": "BC Parks · 公园风景"
+  },
+  "golden-ears-gold-creek": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/RS_2744_DSC_0352_gal_6cdc7c6877.JPG",
+    "photoSource": "https://bcparks.ca/golden-ears-park/",
+    "coverAlt": "Mountains and forest are the backdrop to Gold Creek and its large creek bed boulders. Golden Ears Park.",
+    "credit": "BC Parks · 公园风景"
+  },
+  "golden-ears-north-beach": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/RS_2713_DSC_0212_2_gal_2105f79f44.jpg",
+    "photoSource": "https://bcparks.ca/golden-ears-park/",
+    "coverAlt": "Alouette Lake in Golden Ears Park at sunset.",
+    "credit": "BC Parks · 公园风景"
+  },
+  "alice-lake-campground": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/RS_8138_0090_00_HQLD_0004_gal_4c3e37fa48.jpg",
+    "photoSource": "https://bcparks.ca/alice-lake-park/",
+    "coverAlt": "Alice Lake surrounded by forest on a summer day. Alice Lake Park.",
+    "credit": "BC Parks · 公园风景"
+  },
+  "alice-lake-walk-in": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/RS_8135_Alice_Lake_gal_bfebc212ff.jpg",
+    "photoSource": "https://bcparks.ca/alice-lake-park/",
+    "coverAlt": "A forest trail with a footbridge in Alice Lake Park.",
+    "credit": "BC Parks · 公园风景"
+  },
+  "porteau-cove-vehicle-accessible": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/RS_2677_Porteau_Cove_gal_4ac745f453.jpg",
+    "photoSource": "https://bcparks.ca/porteau-cove-park/",
+    "coverAlt": "Calm water in the bay at sunset. Porteau Cove Park.",
+    "credit": "BC Parks · 公园风景"
+  },
+  "porteau-cove-walk-in": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/RS_8766_0314_00_HQLD_0005_gal_7df209e389.jpg",
+    "photoSource": "https://bcparks.ca/porteau-cove-park/",
+    "coverAlt": "Logs on the beach at Porteau Cove Park, provide great seating for viewing Howe Sound and the mountains on the other side.",
+    "credit": "BC Parks · 公园风景"
+  },
+  "cultus-lake-clear-creek": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/cultus_lake_park_41_gal_RS_10731_04d3474f79.jpg",
+    "photoSource": "https://bcparks.ca/cultus-lake-park/",
+    "coverAlt": "A large campsite, surrounded by trees, in Cultus Lake Park.",
+    "credit": "BC Parks · 公园风景"
+  },
+  "cultus-lake-delta-grove": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/cultus_lake_park_41_gal_RS_10700_a794d6ad93.jpg",
+    "photoSource": "https://bcparks.ca/cultus-lake-park/",
+    "coverAlt": "Cultus Lake Park provideds large, private campsites for visitors.",
+    "credit": "BC Parks · 公园风景"
+  },
+  "cultus-lake-entrance-bay": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/cultus_lake_park_41_gal_RS_10729_582e9b757f.jpg",
+    "photoSource": "https://bcparks.ca/cultus-lake-park/",
+    "coverAlt": "The day-use area by the beach at Cultus Lake Park on a sunny evening.",
+    "credit": "BC Parks · 公园风景"
+  },
+  "cultus-lake-maple-bay": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/cultus_lake_park_41_gal_RS_10751_afa4922e39.jpg",
+    "photoSource": "https://bcparks.ca/cultus-lake-park/",
+    "coverAlt": "From the beach, enjoy views of forest-covered mountains surrounding Cultus Lake Park.",
+    "credit": "BC Parks · 公园风景"
+  },
+  "rolley-lake-campground": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/RS_7385_Rolley_Lake_Iain_Robert_Reid_34_edit_copy_gal_c19c2d4587.jpg",
+    "photoSource": "https://bcparks.ca/rolley-lake-park/",
+    "coverAlt": "Camping in Rolley Lake Park.",
+    "credit": "BC Parks · 公园风景"
+  },
+  "rolley-lake-walk-in": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/RS_7341_Rolley_Lake_Iain_Robert_Reid_17_gal_31f0344129.jpg",
+    "photoSource": "https://bcparks.ca/rolley-lake-park/",
+    "coverAlt": "A boardwalk leading through the forest in Rolley Lake Park.",
+    "credit": "BC Parks · 公园风景"
+  },
+  "manning-lightning-lake": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/e_c_manning_park_33_gal_RS_10195_b4a0a1214b.jpg",
+    "photoSource": "https://bcparks.ca/ec-manning-park/",
+    "coverAlt": "Roasting marshmallows at Lightning Lake campground, E.C. Manning Park.",
+    "credit": "BC Parks · 营地实景"
+  },
+  "manning-mule-deer": {
+    "cover": "https://nrs.objectstore.gov.bc.ca/kuwyyf/e_c_manning_park_33_gal_RS_11209_24f94a5d73.jpg",
+    "photoSource": "https://bcparks.ca/ec-manning-park/",
+    "coverAlt": "A campsite beside the river at Mule Deer campground in E.C. Manning Park.",
+    "credit": "BC Parks · 营地实景"
+  },
+  "manning-coldspring": {
+    "cover": "https://manningpark.com/wp-content/uploads/2026/03/Coldspring-min.jpg",
+    "credit": "Manning Park Resort · 营地实景",
+    "photoSource": "https://manningpark.com/camping/",
+    "coverAlt": "Coldspring Campground"
+  },
+  "manning-hampton": {
+    "cover": "https://manningpark.com/wp-content/uploads/2026/03/Hampton-min.jpg",
+    "credit": "Manning Park Resort · 营地实景",
+    "photoSource": "https://manningpark.com/camping/",
+    "coverAlt": "Hampton Campground"
+  },
+  "manning-skyview-rv": {
+    "cover": "https://manningpark.com/wp-content/uploads/2026/10/skyview-rv-campground.jpg",
+    "credit": "Manning Park Resort · 营地实景",
+    "photoSource": "https://manningpark.com/camping/",
+    "coverAlt": "Skyview Rv Campground"
+  }
+}

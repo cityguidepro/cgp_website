@@ -10,7 +10,8 @@
     margin-bottom: 12px;
   }
   > header h2 {
-    font-size: var(--text-heading);
+    font-size: var(--text-module-heading);
+    font-weight: var(--font-weight-module-heading);
     margin: 0 auto 0 0;
   }
   > header a {

@@ -1,3 +1,4 @@
+import { CgpChoiceInput } from '@/shared/cgp/controls';
 import { useState, useEffect } from 'react';
 import type { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
@@ -122,7 +123,7 @@ export default function Detail() {
                 <div className="flex flex-wrap gap-4 sm:gap-5">
                   {languageOption.map((item) => (
                     <div key={item.value} className="flex items-center">
-                      <input
+                      <CgpChoiceInput
                         id={`${item.value}-checkbox`}
                         // radioGroup={form.service_language}
                         // checked={form.service_language.includes(item.value)}

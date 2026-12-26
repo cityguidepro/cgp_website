@@ -88,6 +88,8 @@
   --text-lg: 1.6rem;
   --text-title: 1.8rem;
   --text-heading: 2rem;
+  --text-module-heading: 1.8rem;
+  --font-weight-module-heading: 700;
   --text-display: 2.4rem;
   --radius-xs: 4px;
   --space-half: 4px;

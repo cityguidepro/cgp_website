@@ -1,3 +1,4 @@
+import { CgpChoiceInput, CgpNativeSelect, CgpSelect } from '@/shared/cgp/controls';
 import { CourseRail, SkiRail } from './SkiRail';
 import { filterLabels } from './filterLabels';
 import Button from '@/components/Button';
@@ -65,26 +66,24 @@ export function PropertyCard({
       <Link
         href={`/ski-guide/resorts/${property.id}`}
         className={styles.propertyDetailLink}
-        aria-label={`查看 ${property.address} 雪场详情`}
+        aria-label={t('查看 {{name}} 雪场详情', { name: property.address })}
       />
       <div className={styles.propertyImage}>
-        <img src="/figma/real-estate/north-vancouver.jpg" alt="雪场示意图" />
+        <img src="/figma/real-estate/north-vancouver.jpg" alt={t('雪场示意图')} />
         <span>● • • •</span>
       </div>
       <div className={styles.propertyBody}>
         <div className={styles.propertyPrice}>
-          <strong>{property.price}</strong>
+          <strong>{rental ? t('{{price}}/天', { price: '$' + property.numericPrice }) : property.price}</strong>
           <button type="button" onClick={() => onToggleSaved()}>
             <Heart size={17} weight={saved ? 'fill' : 'regular'} />
             {saved ? t('已收藏') : t('收藏')}
           </button>
         </div>
         <p>{property.address}</p>
-        <p>{property.type} · {property.zones} 个雪区</p>
+        <p>{t(property.type)} · {t('雪区数量', { count: property.zones })}</p>
         <span>
-          {rental
-            ? '雪具租赁 · 示例'
-            : '单日雪票 · 示例'}
+          {t(rental ? '雪具租赁 · 示例' : '单日雪票 · 示例')}
         </span>
       </div>
       <ArticleActions
@@ -229,12 +228,12 @@ export default function SkiGuidePage({
           {activeSection === 'resorts' && (
             <button className={sidebar.mobile} type="button" aria-expanded={filtersOpen}
               onClick={()=>setFiltersOpen(!filtersOpen)}>
-              {filtersOpen ? '收起筛选' : '筛选雪场'}{filterCount>0 && ' · '+filterCount}
+              {t(filtersOpen ? '收起筛选' : '筛选雪场')}{filterCount>0 && ' · '+filterCount}
             </button>
           )}
           <section className={activeSection === 'resorts' ? sidebar.panel : styles.mlsToolbar} data-open={filtersOpen}>
-            {activeSection === 'resorts' && <header><h2>{isEnglish ? 'Filter resorts' : '筛选雪场'}</h2>
-              <button type="button" disabled={!filterCount} onClick={resetFilters}>重置条件</button></header>}
+            {activeSection === 'resorts' && <header><h2>{t('筛选雪场')}</h2>
+              <button type="button" disabled={!filterCount} onClick={resetFilters}>{t('重置条件')}</button></header>}
             <div className={styles.mlsPrimaryFilters}>
               <SearchInput
                 className={styles.mlsSearch}
@@ -253,10 +252,11 @@ export default function SkiGuidePage({
                   open={activeDropdown === '位置'}
                   toggle={(open)=>setActiveDropdown(open ? '位置' : null)}
                   items={activeProperties}/>
-              ) : (<div className={styles.filterDropdown}>
+              ) : (<div className={`cgp-dropdown cgp-action-menu ${styles.filterDropdown}`}>
                 <button
                   type="button"
-                  className={location ? styles.filterSelected : ''}
+                  className={`cgp-dropdown-trigger ${location ? styles.filterSelected : ''}`}
+                  aria-expanded={activeDropdown === '位置'}
                   onClick={() =>
                     setActiveDropdown(activeDropdown === '位置' ? null : '位置')
                   }
@@ -271,7 +271,7 @@ export default function SkiGuidePage({
                 </button>
                 {activeDropdown === '位置' && (
                   <div
-                    className={`${styles.dropdownMenu} ${styles.locationMenu}`}
+                    className={`cgp-dropdown-options ${styles.dropdownMenu} ${styles.locationMenu}`}
                   >
                     <div className={styles.provinceColumn}>
                       <button
@@ -353,59 +353,35 @@ export default function SkiGuidePage({
               )}
               {activeSection === 'resorts' ? <>
                 <fieldset className={sidebar.range}>
-                  <legend>雪道数量</legend>
+                  <legend>{t('雪道数量')}</legend>
                   {[0,30,50,100].map(n=><label key={n}>
-                    <input type="radio" name="trails" checked={minTrails===n} onChange={()=>setMinTrails(n)}/>
-                    {n ? n+' 条以上' : '不限'}
+                    <CgpChoiceInput type="radio" name="trails" checked={minTrails===n} onChange={()=>setMinTrails(n)}/>
+                    {n ? t('至少 {{count}} 条雪道', { count: n }) : t('不限')}
                   </label>)}
                 </fieldset>
                 <fieldset className={sidebar.range}>
-                  <legend>垂直落差</legend>
+                  <legend>{t('垂直落差')}</legend>
                   {[0,300,500,1000].map(n=><label key={n}>
-                    <input type="radio" name="drop" checked={minDrop===n} onChange={()=>setMinDrop(n)}/>
-                    {n ? n+' 米以上' : '不限'}
+                    <CgpChoiceInput type="radio" name="drop" checked={minDrop===n} onChange={()=>setMinDrop(n)}/>
+                    {n ? t('落差筛选选项', { value: n.toLocaleString(isEnglish ? 'en-CA' : 'zh') }) : t('不限')}
                   </label>)}
                 </fieldset>
-                <label className={sidebar.night}><input type="checkbox" checked={nightSkiing}
-                  onChange={e=>setNightSkiing(e.target.checked)}/>提供夜滑</label>
+                <label className={sidebar.night}><CgpChoiceInput type="checkbox" checked={nightSkiing}
+                  onChange={e=>setNightSkiing(e.target.checked)}/>{t('提供夜滑')}</label>
               </> : Object.entries(mlsFilters)
                 .map(([label, options]) => (
-                <div className={styles.filterDropdown} key={label}>
-                  <button
-                    type="button"
-                    className={
-                      selectedFilters[label] &&
-                      selectedFilters[label] !== '不限'
-                        ? styles.filterSelected
-                        : ''
-                    }
-                    onClick={() =>
-                      setActiveDropdown(activeDropdown === label ? null : label)
-                    }
-                  >
-                    {t(selectedFilters[label] || label)}
-                    <CaretDown size={15} />
-                  </button>
-                  {activeDropdown === label && (
-                    <div className={styles.dropdownMenu}>
-                      {options.map((option) => (
-                        <button
-                          type="button"
-                          key={option}
-                          onClick={() => {
-                            setSelectedFilters((value) => ({
-                              ...value,
-                              [label]: option,
-                            }));
-                            setActiveDropdown(null);
-                          }}
-                        >
-                          {t(option)}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                <CgpSelect
+                  key={label}
+                  label={t(label)}
+                  placeholder={t(label)}
+                  className={selectedFilters[label] && selectedFilters[label] !== '不限' ? styles.sharedFilterSelected : undefined}
+                  value={selectedFilters[label] || ''}
+                  options={options.map((option) => ({ value: option, label: t(option) }))}
+                  onChange={(option) => {
+                    setSelectedFilters((value) => ({ ...value, [label]: option }));
+                    setActiveDropdown(null);
+                  }}
+                />
               ))}
               {activeSection !== 'resorts' && <button
                 type="button"
@@ -429,7 +405,7 @@ export default function SkiGuidePage({
           <div className={activeSection === 'resorts' ? sidebar.results : undefined}>
             {activeSection === 'resorts' && (
               <div className={sidebar.chips}>
-              <PillTabs label={isEnglish ? 'Quick Filters' : '快捷筛选'}>
+              <PillTabs label={t('快捷筛选')}>
                 {quickFilters.map(filter => (
                   <PillTab key={filter} active={quickFilter === filter}
                     onClick={() => {
@@ -446,24 +422,22 @@ export default function SkiGuidePage({
 
           <div className={activeSection==='resorts'?sidebar.toolbar:undefined}>
           <p className={styles.resultCount} aria-live="polite">
-            {t('找到')}{' '}
-            <strong>
-              {visibleProperties.length}
-            </strong>{' '}
-            {activeSection === 'rent' ? t('个租赁点') : t('个雪场')}
+            {t(activeSection === 'rent' ? '租赁点数量' : '雪场数量', {
+              count: visibleProperties.length,
+            })}
           </p>
           {activeSection==='resorts' && <>
-            {filterCount>0 && <button type="button" onClick={resetFilters}>清除条件 ({filterCount})</button>}
-            <select aria-label="雪场排序" value={sortBy} onChange={e=>setSortBy(e.target.value as typeof sortBy)}>
-              <option value="">默认排序</option>
-              <option value="totalTrails">雪道从多到少</option>
-              <option value="verticalDrop">落差从大到小</option>
-              <option value="beginnerPercentage">初级雪道占比优先</option>
-            </select>
+            {filterCount>0 && <button type="button" onClick={resetFilters}>{t('清除条件')} ({filterCount})</button>}
+            <CgpNativeSelect aria-label={t('雪场排序')} value={sortBy} onChange={e=>setSortBy(e.target.value as typeof sortBy)}>
+              <option value="">{t('默认排序')}</option>
+              <option value="totalTrails">{t('雪道从多到少')}</option>
+              <option value="verticalDrop">{t('落差从大到小')}</option>
+              <option value="beginnerPercentage">{t('初级雪道占比优先')}</option>
+            </CgpNativeSelect>
           </>}
           </div>
           {mapMode && (activeSection !== 'resorts' || visibleProperties.length>0) ? (
-            <section className={styles.mapView} aria-label="雪场地图模式">
+            <section className={styles.mapView} aria-label={t('雪场地图模式')}>
               <div className={styles.mapRoadOne} />
               <div className={styles.mapRoadTwo} />
               <span className={styles.mapWater}>Fraser River</span>
@@ -494,7 +468,7 @@ export default function SkiGuidePage({
               {visibleProperties.length === 0 &&
                  (
                   <EmptyState
-                    title="没有匹配的雪场"
+                    title={t('没有匹配的雪场')}
                     description="请调整关键词或筛选条件。"
                   />
                 )}
@@ -529,50 +503,18 @@ export default function SkiGuidePage({
               </div>
               <div className={styles.searchFilters}>
                 {Object.entries(resortFilters).map(([label, options]) => (
-                  <div className={styles.filterDropdown} key={label}>
-                    <button
-                      type="button"
-                      className={
-                        selectedFilters[label] &&
-                        selectedFilters[label] !== '不限'
-                          ? styles.filterSelected
-                          : ''
-                      }
-                      onClick={() =>
-                        setActiveDropdown(
-                          activeDropdown === label ? null : label,
-                        )
-                      }
-                      aria-expanded={activeDropdown === label}
-                    >
-                      {t(selectedFilters[label] || label)}
-                      <CaretDown size={15} />
-                    </button>
-                    {activeDropdown === label && (
-                      <div className={styles.dropdownMenu}>
-                        {options.map((option) => (
-                          <button
-                            type="button"
-                            key={option}
-                            className={
-                              selectedFilters[label] === option
-                                ? styles.menuActive
-                                : ''
-                            }
-                            onClick={() => {
-                              setSelectedFilters((value) => ({
-                                ...value,
-                                [label]: option,
-                              }));
-                              setActiveDropdown(null);
-                            }}
-                          >
-                            {t(option)}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                  <CgpSelect
+                    key={label}
+                    label={t(label)}
+                    placeholder={t(label)}
+                    className={selectedFilters[label] && selectedFilters[label] !== '不限' ? styles.sharedFilterSelected : undefined}
+                    value={selectedFilters[label] || ''}
+                    options={options.map((option) => ({ value: option, label: t(option) }))}
+                    onChange={(option) => {
+                      setSelectedFilters((value) => ({ ...value, [label]: option }));
+                      setActiveDropdown(null);
+                    }}
+                  />
                 ))}
               </div>
             </div>
@@ -583,7 +525,7 @@ export default function SkiGuidePage({
               visibleProperties.length === 0 && (
                 <EmptyState
                   compact
-                  title="没有匹配的雪场"
+                  title={t('没有匹配的雪场')}
                   description="请调整关键词或筛选条件。"
                   actionLabel="清除筛选"
                   actionHref="/ski-guide"

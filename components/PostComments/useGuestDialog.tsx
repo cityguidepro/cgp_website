@@ -1,3 +1,4 @@
+import { CgpInput, CgpTextarea } from '@/shared/cgp/controls';
 import Dialog from '@/components/Dialog';
 import { useEffect, useRef, useState } from 'react';
 import { guest } from '@/utils/guest';
@@ -73,7 +74,7 @@ export function useGuestDialog() {
           <label>
             {question.label}
             {question.numeric ? (
-              <input
+              <CgpInput
                 autoFocus
                 name="answer"
                 inputMode="numeric"
@@ -84,7 +85,7 @@ export function useGuestDialog() {
                 placeholder="输入计算结果"
               />
             ) : question.initial !== undefined ? (
-              <textarea
+              <CgpTextarea
                 autoFocus
                 name="answer"
                 maxLength={2000}

@@ -24,7 +24,7 @@ const TextInput: React.FC<Props> = ({
   };
   if (label) {
     return (
-      <div className={styles.box}>
+      <label className={`cgp-input-group ${styles.box}`}>
         <span>{label}</span>
         <CgpInput
           className={styles.input}
@@ -33,7 +33,7 @@ const TextInput: React.FC<Props> = ({
           onChange={(e) => handleChange(e)}
           {...props}
         />
-      </div>
+      </label>
     );
   }
   return (

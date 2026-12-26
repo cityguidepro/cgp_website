@@ -67,12 +67,12 @@ export function RegionSelector({region,english,open,toggle,items}:{
     {regionLabel(key,english)}<small>{items.filter(r=>matchesRegion(r,key)).length}</small>
   </button>;
  }
- return <div className={styles.filterDropdown}>
-  <button type="button" aria-expanded={open} className={styles.filterSelected}
+ return <div className={`cgp-dropdown cgp-action-menu ${styles.filterDropdown}`}>
+  <button type="button" aria-expanded={open} className={`cgp-dropdown-trigger ${styles.filterSelected}`}
    onClick={()=>{if(!open)setCode(region.value==='CA'?'BC':region.value.split(':')[0]);toggle(!open);}}>
     {regionLabel(region.value,english)} <CaretDown size={15}/>
   </button>
-  {open && <div className={styles.dropdownMenu+' '+styles.locationMenu} style={{maxWidth:'calc(100vw - 32px)'}}>
+  {open && <div className={`cgp-dropdown-options ${styles.dropdownMenu} ${styles.locationMenu}`} style={{maxWidth:'calc(100vw - 32px)'}}>
    <div className={styles.provinceColumn}>
     <button type="button" disabled={region.status==='busy'} onClick={()=>region.locate(true)}>
      {region.status==='busy'?(english?'Locating…':'定位中…'):(english?'Use my location':'使用当前位置')}

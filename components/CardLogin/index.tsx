@@ -1,3 +1,4 @@
+import { CgpInput } from '@/shared/cgp/controls';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import classnames from 'classnames';
@@ -233,7 +234,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
             {tab === '#login' && (
               <>
                 <div className={styles.accountInput}>
-                  <input
+                  <CgpInput
                     type="text"
                     placeholder={t('用户名 / 手机号 / 邮箱')}
                     defaultValue={login.nickname}
@@ -242,7 +243,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
                   />
                 </div>
                 <div className={styles.pwdInput}>
-                  <input
+                  <CgpInput
                     type="password"
                     placeholder={t('密码')}
                     defaultValue={login.password}
@@ -256,7 +257,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
               <ul className={styles.register}>
                 <li>
                   <label htmlFor="nick">{t('用户昵称')}</label>
-                  <input
+                  <CgpInput
                     type="text"
                     placeholder={t('用户昵称')}
                     id="nick"
@@ -270,7 +271,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
                 <li>
                   <label htmlFor="password">{t('密码')}</label>
                   <input type="hidden" />
-                  <input
+                  <CgpInput
                     type="password"
                     placeholder={t('密码')}
                     id="password"

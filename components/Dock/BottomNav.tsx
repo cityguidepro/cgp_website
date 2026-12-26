@@ -127,6 +127,7 @@ export default function BottomNav({ children }: { children: ReactNode }) {
     communityModuleFor(path) === 'commerce' ||
     (path === '/[user]' && router.query.section === 'commerce');
   const visible =
+    (path.startsWith("/camping-guide") && (router.query.parts?.length ?? 0) < 2) ||
     /^\/(explore|news|commerce-news|pal|market|directory|real-estate|ski-guide|local-service|\[user\])$/.test(
       path,
     ) ||

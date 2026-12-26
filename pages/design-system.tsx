@@ -1,3 +1,4 @@
+import { CgpInput } from '@/shared/cgp/controls';
 import Dialog from '@/components/Dialog';
 import PageNavigation from '@/components/PageNavigation';
 import type { GetStaticProps } from 'next';
@@ -134,7 +135,7 @@ export default function DesignSystem() {
         </div>
         <label className={styles.docSearch}>
           <MagnifyingGlass />
-          <input value={docSearch} onChange={(event) => setDocSearch(event.target.value)} placeholder="搜索文档" aria-label="搜索文档" />
+          <CgpInput value={docSearch} onChange={(event) => setDocSearch(event.target.value)} placeholder="搜索文档" aria-label="搜索文档" />
           {docSearch && <button type="button" onClick={() => setDocSearch('')} aria-label="清除搜索"><X /></button>}
         </label>
         <div className={styles.topActions}><Link href="/explore">返回网站</Link><ThemeToggle /></div>

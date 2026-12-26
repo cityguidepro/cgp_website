@@ -1,3 +1,4 @@
+import { CgpInput } from '@/shared/cgp/controls';
 import Button from '@/components/Button';
 import { useTranslation } from 'next-i18next';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
@@ -22,8 +23,8 @@ export default function LocalServicePage() {
             {t('浏览大温地区经过整理的维修、装修与生活服务。')}
           </p>
           <div className={styles.filters}>
-            <input placeholder={t('需要什么服务？')} />
-            <input placeholder={t('城市或邮编')} />
+            <CgpInput placeholder={t('需要什么服务？')} />
+            <CgpInput placeholder={t('城市或邮编')} />
             <Button type="button" filled fullWidth className={styles.primary}>{t('搜索服务')}</Button>
           </div>
         </section>

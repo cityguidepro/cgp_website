@@ -1,3 +1,4 @@
+import { useTranslation } from 'next-i18next';
 import ResortCover from './ResortCover';
 import { filterLabels as tags } from './filterLabels';
 import {statusLabel} from '@/data/public-resorts';
@@ -9,6 +10,7 @@ import css from './ResortCard.module.scss';
 export default function ResortCard({resort:r,saved,onToggleSaved,directory=false}:{
   directory?:boolean; resort:ResortInfo; saved:boolean; onToggleSaved:()=>void;
 }) {
+  const { t } = useTranslation('common');
   const path='/ski-guide/resorts/'+r.slug+'/';
   const terrain = [
     {label:'初级', value:r.beginnerPercentage, color:'#22845f'},
@@ -30,9 +32,9 @@ export default function ResortCard({resort:r,saved,onToggleSaved,directory=false
       <small>{r.nameZh}</small>
       <p>{r.summary}</p>
       <div className={css.stats}>
-        <a href={r.statsUrl || undefined} target="_blank" rel="noreferrer"><strong>{r.totalTrails ?? '—'}</strong>雪道</a>
-        <a href={r.statsUrl || undefined} target="_blank" rel="noreferrer"><strong>{r.totalLifts ?? '—'}</strong>缆车</a>
-        <a href={r.elevationUrl || undefined} target="_blank" rel="noreferrer"><strong>{r.verticalDrop?.toLocaleString('en-CA') ?? '—'} m</strong>垂直落差</a>
+        <a href={r.statsUrl || undefined} target="_blank" rel="noreferrer"><strong>{r.totalTrails ?? '—'}</strong>{t('雪道')}</a>
+        <a href={r.statsUrl || undefined} target="_blank" rel="noreferrer"><strong>{r.totalLifts ?? '—'}</strong>{t('缆车')}</a>
+        <a href={r.elevationUrl || undefined} target="_blank" rel="noreferrer"><strong>{r.verticalDrop?.toLocaleString('en-CA') ?? '—'} m</strong>{t('垂直落差')}</a>
       </div>
       {terrain.length > 0 && (
         <div className={css.terrain}>
@@ -43,30 +45,30 @@ export default function ResortCard({resort:r,saved,onToggleSaved,directory=false
           )}
           <div className={css.legend}>
             {terrain.map(level => <span key={level.label}>
-              <i style={{background:level.color}}/>{level.label} {level.value}%
+              <i style={{background:level.color}}/>{t(level.label)} {level.value}%
             </span>)}
           </div>
         </div>
       )}
       <div className={css.tags}>
-        {r.nightSkiing && <span>夜滑</span>}
-        {r.features.map(key=><span key={key}>{Object.hasOwn(tags,key)?tags[key]:key}</span>)}
+        {r.nightSkiing && <span>{t('夜滑')}</span>}
+        {r.features.map(key=><span key={key}>{t(Object.hasOwn(tags,key) ? tags[key] : key)}</span>)}
       </div>
       {directory ? <>
         <details className={css.trip}>
-          <summary>交通与课程</summary>
+          <summary>{t('交通与课程')}</summary>
           {r.guide.base && <strong>{r.guide.base}</strong>}
-          <p>{r.guide.access || '暂无交通说明'}</p>
-          <p>{r.guide.lessons || '暂无课程说明'}</p>
-          <Link target="_blank" rel="noopener noreferrer" href={path+'#tickets'}>雪票与课程 →</Link>
+          <p>{r.guide.access || t('暂无交通说明')}</p>
+          <p>{r.guide.lessons || t('暂无课程说明')}</p>
+          <Link target="_blank" rel="noopener noreferrer" href={path+'#tickets'}>{t('雪票与课程')} →</Link>
         </details>
         <footer className={css.shortcuts}>
-          <Link target="_blank" rel="noopener noreferrer" href={path+'#snow'}>雪况</Link>
-          <Link target="_blank" rel="noopener noreferrer" href={path+'#weather'}>天气</Link>
-          <Link target="_blank" rel="noopener noreferrer" href={path+'#map'}>雪道图</Link>
-          <Link target="_blank" rel="noopener noreferrer" href={path}>完整详情 →</Link>
+          <Link target="_blank" rel="noopener noreferrer" href={path+'#snow'}>{t('雪况')}</Link>
+          <Link target="_blank" rel="noopener noreferrer" href={path+'#weather'}>{t('天气')}</Link>
+          <Link target="_blank" rel="noopener noreferrer" href={path+'#map'}>{t('雪道图')}</Link>
+          <Link target="_blank" rel="noopener noreferrer" href={path}>{t('完整详情')} →</Link>
         </footer>
-      </> : <footer>暂无评价{r.guide.links.tickets && <a href={r.guide.links.tickets} target="_blank" rel="noreferrer">View Official Pricing ↗</a>}</footer>}
+      </> : <footer>{t('暂无评价')}{r.guide.links.tickets && <a href={r.guide.links.tickets} target="_blank" rel="noreferrer">{t('查看官网价格')} ↗</a>}</footer>}
     </div>
   </article>;
 }

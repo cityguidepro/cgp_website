@@ -1,3 +1,4 @@
+import { CgpInput } from '@/shared/cgp/controls';
 import Dialog from '@/components/Dialog';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -99,7 +100,7 @@ export default function ManagePost({ id }: { id: number }) {
           >
             <label>
               管理密码
-              <input
+              <CgpInput
                 name="password"
                 type="password"
                 autoComplete="off"

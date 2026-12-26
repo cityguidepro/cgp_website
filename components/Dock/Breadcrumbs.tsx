@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
@@ -29,6 +30,7 @@ const labels: Record<string, string> = {
 
 // Channel tabs are peers, even when their URLs contain multiple segments.
 export function breadcrumbPlacement(pathname: string) {
+  if (pathname.startsWith("/camping-guide")) return "none";
   if (pathname.startsWith('/ski-guide/learn/')) return 'none';
   if (pathname.startsWith('/post/')) return 'article';
   if (/^\/(real-estate|ski-guide|local-service)(?:\/|$)/.test(pathname)) {
@@ -41,9 +43,11 @@ export function breadcrumbPlacement(pathname: string) {
 export default function Breadcrumbs({
   title,
   parent,
+  ancestors = [],
 }: {
   title?: string;
   parent?: string;
+  ancestors?: { href: string; label: string }[];
 }) {
   const { pathname } = useRouter();
   const { t } = useTranslation('common');
@@ -63,6 +67,12 @@ export default function Breadcrumbs({
           <Link href={entry[0]}>{t(entry[1])}</Link>
         </>
       )}
+      {ancestors.map(({ href, label }) => (
+        <Fragment key={href}>
+          <CaretRight size={14} aria-hidden />
+          <Link href={href}>{label}</Link>
+        </Fragment>
+      ))}
       <CaretRight size={14} aria-hidden />
       <span aria-current="page">{current}</span>
     </nav>

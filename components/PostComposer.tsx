@@ -1,4 +1,5 @@
 'use client';
+import { CgpChoiceInput, CgpInput, CgpNativeSelect, CgpTextarea } from '@/shared/cgp/controls';
 import {
   useState,
   type ChangeEvent,
@@ -363,7 +364,7 @@ export default function PostComposer({
         <>
           <label>
             发布身份 · Publish as
-            <select
+            <CgpNativeSelect
               disabled={!!initial?.id || busy}
               value={author}
               onChange={(e) => pick(Number(e.target.value))}
@@ -374,11 +375,11 @@ export default function PostComposer({
                   {a.nickname} · @{a.domain}
                 </option>
               ))}
-            </select>
+            </CgpNativeSelect>
           </label>
           <label>
             地区
-            <input
+            <CgpInput
               value={region}
               maxLength={120}
               onChange={(e) => setRegion(e.target.value)}
@@ -406,7 +407,7 @@ export default function PostComposer({
       {publicationKind === 'pal' && (
         <label>
           {t('找搭子主题')}
-          <select
+          <CgpNativeSelect
             value={palTheme}
             onChange={(event) => setPalTheme(event.target.value as PalTheme)}
           >
@@ -415,7 +416,7 @@ export default function PostComposer({
                 {t(theme)}
               </option>
             ))}
-          </select>
+          </CgpNativeSelect>
         </label>
       )}
 
@@ -424,7 +425,7 @@ export default function PostComposer({
           <div className={styles.categoryFields}>
             <label>
               {t('一级分类')}
-              <select
+              <CgpNativeSelect
                 value={marketPrimary}
                 onChange={(event) => {
                   const primary = event.target.value as MarketPrimaryCategory;
@@ -437,11 +438,11 @@ export default function PostComposer({
                     {t(category)}
                   </option>
                 ))}
-              </select>
+              </CgpNativeSelect>
             </label>
             <label>
               {t('二级分类')}
-              <select
+              <CgpNativeSelect
                 value={marketSecondary}
                 onChange={(event) => setMarketSecondary(event.target.value)}
               >
@@ -450,7 +451,7 @@ export default function PostComposer({
                     {t(category)}
                   </option>
                 ))}
-              </select>
+              </CgpNativeSelect>
             </label>
           </div>
           <div className={styles.categoryFields}>
@@ -458,7 +459,7 @@ export default function PostComposer({
               {t('价格')}
               <div className={styles.priceInput}>
                 <span>$</span>
-                <input
+                <CgpInput
                   required
                   min="0"
                   step="0.01"
@@ -471,7 +472,7 @@ export default function PostComposer({
             </label>
             <label>
               {t('新旧程度')}
-              <select
+              <CgpNativeSelect
                 value={itemCondition}
                 onChange={(event) => setItemCondition(event.target.value)}
               >
@@ -480,12 +481,12 @@ export default function PostComposer({
                 <option>轻微使用痕迹</option>
                 <option>正常使用痕迹</option>
                 <option>需要维修</option>
-              </select>
+              </CgpNativeSelect>
             </label>
           </div>
           <label>
             {t('地址')}
-            <input
+            <CgpInput
               required
               value={address}
               onChange={(event) => setAddress(event.target.value)}
@@ -497,7 +498,7 @@ export default function PostComposer({
             <div className={styles.categoryFields}>
               <label>
                 {t('联系人姓名')}
-                <input
+                <CgpInput
                   required
                   value={contactName}
                   onChange={(event) => setContactName(event.target.value)}
@@ -507,7 +508,7 @@ export default function PostComposer({
                 {guestMode ? '手机号码（选填）' : t('手机号码')}
                 <div className={styles.phoneInput}>
                   <span>+1</span>
-                  <input
+                  <CgpInput
                     required
                     type="tel"
                     value={contactPhone}
@@ -518,7 +519,7 @@ export default function PostComposer({
               </label>
               <label>
                 {t('邮箱地址')}
-                <input
+                <CgpInput
                   type="email"
                   value={contactEmail}
                   onChange={(event) => setContactEmail(event.target.value)}
@@ -527,7 +528,7 @@ export default function PostComposer({
               </label>
               <label>
                 {t('微信账号')}
-                <input
+                <CgpInput
                   value={contactWechat}
                   onChange={(event) => setContactWechat(event.target.value)}
                 />
@@ -537,7 +538,7 @@ export default function PostComposer({
               <legend>{t('沟通语言')}</legend>
               {['普通话', '粤语', '英语'].map((language) => (
                 <label key={language}>
-                  <input
+                  <CgpChoiceInput
                     type="checkbox"
                     checked={contactLanguages.includes(language)}
                     onChange={() =>
@@ -569,7 +570,7 @@ export default function PostComposer({
             <div className={styles.propertyGrid}>
               <label>
                 {t('发布类型')}
-                <select
+                <CgpNativeSelect
                   value={propertyDetails.listingType}
                   onChange={(e) =>
                     setPropertyField('listingType', e.target.value)
@@ -579,11 +580,11 @@ export default function PostComposer({
                   <option>出售</option>
                   <option>转租</option>
                   <option>合租</option>
-                </select>
+                </CgpNativeSelect>
               </label>
               <label>
                 {t('物业类型')}
-                <select
+                <CgpNativeSelect
                   value={propertyDetails.propertyType}
                   onChange={(e) =>
                     setPropertyField('propertyType', e.target.value)
@@ -595,7 +596,7 @@ export default function PostComposer({
                   <option>地下室</option>
                   <option>单间</option>
                   <option>商业地产</option>
-                </select>
+                </CgpNativeSelect>
               </label>
             </div>
           </section>
@@ -610,7 +611,7 @@ export default function PostComposer({
             <div className={styles.propertyGrid}>
               <label>
                 {t('城市')}
-                <select
+                <CgpNativeSelect
                   value={propertyDetails.city}
                   onChange={(e) => setPropertyField('city', e.target.value)}
                 >
@@ -623,13 +624,13 @@ export default function PostComposer({
                   <option>West Vancouver</option>
                   <option>Delta</option>
                   <option>Langley</option>
-                </select>
+                </CgpNativeSelect>
               </label>
               <label>
                 {propertyDetails.listingType === '出售' ? t('售价') : t('月租')}
                 <div className={styles.priceInput}>
                   <span>$</span>
-                  <input
+                  <CgpInput
                     required
                     min="0"
                     type="number"
@@ -641,7 +642,7 @@ export default function PostComposer({
               </label>
               <label className={styles.fullField}>
                 {t('详细地址')}
-                <input
+                <CgpInput
                   required
                   value={propertyDetails.address}
                   onChange={(e) => setPropertyField('address', e.target.value)}
@@ -661,18 +662,18 @@ export default function PostComposer({
             <div className={styles.propertyGridFour}>
               <label>
                 {t('卧室')}
-                <select
+                <CgpNativeSelect
                   value={propertyDetails.bedrooms}
                   onChange={(e) => setPropertyField('bedrooms', e.target.value)}
                 >
                   {['Studio', '1', '2', '3', '4', '5+'].map((v) => (
                     <option key={v}>{v}</option>
                   ))}
-                </select>
+                </CgpNativeSelect>
               </label>
               <label>
                 {t('卫生间')}
-                <select
+                <CgpNativeSelect
                   value={propertyDetails.bathrooms}
                   onChange={(e) =>
                     setPropertyField('bathrooms', e.target.value)
@@ -681,23 +682,23 @@ export default function PostComposer({
                   {['1', '1.5', '2', '2.5', '3', '4+'].map((v) => (
                     <option key={v}>{v}</option>
                   ))}
-                </select>
+                </CgpNativeSelect>
               </label>
               <label>
                 Den
-                <select
+                <CgpNativeSelect
                   value={propertyDetails.den}
                   onChange={(e) => setPropertyField('den', e.target.value)}
                 >
                   {['0', '1', '2+'].map((v) => (
                     <option key={v}>{v}</option>
                   ))}
-                </select>
+                </CgpNativeSelect>
               </label>
               <label>
                 {t('面积')}
                 <div className={styles.unitInput}>
-                  <input
+                  <CgpInput
                     min="0"
                     type="number"
                     value={propertyDetails.area}
@@ -708,7 +709,7 @@ export default function PostComposer({
               </label>
               <label>
                 {t('家具')}
-                <select
+                <CgpNativeSelect
                   value={propertyDetails.furnishing}
                   onChange={(e) =>
                     setPropertyField('furnishing', e.target.value)
@@ -717,33 +718,33 @@ export default function PostComposer({
                   <option>无家具</option>
                   <option>部分家具</option>
                   <option>家具齐全</option>
-                </select>
+                </CgpNativeSelect>
               </label>
               <label>
                 {t('宠物')}
-                <select
+                <CgpNativeSelect
                   value={propertyDetails.pets}
                   onChange={(e) => setPropertyField('pets', e.target.value)}
                 >
                   <option>允许</option>
                   <option>不允许</option>
                   <option>需协商</option>
-                </select>
+                </CgpNativeSelect>
               </label>
               <label>
                 {t('停车位')}
-                <select
+                <CgpNativeSelect
                   value={propertyDetails.parking}
                   onChange={(e) => setPropertyField('parking', e.target.value)}
                 >
                   {['0', '1', '2', '3+'].map((v) => (
                     <option key={v}>{v}</option>
                   ))}
-                </select>
+                </CgpNativeSelect>
               </label>
               <label>
                 {t('最短租期')}
-                <select
+                <CgpNativeSelect
                   value={propertyDetails.leaseTerm}
                   onChange={(e) =>
                     setPropertyField('leaseTerm', e.target.value)
@@ -753,11 +754,11 @@ export default function PostComposer({
                   <option>半年</option>
                   <option>一年</option>
                   <option>一年以上</option>
-                </select>
+                </CgpNativeSelect>
               </label>
               <label>
                 {t('可入住日期')}
-                <input
+                <CgpInput
                   type="date"
                   value={propertyDetails.availableDate}
                   onChange={(e) =>
@@ -767,7 +768,7 @@ export default function PostComposer({
               </label>
               <label>
                 {t('费用包含')}
-                <select
+                <CgpNativeSelect
                   value={propertyDetails.utilities}
                   onChange={(e) =>
                     setPropertyField('utilities', e.target.value)
@@ -778,7 +779,7 @@ export default function PostComposer({
                   <option>水、电</option>
                   <option>水、电、网</option>
                   <option>全部包含</option>
-                </select>
+                </CgpNativeSelect>
               </label>
             </div>
           </section>
@@ -793,7 +794,7 @@ export default function PostComposer({
             <div className={styles.propertyGrid}>
               <label>
                 {t('联系人姓名')}
-                <input
+                <CgpInput
                   required
                   value={propertyDetails.contactName}
                   onChange={(e) =>
@@ -805,7 +806,7 @@ export default function PostComposer({
                 {guestMode ? '手机号码（选填）' : t('手机号码')}
                 <div className={styles.phoneInput}>
                   <span>+1</span>
-                  <input
+                  <CgpInput
                     required
                     type="tel"
                     value={propertyDetails.contactPhone}
@@ -818,7 +819,7 @@ export default function PostComposer({
               </label>
               <label>
                 {t('邮箱地址')}
-                <input
+                <CgpInput
                   type="email"
                   value={propertyDetails.contactEmail}
                   onChange={(e) =>
@@ -828,7 +829,7 @@ export default function PostComposer({
               </label>
               <label>
                 {t('微信账号')}
-                <input
+                <CgpInput
                   value={propertyDetails.contactWechat}
                   onChange={(e) =>
                     setPropertyField('contactWechat', e.target.value)
@@ -899,7 +900,7 @@ export default function PostComposer({
 
       <label>
         {t('标题')}
-        <input
+        <CgpInput
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           maxLength={80}
@@ -908,7 +909,7 @@ export default function PostComposer({
       </label>
       <label>
         {t('描述文案')}
-        <textarea
+        <CgpTextarea
           value={content}
           onChange={(event) => setContent(event.target.value)}
           rows={8}
@@ -918,7 +919,7 @@ export default function PostComposer({
       {!!availableTopics?.length && (
         <label>
           {t('主题')}
-          <select
+          <CgpNativeSelect
             value={category}
             onChange={(event) => setCategory(Number(event.target.value))}
           >
@@ -928,13 +929,13 @@ export default function PostComposer({
             {availableTopics.map((topic) => (
               <option key={topic.id} value={topic.id}>{topic.cate_name}</option>
             ))}
-          </select>
+          </CgpNativeSelect>
         </label>
       )}
       <div>
         <label>
           {official ? '主题标签' : t('标签')}
-          <input
+          <CgpInput
             value={tagInput}
             placeholder="#大温生活 #跨境电商"
             onChange={(event) => setTagInput(event.target.value)}

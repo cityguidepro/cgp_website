@@ -106,6 +106,8 @@ export function SkiRail({
 }
 
 export function ResortRail({ items }: { items: RailResort[] }) {
+  const { t, i18n } = useTranslation('common');
+  const showChineseName = !i18n.language?.startsWith('en');
   return (
     <SkiRail title="推荐雪场" href="/ski-guide/resorts/" compact>
       {items.map((r) => (
@@ -120,12 +122,15 @@ export function ResortRail({ items }: { items: RailResort[] }) {
             <ResortCover resort={r} />
           </div>
           <small>
-            {r.nameZh} · {r.city}
+            {showChineseName && r.nameZh ? r.nameZh + ' · ' : ''}{r.city}
           </small>
           <strong>{r.name}</strong>
           <span>
-            雪道 {r.totalTrails ?? '—'} 条 · 缆车 {r.totalLifts ?? '—'} 部 ·
-            落差 {r.verticalDrop ?? '—'} m
+            {t('雪道 {{trails}} 条 · 缆车 {{lifts}} 部 · 落差 {{drop}} m', {
+              trails: r.totalTrails ?? '—',
+              lifts: r.totalLifts ?? '—',
+              drop: r.verticalDrop ?? '—',
+            })}
           </span>
         </Link>
       ))}

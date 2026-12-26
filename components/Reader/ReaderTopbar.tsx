@@ -1,3 +1,4 @@
+import { CgpInput } from '@/shared/cgp/controls';
 import { useTranslation } from 'next-i18next';
 import TopbarSurface from '@/components/TopbarActions/TopbarSurface';
 import Link from 'next/link';
@@ -18,7 +19,7 @@ export function ReaderSearch({ noun, query, onQueryChange }: SearchProps) {
   return (
     <label className={styles.search}>
       <MagnifyingGlass aria-hidden="true" />
-      <input
+      <CgpInput
         type="search"
         aria-label={label}
         value={query}

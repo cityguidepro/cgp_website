@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "version": "0.1.0",
-  "revision": "8afab3c00a015217a3b697d6e927bc5e816677b5b4bd6fa2a18106e0602738df",
+  "revision": "70bb993663174974f24c50e1cd8e3cb3c100c1e393beed5849ccb0293bb6f8d8",
   "files": {
     "ChannelTabs.tsx": "52dff0debfb809c4fd3ae821f1372af5a29b7424b66ef0f9601a4a48edf3cad6",
     "channel-tabs.css": "2a32177b6709103db93681f45395dcf27d3c57d5670988beb03fc4aeb7c5b354",
     "Reader.tsx": "aaf7ab36b00815e27ab492758cfa54a21d8dfdf16bded93a070e95ff6459c0c8",
     "reader.css": "ef028e4a3da40973155911efcc76590b0f19d8ce937f942504b8dec0de33e1b3",
-    "Admin.tsx": "257909d6f6338a596bbf54281ce6186918e19fe381219f2171a24499bf4811b5",
+    "Admin.tsx": "9b67f6d1fd9de007e94ec6c9a29211adcb77fb491ad7bbc8a2fb640be63a6b29",
     "Button.tsx": "90cd46475841122bdbe13e74106722f7edc83a438bfd90972bd3e9db263f9a76",
     "admin.css": "738fd2b2fb33fb409e410ec17e6182829f622e8da4b0fedb6a76c29df8ee667f",
     "controls.tsx": "8deacd869d8244bc346747568c168b0b913193f3e8d944e9bda254d7a79bee0b",
-    "controls.css": "ca641cecaf12c17ad96224048efad0afb711bb246733e2f147998ad2acf24814",
+    "controls.css": "4aa7f54f491c49b1f37136dfd95ccc903e5480100918fa38e571b488f460dfb5",
     "theme.css": "fb7658122a5aecf17a62eeb5015f22cdfccd11da78b2fef96c949591cea9a8b7"
   }
 }

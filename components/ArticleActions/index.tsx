@@ -1,3 +1,4 @@
+import { CgpNativeSelect, CgpTextarea } from '@/shared/cgp/controls';
 import Button from '@/components/Button';
 import { useEffect, useState } from 'react';
 import { BookmarkSimple, Flag, ThumbsUp, UserMinus, UserPlus, X } from '@/components/icons';
@@ -44,8 +45,8 @@ export default function ArticleActions({ articleId, authorId, contentKey, compac
     {reportOpen && <div className={styles.modalBackdrop} onMouseDown={(e) => { stop(e); if (e.target === e.currentTarget) setReportOpen(false); }}>
       <form className={styles.modal} onSubmit={submitReport} onClick={(e) => e.stopPropagation()}>
         <div className={styles.modalTitle}><div><strong>举报内容</strong><span>请说明举报原因，管理员会进行审核</span></div><button type="button" aria-label="关闭" onClick={() => setReportOpen(false)}><X /></button></div>
-        <label>举报类型<select value={reason} onChange={(e) => setReason(e.target.value as API.ReportReq['reason'])}><option value="spam">垃圾广告</option><option value="fraud">欺诈信息</option><option value="harassment">骚扰或攻击</option><option value="privacy">侵犯隐私</option><option value="illegal">违法内容</option><option value="copyright">版权问题</option><option value="other">其他</option></select></label>
-        <label>具体原因<textarea required maxLength={1000} value={details} onChange={(e) => setDetails(e.target.value)} placeholder="请填写具体情况，帮助管理员快速处理" /></label>
+        <label>举报类型<CgpNativeSelect value={reason} onChange={(e) => setReason(e.target.value as API.ReportReq['reason'])}><option value="spam">垃圾广告</option><option value="fraud">欺诈信息</option><option value="harassment">骚扰或攻击</option><option value="privacy">侵犯隐私</option><option value="illegal">违法内容</option><option value="copyright">版权问题</option><option value="other">其他</option></CgpNativeSelect></label>
+        <label>具体原因<CgpTextarea required maxLength={1000} value={details} onChange={(e) => setDetails(e.target.value)} placeholder="请填写具体情况，帮助管理员快速处理" /></label>
         <div className={styles.modalFooter}>
           <Button type="button" onClick={() => setReportOpen(false)}>取消</Button>
           <Button type="submit" filled disabled={!details.trim() || Boolean(busy)}>提交举报</Button>
