@@ -12,12 +12,12 @@ export function FormField({label, help, error, children}: {label:string; help?:s
 }
 
 export function FilterBar({children, onClear}: {children:ReactNode; onClear:()=>void}) {
- return <div className="admin-toolbar" role="group" aria-label="筛选条件">{children}<Button variant="secondary" onClick={onClear}>清除筛选</Button></div>
+ return <div className="admin-toolbar cgp-single-edge-controls" role="group" aria-label="筛选条件">{children}<Button variant="secondary" onClick={onClear}>清除筛选</Button></div>
 }
 
 export function Pagination({page, total, size, onChange}: {page:number; total:number; size:number; onChange:(page:number,size:number)=>void}) {
  const pages = Math.max(1, Math.ceil(total/size))
- return <nav className="admin-toolbar" aria-label="分页">
+ return <nav className="admin-toolbar cgp-single-edge-controls" aria-label="分页">
   <Button size="sm" variant="secondary" disabled={page<=1} onClick={()=>onChange(page-1,size)}>上一页</Button>
   <span role="status">第 {page} / {pages} 页 · 共 {total} 条</span>
   <Button size="sm" variant="secondary" disabled={page>=pages} onClick={()=>onChange(page+1,size)}>下一页</Button>
