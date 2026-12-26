@@ -42,7 +42,7 @@
 .track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: min(86%, 320px);
+  grid-auto-columns: 100%;
   gap: 16px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -59,11 +59,8 @@
   > :last-child {
     scroll-snap-align: end;
   }
-  &[data-compact='true'] {
-    grid-auto-columns: min(81%, 276px);
-  }
 }
-@container (min-width:680px) {
+@container (min-width:480px) {
   .track {
     grid-auto-columns: calc((100% - 16px) / 2);
   }

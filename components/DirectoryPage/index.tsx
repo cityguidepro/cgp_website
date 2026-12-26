@@ -439,7 +439,7 @@ export default function DirectoryPage({
     if (!selectedProvider && selected !== undefined) setSelected(undefined);
   }, [selectedProvider, selected]);
   useEffect(() => {
-    const media = window.matchMedia('(min-width:1288px)');
+    const media = window.matchMedia('(min-width:1100px)');
     const close = () => {
       if (media.matches) dialog.current?.close();
     };
@@ -610,7 +610,7 @@ export default function DirectoryPage({
                     onSelect={() => {
                       setSelected(p.id ?? p.name);
                       panel.current?.scrollTo(0, 0);
-                      if (window.matchMedia('(max-width:1287px)').matches) {
+                      if (window.matchMedia('(max-width:1099px)').matches) {
                         dialog.current?.showModal();
                         dialog.current?.scrollTo(0, 0);
                       }

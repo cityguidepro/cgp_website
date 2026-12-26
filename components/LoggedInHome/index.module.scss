@@ -164,6 +164,7 @@
 }
 
 .feedContent {
+  container-type: inline-size;
   margin-top: var(--space-3);
 }
 
@@ -362,18 +363,23 @@
   color: var(--color-blue600);
 }
 
-@media (max-width: 1120px) {
-  .content .feedSkeleton { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .column { display: contents; }
+@container (max-width: 900px) {
+  .content .feedSkeleton,
   .content .feed {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
   }
+}
 
-
+@container (max-width: 480px) {
+  .column { display: contents; }
+  .content .feedSkeleton,
+  .content .feed {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 800px) {
-  .content .feedSkeleton { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topbar {
     height: 56px;
     padding: 0 16px;
@@ -388,25 +394,14 @@
     padding: 68px 16px 32px;
   }
 
-  .content .feed {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
-  }
-
-
 }
 
 @media (max-width: 639px) {
-  .content .feedSkeleton { grid-template-columns: 1fr; }
   .account span {
     max-width: 90px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .content .feed {
-    grid-template-columns: 1fr;
   }
 
   .followCard {
@@ -480,6 +475,7 @@
   span {grid-column:1/-1;font-size:var(--text-body);color:var(--color-gray600);}
 }
 .moreLinks {
+  margin-block: var(--space-2) var(--space-3);
   display:flex;
   flex-wrap:wrap;
   gap:var(--space-1) var(--space-2);

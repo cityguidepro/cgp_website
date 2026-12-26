@@ -327,7 +327,7 @@
 }
 
 .more, .missing { display: none; }
-@media (max-width: 800px) {
+@media (max-width: 1366px) {
   .main .products {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -405,7 +405,7 @@
     }
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 1366px) {
   .main .categoryIcons {
     grid-template-columns: none;
     grid-auto-flow: column;
@@ -418,4 +418,15 @@
   .filterControls { flex-wrap: wrap; gap: 8px; }
   .filterControls > :first-child { flex: 1 1 168px; min-width: 0; }
   .filterControls label, .filters [role=tab] { min-height: 44px; min-width: 44px; }
+}
+
+@media (min-width: 801px) and (max-width: 1366px) {
+  .main .products {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+    gap: var(--space-2);
+    > .card {
+      @include cards.surface(0);
+    }
+    .productImage, .missing { aspect-ratio: 4 / 3; }
+  }
 }

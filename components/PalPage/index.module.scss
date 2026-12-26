@@ -168,8 +168,14 @@
   color: var(--color-gray800);
   font-size: var(--text-body);
 }
+.activityMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
 .infoBox {
-  padding: var(--space-2);
+  padding: var(--space-1) var(--space-2);
   display: flex;
   gap: var(--space-2);
   flex-wrap: wrap;
@@ -245,9 +251,17 @@
     padding: var(--space-2);
   }
 }
-@media (max-width: 800px) {
+@container (max-width: 760px) {
   .list { gap: 12px; }
   .card { padding: 16px; gap: 12px; border-radius: 12px; }
   .card h2, .card p { font-size: 16px; }
-  .card [data-content-key] button, .filters [role=tab] { min-width: 44px; min-height: 44px; }
+  .card [data-content-key] button { min-width: 44px; min-height: 44px; }
+}
+
+@media (max-width: 1366px) {
+  .filters {
+    background: var(--color-main-bg);
+    [role='tablist'] { flex-wrap: nowrap; overflow-x: auto; }
+    [role='tab'] { flex: none; min-width: 44px; min-height: 44px; }
+  }
 }

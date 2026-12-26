@@ -381,6 +381,19 @@
 @media (max-width: 800px) {
   .page { --reader-header-height: var(--main-nav-height); }
   .page .header { height: var(--reader-header-height); }
+}
+
+@media (min-width: 801px) and (max-width: 1099px) {
+  .page.readerLayout {
+    --reader-offset: 0px;
+
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { display: none; }
+    .main { grid-column: 1; }
+  }
+}
+
+@media (max-width: 1099px) {
   .page.readerLayout .main > .catalog {
     display: block;
     position: sticky;

@@ -3,7 +3,7 @@ import PageNavigation from '@/components/PageNavigation';
 import { AdColumns } from '@/components/News/AdRail';
 import { useTranslation } from 'next-i18next';
 import LegalFooterLinks from '@/components/LegalFooterLinks';
-import { CommunitySidebar } from '@/components/Dock/Layout';
+import { CommunitySidebar, useResponsiveSidebar } from '@/components/Dock/Layout';
 import type { Doc, Section, Settings, Props } from './data';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -47,7 +47,7 @@ export default function Documentation({
   const document = emptyCategoryId === undefined ? pageDocument : null;
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<Record<number, boolean>>({});
-  const [expanded, setExpanded] = useState(true);
+  const [expanded, setExpanded] = useResponsiveSidebar(true);
   const catalog = useRef<HTMLDetailsElement>(null);
   const [loading, setLoading] = useState(Boolean(api));
   const language =

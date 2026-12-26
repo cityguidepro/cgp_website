@@ -176,17 +176,19 @@ $rail-breakpoint: 1004px;
     [role=tablist] { overflow-x: auto; flex-wrap: nowrap; margin: 0; }
     [role=tab] { min-height: 44px; min-width: 44px; }
   }
+}
+@container (max-width: 720px) {
   .newsList.newsList {
     gap: 12px;
-    > article { padding: 12px; border-radius: 12px; box-shadow: none; }
+    > article { padding: 12px; border-radius: 12px; }
   }
   .newsList .story {
     gap: 12px;
-    > img, > video { flex: 0 0 104px; width: 104px; height: 78px; border-radius: 8px; }
+    > img, > video { flex: 0 0 clamp(72px, 24cqw, 140px); width: clamp(72px, 24cqw, 140px); border-radius: 8px; }
     h2, p { font-size: 16px; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
     h2 { font-weight: 600; -webkit-line-clamp: 3; }
     p { -webkit-line-clamp: 2; }
-    .meta { flex-direction: row; align-items: center; color: var(--color-gray600); }
+    .meta { flex-direction: row; flex-wrap: wrap; align-items: center; color: var(--color-gray600); }
     .topicLabel { display: none; }
     .tag, time { font-size: 13px; white-space: nowrap; }
     .tag { background: none; color: inherit; padding: 0; overflow: hidden; text-overflow: ellipsis; }

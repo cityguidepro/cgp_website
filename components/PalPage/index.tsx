@@ -70,6 +70,8 @@ export function PalActivityCard({
           </span>
         </div>
         <p>{activity.description}</p>
+      </Link>
+      <div className={styles.activityMeta}>
         <div className={styles.infoBox}>
           <span>
             <CalendarBlank size={16} />
@@ -80,27 +82,27 @@ export function PalActivityCard({
             {activity.location}
           </span>
         </div>
-      </Link>
-      <div className={styles.people}>
-        {avatars.map((avatar) => (
-          <Link
-            href={
-              avatar === 1 ? `/${activity.authorDomain}` : `/member-${avatar}`
-            }
-            key={avatar}
-            aria-label={`查看参与者 ${avatar} 的主页`}
-          >
-            <img
-              loading="lazy"
-              decoding="async"
-              src={`/figma/pal/avatar-${avatar}.png`}
-              alt="参与者"
-            />
-          </Link>
-        ))}
-        <span>
-          <Users size={17} />
-        </span>
+        <div className={styles.people}>
+          {avatars.map((avatar) => (
+            <Link
+              href={
+                avatar === 1 ? `/${activity.authorDomain}` : `/member-${avatar}`
+              }
+              key={avatar}
+              aria-label={`查看参与者 ${avatar} 的主页`}
+            >
+              <img
+                loading="lazy"
+                decoding="async"
+                src={`/figma/pal/avatar-${avatar}.png`}
+                alt="参与者"
+              />
+            </Link>
+          ))}
+          <span>
+            <Users size={17} />
+          </span>
+        </div>
       </div>
       <ArticleActions contentKey={activity.id} compact showBlock={false} />
     </article>
