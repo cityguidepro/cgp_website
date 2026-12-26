@@ -13,7 +13,6 @@
 .cgp-dropdown-trigger{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:8px 12px;border:1px solid var(--ds-border);border-radius:8px;background:var(--ds-surface);color:inherit;cursor:pointer;white-space:nowrap}
 .cgp-dropdown-trigger:hover:not(:disabled){background:var(--ds-surface-raised)}
 .cgp-dropdown-trigger:disabled{opacity:.45;cursor:not-allowed}
-.cgp-dropdown-trigger:focus-visible,.cgp-dropdown-trigger[data-focus]{outline:2px solid var(--ds-focus);outline-offset:3px}
 .cgp-dropdown-options{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:100%;width:max-content;max-width:calc(100vw - 32px);max-height:min(320px,50vh);overflow-y:auto;padding:4px;border:1px solid var(--ds-border);border-radius:12px;background:var(--ds-surface);color:var(--ds-text);box-shadow:0 12px 24px rgb(0 0 0/.12);outline:none}
 .cgp-dropdown-option{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px;min-height:44px;width:100%;border-radius:8px;font-size:14px;line-height:20px;text-align:left;cursor:pointer;white-space:nowrap}
 .cgp-dropdown-option[data-focus]{background:var(--ds-action-soft);color:var(--ds-action-hover)}
@@ -23,7 +22,7 @@
 .cgp-button[data-variant=primary]:hover:not(:disabled){background:var(--ds-action-hover)}.cgp-button:disabled{opacity:.45;cursor:not-allowed}.cgp-button>svg{color:inherit}.cgp-button[data-variant=unstyled]{min-height:0;padding:0;border:0;background:transparent;color:inherit}
 .cgp-input,.cgp-textarea,.cgp-native-select{min-height:var(--cgp-input-min-height,40px);max-width:100%;border:1px solid var(--ds-border);border-radius:var(--cgp-radius-input,8px);padding:var(--cgp-input-padding,8px 12px);background:var(--ds-canvas);color:var(--ds-text);font:inherit;font-size:14px;line-height:20px}
 .cgp-textarea{display:block;width:100%;resize:vertical}.cgp-input[aria-invalid=true],.cgp-textarea[aria-invalid=true],.cgp-native-select[aria-invalid=true]{border-color:var(--ds-danger);border-style:dashed}.cgp-input:disabled,.cgp-textarea:disabled,.cgp-native-select:disabled,.cgp-choice:has(input:disabled){opacity:.55;cursor:not-allowed}
-.cgp-choice{display:inline-flex;align-items:center;gap:8px;min-height:32px;cursor:pointer;font-size:14px;line-height:20px}.cgp-choice-input{width:16px;height:16px;accent-color:var(--ds-action);appearance:auto;flex-shrink:0}.cgp-input:focus-visible,.cgp-textarea:focus-visible,.cgp-native-select:focus-visible,.cgp-choice-input:focus-visible{outline:2px solid var(--ds-focus);outline-offset:2px}
+.cgp-choice{display:inline-flex;align-items:center;gap:8px;min-height:32px;cursor:pointer;font-size:14px;line-height:20px}.cgp-choice-input{width:16px;height:16px;accent-color:var(--ds-action);appearance:auto;flex-shrink:0}.cgp-choice-input:focus-visible{outline:2px solid var(--ds-focus);outline-offset:2px}
 .cgp-dropdown-trigger{font-family:inherit;width:100%;border-radius:var(--cgp-radius-input,8px)}.cgp-dropdown-trigger>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.cgp-dropdown-trigger>svg{flex-shrink:0}
 .cgp-dropdown-options{border-radius:var(--cgp-radius-card,8px)}.cgp-dropdown-option{font-family:inherit;border:0;background:transparent;color:inherit}
 @media(pointer:coarse){.cgp-button[data-size],.cgp-dropdown-trigger{min-height:44px!important;height:auto}.cgp-choice{min-height:44px}}
@@ -44,3 +43,31 @@
 :is(.cgp-theme-fdb,[data-cgp-theme="fdb"]) :is(.cgp-dropdown-option[data-focus],.cgp-badge[data-tone="accent"]){color:var(--ds-text)}
 
 :is(.cgp-theme-fdb,[data-cgp-theme="fdb"]) .cgp-button[data-variant="plain"]:is(:hover,:active){background:transparent!important;border-color:transparent!important;box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+
+/* Shared control feedback: keep the 1px edge and draw the soft ring outside it. */
+:is(.cgp-input, .cgp-textarea, .cgp-native-select, .cgp-dropdown-trigger, .cgp-search-control, .cgp-input-group) {
+  --cgp-control-edge: var(--ds-focus);
+  --cgp-control-halo: color-mix(in srgb, var(--cgp-control-edge) 20%, transparent);
+}
+:is(.cgp-input, .cgp-textarea, .cgp-native-select, .cgp-dropdown-trigger, .cgp-search-control)[aria-invalid="true"],
+.cgp-input-group:has([aria-invalid="true"]) {
+  --cgp-control-edge: var(--ds-danger);
+}
+:is(.cgp-input, .cgp-textarea, .cgp-native-select, .cgp-dropdown-trigger, .cgp-search-control):not(:disabled):is(:hover, :focus, [data-focus], [aria-expanded="true"]),
+.cgp-input-group:not(:has(input:disabled)):is(:hover, :focus-within) {
+  border-color: var(--cgp-control-edge);
+  box-shadow: 0 0 0 2px var(--cgp-control-halo);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.cgp-input-group > .cgp-input:is(:hover, :focus) {
+  box-shadow: none;
+  outline: none;
+}
+.cgp-dropdown-options {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ds-border) 45%, transparent), 0 12px 24px rgb(0 0 0 / .12);
+}
+@media (forced-colors: active) {
+  :is(.cgp-input, .cgp-textarea, .cgp-native-select, .cgp-dropdown-trigger, .cgp-search-control):focus-visible,
+  .cgp-input-group:focus-within { outline-color: Highlight; }
+}
