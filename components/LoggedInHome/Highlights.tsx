@@ -17,7 +17,7 @@ function Group({title, href, children}: {title:string; href:string; children:Rea
 }
 
 export function Highlights() {
-  const { posts, failed } = usePublishedPosts('feed', 12, undefined, '', 'local');
+  const { posts, failed } = usePublishedPosts('news', 12, undefined, '', 'local');
   const preview = failed && process.env.NODE_ENV === 'development';
   const news = preview ? demoPosts.filter(p => ['ontario-reopening-video','metro-weekend-guide','school-neighbourhood'].includes(p.id)) : posts.filter(p => p.rssSource || p.publicationKind === 'industry');
   if (!news.length) return null;

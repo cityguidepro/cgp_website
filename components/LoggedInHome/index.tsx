@@ -132,7 +132,7 @@ export default function LoggedInHome() {
   const { t } = useTranslation('common');
   const openChannels = useChannels();
   const [activeFeed, setActiveFeed] = useState<'follow' | 'discover' | 'recommended'>(
-    'recommended',
+    'discover',
   );
   const { query } = useRouter();
   useEffect(() => {

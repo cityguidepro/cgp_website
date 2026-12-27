@@ -34,7 +34,7 @@ export function NewsFeed({section}:{section:'local'|'commerce'}) {
   const [active, setActive] = useState(0);
   const selected = topics.find((topic) => topic.id === active);
   const { posts, loading, failed, retry } = usePublishedPosts(
-    'feed',
+    commerce ? 'feed' : 'news',
     30,
     selected?.id,
     '',

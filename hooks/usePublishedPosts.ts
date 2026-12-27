@@ -11,7 +11,7 @@ const pending = new Map<string, ReturnType<typeof article.getArticleList>>();
 const recent = new Map<string, { posts: DemoPost[]; updated: number }>();
 
 export default function usePublishedPosts(
-  kind: 'post' | 'pal' | 'feed' | 'home' | 'market' | 'property' | 'following',
+  kind: 'post' | 'pal' | 'feed' | 'news' | 'home' | 'market' | 'property' | 'following',
   limit: number,
   topicId?: number,
   keyword = '',
@@ -58,8 +58,9 @@ export default function usePublishedPosts(
           article.getArticleList({
             limit,
             ...(section ? {news_section:section} : {}),
-            content_kind: kind === 'home' || kind === 'following' ? 'feed' : kind,
+            content_kind: kind === 'home' || kind === 'news' || kind === 'following' ? 'feed' : kind,
             ...(kind === 'following' ? { following: 1 as const, exclude_rss: 1 as const } : {}),
+            ...(kind === 'news' ? { exclude_xhs: 1 as const } : {}),
             ...(kind === 'home' ? { exclude_rss: 1 as const } : {}),
             ...(keyword ? { keyword } : {}),
             ...(topicId ? { cate_id: topicId } : {}),
@@ -80,6 +81,9 @@ export default function usePublishedPosts(
         }
         const next = response.data.article_list
           .filter((item) => kind !== 'home' || !item.rss_source_url)
+          // Older API versions return synced publishers under their reserved domain.
+          .filter((item) => kind !== 'news' || item.author_type !== 'official' ||
+            !/^xhs-[a-f0-9]{24}(?:-[a-z0-9]{6})?$/i.test(item.author_domain || ''))
           .map((row) => localizedArticleToDemoPost(row, router.locale));
         if (guest && kind !== "following" && !keyword && !isLogin()) {
           recent.set(key, { posts: next, updated: Date.now() });
