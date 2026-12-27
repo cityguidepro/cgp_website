@@ -1,7 +1,7 @@
 import { useTranslation } from 'next-i18next';
-import { ReaderGroup, ReaderLayout } from '@/shared/cgp/Reader';
+import ChapterCard from './ChapterCard';
+import GuideReader from './GuideReader';
 import PageNavigation from '@/components/PageNavigation';
-import { useEffect, useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import DockLayout from '@/components/Dock/Layout';
@@ -48,6 +48,7 @@ export type LearnProps = {
   chapter: string;
   data: null | {
     preview?: boolean;
+    publishedOnly?: boolean;
     categories: Entry[];
     paths: (Entry & { articles: number[] })[];
     articles: Article[];
@@ -86,20 +87,10 @@ function Rich({ node: n }: { node: Block }): JSX.Element {
 }
 export default function Learn({ data, chapter }: LearnProps) {
   const { t } = useTranslation('common');
+  const mode = data?.publishedOnly ? '?preview=off' : '';
+  const chapterLink = base + mode + '#chapter-' + chapter;
   const cat = data?.categories.find((c) => c.slug === chapter);
   const d = data?.detail;
-  const outline = useRef<HTMLDetailsElement>(null);
-  const catalog = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    const screen = window.matchMedia('(min-width: 1201px)');
-    const sync = () => {
-      if (outline.current) outline.current.open = screen.matches;
-      if (catalog.current) catalog.current.open = screen.matches;
-    };
-    sync();
-    screen.addEventListener('change', sync);
-    return () => screen.removeEventListener('change', sync);
-  }, [d?.slug]);
   const items = data?.articles.filter((a) => a.category === cat?.id) || [];
   const index = items.findIndex((a) => a.id === d?.id);
   const title = d?.titleZh || cat?.titleZh || t('滑雪知识');
@@ -108,7 +99,7 @@ export default function Learn({ data, chapter }: LearnProps) {
     data?.categories.find((c) => c.id === a.category)?.slug +
     '/' +
     a.slug +
-    '/';
+    '/' + mode;
   const links = (ids: number[]) =>
     ids
       .map((id) => data?.articles.find((a) => a.id === id))
@@ -162,18 +153,18 @@ export default function Learn({ data, chapter }: LearnProps) {
               <Link href="/ski-guide/">{t('滑雪指南')}</Link> ›
               {cat && (
                 <>
-                  <Link href={base}>{t('滑雪知识')}</Link> ›{' '}
+                  <Link href={base + mode}>{t('滑雪知识')}</Link> ›{' '}
                 </>
               )}
               {cat && d && (
                 <>
-                  <Link href={base + chapter + '/'}>{cat.titleZh}</Link> ›{' '}
+                  <Link href={chapterLink}>{cat.titleZh}</Link> ›{' '}
                 </>
               )}
               <span aria-current="page">{title}</span>
             </nav>
             {!d && heading}
-            {!cat ? (
+            {!d ? (
               <>
                 <h2>{t('学习路径')}</h2>
                 <div className={css.grid}>
@@ -190,98 +181,40 @@ export default function Learn({ data, chapter }: LearnProps) {
                   ))}
                 </div>
                 <h2>{t('全部章节')}</h2>
-                <div className={css.grid}>
+                <div className={css.grid + ' ' + css.chapterGrid}>
                   {data.categories.map((c, i) => (
-                    <Link key={c.id} href={base + c.slug + '/'}>
-                      <small>
-                        {String(i + 1).padStart(2, '0')} · {c.title}
-                      </small>
-                      <h3>{c.titleZh}</h3>
-                      <p>{c.summary}</p>
-                      <small>
-                        {t('章节文章数量', {
-                          count: data.articles.filter((a) => a.category === c.id).length,
-                        })} →
-                      </small>
-                    </Link>
+                    <ChapterCard
+                      key={c.id}
+                      slug={c.slug}
+                      title={c.titleZh}
+                      summary={c.summary}
+                      prefix={<span>{String(i + 1).padStart(2, '0')}{c.title !== c.titleZh && ' · ' + c.title} ·</span>}
+                      articles={data.articles.filter(a => a.category === c.id).map(a => ({
+                        title: a.titleZh, summary: a.summary, href: href(a),
+                      }))}
+                    />
                   ))}
                 </div>
               </>
-            ) : !d ? (
-              <div className={css.list}>
-                {items.length ? (
-                  items.map((a) => (
-                    <Link key={a.id} href={href(a)}>
-                      <small>
-                        {a.skillLevel} · {a.activity} · {a.articleType}
-                      </small>
-                      <h3>{a.titleZh}</h3>
-                      <p>{a.summary}</p>
-                    </Link>
-                  ))
-                ) : (
-                  <section>
-                    {t('本章文章正在编写中。')}<Link href={base}>{t('查看其他章节')} →</Link>
-                  </section>
-                )}
-              </div>
             ) : (
-              <ReaderLayout
-                className={`cgp-reader-layout ${css.reader}`}
-                directory={
-                  <nav
-                    className={css.directory}
-                    aria-label={t('滑雪知识目录')}
-                    key={d.slug}
-                  >
-                    <details ref={catalog} className={css.catalog}>
-                      <summary>{t('章节目录')}</summary>
-                      <div>
-                        {data.categories.map((section) => {
-                          const entries = data.articles.filter(
-                            (a) => a.category === section.id,
-                          );
-                          if (!entries.length) return null;
-                          return (
-                            <ReaderGroup
-                              key={section.id}
-                              title={section.titleZh}
-                              showCount
-                              items={entries.map((a) => ({
-                                id: a.id,
-                                title: a.titleZh,
-                                href: href(a),
-                                current: a.id === d.id,
-                              }))}
-                              renderLink={(props) => (
-                                <Link {...props} prefetch={false} />
-                              )}
-                            />
-                          );
-                        })}
-                      </div>
-                    </details>
-                  </nav>
-                }
-                outline={
-                  <aside aria-label={t('本篇目录')} className={css.directory}>
-                    <details ref={outline} className={css.catalog} key={d.slug}>
-                      <summary>{t('本篇目录')}</summary>
-                      <div>
-                        {d.content.root.children?.map(
-                          (node, i) =>
-                            node.type === 'heading' && (
-                              <a key={i} href={'#part-' + i}>
-                                <Rich node={{ ...node, type: 'root' }} />
-                              </a>
-                            ),
-                        )}
-                      </div>
-                    </details>
-                  </aside>
-                }
+              <GuideReader
+                slug={d.slug}
+                label={t('滑雪知识目录')}
+                groups={data.categories.map((section) => ({
+                  id: section.id,
+                  title: section.titleZh,
+                  items: data.articles.filter((a) => a.category === section.id).map((a) => ({
+                    id: a.id, title: a.titleZh, href: href(a), current: a.id === d.id,
+                  })),
+                }))}
+                headings={d.content.root.children?.map((node, i) =>
+                  node.type === 'heading' && (
+                    <a key={i} href={'#part-' + i}>
+                      <Rich node={{ ...node, type: 'root' }} />
+                    </a>
+                  )
+                )}
               >
-                <div className={css.readingColumn}>
                   <article>
                     {heading}
                     {d.coverImage && <img alt={title} src={d.coverImage} />}
@@ -373,7 +306,7 @@ export default function Learn({ data, chapter }: LearnProps) {
                           d.lastReviewedAt?.slice(0, 10)}
                     </small>
                     <footer>
-                      <Link href={base + chapter + '/'}>{t('本章目录')}</Link>
+                      <Link href={chapterLink}>{t('本章目录')}</Link>
                     </footer>
                   </article>
                   <PageNavigation
@@ -391,8 +324,7 @@ export default function Learn({ data, chapter }: LearnProps) {
                       }
                     }
                   />
-                </div>
-              </ReaderLayout>
+              </GuideReader>
             )}
           </>
         )}

@@ -1,3 +1,4 @@
+import ChapterCard from '@/components/SkiLearn/ChapterCard';
 import detail from '@/components/ResortDetail/index.module.scss';
 import SectionLinks from '@/components/PillTabs/SectionLinks';
 import useGuideSections from '@/hooks/useGuideSections';
@@ -33,7 +34,8 @@ import {
 } from '@/components/icons';
 import DockLayout from '@/components/Dock/Layout';
 import SecondaryNav from '@/components/SecondaryNav';
-import { ReaderLayout, ReaderGroup } from '@/shared/cgp/Reader';
+import GuideReader from '@/components/SkiLearn/GuideReader';
+import PageNavigation from '@/components/PageNavigation';
 import css from './guide.module.scss';
 
 const base = '/camping-guide',
@@ -102,6 +104,10 @@ const tags = (c: Camp) =>
     .map((s) => s.trim())
     .filter(Boolean) || [];
 function Cover({ item }: { item: Entry }) {
+  const { t } = useTranslation('common');
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  const credit = item.credit?.replace(/公园风景|营地实景/g, (word) => t(word));
   return item.cover && item.credit ? (
     <figure>
       <Image
@@ -109,20 +115,34 @@ function Cover({ item }: { item: Entry }) {
         width={900}
         height={600}
         src={item.cover}
-        alt={item.title}
+        alt={item.coverAlt || item.title}
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
       />
-      <figcaption>{item.credit}</figcaption>
+      <figcaption>
+        {item.photoSource?.startsWith('https://') ? (
+          <a href={item.photoSource} target="_blank" rel="noopener noreferrer">
+            {credit} ↗
+          </a>
+        ) : (
+          credit
+        )}
+      </figcaption>
     </figure>
   ) : null;
 }
-function Source({ item }: { item: Entry }) {
+function Source({ item }: { item: Article }) {
   const { t } = useTranslation('common');
   return (
     <p>
-      <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
-        {t('查看原始资料')} ↗
-      </a>{' '}
-      · {t('核实于')} {item.verifiedAt?.slice(0, 10)}
+      {!item.content.root.children?.some((b) =>
+        b.children?.some((n) => n.fields?.url === item.sourceUrl),
+      ) && (
+        <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+          {t('查看原始资料')} ↗
+        </a>
+      )}{' '}
+      {t('核实于')} {item.verifiedAt?.slice(0, 10)}
     </p>
   );
 }
@@ -630,13 +650,19 @@ function Detail({ camp: c, camps }: { camp: Camp; camps: Camp[] }) {
     </>
   );
 }
-function Body({ node }: { node: Block }) {
-  const children = node.children?.map((n, i) => <Body node={n} key={i} />);
+function Body({ node, anchor }: { node: Block; anchor?: string }) {
+  const children = node.children?.map((n, i) => (
+    <Body
+      node={n}
+      key={i}
+      anchor={node.type === 'root' ? 'topic-' + i : undefined}
+    />
+  ));
   switch (node.type) {
     case 'text':
       return <>{node.text}</>;
     case 'heading':
-      return <h2>{children}</h2>;
+      return <h2 id={anchor}>{children}</h2>;
     case 'paragraph':
       return <p>{children}</p>;
     case 'list':
@@ -647,7 +673,11 @@ function Body({ node }: { node: Block }) {
       return <br />;
     case 'link':
       if (node.fields?.url?.startsWith('https://'))
-        return <a href={node.fields.url}>{children}</a>;
+        return (
+          <a href={node.fields.url} target="_blank" rel="noopener noreferrer">
+            {children}
+          </a>
+        );
   }
   return <>{children}</>;
 }
@@ -668,76 +698,108 @@ function Learn({
         icon={<BookOpen size={28} />}
       />
     );
-  if (!section)
+  if (!section || !article)
     return (
-      <div className={reader.grid}>
+      <div className={reader.grid + ' ' + reader.chapterGrid}>
         {sections.map((s) => (
-          <Link key={s.slug} href={learn + '/' + s.slug}>
-            <BookOpen size={24} />
-            <h2>{s.titleZh || s.title}</h2>
-            <p>{s.summary}</p>
-            {s.articles.length} {t('篇文章')}
-          </Link>
+          <ChapterCard
+            key={s.slug}
+            slug={s.slug}
+            title={s.titleZh || s.title}
+            summary={s.summary}
+            prefix={<BookOpen size={18} />}
+            articles={s.articles.map((a) => ({
+              title: a.titleZh || a.title,
+              summary: a.summary,
+              href: learn + '/' + s.slug + '/' + a.slug,
+            }))}
+          />
         ))}
       </div>
     );
-  const href = (a: Article) => learn + '/' + section.slug + '/' + a.slug;
-  const index = article ? section.articles.indexOf(article) : -1;
+  const all = sections.flatMap((s) =>
+    s.articles.map((post) => ({
+      post,
+      url: learn + '/' + s.slug + '/' + post.slug,
+    })),
+  );
+  const index = all.findIndex((x) => x.post === article);
+  const related =
+    all.find(
+      (x, i) =>
+        Math.abs(i - index) > 1 &&
+        x.post.relatedCamp?.slug &&
+        x.post.relatedCamp.slug === article?.relatedCamp?.slug,
+    ) ||
+    all.find(
+      (x, i) => Math.abs(i - index) > 1 && !section.articles.includes(x.post),
+    );
+  const headings = article?.content.root.children?.flatMap((n, i) =>
+    n.type === 'heading'
+      ? [{ id: 'topic-' + i, label: n.children?.map((c) => c.text).join('') }]
+      : [],
+  );
+  const destination = (item: (typeof all)[number] | undefined) =>
+    item && { title: item.post.titleZh || item.post.title, href: item.url };
   return (
-    <ReaderLayout
-      className={'cgp-reader-layout ' + reader.reader}
-      directory={
-        <nav className={reader.directory}>
-          {sections.map((s) => (
-            <ReaderGroup
-              key={s.slug}
-              title={s.titleZh || s.title}
-              items={s.articles.map((a) => ({
-                id: a.slug,
-                title: a.titleZh || a.title,
-                href: learn + '/' + s.slug + '/' + a.slug,
-                current: a === article,
-              }))}
-            />
-          ))}
-        </nav>
-      }
+    <GuideReader
+      slug={article.slug}
+      label={t('章节目录')}
+      groups={sections.map((s) => ({
+        id: s.slug,
+        title: s.titleZh || s.title,
+        items: s.articles.map((a) => ({
+          id: a.slug,
+          title: a.titleZh || a.title,
+          href: learn + '/' + s.slug + '/' + a.slug,
+          current: a === article,
+        })),
+      }))}
+      headings={headings?.map((h) => (
+        <a key={h.id} href={'#' + h.id}>
+          {h.label}
+        </a>
+      ))}
     >
-      <Card variant="spacious">
-        {article ? (
-          <>
-            {article.cover && <Cover item={article} />}
-            <p>{article.summary}</p>
-            <Body node={article.content.root} />
-            <Source item={article} />
-            {article.relatedCamp && (
-              <Link href={directory + '/' + article.relatedCamp.slug}>
-                {t('相关营地')} · {article.relatedCamp.title}
-              </Link>
-            )}
-            <div className={css.controls}>
-              {[index - 1, index + 1].map(
-                (i) =>
-                  section.articles[i] && (
-                    <Link key={i} href={href(section.articles[i])}>
-                      {i < index ? t('上一篇') : t('下一篇')} ·{' '}
-                      {section.articles[i].titleZh || section.articles[i].title}
-                    </Link>
-                  ),
-              )}
-            </div>
-          </>
-        ) : (
-          section.articles.map((a) => (
-            <Link key={a.slug} href={href(a)}>
-              <h2>{a.titleZh || a.title}</h2>
-              <p>{a.summary}</p>
+      <article key={article.slug}>
+        <header>
+          <small>
+            {article.titleZh && article.titleZh !== article.title
+              ? article.title
+              : t('入门 · 约 2 分钟')}
+          </small>
+          <h1>{article.titleZh || article.title}</h1>
+        </header>
+        <p>{article.summary}</p>
+        {article.cover && <Cover item={article} />}
+        <Body node={article.content.root} />
+        <Source item={article} />
+        {related && (
+          <p>
+            <Link href={related.url}>
+              {t('延伸阅读')} · {related.post.titleZh || related.post.title}
             </Link>
-          ))
+          </p>
         )}
-        <Link href={directory}>{t('浏览营地')} →</Link>
-      </Card>
-    </ReaderLayout>
+        {article.relatedCamp && (
+          <Link href={directory + '/' + article.relatedCamp.slug}>
+            {t('相关营地')} · {article.relatedCamp.title}
+          </Link>
+        )}
+
+        <footer>
+          <Link href={learn + '/#chapter-' + section.slug}>
+            {t('本章目录')}
+          </Link>
+          <Link href={directory}>{t('浏览营地')} →</Link>
+        </footer>
+      </article>
+      <PageNavigation
+        label={t('章节翻页')}
+        previous={destination(all[index - 1])}
+        next={destination(all[index + 1])}
+      />
+    </GuideReader>
   );
 }
 export default function Guide({ parts, data }: Props) {
@@ -791,7 +853,7 @@ export default function Guide({ parts, data }: Props) {
         }
       >
         {slug && (
-          <div className={nav.trail}>
+          <div className={page === 'learn' ? reader.trail : nav.trail}>
             <Breadcrumbs
               title={title}
               ancestors={[
@@ -802,7 +864,7 @@ export default function Guide({ parts, data }: Props) {
                 ...(article && section
                   ? [
                       {
-                        href: learn + '/' + slug,
+                        href: learn + '/#chapter-' + section.slug,
                         label: section.titleZh || section.title,
                       },
                     ]
@@ -814,7 +876,7 @@ export default function Guide({ parts, data }: Props) {
         {page === 'campgrounds' && !slug && (
           <h1 className="sr-only">{title}</h1>
         )}
-        {page === 'learn' && (
+        {page === 'learn' && !article && (
           <header>
             <h1>{title}</h1>
           </header>
@@ -849,7 +911,30 @@ export default function Guide({ parts, data }: Props) {
         ) : page === 'learn' ? (
           <Learn sections={data.sections} section={section} article={article} />
         ) : camp ? (
-          <Detail key={camp.slug} camp={camp} camps={data.camps} />
+          <>
+            <Detail key={camp.slug} camp={camp} camps={data.camps} />
+            {data.sections.some((s) =>
+              s.articles.some((a) => a.relatedCamp?.slug === camp.slug),
+            ) && (
+              <section className={reader.page}>
+                <h2>{t('相关知识')}</h2>
+                <div className={reader.list}>
+                  {data.sections.flatMap((s) =>
+                    s.articles
+                      .filter((a) => a.relatedCamp?.slug === camp.slug)
+                      .map((a) => (
+                        <Link
+                          key={a.slug}
+                          href={learn + '/' + s.slug + '/' + a.slug}
+                        >
+                          {a.titleZh || a.title}
+                        </Link>
+                      )),
+                  )}
+                </div>
+              </section>
+            )}
+          </>
         ) : (
           <Directory camps={data.camps} home={false} />
         )}

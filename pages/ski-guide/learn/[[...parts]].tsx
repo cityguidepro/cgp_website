@@ -68,6 +68,36 @@ export const getServerSideProps: GetServerSideProps<LearnProps> = async ({
           data.detail.slug !== parts[1]))
     )
       return { notFound: true };
+    const publishedOnly = query.preview === 'off';
+    if (category && !parts[1]) {
+      const prefix = locale && locale !== 'cn' ? '/' + locale : '';
+      const mode = publishedOnly ? '?preview=off' : '';
+      return {
+        redirect: {
+          destination:
+            prefix + '/ski-guide/learn/' + mode + '#chapter-' + category.slug,
+          permanent: false,
+        },
+      };
+    }
+    data.publishedOnly = publishedOnly;
+    if (locale === 'tc' || locale === 'en') {
+      const copy: Record<string, string> =
+        locale === 'tc'
+          ? (await import('../../../public/locales/tc/ski-catalog.json')).default
+          : (await import('../../../public/locales/en/ski-catalog.json')).default;
+      for (const entry of [
+        ...data.categories,
+        ...data.paths,
+        ...data.articles,
+      ]) {
+        entry.titleZh =
+          locale === 'en'
+            ? entry.title || entry.titleZh
+            : copy[entry.titleZh] ?? entry.titleZh;
+        if (entry.summary) entry.summary = copy[entry.summary] ?? entry.summary;
+      }
+    }
     return { props: { ...i18n, data, chapter: parts[0] || '' } };
   } catch {
     res.statusCode = 503;
