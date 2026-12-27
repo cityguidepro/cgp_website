@@ -163,6 +163,10 @@
   }
 }
 
+.feedTabs {
+  margin-top: var(--space-3);
+}
+
 .feedContent {
   container-type: inline-size;
   margin-top: var(--space-3);
@@ -519,11 +523,15 @@
 .modules {
   display: grid;
   overflow-wrap: anywhere;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px 4px;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(88px, 1fr);
+  gap: 4px;
   margin: 4px 0 20px;
-  overflow: visible;
+  padding: 3px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
   > a, > button {
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -619,9 +627,6 @@
     &:hover { color: var(--color-blue600); }
   }
   .moreLinks { justify-content: flex-start; gap: 20px; font-size: 14px; }
-}
-@media (min-width: 1080px) {
-  .modules { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 
 .mountains > a {

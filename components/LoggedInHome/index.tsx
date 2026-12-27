@@ -8,7 +8,7 @@ import OfficialBadge from '@/components/OfficialBadge';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
 import { useChannels } from "@/components/Dock/BottomNav";
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useTranslation } from 'next-i18next';
 
@@ -151,17 +151,23 @@ export default function LoggedInHome() {
     if (DEMO_CONTENT_ENABLED) setLocalPosts(getLocalPosts());
   }, []);
 
-  const [wide, setWide] = useState(false);
+  const feedContent = useRef<HTMLDivElement>(null);
+  const [columnCount, setColumnCount] = useState(2);
   useEffect(() => {
-    const query = window.matchMedia('(min-width: 1920px)');
-    const sync = () => setWide(query.matches);
-    sync();
-    query.addEventListener('change', sync);
-    return () => query.removeEventListener('change', sync);
+    const element = feedContent.current;
+    if (!element) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const { width } = entry.contentRect;
+      if (width >= 1000) setColumnCount(5);
+      else if (width > 900) setColumnCount(3);
+      else setColumnCount(width > 480 ? 2 : 1);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
 
   const discoverColumns = useMemo(() => {
-    const columns = Array.from({ length: wide ? 3 : 2 }, (): DemoPost[] => []);
+    const columns = Array.from({ length: columnCount }, (): DemoPost[] => []);
     const posts = [...serverPosts, ...localPosts];
     if (DEMO_CONTENT_ENABLED) {
       // Read the sample masonry layout row by row before redistributing it.
@@ -173,8 +179,8 @@ export default function LoggedInHome() {
     }
     posts.forEach((post, index) => columns[index % columns.length].push(post));
     return columns;
-  }, [serverPosts, localPosts, wide]);
-  const grid = wide ? 'grid-cols-3' : 'grid-cols-2';
+  }, [serverPosts, localPosts, columnCount]);
+  const grid = columnCount === 5 ? 'grid-cols-5' : columnCount === 3 ? 'grid-cols-3' : 'grid-cols-2';
   const recommendedPosts = [
     ...serverPosts,
     ...(DEMO_CONTENT_ENABLED
@@ -209,28 +215,33 @@ export default function LoggedInHome() {
           </nav>
 
           <AdColumns page="home" sidebar={<LocalLinks />}>
-          <div>
-          <Highlights />
-          <CommunityHighlights posts={recommendedPosts.filter(p => !p.rssSource && p.publicationKind !== "industry")} />
-          <PillTabs label={t('信息流切换')}>
-            <PillTab active={activeFeed === 'recommended'} onClick={() => setActiveFeed('recommended')}>
-              {t('推荐')}
-            </PillTab>
-            <PillTab
-              active={activeFeed === 'follow'}
-              onClick={() => setActiveFeed('follow')}
-            >
-              {t('关注')}
-            </PillTab>
-            <PillTab
-              active={activeFeed === 'discover'}
-              onClick={() => setActiveFeed('discover')}
-            >
-              {t('最新')}
-            </PillTab>
-          </PillTabs>
+            <div>
+              <Highlights />
+              <CommunityHighlights posts={recommendedPosts.filter(p => !p.rssSource && p.publicationKind !== "industry")} />
+            </div>
+          </AdColumns>
 
-          <div className={styles.feedContent}>
+          <div className={styles.feedTabs}>
+            <PillTabs label={t('信息流切换')}>
+              <PillTab active={activeFeed === 'recommended'} onClick={() => setActiveFeed('recommended')}>
+                {t('推荐')}
+              </PillTab>
+              <PillTab
+                active={activeFeed === 'follow'}
+                onClick={() => setActiveFeed('follow')}
+              >
+                {t('关注')}
+              </PillTab>
+              <PillTab
+                active={activeFeed === 'discover'}
+                onClick={() => setActiveFeed('discover')}
+              >
+                {t('最新')}
+              </PillTab>
+            </PillTabs>
+          </div>
+
+          <div className={styles.feedContent} ref={feedContent}>
             {activeFeed === 'recommended' ? (
               <Recommendations />
             ) : failed && !DEMO_CONTENT_ENABLED ? (
@@ -243,7 +254,7 @@ export default function LoggedInHome() {
                   className={`${styles.feedSkeleton} ${grid}`}
                   aria-label={t('正在加载帖子')}
                 >
-                  {Array.from({ length: wide ? 12 : 8 }).map((_, index) => (
+                  {Array.from({ length: columnCount * 4 }).map((_, index) => (
                     <div className={styles.skeletonCard} key={index}>
                       <Skeleton width="100%" height={150} radius={8} />
                       <Skeleton width="76%" />
@@ -274,8 +285,6 @@ export default function LoggedInHome() {
               )
             ) : <Following /> }
           </div>
-          </div>
-          </AdColumns>
         </div>
       </main>
     </div>
