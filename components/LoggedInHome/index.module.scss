@@ -235,7 +235,6 @@
 .followCover {
   position: relative;
   width: min(400px, 100%);
-  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--radius-md);
   background: var(--color-gray200);
@@ -243,8 +242,12 @@
   img,
   video {
     width: 100%;
-    height: 100%;
+    height: auto;
     display: block;
+  }
+
+  video {
+    aspect-ratio: 4 / 3;
     object-fit: cover;
   }
 }
@@ -304,7 +307,6 @@
 .cover {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--radius-md);
   background: var(--color-gray200);
@@ -312,8 +314,12 @@
   img,
   video {
     width: 100%;
-    height: 100%;
+    height: auto;
     display: block;
+  }
+
+  video {
+    aspect-ratio: 4 / 3;
     object-fit: cover;
   }
 }
