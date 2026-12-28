@@ -214,7 +214,9 @@
     display: contents;
   }
   .categories.categories {
-    position: static;
+    position: sticky;
+    top: var(--dock-header-height, var(--main-nav-height));
+    z-index: 9;
     flex-wrap: nowrap;
     overflow-x: auto;
   }

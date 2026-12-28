@@ -141,29 +141,6 @@
 }
 
 .feedTabs {
-  display: flex;
-  gap: var(--space-1);
-
-  button {
-    min-width: 56px;
-    height: 32px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: var(--radius-pill);
-    background: var(--color-main-bg);
-    color: var(--color-gray600);
-    font-size: var(--text-body);
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .tabActive {
-    background: var(--color-gray800);
-    color: #fff;
-  }
-}
-
-.feedTabs {
   margin-top: var(--space-3);
 }
 

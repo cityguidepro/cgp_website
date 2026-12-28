@@ -1,3 +1,4 @@
+import { cleanTopics } from './rednote';
 import { DemoPost } from '@/utils/demo-posts';
 
 const plainText = (value = '') =>
@@ -64,7 +65,7 @@ export const localizedArticleToDemoPost = (article: API.TArticle, locale?: strin
     authorName: article.author_name || 'CityGuidePro User',
     authorAvatar: article.author_avatar_url || '/placeholder.svg',
     title: (chinese && article.rss_title_zh) || article.article_title || '未命名帖子',
-    description: (chinese && article.rss_summary_zh) || article.article_desc || contentText.slice(0, 180),
+    description: cleanTopics((chinese && article.rss_summary_zh) || article.article_desc || contentText.slice(0, 180)),
     tag: article.tag || article.cate_name || '社区',
     content: contentText.split(/\r?\n+/).filter(Boolean),
     contact: { phone: article.contact_phone, email: article.contact_email, wechat: article.contact_wechat },

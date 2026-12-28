@@ -11,6 +11,7 @@ import {
   CaretLeft,
   CaretRight,
   PlusCircle,
+  Tray,
   Sliders,
   UserSquare,
 } from '@/components/icons';
@@ -161,6 +162,13 @@ export function CommunitySidebar({
         <PlusCircle size={22} />
         <span>{t('创建帖子')}</span>
       </Link>}
+      {currentModule === 'local' && (
+        <Link href="/import/xiaohongshu/" aria-label={t('xhsNav')} title={t('xhsNav')}
+          className={router.pathname.startsWith('/import/') ? styles.active : undefined}>
+          <Tray size={22} />
+          <span>{t('xhsNav')}</span>
+        </Link>
+      )}
       {!hideSidebarEntries && (
         <nav className={styles.accountNav}>
           <Link

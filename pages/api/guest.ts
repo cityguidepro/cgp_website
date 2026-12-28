@@ -38,7 +38,7 @@ export default async function guest(req: NextApiRequest, res: NextApiResponse) {
   }
   const cookies = (req.headers.cookie || '')
     .split(/;\s*/)
-    .filter((v) => /^__Host-(cgp|manage\d+)=[a-f0-9.]+$/.test(v));
+    .filter((v) => /^__Host-(cgp|sync|manage\d+)=[a-f0-9.]+$/.test(v));
   try {
     const upstream = await fetch(base + '/guest', {
       method: 'POST',
@@ -58,6 +58,9 @@ export default async function guest(req: NextApiRequest, res: NextApiResponse) {
       body: new Uint8Array(Buffer.concat(chunks)),
     });
     const data = await upstream.json();
+    if (!upstream.ok && type.startsWith('application/json') && String(JSON.parse(Buffer.concat(chunks).toString()).action).startsWith('sync_')) {
+      return res.status(upstream.status).json({msg:data.message==='PROFILE_URL_REQUIRED'?'PROFILE_URL_REQUIRED':String(upstream.status)});
+    }
     if (!upstream.ok)
       return res
         .status(upstream.status)
@@ -73,7 +76,7 @@ export default async function guest(req: NextApiRequest, res: NextApiResponse) {
         });
     const set = (upstream.headers as Headers & { getSetCookie(): string[] })
       .getSetCookie()
-      .filter((v) => /^__Host-(cgp|manage\d+)=/.test(v));
+      .filter((v) => /^__Host-(cgp|sync|manage\d+)=/.test(v));
     if (set.length) res.setHeader('Set-Cookie', set);
     res.json(data);
   } catch {

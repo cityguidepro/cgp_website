@@ -1,0 +1,138 @@
+.wrap {
+  max-width: 620px;
+  margin: clamp(8px, 3vh, 40px) auto 64px;
+  color: var(--ds-text);
+  line-height: 1.6;
+  display: grid;
+  gap: 24px;
+  overflow-wrap: anywhere;
+}
+.wrap h1 {
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+.wrap h2 {
+  font-weight: 650;
+  font-size: 19px;
+}
+.wrap small,
+.wrap p,
+.wrap dt {
+  color: var(--ds-text-muted);
+  font-size: 14px;
+}
+.wrap h1 + p {
+  margin-top: 10px;
+  font-size: 16px;
+}
+.wrap small[data-error='true'] {
+  color: var(--cgp-danger);
+}
+.wrap label {
+  font-size: 15px;
+}
+.wrap form input:not([type='checkbox']) {
+  width: 100%;
+  min-height: 46px;
+}
+.wrap form button {
+  width: 100%;
+}
+.wrap a:not([class]) {
+  color: var(--ds-action);
+  font-weight: 600;
+}
+.row,
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.row img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.panel {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--cgp-radius-xl);
+  padding: clamp(16px, 4vw, 30px);
+  display: grid;
+  gap: 20px;
+  background: var(--ds-surface);
+}
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--ds-surface-raised);
+  border-radius: var(--cgp-radius-md);
+  font-size: 14px;
+  color: var(--ds-text-muted);
+}
+.note svg {
+  flex: none;
+  margin-top: 3px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 16px;
+}
+.metrics dd {
+  font-size: 22px;
+  font-weight: 600;
+}
+.wrap progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--ds-action);
+}
+.wide {
+  max-width: 1032px;
+  margin-top: 20px;
+}
+.wide .row img {
+  width: 84px;
+  height: 84px;
+}
+.actions {
+  justify-content: space-between;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 20px;
+}
+.grid article {
+  min-width: 0;
+}
+.wrap select {
+  max-width: 100%;
+}
+
+.wrap :global(.cgp-button[data-variant='primary']) {
+  background-color: var(--ds-action);
+  color: var(--ds-on-action);
+}
+.wrap :global(.cgp-button[data-variant='primary']):hover:not(:disabled) {
+  background-color: var(--ds-action-hover);
+}
+.wrap :global(.cgp-choice) input {
+  flex-shrink: 0;
+}
+.wrap a svg {
+  display: inline;
+  vertical-align: middle;
+}
+.wrap {
+  grid-template-columns: minmax(0, 1fr);
+}
+.panel {
+  grid-template-columns: minmax(0, 1fr);
+}

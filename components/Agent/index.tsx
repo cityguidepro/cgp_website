@@ -14,6 +14,8 @@ import {
   SealCheck as CircleWavyCheck,
   TrafficSign,
 } from '@/components/icons';
+import RedNoteProfile from './RedNoteProfile';
+import { redNoteId } from '@/utils/rednote';
 import ArticleActions from '@/components/ArticleActions';
 import AgentBasicInfo from '@/components/AgentBasicInfo';
 import Button from '@/components/Button';
@@ -83,16 +85,24 @@ const Agent: React.FC<Props> = () => {
       return;
     }
     setProfileLoading(true);
+    let current = true;
     user.getPublicProfile(routeDomain).then((response) => {
+      if (!current) return;
       if (response.code === 0) setPublicProfile(response.data);
       else if (DEMO_CONTENT_ENABLED) setPublicProfile({ user: getDemoProfile(routeDomain) as API.PublicUserInfo, pro: {} });
       else setPublicProfile(null);
-      setProfileLoading(false);
+    }).catch(() => {
+      if (current) setPublicProfile(null);
+    }).finally(() => {
+      if (current) setProfileLoading(false);
     });
+    return () => { current = false; };
   }, [isOwnProfile, proData, routeDomain, router.isReady, userData]);
-  if (profileLoading) return <div className={styles.profileState}>正在读取个人资料…</div>;
-  if (!publicProfile) return <div className={styles.profileState}><strong>用户不存在</strong><p>该个人域名尚未被注册或账号已停用。</p><Link href="/explore">返回首页</Link></div>;
+  if (profileLoading) return <div className={styles.profileState}>{t('加载中')}</div>;
+  if (!publicProfile) return <div className={styles.profileState}><strong>{t('用户资料加载失败')}</strong><Link href="/explore">{t('首页')}</Link></div>;
   const displayUser = publicProfile.user;
+  const external = displayUser.account_type === 'official' && redNoteId(displayUser.domain);
+  if (external) return <RedNoteProfile key={displayUser.id} author={displayUser} external={external} />;
   const displayPro = publicProfile.pro;
   return (
     <div className={styles.wrapper}>

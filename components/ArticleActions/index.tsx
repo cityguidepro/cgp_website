@@ -1,3 +1,4 @@
+import { useTranslation } from 'next-i18next';
 import { CgpNativeSelect, CgpTextarea } from '@/shared/cgp/controls';
 import Button from '@/components/Button';
 import { useEffect, useState } from 'react';
@@ -9,6 +10,7 @@ type Props = { articleId?: number; authorId?: number; contentKey?: string; compa
 const stop = (event: React.SyntheticEvent) => { event.preventDefault(); event.stopPropagation(); };
 
 export default function ArticleActions({ articleId, authorId, contentKey, compact = false, mode = 'engagement', showBlock = true }: Props) {
+  const { t } = useTranslation('common');
   const [liked, setLiked] = useState(false); const [saved, setSaved] = useState(false);
   const [following, setFollowing] = useState(false); const [blocked, setBlocked] = useState(false);
   const [likes, setLikes] = useState(0); const [busy, setBusy] = useState('');
@@ -40,7 +42,7 @@ export default function ArticleActions({ articleId, authorId, contentKey, compac
         <button type="button" disabled={reported} className={reported ? styles.reported : ''} onClick={(e) => { stop(e); setReportOpen(true); }}><Flag weight={reported ? 'fill' : 'regular'} /><span>{reported ? '已举报' : '举报'}</span></button>
         {showBlock && <button type="button" className={blocked ? styles.reported : ''} onClick={(e) => { stop(e); run('block', authorId ? () => moderation.toggleBlock(authorId) : undefined, (d) => setBlocked(d ? d.blocked : !blocked)); }}><UserMinus weight={blocked ? 'fill' : 'regular'} /><span>{blocked ? '已屏蔽' : '屏蔽'}</span></button>}
       </>}
-      {mode === 'author' && <button type="button" disabled={Boolean(busy)} className={following ? styles.active : ''} onClick={(e) => { stop(e); run('follow', authorId ? () => interaction.toggleFollow(authorId) : undefined, (d) => setFollowing(d ? d.following : !following)); }}><UserPlus weight={following ? 'fill' : 'regular'} /><span>{following ? '已关注' : '关注'}</span></button>}
+      {mode === 'author' && <button type="button" disabled={Boolean(busy)} className={following ? styles.active : ''} onClick={(e) => { stop(e); run('follow', authorId ? () => interaction.toggleFollow(authorId) : undefined, (d) => setFollowing(d ? d.following : !following)); }}><UserPlus weight={following ? 'fill' : 'regular'} /><span>{t(following ? '已关注' : '关注')}</span></button>}
     </div>
     {reportOpen && <div className={styles.modalBackdrop} onMouseDown={(e) => { stop(e); if (e.target === e.currentTarget) setReportOpen(false); }}>
       <form className={styles.modal} onSubmit={submitReport} onClick={(e) => e.stopPropagation()}>

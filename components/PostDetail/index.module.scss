@@ -181,7 +181,7 @@
   position: relative;
   width: 400px;
   max-width: 100%;
-  height: 300px;
+  height: auto;
   overflow: hidden;
   border-radius: var(--radius-sm);
   background: var(--color-gray100);
@@ -189,9 +189,9 @@
   img,
   video {
     width: 100%;
-    height: 100%;
+    height: auto;
     display: block;
-    object-fit: cover;
+    object-fit: contain;
   }
 }
 
@@ -221,6 +221,8 @@
 }
 
 .copy {
+  overflow-wrap: anywhere;
+  a { color: var(--color-blue600); text-decoration: underline; }
   font-size: var(--text-body);
   line-height: 1.45;
 
@@ -360,7 +362,7 @@
   .media {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+
   }
 
   .toolbar {
@@ -374,9 +376,10 @@
 }
 .mediaGallery img, .mediaGallery video {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: auto;
+  align-self: start;
   border-radius: var(--radius-sm);
-  object-fit: cover;
+  object-fit: contain;
   background: #111;
 }
 
@@ -400,4 +403,9 @@
     text-decoration: underline;
     text-underline-offset: 0.15em;
   }
+}
+.sourceLink {
+  margin-top: var(--space-2);
+  font-size: var(--text-body);
+  color: var(--color-gray600);
 }

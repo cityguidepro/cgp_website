@@ -1,3 +1,6 @@
+import DockLayout from '@/components/Dock/Layout';
+import { redNoteId } from '@/utils/rednote';
+import { useRouter } from 'next/router';
 import TopbarSurface from '@/components/TopbarActions/TopbarSurface';
 import type { GetServerSideProps } from 'next';
 import Link from 'next/link';
@@ -34,6 +37,8 @@ export default function User() {
   const currentUser = useAtomValue(userAtom);
   const loggedIn = Boolean(currentUser?.id);
   const [sidebarExpanded, setSidebarExpanded] = useState(true);
+  const { query } = useRouter();
+  if (redNoteId(String(query.user))) return <DockLayout><Agent key={String(query.user)} /></DockLayout>;
   return (
     <div className={styles.page}>
       <TopbarSurface className={styles.topbar}>

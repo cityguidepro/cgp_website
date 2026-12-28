@@ -19,6 +19,7 @@ import {
   UserMinus,
 } from '@/components/icons';
 
+import { cleanTopics, noteText, redNoteId } from '@/utils/rednote';
 import ContentTag from '@/components/ContentTag';
 import { userAtom } from '@/utils/store';
 
@@ -54,6 +55,7 @@ export default function PostDetail() {
   const user = useAtomValue(userAtom);
   const { t } = useTranslation('common');
   const [post, setPost] = useState<DemoPost | null>(null);
+  const note = post?.official && redNoteId(post.authorDomain) ? noteText(post.content) : null;
   const [isLoadingPost, setIsLoadingPost] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [isServerPost, setIsServerPost] = useState(false);
@@ -245,7 +247,7 @@ export default function PostDetail() {
                   <img src={authorAvatar} alt="" />
                   <strong>
                     {authorName}
-                    {post?.official && <OfficialBadge />}
+                    {post?.official && !note && <OfficialBadge />}
                   </strong>
                 </Link>
               ) : (
@@ -253,7 +255,7 @@ export default function PostDetail() {
                   <img src={authorAvatar} alt="" />
                   <strong>
                     {authorName}
-                    {post?.official && <OfficialBadge />}
+                    {post?.official && !note && <OfficialBadge />}
                   </strong>
                 </div>
               )}
@@ -323,7 +325,7 @@ export default function PostDetail() {
                         />
                       )}
                       {post.type === 'video' && post.mediaType !== 'video' && (
-                        <span className={styles.play} aria-label="播放视频">
+                        <span className={styles.play} aria-label={t('xhs.video')}>
                           <Play size={28} weight="fill" />
                         </span>
                       )}
@@ -338,10 +340,10 @@ export default function PostDetail() {
               )}
 
               <div className={styles.copy}>
-                {!post.rssSource && <p>{post.description}</p>}
+                {!post.rssSource && !note?.paragraphs.length && <p>{cleanTopics(post.description)}</p>}
                 {post.rssSource?.translatedSummary && <p>{post.rssSource.translatedSummary}</p>}
-                {post.content.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+                {(note?.paragraphs ?? post.content).map((paragraph, index) => (
+                  <p key={index}>{cleanTopics(paragraph)}</p>
                 ))}
                 {!isServerPost && (
                   <p className={styles.demoNotice}>
@@ -355,7 +357,8 @@ export default function PostDetail() {
                     <a href={post.rssSource.url} target="_blank" rel="noopener noreferrer">{t('查看原文')}</a>
                   </p>
                 )}
-                <ContentTag className={styles.tag}>{post.tag}</ContentTag>
+                <ContentTag className={styles.tag}>{note?.tags.length ? note.tags.map(tag => '#' + tag).join(' ') : post.tag}</ContentTag>
+                {note?.source && <p className={styles.sourceLink}>{authorName} · <a href={note.source} target="_blank" rel="noopener noreferrer">{t('xhs.originalPost')} ↗</a></p>}
                 {post.region && <span> · {post.region}</span>}
               </div>
             </section>

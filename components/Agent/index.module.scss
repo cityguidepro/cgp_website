@@ -139,3 +139,32 @@
   }
 }
 .profileState{min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--color-gray600)}.profileState strong{font-size:var(--text-heading);color:var(--color-gray800)}.profileState a{margin-top:var(--space-1);color:var(--color-blue600);font-weight:700}
+
+.externalProfile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+.identity {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+  img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+  h1 { font-size: var(--text-heading); font-weight: 600; }
+  small { color: var(--color-gray600); }
+  p { white-space: pre-line; margin-block: var(--space-1); }
+  a { color: var(--color-blue600); display: inline-block; margin-top: var(--space-1); }
+  @media (max-width: 600px) {
+    grid-template-columns: 56px minmax(0, 1fr);
+    > :last-child { grid-column: 2; }
+  }
+}
+.publicGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-2);
+  align-items: start;
+  > article { min-width: 0; }
+}

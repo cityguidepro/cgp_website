@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { redNoteId } from '@/utils/rednote';
 import { article } from '@api';
 import { localizedArticleToDemoPost } from '@/utils/article-post';
 import type { DemoPost } from '@/utils/demo-posts';
@@ -83,7 +84,7 @@ export default function usePublishedPosts(
           .filter((item) => kind !== 'home' || !item.rss_source_url)
           // Older API versions return synced publishers under their reserved domain.
           .filter((item) => kind !== 'news' || item.author_type !== 'official' ||
-            !/^xhs-[a-f0-9]{24}(?:-[a-z0-9]{6})?$/i.test(item.author_domain || ''))
+            !redNoteId(item.author_domain))
           .map((row) => localizedArticleToDemoPost(row, router.locale));
         if (guest && kind !== "following" && !keyword && !isLogin()) {
           recent.set(key, { posts: next, updated: Date.now() });

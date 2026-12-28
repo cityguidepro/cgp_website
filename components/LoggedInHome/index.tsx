@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { FeedError } from '@/components/FeedFeedback';
 import { communityModules } from '@/utils/community-navigation';
 import channels from '@/styles/channels.module.scss';
+import { redNoteId } from '@/utils/rednote';
 import OfficialBadge from '@/components/OfficialBadge';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
 import Link from 'next/link';
@@ -80,7 +81,7 @@ export function FollowCard({ post }: { post: DemoPost }) {
           <Link href={authorDomain ? `/${authorDomain}` : `/post/${post.id}`}>
             <strong>
               {authorName}
-              {post?.official && <OfficialBadge />}
+              {post?.official && !redNoteId(authorDomain) && <OfficialBadge />}
             </strong>
           </Link>
           {post.createTime ? (
