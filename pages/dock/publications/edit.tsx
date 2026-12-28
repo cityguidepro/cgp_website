@@ -79,6 +79,7 @@ export default function CreatePost() {
         }`}
       >
         <div className={styles.heading}>
+          {!receipt && !id && <Link href="/import/xiaohongshu" style={{color:"var(--ds-action)"}}>{t("xhsNav")}</Link>}
           <h1>{receipt ? '帖子已提交' : id ? '编辑帖子' : t('创建帖子')}</h1>
           <p>
             {!process.env.NEXT_PUBLIC_API_URL
