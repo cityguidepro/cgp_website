@@ -85,6 +85,25 @@ $rail-breakpoint: 1004px;
     gap: var(--space-2);
   }
 }
+@container (max-width: 1003px) {
+  .columns[data-page='home'] {
+    flex-direction: column-reverse;
+    gap: 0;
+  }
+  .columns[data-page='home'] .rail {
+    display: block;
+    width: 100%;
+  }
+  .columns[data-page='home'] [data-wide-only] {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .columns[data-page='home'] .rail {
+    display: none;
+    --rail-enabled: 0;
+  }
+}
 .ad {
   position: relative;
   isolation: isolate;

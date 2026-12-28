@@ -1,3 +1,5 @@
+import { RegionSelector } from '@/components/SkiGuidePage/RegionSelector';
+import { regionLabel } from '@/data/ski-regions';
 import ChapterCard from '@/components/SkiLearn/ChapterCard';
 import detail from '@/components/ResortDetail/index.module.scss';
 import SectionLinks from '@/components/PillTabs/SectionLinks';
@@ -70,7 +72,7 @@ type Entry = {
 };
 type Camp = Entry &
   Record<Amenity, 'supported' | 'unsupported' | 'unknown'> & {
-    park: Entry & { region: string; city: string; category: string };
+    park: Entry & { region: string; city: string; category: string; province?: string };
     styles?: string;
     reservationMode?: string;
     totalSites?: number;
@@ -146,6 +148,23 @@ function Source({ item }: { item: Article }) {
     </p>
   );
 }
+function campProvince(camp: Camp) {
+  return camp.park.province || 'BC';
+}
+
+function campCities(camp: Camp) {
+  return (camp.park.city || '').split(/[、,]/).map((city) => city.trim()).filter(Boolean);
+}
+
+function matchesCampLocation(camp: Camp, location: string) {
+  if (!location || location === 'CA') return true;
+  const [province, kind, place] = location.split(':');
+  if (campProvince(camp) !== province) return false;
+  if (kind === 'area') return camp.park.region === place;
+  if (kind === 'city') return campCities(camp).includes(place);
+  return !kind;
+}
+
 function Directory({ camps, home }: { camps: Camp[]; home: boolean }) {
   const { t } = useTranslation('common');
   const router = useRouter();
@@ -154,10 +173,15 @@ function Directory({ camps, home }: { camps: Camp[]; home: boolean }) {
     setFilters(router.query);
   }, [router.query]);
   const read = (key: string) => String(filters[key] || '');
-  const [q, region, style, sort] = ['q', 'region', 'style', 'sort'].map(read);
+  const [q, style, sort] = ['q', 'style', 'sort'].map(read);
+  const legacyRegion = read('region');
+  const location = read('location') || (legacyRegion ? 'BC:area:' + legacyRegion : 'CA');
+  const [regionOpen, setRegionOpen] = useState(false);
+  const english = router.locale === 'en';
   const selected = keys.filter((k) => read('amenities').split(',').includes(k));
   function update(key: string, value: string) {
     const { parts, ...query } = filters;
+    if (key === 'location') delete query.region;
     if (value) query[key] = value;
     else delete query[key];
     setFilters(query);
@@ -168,7 +192,7 @@ function Directory({ camps, home }: { camps: Camp[]; home: boolean }) {
   }
   const matches = camps.filter(
     (c) =>
-      (!region || c.park.region === region) &&
+      matchesCampLocation(c, location) &&
       (!read('category') || c.park.category === read('category')) &&
       (!read('reservation') || c.reservationMode === read('reservation')) &&
       (!style || tags(c).includes(style)) &&
@@ -183,10 +207,11 @@ function Directory({ camps, home }: { camps: Camp[]; home: boolean }) {
     matches.sort((a, b) => (b.totalSites ?? -1) - (a.totalSites ?? -1));
   const [open, setOpen] = useState(false);
   const count =
-    [q.trim(), region, style, read('category'), read('reservation')].filter(
+    [q.trim(), location !== 'CA', style, read('category'), read('reservation')].filter(
       Boolean,
     ).length + selected.length;
   function reset() {
+    setRegionOpen(false);
     setFilters({});
     void router.replace(directory, undefined, { shallow: true, scroll: false });
   }
@@ -198,7 +223,7 @@ function Directory({ camps, home }: { camps: Camp[]; home: boolean }) {
           <div className={card.body}>
             <div className={card.location}>
               <MapPin size={14} />
-              {c.park.city}, BC · {t(c.park.category)}
+              {c.park.city}, {campProvince(c)} · {t(c.park.category)}
             </div>
             <h2>
               <Link href={directory + '/' + c.slug}>{c.title}</Link>
@@ -306,14 +331,27 @@ function Directory({ camps, home }: { camps: Camp[]; home: boolean }) {
             value={q}
             onChange={(v) => update('q', v)}
           />
-          <CgpSelect
-            label={t('区域')}
-            options={options(
-              t('所有区域'),
-              camps.map((c) => c.park.region),
-            )}
-            value={region}
-            onChange={(v) => update('region', v)}
+          <RegionSelector
+            region={{ value: location, select: (key) => update('location', key === 'CA' ? '' : key) }}
+            english={english}
+            open={regionOpen}
+            toggle={setRegionOpen}
+            catalog={{
+              areas: (code) => Array.from(new Set(camps
+                .filter((camp) => campProvince(camp) === code && camp.park.region)
+                .map((camp) => code + ':area:' + camp.park.region))),
+              cities: (code) => Array.from(new Set(camps
+                .filter((camp) => campProvince(camp) === code)
+                .flatMap(campCities)
+                .map((city) => code + ':city:' + city))),
+              label: (key) => {
+                const [code, kind, name] = key.split(':');
+                if (kind === 'area') return t(name.replace(/_/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()));
+                if (kind === 'city') return t(regionLabel(code + ':' + name, english));
+                return english ? regionLabel(key, true) : t(regionLabel(key, false));
+              },
+              count: (key) => camps.filter((camp) => matchesCampLocation(camp, key)).length,
+            }}
           />
           <CgpSelect
             label={t('管理类型')}

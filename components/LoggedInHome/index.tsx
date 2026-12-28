@@ -1,5 +1,6 @@
+import CampingHighlights from '@/components/CampingGuide/Highlights';
 import { AdColumns } from '@/components/News/AdRail';
-import { CommunityHighlights, Highlights, LocalLinks, Recommendations } from './Highlights';
+import { CommunityHighlights, GuideHighlights, Highlights, LocalLinks, Recommendations, SkiHighlights, SkiServiceLinks, useGuideHighlights } from './Highlights';
 import { useRouter } from 'next/router';
 import { FeedError } from '@/components/FeedFeedback';
 import { communityModules } from '@/utils/community-navigation';
@@ -158,6 +159,7 @@ export default function LoggedInHome() {
     retry,
   } = usePublishedPosts('home', 24, undefined, '', 'local');
   const sidebarExpanded = useSidebarExpanded();
+  const guideArticles = useGuideHighlights();
 
   useEffect(() => {
     if (DEMO_CONTENT_ENABLED) setLocalPosts(getLocalPosts());
@@ -172,7 +174,7 @@ export default function LoggedInHome() {
       const { width } = entry.contentRect;
       if (width >= 1000) setColumnCount(5);
       else if (width > 900) setColumnCount(3);
-      else setColumnCount(width > 480 ? 2 : 1);
+      else setColumnCount(2);
     });
     observer.observe(element);
     return () => observer.disconnect();
@@ -226,10 +228,21 @@ export default function LoggedInHome() {
             </button>
           </nav>
 
-          <AdColumns page="home" sidebar={<LocalLinks />}>
+          <AdColumns
+            page="home"
+            sidebar={
+              <>
+                <Highlights />
+                <CommunityHighlights posts={recommendedPosts.filter(p => !p.rssSource && p.publicationKind !== 'industry')} />
+                <div data-wide-only><LocalLinks /></div>
+                <SkiServiceLinks />
+              </>
+            }
+          >
             <div>
-              <Highlights />
-              <CommunityHighlights posts={recommendedPosts.filter(p => !p.rssSource && p.publicationKind !== "industry")} />
+              <SkiHighlights articles={guideArticles.ski ?? []} />
+              <CampingHighlights />
+              <GuideHighlights guide="camping" articles={guideArticles.camping ?? []} />
             </div>
           </AdColumns>
 

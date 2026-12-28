@@ -363,14 +363,6 @@
   }
 }
 
-@container (max-width: 480px) {
-  .column { display: contents; }
-  .content .feedSkeleton,
-  .content .feed {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (max-width: 800px) {
   .topbar {
     height: 56px;
@@ -626,4 +618,30 @@
     height: 100%;
     object-fit: cover;
   }
+}
+
+:global(aside) .activities {
+  grid-auto-flow: row;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: visible;
+}
+
+.guideArticle {
+  padding-top: var(--space-2);
+  overflow-wrap: anywhere;
+
+  span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+}
+
+.guideMore {
+  min-height: 92px;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--space-2);
+  color: var(--color-blue600);
 }

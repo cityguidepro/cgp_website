@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {useRouter} from 'next/router';
+import {useTranslation} from 'next-i18next';
 import {CaretDown} from '@/components/icons';
 import {defaultRegion, matchesRegion, nearby, provinces, regionLabel, validRegion, type Resort} from '@/data/ski-regions';
 import styles from '@/components/RealEstatePage/index.module.scss';
@@ -54,41 +55,54 @@ export function useRegion(enabled:boolean){
  return {value,select,status,locate};
 }
 
-export function RegionSelector({region,english,open,toggle,items}:{
- region:ReturnType<typeof useRegion>;english:boolean;open:boolean;toggle:(open:boolean)=>void;items:Resort[];
+type RegionSelection = Pick<ReturnType<typeof useRegion>, 'value' | 'select'> &
+ Partial<Pick<ReturnType<typeof useRegion>, 'status' | 'locate'>>;
+
+export function RegionSelector({region,english,open,toggle,items=[],catalog}:{
+ region:RegionSelection;english:boolean;open:boolean;toggle:(open:boolean)=>void;items?:Resort[];
+ catalog?: {
+  areas: (code:string) => string[];
+  cities: (code:string) => string[];
+  label: (key:string) => string | undefined;
+  count: (key:string) => number;
+ };
 }){
+ const { t } = useTranslation('common');
  const [code,setCode]=useState('BC');
  const province=provinces.find(p=>p.code===code) || provinces[0];
+ const label = (key:string) => catalog?.label(key) || regionLabel(key,english);
+ const areas = catalog?.areas(province.code) ?? province.areas.map(([id])=>province.code+':'+id);
+ const cities = catalog?.cities(province.code) ?? province.cities.map(c=>province.code+':'+c.en);
  function option(key:string){
   const selected=key===region.value;
   return <button key={key} type="button" aria-pressed={selected}
     className={selected?styles.menuActive:''}
     onClick={()=>{region.select(key);toggle(false);}}>
-    {regionLabel(key,english)}<small>{items.filter(r=>matchesRegion(r,key)).length}</small>
+    {label(key)}<small>{catalog ? catalog.count(key) : items.filter(r=>matchesRegion(r,key)).length}</small>
   </button>;
  }
  return <div className={`cgp-dropdown cgp-action-menu ${styles.filterDropdown}`}>
   <button type="button" aria-expanded={open} className={`cgp-dropdown-trigger ${styles.filterSelected}`}
    onClick={()=>{if(!open)setCode(region.value==='CA'?'BC':region.value.split(':')[0]);toggle(!open);}}>
-    {regionLabel(region.value,english)} <CaretDown size={15}/>
+    {label(region.value)} <CaretDown size={15}/>
   </button>
   {open && <div className={`cgp-dropdown-options ${styles.dropdownMenu} ${styles.locationMenu}`} style={{maxWidth:'calc(100vw - 32px)'}}>
    <div className={styles.provinceColumn}>
-    <button type="button" disabled={region.status==='busy'} onClick={()=>region.locate(true)}>
+    {region.locate && <button type="button" disabled={region.status==='busy'} onClick={()=>region.locate?.(true)}>
      {region.status==='busy'?(english?'Locating…':'定位中…'):(english?'Use my location':'使用当前位置')}
-    </button>
+    </button>}
     {region.status==='failed' && <small role="status">{english?'Choose a region manually':'无法推荐，请手动选择'}</small>}
     {option('CA')}
     {provinces.map(p=><button type="button" key={p.code} aria-pressed={code===p.code}
      className={code===p.code?styles.menuActive:''} onClick={()=>setCode(p.code)}>
-     {english?p.en:p.zh}<small>{p.code} ›</small></button>)}
+     {english ? p.en : t(p.zh)}<small>{p.code} ›</small></button>)}
    </div>
    <div className={styles.cityColumn} key={code}>
     {option(province.code)}
-    {!!province.areas.length && <small>{english?'Destinations':'滑雪目的地'}</small>}
-    {province.areas.map(([id])=>option(province.code+':'+id))}
-    <small>{english?'Cities':'城市'}</small>
-    {province.cities.map(c=>option(province.code+':'+c.en))}
+    {!!areas.length && <small>{catalog ? t('区域') : english ? 'Destinations' : '滑雪目的地'}</small>}
+    {areas.map(option)}
+    {!!cities.length && <small>{t('城市')}</small>}
+    {cities.map(option)}
    </div>
   </div>}
  </div>;

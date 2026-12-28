@@ -1,4 +1,4 @@
-import photos from '@/server/camping-photos.json';
+import { campgroundPhoto, loadCamping } from '@/server/camping';
 import type { GetServerSideProps } from 'next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Guide, { type Props } from '@/components/CampingGuide';
@@ -19,19 +19,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
     return { notFound: true };
   const i18n = await serverSideTranslations(locale || 'cn', ['common']);
   try {
-    const url = new URL(
-      '/api/camping',
-      process.env.CGP_CAMPING_HUB ||
-        process.env.CGP_LEARN_HUB ||
-        'https://admin.cityguidepro.ca',
-    );
-    const response = await fetch(url, {
-      signal: AbortSignal.timeout(6000),
-      redirect: 'error',
-      cache: 'no-store',
-    });
-    if (!response.ok) throw Error();
-    const data: NonNullable<Props['data']> = await response.json();
+    const data = await loadCamping();
     // Match the exact CMS copy so an edit never displays a stale translation.
     const copy: Record<string, string> =
       locale === 'en'
@@ -58,8 +46,8 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
         const value = camp[field];
         if (value && copy[value]) camp[field] = copy[value];
       }
-      const photo = photos[camp.slug as keyof typeof photos];
-      if (!camp.cover && photo) Object.assign(camp, photo);
+      const photo = campgroundPhoto(camp);
+      if (photo) Object.assign(camp, photo);
     }
     const localize = (value: string) =>
       Object.prototype.hasOwnProperty.call(copy, value) ? copy[value] : value;

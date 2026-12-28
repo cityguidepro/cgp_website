@@ -24,11 +24,15 @@ export function SkiRail({
   href,
   children,
   compact = false,
+  twoColumns = false,
+  mobileTwoColumns = false,
 }: {
   title: string;
   href: string;
   children: ReactNode;
   compact?: boolean;
+  twoColumns?: boolean;
+  mobileTwoColumns?: boolean;
 }) {
   const { t } = useTranslation('common');
   const ref = useRef<HTMLDivElement>(null);
@@ -54,10 +58,12 @@ export function SkiRail({
   }, [children]);
   function move(direction: number) {
     const el = ref.current!;
-    const [first, second] = Array.from(el.children);
-    if (!second) return;
-    const step =
-      second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    const [first, ...rest] = Array.from(el.children);
+    if (!first) return;
+    const start = first.getBoundingClientRect().left;
+    const next = rest.find((item) => item.getBoundingClientRect().left > start + 2);
+    if (!next) return;
+    const step = next.getBoundingClientRect().left - start;
     el.scrollBy({
       left: direction * step,
       behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -74,7 +80,7 @@ export function SkiRail({
           <>
             <button
               type="button"
-              aria-label={'上一张' + title}
+              aria-label={t('上一张：{{title}}', { title: t(title) })}
               disabled={edges.start}
               onClick={() => move(-1)}
             >
@@ -82,7 +88,7 @@ export function SkiRail({
             </button>
             <button
               type="button"
-              aria-label={'下一张' + title}
+              aria-label={t('下一张：{{title}}', { title: t(title) })}
               disabled={edges.end}
               onClick={() => move(1)}
             >
@@ -94,6 +100,8 @@ export function SkiRail({
       <div
         className={css.track}
         data-compact={compact}
+        data-two-columns={twoColumns || undefined}
+        data-mobile-two-columns={mobileTwoColumns || undefined}
         ref={ref}
         tabIndex={0}
         aria-label={t(title)}
@@ -105,11 +113,11 @@ export function SkiRail({
   );
 }
 
-export function ResortRail({ items }: { items: RailResort[] }) {
+export function ResortRail({ items, mobileTwoColumns }: { items: RailResort[]; mobileTwoColumns?: boolean }) {
   const { t, i18n } = useTranslation('common');
   const showChineseName = !i18n.language?.startsWith('en');
   return (
-    <SkiRail title="推荐雪场" href="/ski-guide/resorts/" compact>
+    <SkiRail title="推荐雪场" href="/ski-guide/resorts/" compact mobileTwoColumns={mobileTwoColumns}>
       {items.map((r) => (
         <Link
           key={r.slug}
@@ -138,7 +146,7 @@ export function ResortRail({ items }: { items: RailResort[] }) {
   );
 }
 
-export function CourseRail({ items }: { items: RailResort[] }) {
+export function CourseRail({ items, mobileTwoColumns }: { items: RailResort[]; mobileTwoColumns?: boolean }) {
   const lessons = items
     .flatMap((r) => {
       const school = r.guide.links.school;
@@ -156,7 +164,7 @@ export function CourseRail({ items }: { items: RailResort[] }) {
     .sort((a, b) => a.rank - b.rank);
   if (!lessons.length) return null;
   return (
-    <SkiRail title="滑雪课程" href="/ski-guide/courses/" compact>
+    <SkiRail title="滑雪课程" href="/ski-guide/courses/" compact mobileTwoColumns={mobileTwoColumns}>
       {lessons.map(({ r, name, info, url }) => (
         <a
           key={r.slug + url}

@@ -74,6 +74,21 @@
     grid-auto-columns: calc((100% - 48px) / 4);
   }
 }
+.track[data-two-columns='true'] {
+  grid-template-rows: repeat(3, auto);
+  row-gap: var(--space-1);
+}
+@container (min-width:960px) {
+  .track[data-two-columns='true'] {
+    grid-auto-columns: calc((100% - 16px) / 2);
+  }
+}
+@media (max-width: 800px) {
+  .track[data-mobile-two-columns='true'] {
+    gap: 12px;
+    grid-auto-columns: calc((100% - 12px) / 2);
+  }
+}
 .tile {
   display: flex;
   flex-direction: column;
