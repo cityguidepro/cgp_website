@@ -3,14 +3,12 @@ import Head from 'next/head';
 import { useTranslation } from 'next-i18next';
 import { article } from '@api';
 import { articleToDemoPost } from '@/utils/article-post';
-import { AVATAR_URL } from '@/utils/constant';
 import type { DemoPost } from '@/utils/demo-posts';
-import ArticleActions from '@/components/ArticleActions';
 import { PostCard } from '@/components/LoggedInHome';
 import { PillTabs, PillTab } from '@/components/PillTabs';
 import { FeedLoading, FeedError } from '@/components/FeedFeedback';
-import Card from '@/components/Card';
 import EmptyState from '@/components/EmptyState';
+import ProfileHeader from './ProfileHeader';
 import styles from './index.module.scss';
 
 export default function RedNoteProfile({
@@ -55,24 +53,16 @@ export default function RedNoteProfile({
       filter === 'all' || (filter === 'video') === (post.type === 'video'),
   );
   return (
-    <div className={styles.externalProfile}>
+    <div className={styles.profilePage}>
       <Head>
         <title>
           {author.nickname} · {t('xhs.profile')} | CityGuidePro
         </title>
       </Head>
-      <Card className={styles.identity}>
-        <img
-          src={author.avatar || AVATAR_URL}
-          alt=""
-          referrerPolicy="no-referrer"
-        />
-        <div>
-          <h1>{author.nickname}</h1>
-          <small>
-            {t('xhs.external')} · {t('xhs.source')}
-          </small>
-          {author.introduction && <p>{author.introduction}</p>}
+      <ProfileHeader
+        author={author}
+        source={`${t('xhs.external')} · ${t('xhs.source')}`}
+        actions={
           <a
             href={'https://www.xiaohongshu.com/user/profile/' + external}
             target="_blank"
@@ -80,9 +70,8 @@ export default function RedNoteProfile({
           >
             {t('xhs.original')} ↗
           </a>
-        </div>
-        <ArticleActions mode="author" authorId={author.id} showBlock={false} />
-      </Card>
+        }
+      />
       <PillTabs label={t('个人主页内容')}>
         {(['all', 'image', 'video'] as const).map((k) => (
           <PillTab key={k} active={filter === k} onClick={() => setFilter(k)}>
@@ -100,7 +89,7 @@ export default function RedNoteProfile({
       ) : visible.length ? (
         <div className={styles.publicGrid}>
           {visible.map((post) => (
-            <PostCard key={post.id} post={post} />
+            <PostCard flat key={post.id} post={post} />
           ))}
         </div>
       ) : (

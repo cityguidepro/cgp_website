@@ -29,12 +29,12 @@ const hideSidebarEntries = process.env.NEXT_PUBLIC_HIDE_SIDEBAR_ENTRIES === 'tru
 
 const Sidebar = React.createContext<boolean | null>(null);
 export const useSidebarExpanded = () => React.useContext(Sidebar) ?? true;
-export function useResponsiveSidebar(enabled: boolean) {
-  const [expanded, setExpanded] = useState(true);
+export function useResponsiveSidebar(enabled: boolean, defaultExpanded = true) {
+  const [expanded, setExpanded] = useState(defaultExpanded);
 
   useEffect(() => {
     if (!enabled) {
-      setExpanded(true);
+      setExpanded(defaultExpanded);
       return;
     }
     const tablet = window.matchMedia('(min-width: 801px) and (max-width: 1366px)');
@@ -42,7 +42,7 @@ export function useResponsiveSidebar(enabled: boolean) {
     update();
     tablet.addEventListener('change', update);
     return () => tablet.removeEventListener('change', update);
-  }, [enabled]);
+  }, [enabled, defaultExpanded]);
 
   return [expanded, setExpanded] as const;
 }
@@ -51,7 +51,7 @@ export function CommunityFrame({ children }: Props) {
   const { pathname } = useRouter();
   const showCrumbs = breadcrumbPlacement(pathname) === 'frame';
   const responsive = /^\/(explore|directory|news|commerce-news|pal|market|camping-guide|ski-guide|real-estate|local-service)(\/|$)/.test(pathname);
-  const [expanded, setExpanded] = useResponsiveSidebar(responsive);
+  const [expanded, setExpanded] = useResponsiveSidebar(responsive, pathname !== '/[user]');
   const shell = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     const update = () => shell.current?.toggleAttribute('data-scrolled', window.scrollY > 0);

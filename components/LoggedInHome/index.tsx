@@ -30,10 +30,21 @@ import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
 import ArticleActions from '@/components/ArticleActions';
 import Skeleton, { SlowLoad } from '@/components/Skeleton';
 
-export function PostCard({ post }: { post: DemoPost }) {
+export function PostCard({
+  post,
+  from,
+  flat = false,
+}: {
+  post: DemoPost;
+  from?: string;
+  flat?: boolean;
+}) {
   return (
-    <article className={styles.card}>
-      <Link href={`/post/${post.id}`} className={styles.cardContent}>
+    <article className={flat ? styles.flatPost : styles.card}>
+      <Link
+        href={{ pathname: `/post/${post.id}`, query: from ? { from } : undefined }}
+        className={styles.cardContent}
+      >
         {post.image && (
           <div className={styles.cover}>
             {post.mediaType === 'video' ? (
