@@ -62,3 +62,23 @@
     }
   }
 }
+.merchantNav {
+  position: sticky;
+  top: 64px;
+  z-index: 3;
+  padding-block: var(--space-1);
+  background: var(--color-main-bg);
+  @media (max-width: 1366px) {
+    top: calc(var(--dock-header-height, 64px) + 60px);
+  }
+}
+.merchants {
+  margin-top: var(--space-3);
+  h3 {
+    font-size: var(--text-body);
+    font-weight: 600;
+  }
+  .grid {
+    margin-top: var(--space-1);
+  }
+}

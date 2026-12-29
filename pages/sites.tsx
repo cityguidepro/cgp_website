@@ -110,6 +110,8 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
   const [active, setActive] = useState('');
   const nav = useRef<HTMLDivElement>(null);
   const target = category?.id || '';
+  const [activeMerchant, setActiveMerchant] = useState(-1);
+  const merchantNav = useRef<HTMLDivElement>(null);
   const [jump, requestJump] = useState(0);
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -117,10 +119,19 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
         .matches
         ? ('auto' as const)
         : ('smooth' as const);
-      if (target)
-        document
-          .getElementById('sites-' + target)
-          ?.scrollIntoView({ behavior, block: 'start' });
+      const section = document.getElementById('sites-' + target);
+      const merchant =
+        target === 'shopping' && sub >= 0
+          ? document.getElementById('merchant-' + sub)
+          : null;
+      if (merchant && section) {
+        const top =
+          merchant.getBoundingClientRect().top +
+          window.scrollY -
+          parseFloat(getComputedStyle(section).scrollMarginTop) -
+          (merchantNav.current?.offsetHeight || 0);
+        window.scrollTo({ top, behavior });
+      } else if (section) section.scrollIntoView({ behavior, block: 'start' });
       else if (jump) window.scrollTo({ top: 0, behavior });
     });
     return () => cancelAnimationFrame(frame);
@@ -128,6 +139,10 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
   useEffect(() => {
     const sections = Array.from(
       document.querySelectorAll<HTMLElement>('[data-site-group]'),
+    );
+    const shopping = document.getElementById('sites-shopping');
+    const merchants = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-merchant]'),
     );
     const sync = () => {
       let id = '';
@@ -146,6 +161,18 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
       )
         id = sections[sections.length - 1]?.dataset.siteGroup || id;
       setActive(id);
+      let current = -1;
+      if (id === 'shopping' && shopping && merchantNav.current) {
+        const top =
+          parseFloat(getComputedStyle(shopping).scrollMarginTop) +
+          merchantNav.current.offsetHeight +
+          6;
+        for (const m of merchants) {
+          if (m.getBoundingClientRect().top > top) break;
+          current = Number(m.dataset.merchant);
+        }
+      }
+      setActiveMerchant(current);
     };
     sync();
     window.addEventListener('scroll', sync, { passive: true });
@@ -164,9 +191,41 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
     if (offset < 0 || offset + current.offsetWidth > rail.clientWidth)
       rail.scrollLeft += offset - (rail.clientWidth - current.offsetWidth) / 2;
   }, [active]);
+  useEffect(() => {
+    const rail =
+      merchantNav.current?.querySelector<HTMLElement>('[role=tablist]');
+    const item = rail?.querySelector<HTMLElement>('[aria-selected=true]');
+    if (rail && item && rail.scrollWidth > rail.clientWidth)
+      rail.scrollLeft +=
+        item.getBoundingClientRect().left -
+        rail.getBoundingClientRect().left -
+        (rail.clientWidth - item.offsetWidth) / 2;
+  }, [activeMerchant]);
   const groups = catalog
     .map((c) => ({ c, items: filtered.filter((s) => s.category === c.id) }))
     .filter((g) => g.items.length);
+  const renderGrid = (rows: Site[]) => (
+    <div className={styles.grid}>
+      {rows.map((s) => (
+        <a
+          key={s.id}
+          target="_blank"
+          rel="noopener noreferrer"
+          href={s.url}
+          title={t('在新窗口打开')}
+        >
+          <Card className={styles.site}>
+            <WebsiteIcon url={s.url} logo={s.logo} />
+            <div>
+              <strong>{s.name[lang]}</strong>
+              <p>{s.intro[lang]}</p>
+            </div>
+            <ArrowSquareOut size={16} aria-hidden />
+          </Card>
+        </a>
+      ))}
+    </div>
+  );
   const success = message === '网站已提交，审核通过后展示。';
   return (
     <div className={market.shell}>
@@ -288,9 +347,10 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
           ) : (
             <div className={styles.groups}>
               {groups.map(({ c, items }) => {
+                const shopping = c.id === 'shopping';
                 const selected = !query && target === c.id ? sub : -1;
                 const shown =
-                  selected < 0
+                  shopping || selected < 0
                     ? items
                     : items.filter((s) => s.sub === selected);
                 return (
@@ -302,46 +362,56 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
                   >
                     <h2>{c.title[lang]}</h2>
                     {!query && (
-                      <PillTabs label={c.title[lang] + ' · ' + t('二级分类')}>
-                        {[undefined, ...c.subs].map((label, i) => (
-                          <PillTab
-                            key={i}
-                            active={selected === i - 1}
-                            onClick={() =>
-                              void router.push(href(c.id, i - 1), undefined, {
-                                shallow: true,
-                                scroll: false,
-                              })
-                            }
-                          >
-                            {label?.[lang] || t('全部')}
-                          </PillTab>
-                        ))}
-                      </PillTabs>
+                      <div
+                        ref={shopping ? merchantNav : undefined}
+                        className={shopping ? styles.merchantNav : undefined}
+                      >
+                        <PillTabs label={c.title[lang] + ' · ' + t('二级分类')}>
+                          {[undefined, ...c.subs].map((label, i) => (
+                            <PillTab
+                              key={i}
+                              active={
+                                (shopping ? activeMerchant : selected) === i - 1
+                              }
+                              onClick={() => {
+                                if (target === c.id && sub === i - 1)
+                                  requestJump((n) => n + 1);
+                                else
+                                  void router.push(
+                                    href(c.id, i - 1),
+                                    undefined,
+                                    {
+                                      shallow: true,
+                                      scroll: false,
+                                    },
+                                  );
+                              }}
+                            >
+                              {label?.[lang] || t('全部')}
+                            </PillTab>
+                          ))}
+                        </PillTabs>
+                      </div>
                     )}
                     {!shown.length ? (
                       <EmptyState compact title={t('没有符合条件的网站')} />
-                    ) : (
-                      <div className={styles.grid}>
-                        {shown.map((s) => (
-                          <a
-                            key={s.id}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            href={s.url}
-                            title={t('在新窗口打开')}
+                    ) : shopping ? (
+                      c.subs.map((label, index) => {
+                        const rows = items.filter((s) => s.sub === index);
+                        return rows.length ? (
+                          <section
+                            className={styles.merchants}
+                            key={index}
+                            id={'merchant-' + index}
+                            data-merchant={index}
                           >
-                            <Card className={styles.site}>
-                              <WebsiteIcon url={s.url} logo={s.logo} />
-                              <div>
-                                <strong>{s.name[lang]}</strong>
-                                <p>{s.intro[lang]}</p>
-                              </div>
-                              <ArrowSquareOut size={16} aria-hidden />
-                            </Card>
-                          </a>
-                        ))}
-                      </div>
+                            <h3>{label[lang]}</h3>
+                            {renderGrid(rows)}
+                          </section>
+                        ) : null;
+                      })
+                    ) : (
+                      renderGrid(shown)
                     )}
                   </section>
                 );
