@@ -37,3 +37,28 @@
     display: none;
   }
 }
+.groups {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-4);
+}
+.group {
+  min-width: 0;
+  scroll-margin-top: 80px;
+  h2 {
+    font-size: var(--text-lg);
+    font-weight: 650;
+    margin-bottom: var(--space-1);
+  }
+  .grid {
+    margin-top: var(--space-2);
+  }
+  @media (max-width: 1366px) {
+    scroll-margin-top: calc(var(--dock-header-height, 64px) + 78px);
+  }
+  @media (min-width: 801px) {
+    [role='tablist'] {
+      flex-wrap: wrap;
+    }
+  }
+}

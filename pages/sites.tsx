@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -97,19 +97,76 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
   const category = catalog.find((c) => c.id === router.query.category);
   const sub =
     category?.subs.findIndex((_, i) => String(i) === router.query.sub) ?? -1;
-  const filtered = sites.filter(
-    (s) =>
-      (!category || category.id === s.category) &&
-      (sub < 0 || s.sub === sub) &&
-      [s.name[lang], s.url, s.intro[lang]]
-        .join(' ')
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
+  const filtered = sites.filter((s) =>
+    [s.name[lang], s.url, s.intro[lang]]
+      .join(' ')
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
   );
   const href = (id: string, index = -1) => ({
     pathname: '/sites',
     query: id ? { category: id, ...(index >= 0 ? { sub: index } : {}) } : {},
   });
+  const [active, setActive] = useState('');
+  const nav = useRef<HTMLDivElement>(null);
+  const target = category?.id || '';
+  const [jump, requestJump] = useState(0);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)')
+        .matches
+        ? ('auto' as const)
+        : ('smooth' as const);
+      if (target)
+        document
+          .getElementById('sites-' + target)
+          ?.scrollIntoView({ behavior, block: 'start' });
+      else if (jump) window.scrollTo({ top: 0, behavior });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [target, sub, jump]);
+  useEffect(() => {
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-site-group]'),
+    );
+    const sync = () => {
+      let id = '';
+      for (const section of sections) {
+        if (
+          section.getBoundingClientRect().top >
+          parseFloat(getComputedStyle(section).scrollMarginTop) + 6
+        )
+          break;
+        id = section.dataset.siteGroup || '';
+      }
+      if (
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 2
+      )
+        id = sections[sections.length - 1]?.dataset.siteGroup || id;
+      setActive(id);
+    };
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    return () => {
+      window.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+    };
+  }, [query, sub, target, catalog]);
+  useEffect(() => {
+    const rail = nav.current;
+    const current = rail?.querySelector<HTMLElement>('[aria-current]');
+    if (!rail || !current || rail.scrollWidth <= rail.clientWidth) return;
+    const offset =
+      current.getBoundingClientRect().left - rail.getBoundingClientRect().left;
+    if (offset < 0 || offset + current.offsetWidth > rail.clientWidth)
+      rail.scrollLeft += offset - (rail.clientWidth - current.offsetWidth) / 2;
+  }, [active]);
+  const groups = catalog
+    .map((c) => ({ c, items: filtered.filter((s) => s.category === c.id) }))
+    .filter((g) => g.items.length);
   const success = message === '网站已提交，审核通过后展示。';
   return (
     <div className={market.shell}>
@@ -140,6 +197,7 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
             <>
               <div className={d.categoryRail}>
                 <div
+                  ref={nav}
                   role="group"
                   aria-label={t('网站分类')}
                   className={market.categoryIcons + ' ' + d.categories}
@@ -157,9 +215,30 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
                       <Link
                         key={c?.id || 'all'}
                         shallow
+                        scroll={false}
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey)
+                            return;
+                          search('');
+                          if (target === (c?.id || '') && sub === -1)
+                            requestJump((n) => n + 1);
+                          if (!c)
+                            window.scrollTo({
+                              top: 0,
+                              behavior: window.matchMedia(
+                                '(prefers-reduced-motion: reduce)',
+                              ).matches
+                                ? 'auto'
+                                : 'smooth',
+                            });
+                        }}
                         href={href(c?.id || '')}
-                        aria-current={c === category ? 'page' : undefined}
-                        className={c === category ? market.categoryActive : ''}
+                        aria-current={
+                          (c?.id || '') === active ? 'page' : undefined
+                        }
+                        className={
+                          (c?.id || '') === active ? market.categoryActive : ''
+                        }
                       >
                         <Icon size={22} aria-hidden />
                         <span>
@@ -187,31 +266,12 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
               <div className={d.filters}>
                 <SearchInput
                   value={query}
-                  onChange={search}
+                  onChange={(value) => {
+                    search(value);
+                  }}
                   placeholder={t('搜索网站名称、网址或简介')}
                   aria-label={t('搜索网站名称、网址或简介')}
                 />
-                {category && (
-                  <div className={d.secondary}>
-                    <PillTabs label={t('二级分类')}>
-                      {[undefined, ...category.subs].map((s, i) => (
-                        <PillTab
-                          key={i}
-                          active={sub === i - 1}
-                          onClick={() =>
-                            void router.push(
-                              href(category.id, i - 1),
-                              undefined,
-                              { shallow: true, scroll: false },
-                            )
-                          }
-                        >
-                          {s?.[lang] || t('全部')}
-                        </PillTab>
-                      ))}
-                    </PillTabs>
-                  </div>
-                )}
               </div>
             </>
           )}
@@ -226,25 +286,66 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
               )}
             />
           ) : (
-            <div className={styles.grid}>
-              {filtered.map((s) => (
-                <a
-                  key={s.id}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href={s.url}
-                  title={t('在新窗口打开')}
-                >
-                  <Card className={styles.site}>
-                    <WebsiteIcon url={s.url} logo={s.logo} />
-                    <div>
-                      <strong>{s.name[lang]}</strong>
-                      <p>{s.intro[lang]}</p>
-                    </div>
-                    <ArrowSquareOut size={16} aria-hidden />
-                  </Card>
-                </a>
-              ))}
+            <div className={styles.groups}>
+              {groups.map(({ c, items }) => {
+                const selected = !query && target === c.id ? sub : -1;
+                const shown =
+                  selected < 0
+                    ? items
+                    : items.filter((s) => s.sub === selected);
+                return (
+                  <section
+                    key={c.id}
+                    id={'sites-' + c.id}
+                    data-site-group={c.id}
+                    className={styles.group}
+                  >
+                    <h2>{c.title[lang]}</h2>
+                    {!query && (
+                      <PillTabs label={c.title[lang] + ' · ' + t('二级分类')}>
+                        {[undefined, ...c.subs].map((label, i) => (
+                          <PillTab
+                            key={i}
+                            active={selected === i - 1}
+                            onClick={() =>
+                              void router.push(href(c.id, i - 1), undefined, {
+                                shallow: true,
+                                scroll: false,
+                              })
+                            }
+                          >
+                            {label?.[lang] || t('全部')}
+                          </PillTab>
+                        ))}
+                      </PillTabs>
+                    )}
+                    {!shown.length ? (
+                      <EmptyState compact title={t('没有符合条件的网站')} />
+                    ) : (
+                      <div className={styles.grid}>
+                        {shown.map((s) => (
+                          <a
+                            key={s.id}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            href={s.url}
+                            title={t('在新窗口打开')}
+                          >
+                            <Card className={styles.site}>
+                              <WebsiteIcon url={s.url} logo={s.logo} />
+                              <div>
+                                <strong>{s.name[lang]}</strong>
+                                <p>{s.intro[lang]}</p>
+                              </div>
+                              <ArrowSquareOut size={16} aria-hidden />
+                            </Card>
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
             </div>
           )}
         </div>
