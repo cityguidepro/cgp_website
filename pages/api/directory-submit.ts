@@ -1,3 +1,4 @@
+import { limited } from '@/utils/submission-limit';
 import {
   addReceipt,
   receiptName,
@@ -6,22 +7,6 @@ import {
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 export const config = { api: { bodyParser: { sizeLimit: '4kb' } } };
-const requests = new Map<string, { until: number; count: number }>();
-
-function limited(req: NextApiRequest) {
-  const now = Date.now();
-  const ip = process.env.VERCEL
-    ? String(req.headers['x-vercel-forwarded-for'] || req.socket.remoteAddress)
-    : req.socket.remoteAddress || 'local';
-  const current = requests.get(ip);
-  if (current && current.until > now) return ++current.count > 6;
-  for (const [key, value] of Array.from(requests))
-    if (value.until <= now) requests.delete(key);
-  if (requests.size >= 5000) return true;
-  requests.set(ip, { until: now + 60000, count: 1 });
-  return false;
-}
-
 export default async function submit(
   req: NextApiRequest,
   res: NextApiResponse,

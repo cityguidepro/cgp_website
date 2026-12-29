@@ -1,4 +1,5 @@
 import {
+  Globe,
   AddressBook,
   Article,
   BookOpen,
@@ -24,6 +25,7 @@ export const communityModules = {
       ['/ski-guide', '滑雪指南', Mountains],
       ['/camping-guide', '露营指南', Tent],
       ['/local-service', '本地服务', Wrench],
+      ['/sites', '网址导航', Globe],
       ['/docs', '文档', BookOpen],
     ],
   },

@@ -50,7 +50,7 @@ export function useResponsiveSidebar(enabled: boolean, defaultExpanded = true) {
 export function CommunityFrame({ children }: Props) {
   const { pathname } = useRouter();
   const showCrumbs = breadcrumbPlacement(pathname) === 'frame';
-  const responsive = /^\/(explore|directory|news|commerce-news|pal|market|camping-guide|ski-guide|real-estate|local-service)(\/|$)/.test(pathname);
+  const responsive = /^\/(explore|directory|sites|news|commerce-news|pal|market|camping-guide|ski-guide|real-estate|local-service)(\/|$)/.test(pathname);
   const [expanded, setExpanded] = useResponsiveSidebar(responsive, pathname !== '/[user]');
   const shell = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {

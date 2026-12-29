@@ -1,0 +1,333 @@
+import { useRef, useState } from 'react';
+import type { GetServerSideProps } from 'next';
+import Head from 'next/head';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { useTranslation } from 'next-i18next';
+import { directoryHub } from '@/utils/provider-receipts';
+import { useSidebarExpanded } from '@/components/Dock/Layout';
+import { ArrowSquareOut, Globe } from '@/components/icons';
+import { PillTabs, PillTab } from '@/components/PillTabs';
+import Breadcrumbs from '@/components/Dock/Breadcrumbs';
+import Card from '@/components/Card';
+import Dialog from '@/components/Dialog';
+import Button from '@/components/Button';
+import EmptyState from '@/components/EmptyState';
+import SearchInput from '@/components/SearchInput';
+import {
+  CgpInput as Input,
+  CgpNativeSelect as Select,
+} from '@/shared/cgp/controls';
+import market from '@/components/MarketPage/index.module.scss';
+import d from '@/components/DirectoryPage/index.module.scss';
+import styles from '@/styles/sites.module.scss';
+type Localized = Record<'cn' | 'tc' | 'en', string>;
+type Category = { id: string; title: Localized; subs: Localized[] };
+type Site = {
+  id: number;
+  name: Localized;
+  intro: Localized;
+  url: string;
+  logo: string;
+  category: string;
+  sub: number;
+};
+type Props = { sites: Site[]; catalog: Category[]; unavailable: boolean };
+export const getServerSideProps: GetServerSideProps<Props> = async ({
+  locale,
+  res,
+}) => {
+  const translations = await serverSideTranslations(locale || 'cn', ['common']);
+  res.setHeader('Cache-Control', 'private, no-store');
+  try {
+    const response = await fetch(new URL('/api/sites', directoryHub), {
+      signal: AbortSignal.timeout(8000),
+      redirect: 'error',
+    });
+    if (!response.ok) throw Error();
+    const { sites, catalog } = await response.json();
+    return { props: { ...translations, sites, catalog, unavailable: false } };
+  } catch {
+    res.statusCode = 503;
+    return {
+      props: { ...translations, sites: [], catalog: [], unavailable: true },
+    };
+  }
+};
+export default function Sites({ sites, catalog, unavailable }: Props) {
+  const { t } = useTranslation('common'),
+    router = useRouter(),
+    expanded = useSidebarExpanded();
+  const lang =
+    router.locale === 'en' || router.locale === 'tc' ? router.locale : 'cn';
+  const [query, search] = useState(''),
+    [message, say] = useState(''),
+    [busy, setBusy] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const category = catalog.find((c) => c.id === router.query.category);
+  const sub =
+    category?.subs.findIndex((_, i) => String(i) === router.query.sub) ?? -1;
+  const filtered = sites.filter(
+    (s) =>
+      (!category || category.id === s.category) &&
+      (sub < 0 || s.sub === sub) &&
+      [s.name[lang], s.url, s.intro[lang]]
+        .join(' ')
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
+  const href = (id: string, index = -1) => ({
+    pathname: '/sites',
+    query: id ? { category: id, ...(index >= 0 ? { sub: index } : {}) } : {},
+  });
+  const success = message === '网站已提交，审核通过后展示。';
+  return (
+    <div className={market.shell}>
+      <Head>
+        <title>{t('网址导航')} · CityGuidePro</title>
+        <meta
+          key="description"
+          name="description"
+          content={t('按分类查找加拿大生活、跨境电商和实用工具网站。')}
+        />
+      </Head>
+      <main
+        className={[
+          market.main,
+          d.directory,
+          expanded ? '' : market.mainCollapsed + ' ' + d.collapsed,
+        ].join(' ')}
+      >
+        <div className={'community-content ' + d.content}>
+          <div className={styles.crumbs}>
+            <Breadcrumbs />
+          </div>
+          <header className={d.heading}>
+            <h1>{t('网址导航')}</h1>
+            <p>{t('按分类查找加拿大生活、跨境电商和实用工具网站。')}</p>
+          </header>
+          {!unavailable && (
+            <>
+              <div className={d.categoryRail}>
+                <div
+                  role="group"
+                  aria-label={t('网站分类')}
+                  className={market.categoryIcons + ' ' + d.categories}
+                >
+                  {[undefined, ...catalog].map((c) => {
+                    const count = c
+                      ? sites.filter((s) => s.category === c.id).length
+                      : sites.length;
+                    if (c && !count) return null;
+                    return (
+                      <Link
+                        key={c?.id || 'all'}
+                        shallow
+                        href={href(c?.id || '')}
+                        aria-current={c === category ? 'page' : undefined}
+                        className={c === category ? market.categoryActive : ''}
+                      >
+                        <Globe size={22} aria-hidden />
+                        <span>
+                          {c?.title[lang] || t('全部')}
+                          <span className={d.categoryCount}> ({count})</span>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+                <div className={d.submit}>
+                  <Card className={d.application}>
+                    <Button
+                      fullWidth
+                      onClick={() => {
+                        say('');
+                        dialog.current?.showModal();
+                      }}
+                    >
+                      {t('申请收录网站')}
+                    </Button>
+                  </Card>
+                </div>
+              </div>
+              <div className={d.filters}>
+                <SearchInput
+                  value={query}
+                  onChange={search}
+                  placeholder={t('搜索网站名称、网址或简介')}
+                  aria-label={t('搜索网站名称、网址或简介')}
+                />
+                {category && (
+                  <div className={d.secondary}>
+                    <PillTabs label={t('二级分类')}>
+                      {[undefined, ...category.subs].map((s, i) => (
+                        <PillTab
+                          key={i}
+                          active={sub === i - 1}
+                          onClick={() =>
+                            void router.push(
+                              href(category.id, i - 1),
+                              undefined,
+                              { shallow: true, scroll: false },
+                            )
+                          }
+                        >
+                          {s?.[lang] || t('全部')}
+                        </PillTab>
+                      ))}
+                    </PillTabs>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+          {!filtered.length ? (
+            <EmptyState
+              title={t(
+                unavailable
+                  ? '网站目录暂时不可用'
+                  : sites.length
+                  ? '没有符合条件的网站'
+                  : '暂无收录网站',
+              )}
+            />
+          ) : (
+            <div className={styles.grid}>
+              {filtered.map((s) => (
+                <a
+                  key={s.id}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={s.url}
+                  title={t('在新窗口打开')}
+                >
+                  <Card className={styles.site}>
+                    <span className={d.avatar}>
+                      {s.logo ? (
+                        <img
+                          src={s.logo}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          alt=""
+                          onError={(e) => {
+                            e.currentTarget.hidden = true;
+                          }}
+                        />
+                      ) : (
+                        <Globe size={24} aria-hidden />
+                      )}
+                    </span>
+                    <div>
+                      <strong>{s.name[lang]}</strong>
+                      <p>{s.intro[lang]}</p>
+                    </div>
+                    <ArrowSquareOut size={16} aria-hidden />
+                  </Card>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </main>
+      <Dialog ref={dialog} aria-label={t('推荐网站')}>
+        <form
+          className={styles.form}
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const form = e.currentTarget,
+              f = new FormData(form),
+              [category, sub] = String(f.get('group')).split('/');
+            setBusy(true);
+            say('');
+            try {
+              const r = await fetch('/api/site-submit/', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'x-site-submission': '1',
+                },
+                body: JSON.stringify({
+                  url: f.get('url'),
+                  name: { [lang]: f.get('name') },
+                  intro: { [lang]: f.get('intro') },
+                  category,
+                  sub,
+                  lang,
+                }),
+              });
+              if (r.ok) form.reset();
+              say(
+                r.ok
+                  ? '网站已提交，审核通过后展示。'
+                  : r.status === 409
+                  ? '该网址已收录或正在审核。'
+                  : r.status === 400
+                  ? '请检查网站信息和链接。'
+                  : r.status === 429
+                  ? '提交过于频繁，请稍后再试。'
+                  : '网站目录暂时不可用',
+              );
+            } catch {
+              say('网站目录暂时不可用');
+            } finally {
+              setBusy(false);
+            }
+          }}
+        >
+          <strong>{t('推荐网站')}</strong>
+          {!success && (
+            <>
+              <label>
+                {t('网站名称')}
+                <Input name="name" maxLength={80} required />
+              </label>
+              <label>
+                {t('网站链接')}
+                <Input
+                  name="url"
+                  type="url"
+                  placeholder="https://"
+                  required
+                  maxLength={1024}
+                />
+              </label>
+              <label>
+                {t('网站分类')}
+                <Select
+                  name="group"
+                  required
+                  key={category?.id}
+                  defaultValue={
+                    (category?.id || catalog[0]?.id) + '/' + Math.max(0, sub)
+                  }
+                >
+                  {catalog.map((c) => (
+                    <optgroup key={c.id} label={c.title[lang]}>
+                      {c.subs.map((s, i) => (
+                        <option key={i} value={c.id + '/' + i}>
+                          {s[lang]}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </Select>
+              </label>
+              <label>
+                {t('一句话简介')}
+                <Input name="intro" required maxLength={180} />
+              </label>
+              <Button type="submit" loading={busy} disabled={busy}>
+                {t('提交审核')}
+              </Button>
+            </>
+          )}
+          {message && <p role="status">{t(message)}</p>}
+          <Button type="button" light onClick={() => dialog.current?.close()}>
+            {t('关闭')}
+          </Button>
+        </form>
+      </Dialog>
+    </div>
+  );
+}
