@@ -1,3 +1,4 @@
+@use './sticky-tab-surface' as sticky-tabs;
 @use '../components/Card/surface' as cards;
 .grid {
   display: grid;
@@ -67,7 +68,7 @@
   top: 64px;
   z-index: 3;
   padding-block: var(--space-1);
-  background: var(--color-main-bg);
+  @include sticky-tabs.surface;
   @media (max-width: 1366px) {
     top: calc(var(--dock-header-height, 64px) + 60px);
   }

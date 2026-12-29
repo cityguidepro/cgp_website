@@ -130,7 +130,11 @@ export function CommunitySidebar({
     `/${user?.domain || user?.nickname || 'vincent'}`,
   );
   const currentModule = communityModuleFor(router.pathname);
-  const entries = [...communityModules[currentModule].entries];
+  const moduleEntries = [...communityModules[currentModule].entries];
+  const entries = [
+    ...moduleEntries.filter(([href]) => href !== '/news'),
+    ...moduleEntries.filter(([href]) => href === '/news'),
+  ];
   const nav = hideSidebarEntries
     ? entries.filter(([href]) => href !== '/real-estate' && href !== '/local-service')
     : entries;

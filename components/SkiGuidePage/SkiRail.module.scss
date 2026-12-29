@@ -74,13 +74,18 @@
     grid-auto-columns: calc((100% - 48px) / 4);
   }
 }
-.track[data-two-columns='true'] {
+.track[data-knowledge-grid='true'] {
   grid-template-rows: repeat(3, auto);
   row-gap: var(--space-1);
 }
 @container (min-width:960px) {
-  .track[data-two-columns='true'] {
+  .track[data-knowledge-grid='true'] {
     grid-auto-columns: calc((100% - 16px) / 2);
+  }
+}
+@media (min-width: 1920px) {
+  .track[data-knowledge-grid='true'] {
+    grid-auto-columns: calc((100% - 32px) / 3);
   }
 }
 @media (max-width: 800px) {

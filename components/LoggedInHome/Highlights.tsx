@@ -144,7 +144,7 @@ export function GuideHighlights({ guide, articles }: {
   if (!articles.length) return <Group title={title} href={href}>{null}</Group>;
 
   return (
-    <SkiRail title={title} href={href} twoColumns>
+    <SkiRail title={title} href={href} knowledgeGrid>
       {articles.map((article) => (
         <Link className={`${railStyles.tile} ${styles.guideArticle}`} key={article.href} href={article.href}>
           <strong>{article.title}</strong>

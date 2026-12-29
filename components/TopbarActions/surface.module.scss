@@ -11,5 +11,6 @@
   z-index: -1;
   pointer-events: none;
   content: '';
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: var(--topbar-backdrop, blur(14px));
+  backdrop-filter: var(--topbar-backdrop, blur(14px));
 }

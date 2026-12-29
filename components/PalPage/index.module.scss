@@ -1,3 +1,4 @@
+@use '../../styles/sticky-tab-surface' as sticky-tabs;
 @use '../Card/surface' as cards;
 .shell {
   min-height: 100vh;
@@ -109,7 +110,7 @@
   margin-inline: auto;
   width: min(var(--max-page-width), 100%);
   padding-block: var(--space-3);
-  background: transparent;
+  @include sticky-tabs.surface;
 }
 .list {
   min-width: 0;
@@ -260,7 +261,6 @@
 
 @media (max-width: 1366px) {
   .filters {
-    background: var(--color-main-bg);
     [role='tablist'] { flex-wrap: nowrap; overflow-x: auto; }
     [role='tab'] { flex: none; min-width: 44px; min-height: 44px; }
   }

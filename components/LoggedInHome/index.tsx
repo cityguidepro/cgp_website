@@ -212,7 +212,7 @@ export default function LoggedInHome() {
         <div className="community-content">
           <nav className={styles.modules} aria-label={t('本地生活')}>
             {communityModules.local.entries.filter(([href]) => href !== '/explore').map(([href, label, Icon]) => (
-              <Link key={href} href={href} className={channels.serviceCard}>
+              <Link key={href} href={href} className={channels.serviceCard} data-channel={href.slice(1)}>
                 <span className={channels.serviceIcon}><Icon size={22} aria-hidden /></span>
                 <strong>{t(label)}</strong>
               </Link>
@@ -302,7 +302,7 @@ export default function LoggedInHome() {
                   {discoverColumns.map((column, columnIndex) => (
                     <div className={styles.column} key={columnIndex}>
                       {column.map((post) => (
-                        <PostCard post={post} key={post.id} />
+                        <PostCard flat post={post} key={post.id} />
                       ))}
                     </div>
                   ))}

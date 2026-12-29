@@ -220,7 +220,7 @@ export default function SkiGuidePage({
         </main>
       ) : activeSection !== 'home' ? (
         <main
-          className={`${styles.main} ${styles.mlsMain} ${
+          className={`${styles.main} ${styles.mlsMain} ${activeSection === 'resorts' ? sidebar.resortMain : ''} ${
             sidebarExpanded ? styles.mainExpanded : ''
           }`}
         >

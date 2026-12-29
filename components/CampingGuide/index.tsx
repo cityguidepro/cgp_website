@@ -31,7 +31,6 @@ import {
   MapPin,
   BookOpen,
   ShareNetwork,
-  SlidersHorizontal,
   ArrowRight,
 } from '@/components/icons';
 import DockLayout from '@/components/Dock/Layout';
@@ -300,18 +299,16 @@ function Directory({ camps, home }: { camps: Camp[]; home: boolean }) {
   ];
   return (
     <div className={layout.layout}>
-      <div className={css.mobile}>
-        <CgpButton
-          variant="plain"
-          aria-controls="camp-filters"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          <SlidersHorizontal size={18} />
-          {t(open ? '收起筛选' : '筛选营地')}
-          {count ? ' (' + count + ')' : ''}
-        </CgpButton>
-      </div>
+      <button
+        className={layout.mobile}
+        type="button"
+        aria-controls="camp-filters"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        {t(open ? '收起筛选' : '筛选营地')}
+        {count > 0 && ' · ' + count}
+      </button>
       <section className={layout.panel} id="camp-filters" data-open={open}>
         <header>
           <h2>{t('筛选营地')}</h2>

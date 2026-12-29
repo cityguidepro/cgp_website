@@ -1,3 +1,4 @@
+@use '../../styles/sticky-tab-surface' as sticky-tabs;
 @use '../../styles/secondary-navigation' as secondary;
 @use '../Card/surface' as cards;
 
@@ -47,7 +48,7 @@
   position: sticky;
   top: 64px;
   z-index: 9;
-  background: var(--color-main-bg);
+  @include sticky-tabs.surface;
   flex-wrap: wrap;
   gap: 4px 8px;
   padding: 8px 0;

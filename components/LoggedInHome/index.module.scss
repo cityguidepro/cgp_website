@@ -1,3 +1,4 @@
+@use '../../styles/sticky-tab-surface' as sticky-tabs;
 @use '../Card/surface' as cards;
 .shell {
   min-height: 100vh;
@@ -141,7 +142,12 @@
 }
 
 .feedTabs {
+  position: sticky;
+  top: var(--main-nav-height);
+  z-index: 12;
   margin-top: var(--space-3);
+  padding-block: var(--space-1);
+  @include sticky-tabs.surface;
 }
 
 .feedContent {
@@ -281,6 +287,10 @@
 .flatPost {
   min-width: 0;
   overflow-wrap: anywhere;
+
+  h2 {
+    font-weight: 700;
+  }
 }
 
 .cardContent {
@@ -524,10 +534,21 @@
       width: 44px;
       height: 44px;
       border-radius: 15px;
-      color: var(--color-blue600);
-      background: color-mix(in srgb, currentColor 10%, transparent);
+      color: var(--shortcut-accent, light-dark(#455252, #c4cccc));
+      background: color-mix(in srgb, currentColor 12%, transparent);
     }
   }
+
+  // CGP foundation palette (color-draft.json), using shades 800 and 200.
+  [data-channel='news'] { --shortcut-accent: light-dark(#cc8418, #ffdd99); }
+  [data-channel='pal'] { --shortcut-accent: light-dark(#b8337a, #fab8ff); }
+  [data-channel='market'] { --shortcut-accent: light-dark(#046645, #8bf0ba); }
+  [data-channel='real-estate'] { --shortcut-accent: light-dark(#b8252f, #ffbdc1); }
+  [data-channel='ski-guide'] { --shortcut-accent: light-dark(#05537a, #67e2eb); }
+  [data-channel='camping-guide'] { --shortcut-accent: light-dark(#366625, #a9eba9); }
+  [data-channel='local-service'] { --shortcut-accent: light-dark(#652ea3, #d9adff); }
+  [data-channel='sites'] { --shortcut-accent: light-dark(#006666, #51e0cd); }
+  [data-channel='docs'] { --shortcut-accent: light-dark(#4533b8, #b8b8ff); }
 }
 .digest {
   grid-template-columns: minmax(0,1fr);

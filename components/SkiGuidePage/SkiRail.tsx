@@ -24,14 +24,14 @@ export function SkiRail({
   href,
   children,
   compact = false,
-  twoColumns = false,
+  knowledgeGrid = false,
   mobileTwoColumns = false,
 }: {
   title: string;
   href: string;
   children: ReactNode;
   compact?: boolean;
-  twoColumns?: boolean;
+  knowledgeGrid?: boolean;
   mobileTwoColumns?: boolean;
 }) {
   const { t } = useTranslation('common');
@@ -100,7 +100,7 @@ export function SkiRail({
       <div
         className={css.track}
         data-compact={compact}
-        data-two-columns={twoColumns || undefined}
+        data-knowledge-grid={knowledgeGrid || undefined}
         data-mobile-two-columns={mobileTwoColumns || undefined}
         ref={ref}
         tabIndex={0}

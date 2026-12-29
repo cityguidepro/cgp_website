@@ -1,3 +1,4 @@
+@use '../../styles/sticky-tab-surface' as sticky-tabs;
 .topics {
   margin-bottom: var(--space-2-half);
 }
@@ -70,6 +71,10 @@ $rail-breakpoint: 1004px;
   gap: var(--rail-gap);
   align-items: flex-start;
 }
+.columns[data-page='home'] {
+  max-width: var(--home-max-width);
+}
+
 .rail {
   --rail-enabled: 0;
   display: none;
@@ -190,7 +195,7 @@ $rail-breakpoint: 1004px;
     position: sticky;
     top: var(--main-nav-height);
     z-index: 12;
-    background: var(--color-main-bg);
+    @include sticky-tabs.surface;
     margin-bottom: 12px;
     [role=tablist] { overflow-x: auto; flex-wrap: nowrap; margin: 0; }
     [role=tab] { min-height: 44px; min-width: 44px; }
