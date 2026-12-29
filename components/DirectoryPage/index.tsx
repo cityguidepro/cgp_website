@@ -1,3 +1,4 @@
+import WebsiteIcon from '@/components/WebsiteIcon';
 import Dialog from '@/components/Dialog';
 import { FacebookLogo, InstagramLogo, LinkedinLogo } from '@phosphor-icons/react';
 import {
@@ -113,23 +114,11 @@ function ProviderLinks({ p }: { p: Provider }) {
 }
 
 function ProviderAvatar({ p }: { p: Provider }) {
-  const [failed, setFailed] = useState('');
   return (
-    <span aria-hidden className={styles.avatar}>
-      {p.avatar?.startsWith('https://') && failed !== p.avatar ? (
-        <img
-          src={p.avatar}
-          alt=""
-          width={46}
-          height={46}
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          onError={() => setFailed(p.avatar || '')}
-        />
-      ) : (
-        p.name[0]
-      )}
-    </span>
+    <WebsiteIcon
+      url={p.pending ? undefined : p.website}
+      logo={p.avatar?.startsWith('https://') ? p.avatar : undefined}
+    />
   );
 }
 

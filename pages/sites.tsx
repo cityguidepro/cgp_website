@@ -7,7 +7,24 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useTranslation } from 'next-i18next';
 import { directoryHub } from '@/utils/provider-receipts';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
-import { ArrowSquareOut, Globe } from '@/components/icons';
+import {
+  ArrowSquareOut,
+  Globe,
+  Car,
+  HouseLine,
+  Mountains,
+  ShoppingBag,
+  Storefront,
+  Truck,
+} from '@/components/icons';
+import {
+  Grid2x2,
+  Landmark,
+  Briefcase,
+  Wallet,
+  Sparkles,
+} from '@keyline-icons/react';
+import WebsiteIcon from '@/components/WebsiteIcon';
 import { PillTabs, PillTab } from '@/components/PillTabs';
 import Breadcrumbs from '@/components/Dock/Breadcrumbs';
 import Card from '@/components/Card';
@@ -32,6 +49,18 @@ type Site = {
   logo: string;
   category: string;
   sub: number;
+};
+const categoryIcons = {
+  public: Landmark,
+  home: HouseLine,
+  career: Briefcase,
+  travel: Car,
+  shopping: ShoppingBag,
+  parks: Mountains,
+  trade: Storefront,
+  shipping: Truck,
+  business: Wallet,
+  tools: Sparkles,
 };
 type Props = { sites: Site[]; catalog: Category[]; unavailable: boolean };
 export const getServerSideProps: GetServerSideProps<Props> = async ({
@@ -120,6 +149,10 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
                       ? sites.filter((s) => s.category === c.id).length
                       : sites.length;
                     if (c && !count) return null;
+                    const Icon = c
+                      ? categoryIcons[c.id as keyof typeof categoryIcons] ??
+                        Globe
+                      : Grid2x2;
                     return (
                       <Link
                         key={c?.id || 'all'}
@@ -128,7 +161,7 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
                         aria-current={c === category ? 'page' : undefined}
                         className={c === category ? market.categoryActive : ''}
                       >
-                        <Globe size={22} aria-hidden />
+                        <Icon size={22} aria-hidden />
                         <span>
                           {c?.title[lang] || t('全部')}
                           <span className={d.categoryCount}> ({count})</span>
@@ -203,21 +236,7 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
                   title={t('在新窗口打开')}
                 >
                   <Card className={styles.site}>
-                    <span className={d.avatar}>
-                      {s.logo ? (
-                        <img
-                          src={s.logo}
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          alt=""
-                          onError={(e) => {
-                            e.currentTarget.hidden = true;
-                          }}
-                        />
-                      ) : (
-                        <Globe size={24} aria-hidden />
-                      )}
-                    </span>
+                    <WebsiteIcon url={s.url} logo={s.logo} />
                     <div>
                       <strong>{s.name[lang]}</strong>
                       <p>{s.intro[lang]}</p>
