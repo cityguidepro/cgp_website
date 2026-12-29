@@ -11,15 +11,31 @@ const legacy = new Map([
   ['sasquatch-mountain-resort', 7],
 ]);
 type Highlight = Pick<ResortInfo, 'id' | 'slug' | 'name' | 'nameZh' | 'city' | 'featured' | 'totalTrails' | 'totalLifts' | 'verticalDrop' | 'beginnerPercentage'>;
-export function loadResorts(): Promise<ResortInfo[]>;
+function resortCard(resort: ResortInfo): ResortInfo {
+  return {
+    ...resort,
+    alerts: '',
+    timezone: '',
+    guide: {
+      ...resort.guide,
+      terrain: '',
+      snow: '',
+      weather: '',
+      camera: '',
+    },
+  };
+}
+
+export function loadResorts(view?: 'directory', detail?: string): Promise<ResortInfo[]>;
 export function loadResorts(view: 'highlights'): Promise<Highlight[]>;
-export async function loadResorts(view?: 'highlights'): Promise<Highlight[]> {
+export async function loadResorts(view?: 'highlights' | 'directory', detail?: string): Promise<Highlight[]> {
   const origin =
     process.env.CGP_RESORT_HUB ||
     process.env.CGP_LEARN_HUB ||
     'https://admin.cityguidepro.ca';
   const url = new URL('/api/ski-directory', origin);
   if (view) url.searchParams.set('view', view);
+  if (detail) url.searchParams.set('detail', detail);
   const response = await fetch(url, {
     signal: AbortSignal.timeout(6000),
     redirect: 'error',
@@ -41,17 +57,22 @@ export async function resortProps({
   res.setHeader('Cache-Control', 'private, no-store');
   const translations = serverSideTranslations(locale ?? 'en', ['common']);
   try {
-    const [catalog, i18n] = await Promise.all([loadResorts(), translations]);
-    const id = params?.id;
+    const id = typeof params?.id === 'string' ? params.id : undefined;
+    const demo = process.env.NEXT_PUBLIC_ENABLE_DEMO_CONTENT === 'true' &&
+      /^10[1-6]$/.test(id ?? '');
+    const detail = id && (Array.from(legacy).find(([, legacyId]) => String(legacyId) === id)?.[0] ?? id);
+    const [resorts, i18n] = await Promise.all([
+      demo ? loadResorts() : loadResorts('directory', detail),
+      translations,
+    ]);
+    const catalog = demo ? resorts : resorts.map((resort) =>
+      resort.slug === detail ? resort : resortCard(resort),
+    );
     if (
       id &&
       !catalog.some((r) => r.slug === id || (r.id > 0 && String(r.id) === id))
     ) {
-      if (
-        process.env.NEXT_PUBLIC_ENABLE_DEMO_CONTENT !== 'true' ||
-        !/^10[1-6]$/.test(String(id))
-      )
-        return { notFound: true as const };
+      if (!demo) return { notFound: true as const };
     }
     return { props: { ...i18n, catalog } };
   } catch {

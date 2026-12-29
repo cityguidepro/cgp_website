@@ -11,8 +11,8 @@ export default async function campingHighlights(
   }
   res.setHeader('Cache-Control', 'no-store');
   try {
-    const { camps } = await loadCamping();
-    return res.json(camps.slice(0, 8).map((camp) => {
+    const { camps } = await loadCamping('directory');
+    const highlights = camps.slice(0, 8).map((camp) => {
       const photo = campgroundPhoto(camp) ?? camp;
       return {
         slug: camp.slug,
@@ -23,7 +23,9 @@ export default async function campingHighlights(
         cover: photo.credit ? photo.cover : undefined,
         credit: photo.credit,
       };
-    }));
+    });
+    res.setHeader('CDN-Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
+    return res.json(highlights);
   } catch {
     return res.status(503).json([]);
   }

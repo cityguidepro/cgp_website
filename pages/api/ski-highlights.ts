@@ -9,7 +9,8 @@ export default async function highlights(
   res.setHeader('Cache-Control', 'no-store');
   try {
     if (_req.query.view === 'rails') {
-      const items = recommended(await loadResorts());
+      const items = recommended(await loadResorts('directory'));
+      res.setHeader('CDN-Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
       return res.json(
         items.map(
           ({
@@ -37,6 +38,7 @@ export default async function highlights(
       );
     }
     const resorts = recommended(await loadResorts('highlights')).slice(0, 3);
+    res.setHeader('CDN-Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
     res.json(
       resorts.map(
         ({

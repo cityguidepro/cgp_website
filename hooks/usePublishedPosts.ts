@@ -58,6 +58,7 @@ export default function usePublishedPosts(
         const request = () =>
           article.getArticleList({
             limit,
+            ...(guest && kind === 'home' ? { view: 'home-cards' as const } : {}),
             ...(section ? {news_section:section} : {}),
             content_kind: kind === 'home' || kind === 'news' || kind === 'following' ? 'feed' : kind,
             ...(kind === 'following' ? { following: 1 as const, exclude_rss: 1 as const } : {}),

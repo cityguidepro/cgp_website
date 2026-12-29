@@ -68,6 +68,9 @@ export default async function guideHighlights(req: NextApiRequest, res: NextApiR
   res.setHeader('Cache-Control', 'no-store');
   const locale = typeof req.query.locale === 'string' ? req.query.locale : 'cn';
   const [ski, camping] = await Promise.allSettled([skiArticles(locale), campingArticles(locale)]);
+  if (ski.status === 'fulfilled' && camping.status === 'fulfilled') {
+    res.setHeader('CDN-Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
+  }
   return res.json({
     ski: ski.status === 'fulfilled' ? ski.value : [],
     camping: camping.status === 'fulfilled' ? camping.value : [],

@@ -1,4 +1,4 @@
-import type { GetServerSideProps } from 'next';
+import type { GetStaticProps } from 'next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import LoggedInHome from '@/components/LoggedInHome';
 
@@ -8,7 +8,7 @@ export default function Explore() {
   return <LoggedInHome />;
 }
 
-export const getServerSideProps: GetServerSideProps<Props> = async ({
+export const getStaticProps: GetStaticProps<Props> = async ({
   locale,
 }) => ({
   props: {

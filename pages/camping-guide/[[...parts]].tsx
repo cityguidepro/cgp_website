@@ -19,7 +19,23 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
     return { notFound: true };
   const i18n = await serverSideTranslations(locale || 'cn', ['common']);
   try {
-    const data = await loadCamping();
+    const [page, slug, article] = parts;
+    const directory = page === 'campgrounds';
+    const data = await loadCamping(directory ? 'directory' : undefined, directory ? slug : undefined);
+    if (directory) {
+      data.overview = null;
+      data.camps = data.camps.map((camp) => {
+        if (camp.slug === slug) return camp;
+        const { access, zones, fees, season, facilities, rules, reservations, ...card } = camp;
+        return card;
+      });
+      data.sections = slug ? data.sections.flatMap((section) => {
+        const articles = section.articles
+          .filter((post) => post.relatedCamp?.slug === slug)
+          .map((post) => ({ ...post, content: { root: { type: 'root' } } }));
+        return articles.length ? [{ ...section, articles }] : [];
+      }) : [];
+    }
     // Match the exact CMS copy so an edit never displays a stale translation.
     const copy: Record<string, string> =
       locale === 'en'
@@ -78,7 +94,6 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
         }
       }
     }
-    const [page, slug, article] = parts;
     if (
       page === 'campgrounds' &&
       slug &&
