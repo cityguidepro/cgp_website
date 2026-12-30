@@ -23,7 +23,7 @@ function uniqueNews(rows: API.TArticle[]) {
       return true;
     }
     url.hash = '';
-    for (const name of [...url.searchParams.keys()]) {
+    for (const name of Array.from(url.searchParams.keys())) {
       if (/^(utm_[a-z_]+|fbclid|gclid)$/i.test(name)) url.searchParams.delete(name);
     }
     const key = url.href;
