@@ -3,7 +3,8 @@
 .shell { @include channel.page; --dock-header-height: var(--main-nav-height); min-height: 100vh; background: var(--color-main-bg); color: var(--color-gray800); }
 .topbar { position: fixed; z-index: 20; inset: 0 0 auto; height: var(--dock-header-height); padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
 .shell {
-  --topbar-background: var(--color-main-bg);
+  --topbar-background: transparent;
+  --topbar-divider: transparent;
   --topbar-backdrop: none;
 }
 
@@ -15,6 +16,7 @@
   --sticky-tab-background: color-mix(in srgb, var(--color-main-bg) 72%, transparent);
   --sticky-tab-backdrop: var(--topbar-backdrop);
   --topbar-background: color-mix(in srgb, var(--color-main-bg) 84%, transparent);
+  --topbar-divider: var(--color-divider);
   --topbar-backdrop: blur(14px);
 }
 .sidebar { position: fixed; z-index: 10; top: var(--main-nav-height); bottom: 0; left: 0; width: var(--sidebar-expanded); padding: var(--space-2); display: flex; flex-direction: column; border-right: 1px solid var(--color-gray200); background: var(--color-main-bg); transition: width .2s ease; }
