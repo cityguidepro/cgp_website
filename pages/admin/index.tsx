@@ -24,6 +24,7 @@ type View =
   | 'overview'
   | 'users'
   | 'posts'
+  | 'learning'
   | 'properties'
   | 'industry'
   | 'comments'

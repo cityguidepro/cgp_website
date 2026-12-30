@@ -61,23 +61,29 @@ export const loadReader =
     let sections: Section[] = published.sections;
     let entries: Doc[] = published.documents;
     if (hub) {
-      const res = await fetch(
-        new URL(
-          knowledge
-            ? '/api/cgp-knowledge/published'
-            : '/api/cgp-documents/published',
-          hub,
-        ),
-        {
-          signal: AbortSignal.timeout(10000),
-          redirect: 'error',
-        },
-      );
-      // Throw on upstream failure so ISR retains the last successful page.
-      if (!res.ok) throw new Error('Content Hub unavailable: ' + res.status);
-      const feed = await res.json();
-      if (!Array.isArray(feed.documents))
-        throw new Error('Invalid CGP document feed');
+      let feed: { documents?: Doc[]; sections?: Section[] } | null = null;
+      try {
+        const res = await fetch(
+          new URL(
+            knowledge
+              ? '/api/cgp-knowledge/published'
+              : '/api/cgp-documents/published',
+            hub,
+          ),
+          {
+            signal: AbortSignal.timeout(10000),
+            redirect: 'error',
+          },
+        );
+        if (!res.ok) throw new Error('Content Hub unavailable: ' + res.status);
+        feed = await res.json();
+      } catch (error) {
+        if (!knowledge) throw error;
+        // Knowledge pages have a checked repository snapshot for build-time fallback.
+        feed = null;
+      }
+      if (!feed) feed = { documents: published.documents, sections: published.sections };
+      if (!Array.isArray(feed.documents)) throw new Error('Invalid CGP document feed');
       if (feed.sections !== undefined) {
         if (!Array.isArray(feed.sections))
           throw new Error('Invalid directories');
