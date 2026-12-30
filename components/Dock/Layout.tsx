@@ -57,7 +57,7 @@ export function CommunityFrame({ children }: Props) {
   const channel = pathname === '/dock/publications/edit' ? 'explore' : channelEntry?.[0].slice(1);
   const { t } = useTranslation('common');
   const responsive = /^\/(explore|directory|sites|tools|demands|news|commerce-news|pal|market|camping-guide|ski-guide|real-estate|local-service)(\/|$)/.test(pathname);
-  const [expanded, setExpanded] = useResponsiveSidebar(responsive, pathname !== '/[user]');
+  const [expanded, setExpanded] = useResponsiveSidebar(responsive, pathname !== '/[user]' && !pathname.startsWith('/post/'));
   const shell = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     const update = () => shell.current?.toggleAttribute('data-scrolled', window.scrollY > 0);
@@ -160,7 +160,7 @@ export function CommunitySidebar({
             href={href}
             key={label}
             aria-label={t(label)}
-            title={expanded ? undefined : t(label)}
+
             className={
               isCommunityEntryActive(router.pathname, href) && router.pathname !== '/demands/create'
                 ? styles.active
@@ -182,7 +182,7 @@ export function CommunitySidebar({
           <span>{t('创建帖子')}</span>
         </Link>
         {currentModule === 'local' && (
-          <Link href="/import/xiaohongshu/" aria-label={t('xhsNav')} title={t('xhsNav')}
+          <Link href="/import/xiaohongshu/" aria-label={t('xhsNav')}
             className={router.pathname.startsWith('/import/') ? styles.active : undefined}>
             <Tray size={22} />
             <span>{t('xhsNav')}</span>

@@ -110,3 +110,20 @@
   --control-accent: var(--channel-accent, var(--color-blue600));
   @include sticky-tabs.surface;
 }
+
+.collapsed a[aria-label] { position: relative; }
+.collapsed a[aria-label]:is(:hover,:focus-visible)::after {
+  content: attr(aria-label);
+  position: absolute;
+  z-index: 12;
+  left: calc(100% + var(--space-2));
+  top: 50%;
+  transform: translateY(-50%);
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-main-bg);
+  background: var(--color-gray800);
+  border-radius: 6px;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  pointer-events: none;
+}

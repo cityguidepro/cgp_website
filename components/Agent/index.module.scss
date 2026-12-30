@@ -161,6 +161,7 @@
 .identityTitle,
 .identityActions {
   display: flex;
+  flex-direction: column;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1);
