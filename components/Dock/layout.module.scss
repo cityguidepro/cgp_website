@@ -3,6 +3,7 @@
 .shell { @include channel.page; --dock-header-height: var(--main-nav-height); min-height: 100vh; background: var(--color-main-bg); color: var(--color-gray800); }
 .topbar { position: fixed; z-index: 20; inset: 0 0 auto; height: var(--dock-header-height); padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
 .shell {
+  --sidebar-background: color-mix(in srgb, var(--color-main-bg) 48%, transparent);
   --topbar-background: transparent;
   --topbar-divider: transparent;
   --topbar-backdrop: none;
@@ -13,13 +14,14 @@
 }
 
 .shell[data-scrolled] {
+  --sidebar-background: color-mix(in srgb, var(--color-main-bg) 72%, transparent);
   --sticky-tab-background: color-mix(in srgb, var(--color-main-bg) 72%, transparent);
   --sticky-tab-backdrop: var(--topbar-backdrop);
   --topbar-background: color-mix(in srgb, var(--color-main-bg) 84%, transparent);
   --topbar-divider: var(--color-divider);
   --topbar-backdrop: blur(14px);
 }
-.sidebar { position: fixed; z-index: 10; top: var(--main-nav-height); bottom: 0; left: 0; width: var(--sidebar-expanded); padding: var(--space-2); display: flex; flex-direction: column; border-right: 1px solid var(--color-gray200); background: color-mix(in srgb, var(--color-main-bg) 72%, transparent); transition: width .2s ease; }
+.sidebar { position: fixed; z-index: 10; top: var(--main-nav-height); bottom: 0; left: 0; width: var(--sidebar-expanded); padding: var(--space-2); display: flex; flex-direction: column; border-right: 1px solid var(--color-gray200); background: var(--sidebar-background); transition: width .2s ease, background-color var(--duration-ui) ease; }
 .sidebar nav, .sidebarActions { display: flex; flex-direction: column; gap: 2px; }
 .sidebarActions { border-top: 1px solid var(--color-divider); margin-top: var(--space-1); padding-top: var(--space-1); }
 .sidebar a { min-height: 40px; padding: var(--space-1); display: flex; align-items: center; gap: var(--space-1); border-radius: 4px; color: var(--color-gray600); font-size: var(--text-lg); font-weight: 600; white-space: nowrap; }
