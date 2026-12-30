@@ -234,6 +234,7 @@ export default function Admin({ authenticated }: Props) {
   const nav = [
     ['overview', '数据概览', <ChartLineUp key="overview" />],
     ['users', '用户管理', <UsersThree key="users" />],
+    ['learning', '学习资料', <Article key="learning" />],
     ['posts', '帖子管理', <Article key="posts" />],
     ['properties', '房源管理', <Buildings key="properties" />],
     ['industry', '地产行业', <Article key="industry" />],
