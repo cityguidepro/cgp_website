@@ -26,7 +26,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
     nickname: '',
     password: '',
   });
-  const [register, setRegister] = useState({ nickname: '', password: '' });
+  const [register, setRegister] = useState({ nickname: '', email: '', password: '' });
   const [formError, setFormError] = useState('');
   const customClassName = classnames(
     styles.card,
@@ -79,8 +79,13 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
         setFormError('密码至少需要 8 个字符');
         return;
       }
+      if (!/^\S+@\S+\.\S+$/.test(register.email.trim())) {
+        setFormError('请输入有效邮箱');
+        return;
+      }
       const registration = await user.register({
         nickname: register.nickname.trim(),
+        email: register.email.trim(),
         password: register.password,
       });
       if (registration.code !== 0) {
@@ -116,7 +121,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
   const handleInputChange = (
     e: React.FormEvent<HTMLInputElement>,
     category: 'login' | 'register',
-    key: 'nickname' | 'password',
+    key: 'nickname' | 'email' | 'password',
   ) => {
     const { value } = e.currentTarget;
     if (category === 'login') {
@@ -266,6 +271,20 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
                       handleInputChange(e, 'register', 'nickname')
                     }
                     defaultValue={register.nickname}
+                  />
+                </li>
+                <li>
+                  <label htmlFor="email">{t('邮箱')}</label>
+                  <CgpInput
+                    type="email"
+                    placeholder={t('邮箱')}
+                    id="email"
+                    required
+                    autoComplete="email"
+                    onChange={(e) =>
+                      handleInputChange(e, 'register', 'email')
+                    }
+                    defaultValue={register.email}
                   />
                 </li>
                 <li>

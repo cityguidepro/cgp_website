@@ -28,6 +28,7 @@ export const communityModules = {
       ['/local-service', '本地服务', Wrench],
       ['/sites', '网址导航', Globe],
       ['/docs', '文档', BookOpen],
+      ['/learning', '学习资料', BookOpen],
     ],
   },
   commerce: {

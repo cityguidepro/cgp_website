@@ -10,6 +10,7 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   href?: string;
   target?: React.HTMLAttributeAnchorTarget;
   rel?: string;
+  download?: boolean | string;
   filled?: boolean;
   loading?: boolean;
   noBorder?: boolean;
@@ -29,6 +30,7 @@ const Button: React.FC<Props> = ({
   href,
   target,
   rel,
+  download,
   filled,
   loading,
   noBorder,
@@ -59,7 +61,7 @@ const Button: React.FC<Props> = ({
     '--button-border': border || undefined,
   } as React.CSSProperties;
   const content = inlineAction ? children : <span className={styles.box}>{loading && <span className={styles.spinner} aria-hidden="true" />}{children}</span>;
-  if (href) return <Link href={href} target={target} rel={rel} className={customClassName} style={style}>{content}</Link>;
+  if (href) return <Link href={href} target={target} rel={rel} download={download} className={customClassName} style={style}>{content}</Link>;
   if (filled && !inlineAction && !danger && !light && !bg && !color && !border) {
     const native = { ...props, type: props.type ?? 'submit', disabled: props.disabled || loading };
     return <StandardButton {...native} aria-busy={loading || undefined}

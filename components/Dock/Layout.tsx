@@ -56,7 +56,7 @@ export function CommunityFrame({ children }: Props) {
   );
   const channel = pathname === '/dock/publications/edit' ? 'explore' : channelEntry?.[0].slice(1);
   const { t } = useTranslation('common');
-  const responsive = /^\/(explore|directory|sites|tools|demands|news|commerce-news|pal|market|camping-guide|ski-guide|real-estate|local-service)(\/|$)/.test(pathname);
+  const responsive = /^\/(explore|directory|sites|tools|learning|demands|news|commerce-news|pal|market|camping-guide|ski-guide|real-estate|local-service)(\/|$)/.test(pathname);
   const [expanded, setExpanded] = useResponsiveSidebar(responsive, pathname !== '/[user]' && !pathname.startsWith('/post/'));
   const shell = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {

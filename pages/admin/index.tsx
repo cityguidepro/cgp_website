@@ -654,7 +654,11 @@ export default function Admin({ authenticated }: Props) {
                             <br />/{u.domain || '-'} ·{' '}
                             {u.email || u.mobile || '-'}
                           </td>
-                          <td>{u.user_status === 1 ? '正常' : '停用'}</td>
+                          <td>
+                            {u.email ? '邮箱已填写' : '未填写邮箱'}
+                            <br />
+                            {u.user_status === 1 ? '正常' : '停用'}
+                          </td>
                           <td>
                             <button
                               className={styles.tableAction}

@@ -90,7 +90,7 @@ export default function CreatePost({ demand = false }: { demand?: boolean }) {
                   ? '授权有效期为 15 分钟。'
                   : user
                     ? t(demand ? '发布后会显示在跨境电商发需求频道。' : '内容会保存到 CityGuidePro 后端，并显示在 Explore 信息流中。')
-                    : t('免注册发布，提交后请保存管理密码。')}
+                    : t('免注册发布，提交后请保存管理密码。') + ' ' + t('登录后可长期管理帖子。')}
           </p>
         </div>
 
