@@ -59,8 +59,8 @@ export default function TopbarActions({
     void router.push(router.asPath, undefined, { locale });
   };
 
-  const module = communityModuleFor(router.pathname);
-  const mobileLinks = communityModules[module].entries;
+  const currentModule = communityModuleFor(router.pathname);
+  const mobileLinks = communityModules[currentModule].entries;
   const toolCopy = router.locale === 'tc' || router.locale === 'en'
     ? toolTranslations[router.locale]
     : toolTranslations.cn;
@@ -110,7 +110,7 @@ export default function TopbarActions({
                 </div>
               );
             })}
-            {module === 'commerce' && (
+            {currentModule === 'commerce' && (
               <Link href="/demands/create" onClick={() => setMobileNavOpen(false)}
                 aria-current={router.pathname === '/demands/create' ? 'page' : undefined}>
                 {t('创建帖子')}
