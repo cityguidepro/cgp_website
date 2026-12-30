@@ -194,7 +194,11 @@ export default function LoggedInHome() {
         });
       });
     }
-    posts.forEach((post, index) => columns[index % columns.length].push(post));
+    const unique = new Map<string, DemoPost>();
+    for (const post of posts) {
+      if (!post.rssSource && !unique.has(post.id)) unique.set(post.id, post);
+    }
+    Array.from(unique.values()).forEach((post, index) => columns[index % columns.length].push(post));
     return columns;
   }, [serverPosts, localPosts, columnCount]);
   const grid = columnCount === 5 ? 'grid-cols-5' : columnCount === 3 ? 'grid-cols-3' : 'grid-cols-2';

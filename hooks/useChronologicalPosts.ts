@@ -35,7 +35,9 @@ export function useChronologicalPosts(
       try {
         const response = await article.getArticleList({
           limit,
-          ...(domain ? { author_domain: domain } : {}),
+          ...(domain
+            ? { author_domain: domain }
+            : { content_kind: 'feed', news_section: 'local', exclude_rss: 1 }),
           ...(before ? { before_id: before } : {}),
         });
         if (!active) return;
@@ -43,7 +45,7 @@ export function useChronologicalPosts(
         const rows = response.data.article_list;
         const batch = rows
           .filter(
-            (row) => userId === undefined || Number(row.user_id) === userId,
+            (row) => (domain || !row.rss_source_url) && (userId === undefined || Number(row.user_id) === userId),
           )
           .map((row) => localizedArticleToDemoPost(row, locale))
           .filter((post) => {
@@ -51,8 +53,9 @@ export function useChronologicalPosts(
             seen.add(post.id);
             return true;
           });
-        before = Number(rows[rows.length - 1]?.id);
-        done = rows.length < limit || !before || !batch.length;
+        const nextBefore = Number(rows[rows.length - 1]?.id);
+        done = rows.length < limit || !nextBefore || nextBefore === before;
+        before = nextBefore;
         setPosts((old) => old.concat(batch));
         setMore(!done);
       } catch {

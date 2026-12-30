@@ -11,6 +11,37 @@ import { isLogin } from '@util';
 const pending = new Map<string, ReturnType<typeof article.getArticleList>>();
 const recent = new Map<string, { posts: DemoPost[]; updated: number }>();
 
+function uniqueNews(rows: API.TArticle[]) {
+  const urls = new Set<string>();
+  const stories = new Map<string, number[]>();
+  return rows.filter((row) => {
+    if (!row.rss_source_url) return true;
+    let url: URL;
+    try {
+      url = new URL(row.rss_source_url);
+    } catch {
+      return true;
+    }
+    url.hash = '';
+    for (const name of [...url.searchParams.keys()]) {
+      if (/^(utm_[a-z_]+|fbclid|gclid)$/i.test(name)) url.searchParams.delete(name);
+    }
+    const key = url.href;
+    if (urls.has(key)) return false;
+    urls.add(key);
+
+    const host = url.hostname.replace(/^www[.]/, '');
+    if (!['delta-optimist.com', 'richmond-news.com', 'biv.com'].includes(host)) return true;
+    const slug = url.pathname.match(/\/([a-z0-9][a-z0-9-]+)-[0-9]{6,}\/?$/i)?.[1]?.toLowerCase();
+    const time = Number(row.rss_original_time);
+    if (!slug || !time) return true;
+    const previous = stories.get(slug) ?? [];
+    if (previous.some((stamp) => Math.abs(time - stamp) <= 3 * 86400)) return false;
+    stories.set(slug, [...previous, time]);
+    return true;
+  });
+}
+
 export default function usePublishedPosts(
   kind: 'post' | 'demand' | 'pal' | 'feed' | 'news' | 'home' | 'market' | 'property' | 'following',
   limit: number,
@@ -35,7 +66,7 @@ export default function usePublishedPosts(
       setLoading(false);
       return;
     }
-    const storageKey = 'cgp:public-list:v2:' + key;
+    const storageKey = 'cgp:public-list:v3:' + key;
     const persist = kind !== 'following' && !keyword && !topicId;
     const cached = guest && kind !== "following" && recent.get(key);
     if (cached && Date.now() - cached.updated < 30000) {
@@ -81,12 +112,14 @@ export default function usePublishedPosts(
           setFailed(true);
           return;
         }
-        const next = response.data.article_list
+        const rows = response.data.article_list
           .filter((item) => kind !== 'demand' || item.content_kind === 'demand')
-          .filter((item) => kind !== 'home' || !item.rss_source_url)
+          .filter((item) => (kind !== 'home' && kind !== 'following') || !item.rss_source_url)
           // Older API versions return synced publishers under their reserved domain.
           .filter((item) => kind !== 'news' || item.author_type !== 'official' ||
-            !redNoteId(item.author_domain))
+            !redNoteId(item.author_domain));
+        const isNews = kind === 'news' || (kind === 'feed' && section === 'commerce');
+        const next = (isNews ? uniqueNews(rows) : rows)
           .map((row) => localizedArticleToDemoPost(row, router.locale));
         if (guest && kind !== "following" && !keyword && !isLogin()) {
           recent.set(key, { posts: next, updated: Date.now() });
