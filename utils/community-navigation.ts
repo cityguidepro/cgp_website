@@ -11,6 +11,7 @@ import {
   HouseLine,
   ShoppingBag,
   Wrench,
+  ChatCircle,
 } from '@/components/icons';
 
 export const communityModules = {
@@ -35,6 +36,8 @@ export const communityModules = {
       ['/commerce-news', '资讯', Article],
       ['/directory', '服务商目录', AddressBook],
       ['/knowledge', '知识中心', Books],
+      ['/tools', '实用工具', Wrench],
+      ['/demands', '发需求', ChatCircle],
     ],
   },
 } as const;

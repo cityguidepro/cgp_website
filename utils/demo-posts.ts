@@ -5,7 +5,7 @@ export type DemoPost = {
   type: DemoPostType;
   image?: string;
   mediaType?: 'image' | 'video';
-  publicationKind?: 'post' | 'pal' | 'market' | 'property' | 'industry';
+  publicationKind?: 'post' | 'demand' | 'pal' | 'market' | 'property' | 'industry';
   primaryCategory?: string;
   secondaryCategory?: string;
   media?: { url: string; type: 'image' | 'video' }[];

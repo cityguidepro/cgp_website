@@ -1,0 +1,6 @@
+{
+  "exportFormat": "下载格式",
+  "download": "下载结果",
+  "exporting": "正在生成…",
+  "exportError": "下载失败，请重试或复制结果。"
+}

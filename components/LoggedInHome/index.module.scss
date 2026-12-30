@@ -1,8 +1,9 @@
+@use '../../styles/channel-palette' as channel;
 @use '../../styles/sticky-tab-surface' as sticky-tabs;
 @use '../Card/surface' as cards;
 .shell {
   min-height: 100vh;
-  background: var(--color-main-bg);
+  background: var(--channel-shell-background, var(--color-main-bg));
   color: var(--color-gray800);
 }
 
@@ -515,6 +516,8 @@
   overflow-x: auto;
   scroll-snap-type: x proximity;
   > a, > button {
+    --channel-accent: initial;
+    @include channel.accents;
     scroll-snap-align: start;
     display: flex;
     flex-direction: column;
@@ -523,32 +526,37 @@
     min-width: 0;
     padding: 2px 0;
     border: 0;
+    border-radius: var(--radius-md);
     background: transparent;
     color: inherit;
     box-shadow: none;
     text-align: center;
     font: inherit;
+    transition: background-color var(--duration-ui) ease, color var(--duration-ui) ease;
+    @media (hover: hover) {
+      &:hover {
+        color: var(--channel-accent, var(--color-main-text));
+        background: color-mix(in srgb, currentColor 8%, transparent);
+      }
+    }
+    &:focus-visible {
+      color: var(--channel-accent, var(--color-main-text));
+      background: color-mix(in srgb, currentColor 8%, transparent);
+      outline: 2px solid currentColor;
+      outline-offset: -2px;
+    }
     &:active { opacity: .68; }
     strong { margin: 0; font-size: 13px; font-weight: 500; line-height: 1.3; }
     span {
       width: 44px;
       height: 44px;
       border-radius: 15px;
-      color: var(--shortcut-accent, light-dark(#455252, #c4cccc));
+      color: var(--channel-accent, light-dark(#455252, #c4cccc));
       background: color-mix(in srgb, currentColor 12%, transparent);
     }
   }
 
   // CGP foundation palette (color-draft.json), using shades 800 and 200.
-  [data-channel='news'] { --shortcut-accent: light-dark(#cc8418, #ffdd99); }
-  [data-channel='pal'] { --shortcut-accent: light-dark(#b8337a, #fab8ff); }
-  [data-channel='market'] { --shortcut-accent: light-dark(#046645, #8bf0ba); }
-  [data-channel='real-estate'] { --shortcut-accent: light-dark(#b8252f, #ffbdc1); }
-  [data-channel='ski-guide'] { --shortcut-accent: light-dark(#05537a, #67e2eb); }
-  [data-channel='camping-guide'] { --shortcut-accent: light-dark(#366625, #a9eba9); }
-  [data-channel='local-service'] { --shortcut-accent: light-dark(#652ea3, #d9adff); }
-  [data-channel='sites'] { --shortcut-accent: light-dark(#006666, #51e0cd); }
-  [data-channel='docs'] { --shortcut-accent: light-dark(#4533b8, #b8b8ff); }
 }
 .digest {
   grid-template-columns: minmax(0,1fr);

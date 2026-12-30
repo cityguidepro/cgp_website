@@ -1,6 +1,9 @@
 export const PAL_THEMES = ['咖啡', '电影', '运动', '露营'] as const;
 export type PalTheme = (typeof PAL_THEMES)[number];
 
+export const DEMAND_THEMES = ['商家需求', '服务供给', '商业合作', '招聘与项目'] as const;
+export type DemandTheme = (typeof DEMAND_THEMES)[number];
+
 export const MARKET_CATEGORIES = {
   汽车: ['轿车', 'SUV', '卡车', '摩托车', '自行车', '汽车配件'],
   家具: ['沙发', '桌椅', '床具床垫', '柜架收纳', '户外家具', '家居饰品'],

@@ -1,0 +1,32 @@
+{
+  "title": "Tools",
+  "summary": "Prepare a trial shipment for Canadian fulfillment and review warehouse quotes and package specifications.",
+  "calculators": "Calculators and conversions",
+  "resources": "Templates and checklists",
+  "items": {
+    "fba-relabel": {
+      "title": "FBA Relabeling Estimate",
+      "summary": "Break down relabeling, receiving, and dispatch fees for a shipment."
+    },
+    "volumetric-weight": {
+      "title": "Volumetric Weight",
+      "summary": "Compare package volume, actual weight, and chargeable weight by carton size."
+    },
+    "storage-cost": {
+      "title": "Storage Cost",
+      "summary": "Estimate warehouse rent for fixed inventory with a daily rate."
+    },
+    "unit-converter": {
+      "title": "Unit Converter",
+      "summary": "Convert dimensions and weights between metric and imperial units."
+    },
+    "warehouse-inquiry": {
+      "title": "Warehouse Inquiry Template",
+      "summary": "Prepare a quote request for a home-based warehouse."
+    },
+    "trial-checklist": {
+      "title": "Trial Shipment Checklist",
+      "summary": "Review storage, relabeling, and delivery requirements before dispatch."
+    }
+  }
+}

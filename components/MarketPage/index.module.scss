@@ -1,7 +1,7 @@
 @use '../Card/surface' as cards;
 .shell {
   min-height: 100vh;
-  background: var(--color-main-bg);
+  background: var(--channel-shell-background, var(--color-main-bg));
   color: var(--color-gray800);
 }
 .topbar {
@@ -129,8 +129,8 @@
 }
 .categoryIcons button:hover { background: var(--color-main-content-bg); }
 .categoryIcons button.categoryActive {
-  color: #ef3f28;
-  background: var(--color-main-content-bg);
+  color: var(--channel-accent, var(--control-accent));
+  background: var(--channel-selected-background, var(--color-main-content-bg));
 }
 .filters {
   width: min(var(--max-page-width), 100%);

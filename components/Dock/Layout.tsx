@@ -50,7 +50,13 @@ export function useResponsiveSidebar(enabled: boolean, defaultExpanded = true) {
 export function CommunityFrame({ children }: Props) {
   const { pathname } = useRouter();
   const showCrumbs = breadcrumbPlacement(pathname) === 'frame';
-  const responsive = /^\/(explore|directory|sites|news|commerce-news|pal|market|camping-guide|ski-guide|real-estate|local-service)(\/|$)/.test(pathname);
+  const channelEntries = [...communityModules[communityModuleFor(pathname)].entries];
+  const channelEntry = channelEntries.find(([href]) =>
+    isCommunityEntryActive(pathname, href),
+  );
+  const channel = pathname === '/dock/publications/edit' ? 'explore' : channelEntry?.[0].slice(1);
+  const { t } = useTranslation('common');
+  const responsive = /^\/(explore|directory|sites|tools|demands|news|commerce-news|pal|market|camping-guide|ski-guide|real-estate|local-service)(\/|$)/.test(pathname);
   const [expanded, setExpanded] = useResponsiveSidebar(responsive, pathname !== '/[user]');
   const shell = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
@@ -61,7 +67,12 @@ export function CommunityFrame({ children }: Props) {
   }, []);
 
   return (
-    <div ref={shell} className={styles.shell}>
+    <div
+      ref={shell}
+      className={styles.shell}
+      data-channel={channel}
+      data-home={pathname === '/explore' ? '' : undefined}
+    >
       <TopbarSurface className={styles.topbar}>
         <CommunityTopbarStart />
         <TopbarActions />
@@ -72,7 +83,10 @@ export function CommunityFrame({ children }: Props) {
       />
       {showCrumbs && (
         <div className={expanded ? styles.trail : styles.trailCollapsed}>
-          <Breadcrumbs />
+          <Breadcrumbs
+            title={pathname === '/demands/create' ? t('发布需求') : undefined}
+            root={pathname === '/demands/create' ? { href: '/commerce-news', label: 'Global Trade' } : undefined}
+          />
         </div>
       )}
       <Sidebar.Provider value={expanded}>{children}</Sidebar.Provider>
@@ -148,7 +162,7 @@ export function CommunitySidebar({
             aria-label={t(label)}
             title={expanded ? undefined : t(label)}
             className={
-              isCommunityEntryActive(router.pathname, href)
+              isCommunityEntryActive(router.pathname, href) && router.pathname !== '/demands/create'
                 ? styles.active
                 : ''
             }
@@ -158,21 +172,23 @@ export function CommunitySidebar({
           </Link>
         ))}
       </nav>
-      {currentModule === 'local' && <Link
-        aria-label={t('创建帖子')}
-        href="/dock/publications/edit"
-        className={styles.create}
-      >
-        <PlusCircle size={22} />
-        <span>{t('创建帖子')}</span>
-      </Link>}
-      {currentModule === 'local' && (
-        <Link href="/import/xiaohongshu/" aria-label={t('xhsNav')} title={t('xhsNav')}
-          className={router.pathname.startsWith('/import/') ? styles.active : undefined}>
-          <Tray size={22} />
-          <span>{t('xhsNav')}</span>
+      <div className={styles.sidebarActions}>
+        <Link
+          aria-label={t('创建帖子')}
+          href={currentModule === 'commerce' ? '/demands/create' : '/dock/publications/edit'}
+          className={router.pathname === '/demands/create' || router.pathname === '/dock/publications/edit' ? styles.active : undefined}
+        >
+          <PlusCircle size={22} />
+          <span>{t('创建帖子')}</span>
         </Link>
-      )}
+        {currentModule === 'local' && (
+          <Link href="/import/xiaohongshu/" aria-label={t('xhsNav')} title={t('xhsNav')}
+            className={router.pathname.startsWith('/import/') ? styles.active : undefined}>
+            <Tray size={22} />
+            <span>{t('xhsNav')}</span>
+          </Link>
+        )}
+      </div>
       {!hideSidebarEntries && (
         <nav className={styles.accountNav}>
           <Link

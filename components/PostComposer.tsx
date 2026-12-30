@@ -1,4 +1,5 @@
 'use client';
+import { PillTab, PillTabs } from '@/components/PillTabs';
 import { CgpChoiceInput, CgpInput, CgpNativeSelect, CgpTextarea } from '@/shared/cgp/controls';
 import {
   useState,
@@ -10,6 +11,8 @@ import {
   MARKET_CATEGORIES,
   MARKET_PRIMARY_CATEGORIES,
   PAL_THEMES,
+  DEMAND_THEMES,
+  type DemandTheme,
   type MarketPrimaryCategory,
   type PalTheme,
 } from '../utils/content-taxonomy';
@@ -25,12 +28,13 @@ function parseTags(value: string) {
 }
 
 export type PublicationKind =
-  'industry' | 'post' | 'pal' | 'market' | 'property';
+  'industry' | 'post' | 'demand' | 'pal' | 'market' | 'property';
 
 export const publicationTypes: { value: PublicationKind; label: string }[] = [
   { value: 'industry', label: '行业资讯' },
   { value: 'post', label: 'Post' },
   { value: 'pal', label: '找搭子' },
+  { value: 'demand', label: '发需求' },
   { value: 'market', label: '二手物品' },
   { value: 'property', label: '房屋信息' },
 ];
@@ -77,6 +81,7 @@ export type Initial = Partial<ArticleInput> & {
 };
 type Props = {
   guestMode?: boolean;
+  defaultKind?: PublicationKind;
   publishingDisabled?: boolean;
   guestInitial?: Initial;
   topics?: { id: number; cate_name: string; topic_key?: string | null }[];
@@ -109,6 +114,7 @@ export default function PostComposer({
   official,
   guestMode,
   publishingDisabled,
+  defaultKind = 'post',
   guestInitial,
   topics,
 }: Props) {
@@ -124,7 +130,7 @@ export default function PostComposer({
   const [preview, setPreview] = useState(false);
   const [busy, setBusy] = useState(false);
   const [publicationKind, setPublicationKind] = useState<PublicationKind>(
-    initial?.content_kind || account?.default_kind || 'post',
+    initial?.content_kind || account?.default_kind || defaultKind,
   );
   const [title, setTitle] = useState(initial?.article_title || '');
   const [content, setContent] = useState(initial?.article_content || '');
@@ -137,6 +143,9 @@ export default function PostComposer({
     setTags(parseTags(tag));
     setTagInput('');
   }
+  const [demandTheme, setDemandTheme] = useState<DemandTheme>(
+    DEMAND_THEMES.find((theme) => theme === initial?.primary_category) ?? DEMAND_THEMES[0],
+  );
   const [palTheme, setPalTheme] = useState<PalTheme>(
     (initial?.content_kind === 'pal' &&
       (initial.primary_category as PalTheme)) ||
@@ -325,7 +334,9 @@ export default function PostComposer({
             ? palTheme
             : publicationKind === 'market'
               ? marketPrimary
-              : undefined,
+              : publicationKind === 'demand'
+                ? demandTheme
+                : undefined,
         secondary_category:
           publicationKind === 'market' ? marketSecondary : undefined,
         price: publicationKind === 'market' ? Number(price) : undefined,
@@ -399,11 +410,25 @@ export default function PostComposer({
                   aria-pressed={publicationKind === k.value}
                   onClick={() => setPublicationKind(k.value)}
                 >
-                  {k.label}
+                  {t(k.label)}
                 </button>
               ))}
         </div>
       </fieldset>
+      {publicationKind === 'demand' && (
+        <fieldset>
+          <legend>{t('需求分类')}</legend>
+          <div className={styles.types}>
+            <PillTabs label={t('需求分类')}>
+              {DEMAND_THEMES.map((theme) => (
+                <PillTab key={theme} active={demandTheme === theme} onClick={() => setDemandTheme(theme)}>
+                  {t(theme)}
+                </PillTab>
+              ))}
+            </PillTabs>
+          </div>
+        </fieldset>
+      )}
       {publicationKind === 'pal' && (
         <label>
           {t('找搭子主题')}

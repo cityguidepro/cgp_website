@@ -1,0 +1,32 @@
+{
+  "title": "實用工具",
+  "summary": "準備加拿大履約試單，覆核倉庫報價與貨件規格。",
+  "calculators": "計算與換算",
+  "resources": "範本與清單",
+  "items": {
+    "fba-relabel": {
+      "title": "FBA 換標報價",
+      "summary": "拆解每批換標和出入庫作業費用。"
+    },
+    "volumetric-weight": {
+      "title": "材積重量",
+      "summary": "按箱型核對材積、實際重量和計費重量。"
+    },
+    "storage-cost": {
+      "title": "倉儲費用",
+      "summary": "按固定庫存和每日費率估算倉租。"
+    },
+    "unit-converter": {
+      "title": "單位轉換",
+      "summary": "在公制和英制之間換算尺寸和重量。"
+    },
+    "warehouse-inquiry": {
+      "title": "家庭倉詢價範本",
+      "summary": "整理可傳送給家庭倉的試單詢價資料。"
+    },
+    "trial-checklist": {
+      "title": "試單清單",
+      "summary": "在出貨前核對倉儲、換標與配送要求。"
+    }
+  }
+}

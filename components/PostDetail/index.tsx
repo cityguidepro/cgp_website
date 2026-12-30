@@ -200,7 +200,9 @@ export default function PostDetail() {
       <main className={styles.article}>
         <Breadcrumbs
           title={post?.title || t('帖子详情')}
+          root={post?.publicationKind === 'demand' ? { href: '/commerce-news', label: 'Global Trade' } : undefined}
           parent={typeof router.query.from === 'string' ? router.query.from.replace(/\/$/, '') :
+            post?.publicationKind === 'demand' ? '/demands' :
             post?.publicationKind === 'pal' ? '/pal' :
             post?.publicationKind === 'market' ? '/market' :
             post?.publicationKind === 'property' ? '/real-estate' :

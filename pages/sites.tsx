@@ -259,7 +259,7 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
                   ref={nav}
                   role="group"
                   aria-label={t('网站分类')}
-                  className={market.categoryIcons + ' ' + d.categories}
+                  className={`${market.categoryIcons} ${d.categories} ${styles.siteCategories}`}
                 >
                   {[undefined, ...catalog].map((c) => {
                     const count = c

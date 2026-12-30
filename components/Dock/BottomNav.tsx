@@ -183,7 +183,8 @@ export default function BottomNav({ children }: { children: ReactNode }) {
                   <List size={23} />
                   {t('频道')}
                 </button>
-                <Link className={styles.publish} href="/dock/publications/edit">
+                <Link className={styles.publish} href={communityModuleFor(router.pathname) === 'commerce'
+                  ? '/demands/create' : '/dock/publications/edit'}>
                   <span>
                     <Plus size={22} />
                   </span>

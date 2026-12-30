@@ -16,7 +16,7 @@ import { article, img } from '@api';
 import styles from './edit.module.scss';
 import usePostTopics from '@/hooks/usePostTopics';
 import { PillTab, PillTabs } from '@/components/PillTabs';
-export default function CreatePost() {
+export default function CreatePost({ demand = false }: { demand?: boolean }) {
   const { modal, challenge } = useGuestDialog();
   const [pendingEdit, setPendingEdit] = useState(false);
   const router = useRouter();
@@ -79,8 +79,8 @@ export default function CreatePost() {
         }`}
       >
         <div className={styles.heading}>
-          {!receipt && !id && <Link href="/import/xiaohongshu" style={{color:"var(--ds-action)"}}>{t("xhsNav")}</Link>}
-          <h1>{receipt ? '帖子已提交' : id ? '编辑帖子' : t('创建帖子')}</h1>
+          {!demand && !receipt && !id && <Link href="/import/xiaohongshu" style={{color:"var(--ds-action)"}}>{t("xhsNav")}</Link>}
+          <h1>{receipt ? '帖子已提交' : id ? '编辑帖子' : t(demand ? '发布需求' : '创建帖子')}</h1>
           <p>
             {!process.env.NEXT_PUBLIC_API_URL
               ? '社区发布服务尚未开放，可预览表单和标签，填写的内容不会保存。'
@@ -89,10 +89,8 @@ export default function CreatePost() {
                 : id
                   ? '授权有效期为 15 分钟。'
                   : user
-                    ? t(
-                        '内容会保存到 CityGuidePro 后端，并显示在 Explore 信息流中。',
-                      )
-                    : '免注册发布，提交后请保存管理密码。'}
+                    ? t(demand ? '发布后会显示在跨境电商发需求频道。' : '内容会保存到 CityGuidePro 后端，并显示在 Explore 信息流中。')
+                    : t('免注册发布，提交后请保存管理密码。')}
           </p>
         </div>
 
@@ -117,14 +115,15 @@ export default function CreatePost() {
           <p>{error || '正在读取帖子…'}</p>
         ) : (
           <PostComposer
-            key={id}
+            key={`${id}:${demand}`}
+            defaultKind={demand ? 'demand' : 'post'}
             publishingDisabled={!process.env.NEXT_PUBLIC_API_URL}
             guestMode={!user || Boolean(id)}
             guestInitial={id ? initial : undefined}
             topics={topics}
             styles={styles}
             t={(key) => t(key)}
-            cancel={<Link href="/explore">{t('取消')}</Link>}
+            cancel={<Link href={demand ? '/demands' : '/explore'}>{t('取消')}</Link>}
             icons={[
               <X key="x" size={15} />,
               <ImageSquare key="img" size={28} />,
@@ -132,7 +131,7 @@ export default function CreatePost() {
             types={(kind, set) => (
               <PillTabs label={t('帖子类型')}>
                 {publicationTypes
-                  .filter((k) => k.value !== 'industry')
+                  .filter((k) => demand ? k.value === 'demand' : k.value !== 'industry')
                   .map((k) => (
                     <PillTab
                       key={k.value}
@@ -189,6 +188,7 @@ export default function CreatePost() {
                 {
                   post: '/post/' + res.data.article_id,
                   pal: '/pal',
+                  demand: '/demands',
                   market: '/market',
                   property: '/real-estate',
                 }[post.content_kind],

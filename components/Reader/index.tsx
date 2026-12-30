@@ -226,6 +226,7 @@ export default function Documentation({
   return (
     <div
       className={`${styles.page} ${styles.readerLayout}`}
+      data-channel={knowledge ? 'knowledge' : 'docs'}
       data-knowledge={knowledge}
       data-expanded={expanded}
       data-categories={roots.length > 0}

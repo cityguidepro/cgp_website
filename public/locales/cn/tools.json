@@ -1,0 +1,32 @@
+{
+  "title": "实用工具",
+  "summary": "准备加拿大履约试单，复核仓库报价与货件规格。",
+  "calculators": "计算与换算",
+  "resources": "模板与清单",
+  "items": {
+    "fba-relabel": {
+      "title": "FBA 换标报价",
+      "summary": "拆解每批换标和出入库操作费用。"
+    },
+    "volumetric-weight": {
+      "title": "体积重量",
+      "summary": "按箱型核对体积、实际重量和计费重量。"
+    },
+    "storage-cost": {
+      "title": "仓储费用",
+      "summary": "按固定库存和按日费率估算仓租。"
+    },
+    "unit-converter": {
+      "title": "单位转换",
+      "summary": "在公制和英制之间换算尺寸和重量。"
+    },
+    "warehouse-inquiry": {
+      "title": "家庭仓询价模板",
+      "summary": "整理可发给家庭仓的试单询价资料。"
+    },
+    "trial-checklist": {
+      "title": "试单清单",
+      "summary": "在发货前核对仓储、换标与配送要求。"
+    }
+  }
+}

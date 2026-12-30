@@ -37,22 +37,22 @@
 }
 
 .tab:focus-visible {
-  outline: 2px solid var(--color-blue600);
+  outline: 2px solid var(--channel-accent, var(--color-blue600));
   outline-offset: 2px;
 }
 
 .active,
 .active:hover {
-  background: var(--color-gray800);
+  background: var(--channel-accent, var(--color-gray800));
   color: var(--color-main-content-bg);
 }
 
 
 .softActive,
 .softActive:hover {
-  box-shadow: inset 0 0 0 1px var(--color-blue600);
-  background: var(--color-blue100);
-  color: var(--color-blue600);
+  box-shadow: inset 0 0 0 1px var(--channel-accent, var(--color-blue600));
+  background: var(--channel-selected-background, var(--color-blue100));
+  color: var(--channel-accent, var(--color-blue600));
 }
 
 @media (max-width: 520px) {
@@ -87,7 +87,10 @@
       color: var(--color-gray800);
       box-shadow: inset 0 calc(-1 * var(--tab-indicator)) currentColor;
     }
-    &[aria-selected='true'] { font-weight: 600; }
+    &[aria-selected='true'] {
+      color: var(--channel-accent, var(--color-gray800));
+      font-weight: 600;
+    }
     &:focus-visible { outline-offset: -2px; }
   }
 }
@@ -109,5 +112,8 @@
     border-color: currentColor;
     color: var(--color-gray800);
   }
-  a[aria-current] { font-weight: 650; }
+  a[aria-current] {
+    color: var(--channel-accent, var(--color-gray800));
+    font-weight: 650;
+  }
 }

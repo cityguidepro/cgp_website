@@ -12,7 +12,7 @@ const pending = new Map<string, ReturnType<typeof article.getArticleList>>();
 const recent = new Map<string, { posts: DemoPost[]; updated: number }>();
 
 export default function usePublishedPosts(
-  kind: 'post' | 'pal' | 'feed' | 'news' | 'home' | 'market' | 'property' | 'following',
+  kind: 'post' | 'demand' | 'pal' | 'feed' | 'news' | 'home' | 'market' | 'property' | 'following',
   limit: number,
   topicId?: number,
   keyword = '',
@@ -82,6 +82,7 @@ export default function usePublishedPosts(
           return;
         }
         const next = response.data.article_list
+          .filter((item) => kind !== 'demand' || item.content_kind === 'demand')
           .filter((item) => kind !== 'home' || !item.rss_source_url)
           // Older API versions return synced publishers under their reserved domain.
           .filter((item) => kind !== 'news' || item.author_type !== 'official' ||

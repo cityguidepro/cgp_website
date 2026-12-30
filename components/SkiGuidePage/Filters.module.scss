@@ -1,3 +1,5 @@
+@use '../../styles/sticky-tab-surface' as sticky-tabs;
+
 .layout {
   display: grid;
   grid-template-columns: clamp(212px, 22%, 244px) minmax(0, 1fr);
@@ -52,7 +54,7 @@
   position: sticky;
   top: calc(var(--dock-header-height, var(--main-nav-height)) + var(--secondary-nav-height));
   z-index: 8;
-  background: var(--color-main-bg);
+  @include sticky-tabs.surface;
   padding-block: var(--space-1);
 }
 .mobile {

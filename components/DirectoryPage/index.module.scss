@@ -73,7 +73,8 @@
   background: var(--color-main-content-bg);
 }
 .categories.categories a[aria-current='page'] {
-  color: #ef3f28;
+  color: var(--channel-accent, var(--control-accent));
+  background: var(--channel-selected-background, var(--color-main-content-bg));
 }
 .categories a svg {
   flex: none;
@@ -616,6 +617,8 @@
   }
   .categories.categories {
     position: static;
+    --sticky-tab-background: transparent;
+    --sticky-tab-backdrop: none;
     padding: 0;
     flex-flow: column nowrap;
     gap: 2px;
@@ -624,8 +627,7 @@
     @include secondary.item;
     white-space: normal;
   }
-  .categories.categories a:hover,
-  .categories.categories a[aria-current='page'] {
+  .categories.categories a:hover:not([aria-current='page']) {
     @include secondary.active;
   }
 }

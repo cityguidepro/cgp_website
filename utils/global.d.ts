@@ -137,7 +137,7 @@ declare namespace API {
     id: number;
     published_time: number;
     user_id: number;
-    content_kind?: 'post' | 'pal' | 'market' | 'property' | 'industry';
+    content_kind?: 'post' | 'demand' | 'pal' | 'market' | 'property' | 'industry';
     tag?: string;
     cate_name?: string;
     cover_mime?: string;
@@ -192,7 +192,7 @@ declare namespace API {
     article_content: string;
     cate_id: number;
     is_publish?: number;
-    content_kind?: 'post' | 'pal' | 'market' | 'property';
+    content_kind?: 'post' | 'demand' | 'pal' | 'market' | 'property';
     tag?: string;
     primary_category?: string;
     secondary_category?: string;

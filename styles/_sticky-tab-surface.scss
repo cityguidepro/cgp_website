@@ -1,5 +1,5 @@
 @mixin surface {
-  background: var(--topbar-background, var(--color-main-bg));
-  -webkit-backdrop-filter: var(--topbar-backdrop, none);
-  backdrop-filter: var(--topbar-backdrop, none);
+  background: var(--sticky-tab-background, transparent);
+  -webkit-backdrop-filter: var(--sticky-tab-backdrop, none);
+  backdrop-filter: var(--sticky-tab-backdrop, none);
 }

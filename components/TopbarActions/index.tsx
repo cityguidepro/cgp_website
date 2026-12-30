@@ -11,6 +11,12 @@ import { userAtom } from '@/utils/store';
 import { handleLogout, isLogin } from '@/utils/util';
 import styles from './index.module.scss';
 import ThemeToggle from '@/components/ThemeToggle';
+import { toolSlugs } from '@/components/TradeTools/catalog';
+import simplifiedTools from '@/public/locales/cn/tools.json';
+import traditionalTools from '@/public/locales/tc/tools.json';
+import englishTools from '@/public/locales/en/tools.json';
+
+const toolTranslations = { cn: simplifiedTools, tc: traditionalTools, en: englishTools };
 
 export default function TopbarActions({
   showMobileMenu = true,
@@ -53,7 +59,11 @@ export default function TopbarActions({
     void router.push(router.asPath, undefined, { locale });
   };
 
-  const mobileLinks = communityModules[communityModuleFor(router.pathname)].entries;
+  const module = communityModuleFor(router.pathname);
+  const mobileLinks = communityModules[module].entries;
+  const toolCopy = router.locale === 'tc' || router.locale === 'en'
+    ? toolTranslations[router.locale]
+    : toolTranslations.cn;
   const languages = [
     { locale: 'en' as const, label: 'English' },
     { locale: 'cn' as const, label: '简体中文' },
@@ -71,12 +81,41 @@ export default function TopbarActions({
             onClick={() => setMobileNavOpen(false)}
           />
           <nav id="community-mobile-nav" className={styles.mobileNav} aria-label={t('移动端导航')}>
-            {mobileLinks.map(([href, label]) => (
-              <Link key={href} href={href} onClick={() => setMobileNavOpen(false)}
-                aria-current={isCommunityEntryActive(router.pathname, href) ? 'page' : undefined}>
-                {t(label)}
+            {mobileLinks.map(([href, label]) => {
+              const isTools = href === '/tools';
+              const link = (
+                <Link key={href} href={href} onClick={() => setMobileNavOpen(false)}
+                  aria-current={(isTools || href === '/demands'
+                    ? router.pathname === href
+                    : isCommunityEntryActive(router.pathname, href))
+                    ? 'page' : undefined}>
+                  {t(label)}
+                </Link>
+              );
+              if (!isTools) return link;
+              return (
+                <div key={href} className={styles.mobileToolGroup}>
+                  {link}
+                  <ul className={styles.mobileToolLinks} aria-label={t(label)}>
+                    {toolSlugs.map((slug) => (
+                      <li key={slug}>
+                        <Link href={`/tools/${slug}`} onClick={() => setMobileNavOpen(false)}
+                          aria-current={router.pathname === '/tools/[slug]' && router.query.slug === slug
+                            ? 'page' : undefined}>
+                          {toolCopy.items[slug].title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+            {module === 'commerce' && (
+              <Link href="/demands/create" onClick={() => setMobileNavOpen(false)}
+                aria-current={router.pathname === '/demands/create' ? 'page' : undefined}>
+                {t('创建帖子')}
               </Link>
-            ))}
+            )}
             {hasLogin && (
               <div className={styles.mobileAccountNav}>
                 <Link href="/dock/notifications">{t('通知')}</Link>

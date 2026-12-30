@@ -180,6 +180,20 @@
     font-size: var(--text-lg);
     font-weight: 600;
   }
+  .mobileToolGroup {
+    flex-shrink: 0;
+  }
+  .mobileToolLinks {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding-inline-start: var(--space-2);
+    list-style: none;
+  }
+  .mobileToolLinks a {
+    font-size: var(--text-body);
+    font-weight: 500;
+  }
   .mobileNav a:hover,
   .mobileNav a[aria-current="page"] {
     background: var(--color-nav-hover);

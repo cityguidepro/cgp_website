@@ -33,6 +33,7 @@ export function breadcrumbPlacement(pathname: string) {
   if (/^\/(import|profile)\//.test(pathname)) return 'none';
   if (pathname.startsWith("/camping-guide")) return "none";
   if (pathname.startsWith('/ski-guide/learn/')) return 'none';
+  if (pathname.startsWith('/tools/')) return 'article';
   if (pathname.startsWith('/post/')) return 'article';
   if (/^\/(real-estate|ski-guide|local-service)(?:\/|$)/.test(pathname)) {
     return pathname.includes('[') ? 'below-tabs' : 'none';
@@ -44,10 +45,12 @@ export function breadcrumbPlacement(pathname: string) {
 export default function Breadcrumbs({
   title,
   parent,
+  root = { href: '/explore', label: '首页' },
   ancestors = [],
 }: {
   title?: string;
   parent?: string;
+  root?: { href: string; label: string };
   ancestors?: { href: string; label: string }[];
 }) {
   const { pathname } = useRouter();
@@ -61,7 +64,7 @@ export default function Breadcrumbs({
       : t(labels[parts[parts.length - 1]] || '详情'));
   return (
     <nav className={styles.crumbs} aria-label={t('面包屑导航')}>
-      <Link href="/explore">{t('首页')}</Link>
+      <Link href={root.href}>{t(root.label)}</Link>
       {entry && entry[0] !== '/explore' && (parent || parts.length > 1) && (
         <>
           <CaretRight size={14} aria-hidden />

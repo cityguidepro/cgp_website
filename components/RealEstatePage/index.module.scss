@@ -3,7 +3,7 @@
 @use '../Card/surface' as cards;
 .shell {
   min-height: 100vh;
-  background: var(--color-main-bg);
+  background: var(--channel-shell-background, var(--color-main-bg));
   color: var(--color-gray800);
 }
 .topbar {
