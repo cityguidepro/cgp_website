@@ -3,7 +3,7 @@
 .shell { @include channel.page; --dock-header-height: var(--main-nav-height); min-height: 100vh; background: var(--color-main-bg); color: var(--color-gray800); }
 .topbar { position: fixed; z-index: 20; inset: 0 0 auto; height: var(--dock-header-height); padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
 .shell {
-  --sidebar-background: color-mix(in srgb, var(--color-main-bg) 48%, transparent);
+  --sidebar-background: transparent;
   --topbar-background: transparent;
   --topbar-divider: transparent;
   --topbar-backdrop: none;
