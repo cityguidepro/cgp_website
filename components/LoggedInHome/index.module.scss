@@ -75,7 +75,7 @@
 .navAccount a:hover,
 .create:hover,
 .navPrimary .active {
-  background: var(--color-gray200);
+  background: rgba(224, 229, 231, 0.8);
   color: var(--color-gray800);
 }
 
@@ -612,7 +612,8 @@
       padding: 10px 4px;
       border-radius: 14px;
       strong { font-size: 14px; }
-      span { width: 48px; height: 48px; }
+      span { width: 56px; height: 56px; }
+      span svg { width: 26px; height: 26px; }
       &:hover, &:focus-visible {
         background: var(--color-gray100);
         color: var(--color-blue600);

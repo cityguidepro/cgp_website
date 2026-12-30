@@ -65,7 +65,22 @@ export async function resortProps({
       demo ? loadResorts() : loadResorts('directory', detail),
       translations,
     ]);
-    const catalog = demo ? resorts : resorts.map((resort) =>
+    const language = locale ?? 'en';
+    const messages = i18n._nextI18Next?.initialI18nStore[language]?.common as Record<string, unknown> | undefined;
+    const translate = (value: string) => {
+      const message = messages?.[value];
+      return typeof message === 'string' ? message : value;
+    };
+    const localized = resorts.map((r) => {
+      if (language === 'cn' || !['big-white', 'sun-peaks'].includes(r.slug)) return r;
+      const guide = { ...r.guide };
+      for (const key of ['access', 'terrain', 'lessons', 'weather', 'snow', 'camera'] as const) {
+        guide[key] = translate(guide[key]);
+      }
+      return { ...r, guide, summary: translate(r.summary),
+        nameZh: language === 'tc' ? translate(r.nameZh) : r.nameZh };
+    });
+    const catalog = demo ? localized : localized.map((resort) =>
       resort.slug === detail ? resort : resortCard(resort),
     );
     if (

@@ -122,12 +122,12 @@
   align-items: center;
   gap: 5px;
   border: 0;
-  background: transparent;
+  background: rgba(224, 229, 231, 0.4);
   color: var(--color-gray600);
   cursor: pointer;
   border-radius: var(--radius-md);
 }
-.categoryIcons button:hover { background: var(--color-main-content-bg); }
+.categoryIcons button:hover { background: rgba(224, 229, 231, 0.8); }
 .categoryIcons button.categoryActive {
   color: var(--channel-accent, var(--control-accent));
   background: var(--channel-selected-background, var(--color-main-content-bg));

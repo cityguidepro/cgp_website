@@ -8,6 +8,8 @@ function commons(src:string, file:string, author:string, license:string, version
 }
 
 const photos = new Map([
+  ['big-white', commons('https://upload.wikimedia.org/wikipedia/commons/d/d7/Big_white_village.jpg','Big_white_village.jpg','claire rowland · 2005','by','2.0')],
+  ['sun-peaks', commons('https://upload.wikimedia.org/wikipedia/commons/1/18/2010_Sun_Peaks_Winter11.jpg','2010_Sun_Peaks_Winter11.jpg','Murray Foubister · 2010','by-sa','2.0')],
   ['cypress-mountain', commons('/cypress-mountain.jpg','Cypress_mtn.jpg','Shaund · 2010','by-sa','4.0')],
   ['grouse-mountain', commons('/grouse-mountain.webp','Grouse_mtn.jpg','Shaund','by-sa','4.0')],
   ['mt-seymour', commons('/mt-seymour.webp','Mt._Seymour_(16501827977).jpg','Jennifer C.','by','2.0')],

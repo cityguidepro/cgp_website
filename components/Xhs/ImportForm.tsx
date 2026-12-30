@@ -60,14 +60,16 @@ export function ScopeSelect({
 export function ImportForm({
   text,
   onImport,
+  initial,
   unavailable = false,
 }: {
+  initial?: {source:string; limit:number};
   unavailable?: boolean;
   text: Record<string, string>;
   onImport: (source: string, postLimit: number) => Promise<void>;
 }) {
-  const [limit, setLimit] = useState(10);
-  const [value, setValue] = useState('');
+  const [limit, setLimit] = useState(initial?.limit ?? 10);
+  const [value, setValue] = useState(initial?.source ?? '');
   const [accepted, accept] = useState(false);
   const [busy, setBusy] = useState(false);
   const valid = !!parseProfile(value);

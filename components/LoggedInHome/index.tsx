@@ -21,6 +21,8 @@ import {
   postAuthor,
 } from '@/utils/demo-posts';
 import { getLocalPosts } from '@/utils/local-posts';
+import { useChronologicalPosts } from '@/hooks/useChronologicalPosts';
+import { Button } from '@/shared/cgp/Button';
 import usePublishedPosts from '@/hooks/usePublishedPosts';
 
 import styles from './index.module.scss';
@@ -157,7 +159,8 @@ export default function LoggedInHome() {
     loading: isFeedLoading,
     failed,
     retry,
-  } = usePublishedPosts('home', 24, undefined, '', 'local');
+    more,edge,loadMore,
+  } = useChronologicalPosts(activeFeed==='discover');
   const sidebarExpanded = useSidebarExpanded();
   const guideArticles = useGuideHighlights();
 
@@ -259,7 +262,7 @@ export default function LoggedInHome() {
               </PillTab>
               <PillTab
                 active={activeFeed === 'discover'}
-                onClick={() => setActiveFeed('discover')}
+                onClick={() => activeFeed==='discover'?retry():setActiveFeed('discover')}
               >
                 {t('最新')}
               </PillTab>
@@ -269,7 +272,7 @@ export default function LoggedInHome() {
           <div className={styles.feedContent} ref={feedContent}>
             {activeFeed === 'recommended' ? (
               <Recommendations />
-            ) : failed && !DEMO_CONTENT_ENABLED ? (
+            ) : failed && !serverPosts.length && !DEMO_CONTENT_ENABLED ? (
               <FeedError retry={retry} />
             ) : isFeedLoading &&
               !serverPosts.length &&
@@ -309,6 +312,9 @@ export default function LoggedInHome() {
                 </div>
               )
             ) : <Following /> }
+            {activeFeed==='discover' && serverPosts.length>0 && <div ref={edge}>
+              {failed ? <FeedError retry={loadMore}/> : more && <Button variant="secondary" disabled={isFeedLoading} onClick={loadMore}>{t(isFeedLoading?'正在加载帖子':'加载更多帖子')}</Button>}
+            </div>}
           </div>
         </div>
       </main>

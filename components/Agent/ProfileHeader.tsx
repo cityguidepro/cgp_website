@@ -51,7 +51,6 @@ export default function ProfileHeader({
         </div>
         {(actions || official) && (
           <div className={styles.identityActions}>
-            {actions}
             {official && (
               <ArticleActions
                 mode="author"
@@ -59,6 +58,7 @@ export default function ProfileHeader({
                 showBlock={false}
               />
             )}
+            {actions}
           </div>
         )}
       </div>

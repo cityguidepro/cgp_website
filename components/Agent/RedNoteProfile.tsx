@@ -1,9 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Head from 'next/head';
 import { useTranslation } from 'next-i18next';
-import { article } from '@api';
-import { articleToDemoPost } from '@/utils/article-post';
-import type { DemoPost } from '@/utils/demo-posts';
+import { useChronologicalPosts } from '@/hooks/useChronologicalPosts';
 import { PostCard } from '@/components/LoggedInHome';
 import { PillTabs, PillTab } from '@/components/PillTabs';
 import { FeedLoading, FeedError } from '@/components/FeedFeedback';
@@ -20,34 +18,16 @@ export default function RedNoteProfile({
 }) {
   const { t } = useTranslation('common');
   const [filter, setFilter] = useState<'all' | 'image' | 'video'>('all');
-  const [posts, setPosts] = useState<DemoPost[]>([]);
-  const [state, setState] = useState<'loading' | 'failed' | 'ready'>('loading');
-  const [revision, retry] = useState(0);
-  useEffect(() => {
-    let current = true;
-    setState('loading');
-    article
-      .getArticleList({ limit: 50, author_domain: author.domain })
-      .then((response) => {
-        if (!current) return;
-        if (response.code !== 0) {
-          setState('failed');
-          return;
-        }
-        setPosts(
-          response.data.article_list
-            .filter((a) => Number(a.user_id) === Number(author.id))
-            .map(articleToDemoPost),
-        );
-        setState('ready');
-      })
-      .catch(() => {
-        if (current) setState('failed');
-      });
-    return () => {
-      current = false;
-    };
-  }, [author.id, author.domain, revision]);
+  const { posts, loading, failed, retry, more } = useChronologicalPosts(
+    true,
+    author.domain,
+    Number(author.id),
+  );
+  const state = failed
+    ? 'failed'
+    : loading && !posts.length
+    ? 'loading'
+    : 'ready';
   const visible = posts.filter(
     (post) =>
       filter === 'all' || (filter === 'video') === (post.type === 'video'),
@@ -76,7 +56,7 @@ export default function RedNoteProfile({
         {(['all', 'image', 'video'] as const).map((k) => (
           <PillTab key={k} active={filter === k} onClick={() => setFilter(k)}>
             {t('xhs.' + k)}
-            {state === 'ready' && filter === k
+            {state === 'ready' && !more && filter === k
               ? ' (' + visible.length + ')'
               : ''}
           </PillTab>
@@ -85,13 +65,20 @@ export default function RedNoteProfile({
       {state === 'loading' ? (
         <FeedLoading />
       ) : state === 'failed' ? (
-        <FeedError retry={() => retry((n) => n + 1)} />
+        <FeedError retry={retry} />
       ) : visible.length ? (
         <div className={styles.publicGrid}>
           {visible.map((post) => (
-            <PostCard flat key={post.id} post={post} />
+            <PostCard
+              from={`/${author.domain}`}
+              flat
+              key={post.id}
+              post={post}
+            />
           ))}
         </div>
+      ) : more ? (
+        <FeedLoading />
       ) : (
         <EmptyState title={t('xhs.empty')} />
       )}

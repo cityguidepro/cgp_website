@@ -55,6 +55,7 @@
   top: calc(var(--dock-header-height, var(--main-nav-height)) + var(--secondary-nav-height));
   z-index: 8;
   @include sticky-tabs.surface;
+  background: transparent;
   padding-block: var(--space-1);
 }
 .mobile {

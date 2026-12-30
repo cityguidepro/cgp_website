@@ -55,6 +55,8 @@ export default function PostDetail() {
   const user = useAtomValue(userAtom);
   const { t } = useTranslation('common');
   const [post, setPost] = useState<DemoPost | null>(null);
+  type Neighbor={id:number;article_title:string};
+  const [neighbors,setNeighbors]=useState<{previous?:Neighbor;next?:Neighbor}>({});
   const note = post?.official && redNoteId(post.authorDomain) ? noteText(post.content) : null;
   const [isLoadingPost, setIsLoadingPost] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -79,7 +81,7 @@ export default function PostDetail() {
     let active = true;
     setIsLoadingPost(true);
     setLoadError(false);
-    setPost(null);
+    setPost(null);setNeighbors({});
     setVotes(0);
     setCommentCount(0);
     setVoted(false);
@@ -96,6 +98,8 @@ export default function PostDetail() {
         .then((response) => {
           if (!active) return;
           if (response.code === 0) {
+            const row=response.data.article_info as typeof response.data.article_info & {previous?:Neighbor;next?:Neighbor};
+            setNeighbors({previous:row.previous,next:row.next});
             setPost(localizedArticleToDemoPost(response.data.article_info, router.locale));
             setIsServerPost(true);
             setServerArticleId(Number(id));
@@ -200,7 +204,7 @@ export default function PostDetail() {
       <main className={styles.article}>
         <Breadcrumbs
           title={post?.title || t('帖子详情')}
-          root={post?.publicationKind === 'demand' ? { href: '/commerce-news', label: 'Global Trade' } : undefined}
+          root={authorDomain && router.query.from==='/'+authorDomain && /^[a-zA-Z0-9_-]+$/.test(authorDomain) ? {href:'/'+authorDomain,label:authorName||t('个人主页')} : post?.publicationKind === 'demand' ? { href: '/commerce-news', label: 'Global Trade' } : undefined}
           parent={typeof router.query.from === 'string' ? router.query.from.replace(/\/$/, '') :
             post?.publicationKind === 'demand' ? '/demands' :
             post?.publicationKind === 'pal' ? '/pal' :
@@ -452,7 +456,16 @@ export default function PostDetail() {
               </button>
             </footer>
 
-            {isServerPost && post.topicId && (
+            {isServerPost && post.official && redNoteId(post.authorDomain) ? (
+              (neighbors.previous || neighbors.next) && <nav className={styles.relatedPosts} aria-label={t('同一作者的帖子')}>
+                {(['previous','next'] as const).map(key=>{
+                  const item=neighbors[key];
+                  return item && <p key={key}><Link href={{pathname:'/post/'+item.id,query:router.query.from==='/'+authorDomain?{from:router.query.from}:undefined}}>
+                    {t(key==='previous'?'上一篇':'下一篇')} · {item.article_title || t('帖子详情')}
+                  </Link></p>
+                })}
+              </nav>
+            ) : isServerPost && post.topicId && (
               <RelatedPosts topicId={post.topicId} postId={post.id} />
             )}
 

@@ -250,10 +250,11 @@
   color: var(--color-gray600);
   border-radius: var(--radius-pill);
   font-weight: 600;
+  background: rgba(224, 229, 231, 0.4);
 }
 .communityModules a:hover {
   color: var(--color-gray800);
-  background: var(--color-nav-hover);
+  background: rgba(224, 229, 231, 0.8);
 }
 .communityModules a[aria-current] {
   color: var(--color-gray800);
