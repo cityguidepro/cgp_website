@@ -3,6 +3,24 @@
   align-items: center;
   gap: var(--space-1);
 }
+
+.loginLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--cgp-border, #d8dee8);
+  border-radius: 10px;
+  color: var(--cgp-text, #1f2937);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.loginLink:hover {
+  background: var(--cgp-surface-muted, #f3f5f7);
+}
 .mobileMenuButton,
 .mobileNavLayer {
   display: none;

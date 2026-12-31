@@ -184,6 +184,12 @@ export default function TopbarActions({
           )}
         </div>
 
+        {!hasLogin && (
+          <Link className={styles.loginLink} href="/auth">
+            {t('登录')} / {t('注册')}
+          </Link>
+        )}
+
         {hasLogin && (
           <div
             className={`cgp-dropdown cgp-action-menu ${styles.menuWrap}`}
