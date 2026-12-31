@@ -189,8 +189,7 @@ export function CommunitySidebar({
           </Link>
         )}
       </div>
-      {!hideSidebarEntries && (
-        <nav className={styles.accountNav}>
+      <nav className={styles.accountNav}>
           <Link
             aria-label={t('通知')}
             href={accountLink(loggedIn, '/dock/notifications')}
@@ -218,8 +217,7 @@ export function CommunitySidebar({
             <UserSquare size={22} />
             <span>{t('个人主页')}</span>
           </Link>
-        </nav>
-      )}
+      </nav>
       <button
         type="button"
         className={styles.toggle}
