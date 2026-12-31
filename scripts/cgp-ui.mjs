@@ -14,8 +14,12 @@ const mode = cli ? process.argv[2] || 'check' : linked ? 'watch' : 'ensure'
 if (!['check','sync','watch','ensure'].includes(mode)) throw Error('Unsupported UI command')
 const legacy = ['Admin.tsx','Button.tsx','admin.css','controls.tsx','controls.css','theme.css']
 const readerFiles = [...legacy,'Reader.tsx','reader.css']
-const names = [...readerFiles,'ChannelTabs.tsx','channel-tabs.css']
-const currentKeys = manifest => manifest.files['ChannelTabs.tsx'] ? names :
+const channelFiles = [...readerFiles,'ChannelTabs.tsx','channel-tabs.css']
+const pageHeaderFiles = [...channelFiles,'PageHeader.tsx','page-header.css']
+const names = [...pageHeaderFiles,'Switch.tsx','switch.css']
+const currentKeys = manifest => manifest.files['Switch.tsx'] ? names :
+  manifest.files['PageHeader.tsx'] ? pageHeaderFiles :
+  manifest.files['ChannelTabs.tsx'] ? channelFiles :
   manifest.files['Reader.tsx'] ? readerFiles : legacy
 const hash = text => createHash('sha256').update(text).digest('hex')
 const read = path => readFileSync(path,'utf8')

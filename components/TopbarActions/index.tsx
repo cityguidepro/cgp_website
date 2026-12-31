@@ -1,7 +1,8 @@
 import { communityModuleFor, communityModules, isCommunityEntryActive } from '@/utils/community-navigation';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'next-i18next';
 import { setCookie } from 'cookies-next';
@@ -20,22 +21,20 @@ const toolTranslations = { cn: simplifiedTools, tc: traditionalTools, en: englis
 
 export default function TopbarActions({
   showMobileMenu = true,
+  showLogin = true,
 }: {
   showMobileMenu?: boolean;
+  showLogin?: boolean;
 }) {
   const router = useRouter();
   const user = useAtomValue(userAtom);
   const { t } = useTranslation('common');
-  const languageOptionsId = useId();
-  const languageButton = useRef<HTMLButtonElement>(null);
-  const [languageOpen, setLanguageOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [hasLogin, setHasLogin] = useState(Boolean(user?.id));
 
   useEffect(() => {
     setHasLogin(isLogin());
-    setLanguageOpen(false);
     setUserOpen(false);
     setMobileNavOpen(false);
   }, [router.asPath]);
@@ -54,7 +53,6 @@ export default function TopbarActions({
   }, [mobileNavOpen]);
 
   const switchLanguage = (locale: 'en' | 'cn' | 'tc') => {
-    setLanguageOpen(false);
     setCookie(I18N_NAME, locale, { maxAge: 60 * 60 * 24 * 365, path: '/' });
     void router.push(router.asPath, undefined, { locale });
   };
@@ -132,60 +130,25 @@ export default function TopbarActions({
       <div className={styles.actions}>
         <ThemeToggle className={styles.themeToggle} />
 
-        <div
-          className={`cgp-dropdown cgp-action-menu ${styles.menuWrap}`}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape' && languageOpen) {
-              setLanguageOpen(false);
-              languageButton.current?.focus();
-            }
-          }}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget))
-              setLanguageOpen(false);
-          }}
-        >
-          <button
-            type="button"
-            className={styles.iconButton}
-            ref={languageButton}
-            aria-label={t('切换语言')}
-            aria-expanded={languageOpen}
-            aria-controls={languageOpen ? languageOptionsId : undefined}
-            onClick={() => {
-              setLanguageOpen((value) => !value);
-              setUserOpen(false);
-            }}
-          >
-            <Globe size={22} />
-          </button>
-          {languageOpen && (
-            <div id={languageOptionsId} className={`cgp-dropdown-options ${styles.dropdown}`}>
-              {languages.map((language) => (
-                <button
-                  type="button"
-                  key={language.locale}
-                  lang={language.locale === 'en' ? 'en' : language.locale === 'tc' ? 'zh-Hant' : 'zh-Hans'}
-                  aria-pressed={router.locale === language.locale}
-                  className={
-                    router.locale === language.locale
-                      ? styles.languageSelected
-                      : ''
-                  }
-                  onClick={() => switchLanguage(language.locale)}
-                >
-                  {language.label}
-                  {router.locale === language.locale && (
-                    <Check size={15} weight="bold" />
-                  )}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        <Listbox as="div" className="cgp-dropdown"
+          value={languages.find(({ locale }) => locale === router.locale)?.locale ?? 'cn'}
+          onChange={switchLanguage}>
+          <ListboxButton className={styles.iconButton} aria-label={t('切换语言')} onClick={() => setUserOpen(false)}>
+            <Globe size={22} aria-hidden="true" />
+          </ListboxButton>
+          <ListboxOptions className={`cgp-dropdown-options ${styles.languageOptions}`} aria-label={t('切换语言')}>
+            {languages.map(({ locale, label }) => (
+              <ListboxOption key={locale} value={locale} className="cgp-dropdown-option"
+                lang={locale === 'en' ? 'en' : locale === 'tc' ? 'zh-Hant' : 'zh-Hans'}>
+                <span>{label}</span>
+                <Check className="cgp-dropdown-check" size={15} weight="bold" aria-hidden="true" />
+              </ListboxOption>
+            ))}
+          </ListboxOptions>
+        </Listbox>
 
-        {!hasLogin && (
-          <Link className={styles.loginLink} href="/auth">
+        {!hasLogin && showLogin && (
+          <Link className="cgp-button" data-size="sm" data-variant="plain" href="/auth">
             {t('登录')} / {t('注册')}
           </Link>
         )}
@@ -195,7 +158,6 @@ export default function TopbarActions({
             className={`cgp-dropdown cgp-action-menu ${styles.menuWrap}`}
             onMouseEnter={() => {
               setUserOpen(true);
-              setLanguageOpen(false);
             }}
             onMouseLeave={() => setUserOpen(false)}
           >
@@ -206,7 +168,6 @@ export default function TopbarActions({
               aria-expanded={userOpen}
               onClick={() => {
                 setUserOpen((value) => !value);
-                setLanguageOpen(false);
               }}
             >
               <img src={user?.avatar || AVATAR_URL} alt={t('用户头像')} />

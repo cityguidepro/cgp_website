@@ -81,8 +81,8 @@ export function RegionSelector({region,english,open,toggle,items=[],catalog}:{
     {label(key)}<small>{catalog ? catalog.count(key) : items.filter(r=>matchesRegion(r,key)).length}</small>
   </button>;
  }
- return <div className={`cgp-dropdown cgp-action-menu ${styles.filterDropdown}`}>
-  <button type="button" aria-expanded={open} className={`cgp-dropdown-trigger ${styles.filterSelected}`}
+ return <div className={`cgp-dropdown ${styles.filterDropdown}`}>
+  <button type="button" aria-expanded={open} className="cgp-dropdown-trigger"
    onClick={()=>{if(!open)setCode(region.value==='CA'?'BC':region.value.split(':')[0]);toggle(!open);}}>
     {label(region.value)} <CaretDown size={15}/>
   </button>

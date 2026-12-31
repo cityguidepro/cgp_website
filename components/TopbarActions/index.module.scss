@@ -4,23 +4,6 @@
   gap: var(--space-1);
 }
 
-.loginLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--cgp-border, #d8dee8);
-  border-radius: 10px;
-  color: var(--cgp-text, #1f2937);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.loginLink:hover {
-  background: var(--cgp-surface-muted, #f3f5f7);
-}
 .mobileMenuButton,
 .mobileNavLayer {
   display: none;
@@ -108,9 +91,9 @@
   padding: var(--space-1);
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--color-gray200);
-  border-radius: var(--radius-sm);
-  background: var(--color-main-content-bg);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--control-menu-background);
   box-shadow: var(--shadow-md);
 }
 .dropdown button,
@@ -132,14 +115,14 @@
   justify-content: space-between;
   gap: var(--space-2);
 }
-.dropdown .languageSelected {
-  color: var(--color-blue600);
-  font-weight: 600;
+.languageOptions {
+  top: 42px;
+  min-width: 150px;
 }
 .dropdown button:hover,
 .dropdown a:hover {
-  background: var(--color-blue100);
-  color: var(--color-blue600);
+  background: var(--color-nav-translucent-selected);
+  color: var(--color-gray800);
 }
 .userMenu {
   min-width: 180px;
@@ -268,15 +251,15 @@
   color: var(--color-gray600);
   border-radius: var(--radius-pill);
   font-weight: 600;
-  background: rgba(224, 229, 231, 0.4);
+  background: color-mix(in srgb, var(--color-gray600) 4%, transparent);
 }
 .communityModules a:hover {
   color: var(--color-gray800);
-  background: rgba(224, 229, 231, 0.8);
+  background: color-mix(in srgb, var(--color-gray600) 11%, transparent);
 }
 .communityModules a[aria-current] {
   color: var(--color-gray800);
-  background: var(--color-nav-selected);
+  background: var(--color-nav-translucent-selected);
 }
 @media (max-width: 800px) {
   .actions { flex: none; }

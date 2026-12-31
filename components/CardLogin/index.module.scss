@@ -5,8 +5,14 @@
 }
 
 .header {
-  margin-bottom: 1.6rem;
+  margin-bottom: var(--space-2);
   display: none;
+  h1 {
+    margin-bottom: var(--space-half);
+    font-size: var(--text-display);
+    font-weight: 650;
+    line-height: 1.3;
+  }
   p {
     color: var(--color-gray600);
   }
@@ -39,9 +45,6 @@
   color: var(--color-gray600);
 }
 
-.agreement {
-  color: var(--gray600);
-}
 .help a:link,
 .help a:visited,
 .agreement a:link,
@@ -71,8 +74,9 @@
 }
 
 .agreement {
-  margin-bottom: 1.6rem;
-  font-size: var(--text-xs);
+  margin-bottom: var(--space-2);
+  color: var(--color-gray600);
+  font-size: var(--text-sm);
 }
 
 .other {
@@ -103,19 +107,9 @@
   background-repeat: no-repeat;
 }
 
-.formFields > * + * {
-  margin-top: 1.6rem;
-}
-
-.actionLogin {
-  display: block;
-  background: var(--color-blue600);
-  color: var(--color-main-content-bg);
-  height: 40px;
-  width: 100%;
-  border-radius: 4px;
-  font-weight: bold;
-  font-size: var(--text-body);
+.formFields, .register {
+  display: grid;
+  gap: var(--space-3);
 }
 
 .formError {
@@ -172,24 +166,44 @@
   }
 }
 
-.register li + li {
-  margin-top: 1.6rem;
-}
-
 .register label {
   display: block;
   font-weight: bold;
   margin-bottom: var(--space-1);
 }
 
-.register input {
-  width: 100%;
-  height: 40px;
-  padding: 0 1.4rem;
-  border-radius: 4px;
-  border: 2px solid var(--color-gray300);
-  font-size: var(--text-lg);
+.field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-body);
+  font-weight: 600;
 }
+.field input, .register input {
+  width: 100%;
+  border-radius: var(--control-radius);
+}
+
+.passwordField { position: relative; }
+.passwordField input { padding-inline-end: var(--control-height-md); }
+.passwordField button {
+  position: absolute;
+  inset-block: 1px;
+  inset-inline-end: 1px;
+  width: calc(var(--control-height-md) - 2px);
+  display: grid;
+  place-items: center;
+  border-radius: var(--control-radius);
+  color: var(--color-gray600);
+  cursor: pointer;
+}
+.passwordField button:hover {
+  background: var(--color-nav-hover);
+  color: var(--color-gray800);
+}
+.passwordField button:focus-visible { outline-offset: -2px; }
+
+.singleColumn .header { display: block; }
+.singleColumn .nav { display: none; }
 
 .register .pwdInput {
   margin-top: 1.6rem;
@@ -228,7 +242,7 @@
   .expand .nav {
     display: none;
   }
-  .registerOnly .form {
+  .singleColumn .form {
     width: 100%;
   }
 }

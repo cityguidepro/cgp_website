@@ -1,4 +1,5 @@
 import WebsiteIcon from '@/components/WebsiteIcon';
+import { PageHeader } from '@/shared/cgp/PageHeader';
 import Dialog from '@/components/Dialog';
 import { FacebookLogo, InstagramLogo, LinkedinLogo } from '@phosphor-icons/react';
 import {
@@ -487,10 +488,8 @@ export default function DirectoryPage({
         }
       >
         <div className={`community-content ${styles.content}`}>
-          <header className={styles.heading}>
-            <h1>{t('加拿大跨境电商服务商目录')}</h1>
-            <p>{t('帮在加拿大的华人卖家和进口商查找物流、仓储、配送与电商服务，优先标注支持中文沟通的服务商。')}</p>
-          </header>
+          <PageHeader className={styles.heading} title={t('加拿大跨境电商服务商目录')}
+            description={t('帮在加拿大的华人卖家和进口商查找物流、仓储、配送与电商服务，优先标注支持中文沟通的服务商。')} />
           <div className={styles.categoryRail}>
             {categoryMenu}
             <Submit

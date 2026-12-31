@@ -7,18 +7,16 @@ import {
   TwitterLogo,
 } from '@phosphor-icons/react';
 import styles from './index.module.css';
-import { useTranslation } from 'next-i18next';
 
-type Props = {};
+type Props = { showSocial?: boolean };
 
-const FooterSiteInfo: React.FC<Props> = ({}) => {
-  const { t } = useTranslation('common');
+const FooterSiteInfo: React.FC<Props> = ({ showSocial = true }) => {
 
   return (
     <div>
       <Logo size={40} />
-      <p className={styles.copyright}>© 2021 cityguidepro, inc.</p>
-      <ul className={styles.social}>
+      <p className={styles.copyright}>© {showSocial ? '2021 cityguidepro, inc.' : `${new Date().getFullYear()} CityGuidePro`}</p>
+      {showSocial && <ul className={styles.social}>
         <li>
           <Link title="Instagram" href="/">
             <InstagramLogo size={24} />
@@ -34,7 +32,7 @@ const FooterSiteInfo: React.FC<Props> = ({}) => {
             <FacebookLogo size={24} />
           </Link>
         </li>
-      </ul>
+      </ul>}
     </div>
   );
 };

@@ -15,17 +15,11 @@
     font-weight: 600;
   }
 }
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1-half);
-  margin-block: var(--space-2);
-  scroll-margin-top: calc(
-    var(--main-nav-height) + var(--secondary-nav-height) + var(--space-2)
-  );
-}
 .shortcut {
   display: inline-flex;
   align-items: center;
   gap: var(--space-half);
+}
+.homeHeader {
+  margin-block-start: var(--space-3);
 }

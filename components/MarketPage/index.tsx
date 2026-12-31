@@ -162,7 +162,10 @@ export default function MarketPage() {
           !sidebarExpanded ? styles.mainCollapsed : ''
         }`}
       >
-        <div className={styles.categoryIcons} aria-label={t('二手好物一级分类')}>
+        <div
+          className={`${styles.categoryIcons} ${styles.marketCategories}`}
+          aria-label={t('二手好物一级分类')}
+        >
           {[
             { label: '全部' as const, icon: ShoppingBag },
             ...primaryCategories,

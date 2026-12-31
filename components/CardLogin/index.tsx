@@ -1,4 +1,5 @@
-import { CgpInput } from '@/shared/cgp/controls';
+import TextInput from '@/components/TextInput';
+import { Eye, EyeSlash } from '@phosphor-icons/react';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import classnames from 'classnames';
@@ -13,12 +14,31 @@ import { safeInternalRedirect, saveLoginToken } from '@util';
 type Props = {
   children?: React.ReactNode;
   expand?: boolean;
+  showSocialLogin?: boolean;
   next?: string;
 };
 
 type TTab = '#login' | '#register';
 
-const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
+function PasswordInput(props: React.ComponentProps<typeof TextInput>) {
+  const { t } = useTranslation('common');
+  const [visible, setVisible] = useState(false);
+  const Icon = visible ? EyeSlash : Eye;
+  return (
+    <div className={styles.passwordField}>
+      <TextInput {...props} type={visible ? 'text' : 'password'} />
+      <button
+        type="button"
+        onClick={() => setVisible((value) => !value)}
+        aria-label={t(visible ? '隐藏密码' : '显示密码')}
+      >
+        <Icon size={20} aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
+const CardLogin: React.FC<Props> = ({ children, expand, next, showSocialLogin = true }) => {
   const { t } = useTranslation('common');
   const router = useRouter();
   const [tab, setTab] = useState<TTab>('#login');
@@ -31,7 +51,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
   const customClassName = classnames(
     styles.card,
     expand ? styles.expand : '',
-    tab === '#register' ? styles.registerOnly : '',
+    !showSocialLogin || tab === '#register' ? styles.singleColumn : '',
   );
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -238,20 +258,24 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
             {/*)}*/}
             {tab === '#login' && (
               <>
-                <div className={styles.accountInput}>
-                  <CgpInput
+                <label className={styles.field}>
+                  {t('用户名 / 手机号 / 邮箱')}
+                  <TextInput
                     type="text"
+                    autoComplete="username"
                     placeholder={t('用户名 / 手机号 / 邮箱')}
-                    defaultValue={login.nickname}
+                    value={login.nickname}
                     onChange={(e) => handleInputChange(e, 'login', 'nickname')}
                     required
                   />
-                </div>
-                <div className={styles.pwdInput}>
-                  <CgpInput
-                    type="password"
+                </label>
+                <div className={styles.field}>
+                  <label htmlFor="login-password">{t('密码')}</label>
+                  <PasswordInput
+                    id="login-password"
+                    autoComplete="current-password"
                     placeholder={t('密码')}
-                    defaultValue={login.password}
+                    value={login.password}
                     onChange={(e) => handleInputChange(e, 'login', 'password')}
                     required
                   />
@@ -262,7 +286,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
               <ul className={styles.register}>
                 <li>
                   <label htmlFor="nick">{t('用户昵称')}</label>
-                  <CgpInput
+                  <TextInput
                     type="text"
                     placeholder={t('用户昵称')}
                     id="nick"
@@ -270,12 +294,12 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
                     onChange={(e) =>
                       handleInputChange(e, 'register', 'nickname')
                     }
-                    defaultValue={register.nickname}
+                    value={register.nickname}
                   />
                 </li>
                 <li>
                   <label htmlFor="email">{t('邮箱')}</label>
-                  <CgpInput
+                  <TextInput
                     type="email"
                     placeholder={t('邮箱')}
                     id="email"
@@ -284,14 +308,13 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
                     onChange={(e) =>
                       handleInputChange(e, 'register', 'email')
                     }
-                    defaultValue={register.email}
+                    value={register.email}
                   />
                 </li>
                 <li>
                   <label htmlFor="password">{t('密码')}</label>
                   <input type="hidden" />
-                  <CgpInput
-                    type="password"
+                  <PasswordInput
                     placeholder={t('密码')}
                     id="password"
                     required
@@ -299,7 +322,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
                     onChange={(e) =>
                       handleInputChange(e, 'register', 'password')
                     }
-                    defaultValue={register.password}
+                    value={register.password}
                   />
                 </li>
               </ul>
@@ -312,9 +335,9 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
               )}
               {tab === '#login' ? (
                 <>
-                  <button type="submit" className={styles.actionLogin}>
+                  <Button type="submit" filled fullWidth>
                     {t('登录')}
-                  </button>
+                  </Button>
                   <p className={classnames([styles.help, 'flex'])}>
                     {t('忘记密码？')}
                     <Link href="/auth/password">{t('点击找回')}</Link>
@@ -340,16 +363,16 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
                   </p>
                 </>
               ) : (
-                <button type="submit" className={styles.actionLogin}>
+                <Button type="submit" filled fullWidth>
                   {t('注册')}
-                </button>
+                </Button>
               )}
             </div>
           </section>
         </form>
       </div>
 
-      <div
+      {showSocialLogin && <div
         className={classnames(styles.other, {
           [styles.hidden]: tab === '#register',
         })}
@@ -440,7 +463,7 @@ const CardLogin: React.FC<Props> = ({ children, expand, next }) => {
           </svg>
           {t('使用微信登录')}
         </Button>
-      </div>
+      </div>}
     </div>
   );
 };

@@ -86,17 +86,10 @@
  .tabs {gap:18px;margin:8px 0 14px;}
 }
 
-.page > :global(.cgp-channel-tabs) {
-  position:sticky;
-  top:var(--main-nav-height);
-  z-index:6;
-  background:var(--color-main-content-bg);
-}
 .page .tabs {
   position:sticky;
   top:calc(var(--main-nav-height) + var(--secondary-nav-height));
   z-index:5;
-  background:var(--color-main-content-bg);
   flex-shrink:0;
 }
 .sections {

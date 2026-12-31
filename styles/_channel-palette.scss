@@ -10,6 +10,7 @@
   &[data-channel='local-service'] { --channel-accent: light-dark(#652ea3, #d9adff); }
   &[data-channel='sites'] { --channel-accent: light-dark(#006666, #51e0cd); }
   &[data-channel='docs'] { --channel-accent: light-dark(#4533b8, #b8b8ff); }
+  &[data-channel='learning'] { --channel-accent: var(--color-blue600); }
   &[data-channel='commerce-news'] { --channel-accent: light-dark(#cc8418, #ffdd99); }
   &[data-channel='directory'] { --channel-accent: light-dark(#046645, #8bf0ba); }
   &[data-channel='knowledge'] { --channel-accent: light-dark(#4533b8, #b8b8ff); }

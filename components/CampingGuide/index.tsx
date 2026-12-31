@@ -1,4 +1,5 @@
 import { RegionSelector } from '@/components/SkiGuidePage/RegionSelector';
+import { PageHeader } from '@/shared/cgp/PageHeader';
 import { regionLabel } from '@/data/ski-regions';
 import ChapterCard from '@/components/SkiLearn/ChapterCard';
 import detail from '@/components/ResortDetail/index.module.scss';
@@ -12,8 +13,6 @@ import SearchInput from '@/components/SearchInput';
 import { PillTab, PillTabs } from '@/components/PillTabs';
 import {
   CgpButton,
-  CgpButtonLink,
-  CgpNativeSelect,
   CgpSelect,
   CgpChoice,
 } from '@/shared/cgp/controls';
@@ -401,15 +400,17 @@ function Directory({ camps, home }: { camps: Camp[]; home: boolean }) {
               {t('清除条件')} ({count})
             </CgpButton>
           )}
-          <CgpNativeSelect
-            aria-label={t('排序')}
+          <CgpSelect
+            className={layout.sort}
+            label={t('排序')}
             value={sort}
-            onChange={(e) => update('sort', e.target.value)}
-          >
-            <option value="">{t('默认排序')}</option>
-            <option value="name">{t('名称 A–Z')}</option>
-            <option value="size">{t('营位数从多到少')}</option>
-          </CgpNativeSelect>
+            onChange={(value) => update('sort', value)}
+            options={[
+              { value: '', label: t('默认排序') },
+              { value: 'name', label: t('名称 A–Z') },
+              { value: 'size', label: t('营位数从多到少') },
+            ]}
+          />
         </div>
         {cards}
       </div>
@@ -923,20 +924,7 @@ export default function Guide({ parts, data }: Props) {
           </p>
         ) : !page ? (
           <>
-            <div className={reader.page}>
-              <header>
-                <h1>{title}</h1>
-                <p>{data.overview?.summary}</p>
-              </header>
-            </div>
-            <div className={css.controls}>
-              <CgpButtonLink href={directory}>
-                <Tent size={18} /> {t('浏览全部营地')}
-              </CgpButtonLink>
-              <CgpButtonLink variant="plain" href={learn}>
-                <BookOpen size={18} /> {t('露营知识')}
-              </CgpButtonLink>
-            </div>
+            <PageHeader className={css.homeHeader} title={title} description={data.overview?.summary} />
             <Directory camps={data.camps} home />
             <div className={reader.page}>
               <h2 className={reader.moduleHeading}>{t('露营知识')}</h2>

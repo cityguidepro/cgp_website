@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { PageHeader } from '@/shared/cgp/PageHeader';
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -248,10 +249,8 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
           <div className={styles.crumbs}>
             <Breadcrumbs />
           </div>
-          <header className={d.heading}>
-            <h1>{t('网址导航')}</h1>
-            <p>{t('按分类查找加拿大生活、跨境电商和实用工具网站。')}</p>
-          </header>
+          <PageHeader className={d.heading} title={t('网址导航')}
+            description={t('按分类查找加拿大生活、跨境电商和实用工具网站。')} />
           {!unavailable && (
             <>
               <div className={d.categoryRail}>
@@ -259,7 +258,7 @@ export default function Sites({ sites, catalog, unavailable }: Props) {
                   ref={nav}
                   role="group"
                   aria-label={t('网站分类')}
-                  className={`${market.categoryIcons} ${d.categories} ${styles.siteCategories}`}
+                  className={`${market.categoryIcons} ${d.categories}`}
                 >
                   {[undefined, ...catalog].map((c) => {
                     const count = c

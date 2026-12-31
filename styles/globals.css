@@ -37,6 +37,7 @@
 
   --color-main-bg: #f8f9f9;
   --color-nav-hover: #eef1f2;
+  --color-nav-translucent-selected: color-mix(in srgb, var(--color-gray600) 14%, transparent);
   --color-nav-selected: #e5eaec;
   --color-main-content-bg: #fff;
   --color-main-text: #2f3941;
@@ -108,6 +109,9 @@
   --tab-height: 34px;
   --action-danger: #b42318;
   --control-radius: var(--radius-md);
+  --control-background: color-mix(in srgb, var(--color-gray600) 4%, transparent);
+  --control-hover-background: light-dark(rgb(255 255 255 / 30%), rgb(255 255 255 / 10%));
+  --control-menu-background: var(--color-main-content-bg);
   --control-accent: var(--color-blue600);
 
   --space-1: 8px;
@@ -353,6 +357,33 @@ input[type='search']::-webkit-search-decoration {
   -webkit-appearance: none;
 }
 
+/* Keep the shared input edge lighter than the native form reset. */
+input.cgp-input:not(:hover, :focus, [data-focus], [aria-invalid='true']) {
+  border-color: var(--color-gray300);
+}
+
+:is(input.cgp-input, textarea.cgp-textarea, select.cgp-native-select),
+.cgp-dropdown-trigger {
+  background-color: var(--control-background);
+}
+
+:is(input.cgp-input, textarea.cgp-textarea, select, .cgp-dropdown-trigger):hover:not(:disabled) {
+  background-color: var(--control-hover-background);
+}
+
+.cgp-dropdown-options,
+.cgp-action-menu > .cgp-dropdown-options,
+.cgp-single-edge-controls .cgp-dropdown-options {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--control-menu-background);
+  box-shadow: var(--shadow-md);
+}
+.cgp-dropdown-option:is(:hover, [data-focus], [data-selected]):not([data-disabled], :disabled) {
+  background-color: var(--color-nav-translucent-selected);
+  color: var(--ds-text);
+}
+
 /* Native controls follow the same UI Kit rules, including legacy forms. */
 :where(
     input[type='text'],
@@ -368,7 +399,7 @@ input[type='search']::-webkit-search-decoration {
   ) {
   border: 1px solid var(--color-gray300);
   border-radius: var(--control-radius);
-  background-color: var(--color-main-content-bg);
+  background-color: var(--control-background);
   color: var(--color-gray800);
   transition: border-color 150ms ease, box-shadow 150ms ease,
     background-color 150ms ease;
@@ -403,6 +434,7 @@ input[type='search']::-webkit-search-decoration {
     textarea
   ):hover:not(:disabled) {
   border-color: var(--color-gray400);
+  background-color: var(--control-hover-background);
 }
 :where(
     input[type='text'],
@@ -421,7 +453,7 @@ input[type='search']::-webkit-search-decoration {
   box-shadow: var(--focus-ring);
 }
 :where(input, select, textarea):disabled {
-  background-color: var(--color-gray100);
+  background-color: var(--control-background);
   color: var(--color-gray500);
   cursor: not-allowed;
 }

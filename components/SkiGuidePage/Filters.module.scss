@@ -107,7 +107,7 @@
   justify-content: space-between;
 }
 .panel header button,
-.toolbar button,
+.toolbar > button,
 .empty button {
   background: transparent;
   border: 0;
@@ -128,17 +128,9 @@
 .toolbar > p {
   margin: 0;
 }
-.toolbar select {
-  margin-left: auto;
-  min-height: 36px;
-  padding: 0 10px;
-  border: 1px solid var(--color-gray300);
-  border-radius: var(--radius-md);
-  color: var(--color-gray800);
-  background: var(--color-main-content-bg);
-  font: inherit;
-  font-size: var(--text-body);
-  cursor: pointer;
+.sort {
+  margin-inline-start: auto;
+  max-width: 100%;
 }
 .empty {
   text-align: center;

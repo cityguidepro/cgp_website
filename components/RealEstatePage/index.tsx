@@ -1,4 +1,5 @@
 import { CgpSelect } from '@/shared/cgp/controls';
+import { PageHeader } from '@/shared/cgp/PageHeader';
 import { SkiRail as ListingRail } from '@/components/SkiGuidePage/SkiRail';
 import Button from '@/components/Button';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
@@ -511,9 +512,8 @@ export default function RealEstatePage({
             sidebarExpanded ? styles.mainExpanded : ''
           }`}
         >
-          <section className={styles.searchSection}>
-            <h1>{t('更好的找房体验')}</h1>
-            <div className={styles.searchBox}>
+          <PageHeader title={t('更好的找房体验')}>
+            <div>
               <div className={styles.searchRow}>
                 <SearchInput
                   value={query}
@@ -543,7 +543,7 @@ export default function RealEstatePage({
                 ))}
               </div>
             </div>
-          </section>
+          </PageHeader>
 
           <section className={styles.listings}>
             {filteredPublishedProperties.length === 0 &&

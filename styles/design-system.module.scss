@@ -264,7 +264,7 @@
   padding: 8px 11px;
   border: 1px solid var(--color-gray300);
   border-radius: var(--radius-md);
-  background: var(--color-main-content-bg);
+  background: var(--control-background);
   color: var(--color-gray800);
 }
 .formDemo textarea {
@@ -294,7 +294,7 @@
   gap: var(--space-1-half);
   border: 1px solid var(--color-gray300);
   border-radius: var(--radius-md);
-  background: var(--color-main-content-bg);
+  background: var(--control-background);
   color: var(--color-gray800);
 }
 .menuSurface {
@@ -306,9 +306,9 @@
   padding: 6px;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--color-gray200);
-  border-radius: var(--radius-md);
-  background: var(--color-main-content-bg);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--control-menu-background);
   box-shadow: var(--shadow-md);
 }
 .menuSurface button {
@@ -322,10 +322,14 @@
   color: var(--color-gray800);
   text-align: left;
 }
+.formDemo :is(input, select, textarea):hover:not(:disabled),
+.menuExample > button:hover:not(:disabled) {
+  background-color: var(--control-hover-background);
+}
 .menuSurface button:hover,
 .menuSurface .menuSelected {
-  background: var(--color-blue100);
-  color: var(--color-blue600);
+  background: var(--color-nav-translucent-selected);
+  color: var(--color-gray800);
 }
 .menuSelected {
   font-weight: 700;

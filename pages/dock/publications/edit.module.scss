@@ -98,13 +98,13 @@
 }
 .main {
   @include site.centered(var(--sidebar-expanded));
-  padding: 96px 0 64px;
+  padding: calc(var(--main-nav-height) + var(--space-3)) 0 64px;
 }
 .mainCollapsed {
   @include site.centered(var(--sidebar-folded));
 }
 .heading {
-  margin: 24px 0;
+  margin: 0 0 var(--space-3);
   h1 {
     font-size: 2.8rem;
     line-height: 1.35;
@@ -119,7 +119,7 @@
   padding: var(--space-3);
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: var(--space-3);
   border-radius: var(--radius-md);
   background: var(--color-main-content-bg);
   fieldset {
@@ -127,16 +127,18 @@
   }
   legend,
   label,
+  .selectField,
   .label {
     color: var(--color-gray800);
     font-size: var(--text-body);
     font-weight: 600;
   }
-  label {
+  label, .selectField {
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
   }
+  .selectField { min-width: 0; }
   input,
   textarea,
   select {
@@ -270,7 +272,6 @@
   .mainCollapsed {
     width: calc(100% - 32px);
     margin-left: 16px;
-    padding-top: 76px;
   }
   .sidebar {
     display: none;

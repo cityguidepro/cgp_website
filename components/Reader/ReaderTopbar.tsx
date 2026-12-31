@@ -37,6 +37,7 @@ export function ReaderSearch({ noun, query, onQueryChange }: SearchProps) {
 
 type TopbarProps = SearchProps & {
   knowledge: boolean;
+  showSearch?: boolean;
   drawerOpen?: boolean;
   onOpenDirectory?: () => void;
   embedded?: boolean;
@@ -44,6 +45,7 @@ type TopbarProps = SearchProps & {
 
 export default function ReaderTopbar({
   knowledge,
+  showSearch = true,
   drawerOpen,
   onOpenDirectory,
   embedded = false,
@@ -55,7 +57,7 @@ export default function ReaderTopbar({
   return (
     <TopbarSurface className={styles.header} embedded={embedded}>
       <CommunityTopbarStart activeModule={knowledge ? 'commerce' : 'local'} />
-      <ReaderSearch {...search} />
+      {showSearch && <ReaderSearch {...search} />}
       <div className={styles.actions}>
         {!knowledge && <Link href="/docs-admin">{t('文档管理后台')}</Link>}
         {onOpenDirectory && (

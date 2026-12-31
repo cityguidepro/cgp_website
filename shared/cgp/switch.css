@@ -1,0 +1,38 @@
+/* Generated from CGP Design System: src/components/switch.css. Do not edit. */
+.cgp-segmented-switch {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  max-inline-size: 100%;
+  padding: 4px;
+  border: 1px solid var(--ds-border);
+  border-radius: calc(var(--cgp-radius-input) + 4px);
+  background: var(--ds-surface-raised);
+}
+:is(.cgp-theme-fdb, .cgp-theme-milebed, [data-cgp-theme="fdb"], [data-cgp-theme="milebed"]) .cgp-segmented-switch {
+  border-radius: 48px;
+}
+:is(.cgp-theme-jkt, [data-cgp-theme="jkt"]) .cgp-segmented-switch {
+  border-radius: 20px;
+}
+.cgp-segmented-switch-option {
+  min-block-size: 32px;
+  padding: 4px 12px;
+  border-radius: var(--cgp-radius-button);
+  color: var(--ds-text);
+  font-size: 14px;
+  cursor: pointer;
+}
+.cgp-segmented-switch-option[data-checked] {
+  background: var(--ds-action);
+  color: var(--ds-on-action);
+}
+.cgp-segmented-switch-option:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+.cgp-segmented-switch-option:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}

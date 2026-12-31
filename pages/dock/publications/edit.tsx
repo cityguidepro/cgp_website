@@ -79,7 +79,6 @@ export default function CreatePost({ demand = false }: { demand?: boolean }) {
         }`}
       >
         <div className={styles.heading}>
-          {!demand && !receipt && !id && <Link href="/import/xiaohongshu" style={{color:"var(--ds-action)"}}>{t("xhsNav")}</Link>}
           <h1>{receipt ? '帖子已提交' : id ? '编辑帖子' : t(demand ? '发布需求' : '创建帖子')}</h1>
           <p>
             {!process.env.NEXT_PUBLIC_API_URL

@@ -45,6 +45,12 @@
   min-height: var(--category-button-height);
   white-space: nowrap;
 }
+.categoryBar .categoryIcons button[aria-pressed='false'] {
+  background: transparent;
+}
+.categoryBar .categoryIcons button[aria-pressed='false']:hover {
+  @include secondary.active;
+}
 .categoryIcons button:focus-visible {
   outline: 2px solid var(--color-blue600);
   outline-offset: -2px;
@@ -58,6 +64,16 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+}
+.page:is([data-channel='docs'], [data-channel='knowledge']) .header {
+  --topbar-background: transparent;
+  --topbar-divider: transparent;
+  --topbar-backdrop: none;
+}
+.page:is([data-channel='docs'], [data-channel='knowledge'])[data-scrolled] .header {
+  --topbar-background: color-mix(in srgb, var(--color-main-bg) 84%, transparent);
+  --topbar-divider: var(--color-divider);
+  --topbar-backdrop: blur(14px);
 }
 .actions {
   margin-left: auto;
@@ -80,16 +96,17 @@
   gap: var(--space-1);
   border: 1px solid var(--color-gray300);
   border-radius: var(--radius-md);
-  background: var(--color-main-content-bg);
+  background: var(--control-background);
   color: var(--color-gray500);
 }
 .search input {
   width: 100%;
   border: 0;
   outline: 0;
-  background: transparent;
+  background: transparent !important;
   color: var(--color-gray800);
 }
+.search:hover { background-color: var(--control-hover-background); }
 .search button,
 .menu {
   display: grid;

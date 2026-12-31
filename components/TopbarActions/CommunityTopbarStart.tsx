@@ -7,8 +7,10 @@ import styles from './index.module.scss';
 
 export default function CommunityTopbarStart({
   activeModule,
+  showModules = true,
 }: {
   activeModule?: keyof typeof communityModules;
+  showModules?: boolean;
 } = {}) {
   const { pathname } = useRouter();
   const { t } = useTranslation('common');
@@ -19,7 +21,7 @@ export default function CommunityTopbarStart({
       <Link href="/explore" className={styles.brand}>
         <Logo size={30} withTitle color="#173c3d" />
       </Link>
-      <nav className={styles.communityModules} aria-label={t('网站模块')}>
+      {showModules && <nav className={styles.communityModules} aria-label={t('网站模块')}>
         {(['local', 'commerce'] as const).map((id) => (
           <Link
             key={id}
@@ -29,7 +31,7 @@ export default function CommunityTopbarStart({
             {t(communityModules[id].label)}
           </Link>
         ))}
-      </nav>
+      </nav>}
     </div>
   );
 }

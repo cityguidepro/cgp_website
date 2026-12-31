@@ -1,4 +1,4 @@
-import { CgpNativeSelect } from '@/shared/cgp/controls';
+import { CgpSelect } from '@/shared/cgp/controls';
 import { useState } from 'react';
 import { useTranslation } from 'next-i18next';
 import SearchInput from '@/components/SearchInput';
@@ -133,16 +133,15 @@ export default function CourseDirectory({
             value={query}
             onChange={setQuery}
           />
-          <CgpNativeSelect
-            aria-label={t('选择城市')}
+          <CgpSelect
+            label={t('选择城市')}
             value={city}
-            onChange={(e) => setCity(e.target.value)}
-          >
-            <option value="">{t('全部城市')}</option>
-            {cities.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </CgpNativeSelect>
+            onChange={setCity}
+            options={[
+              { value: '', label: t('全部城市') },
+              ...cities.map((name) => ({ value: name, label: name })),
+            ]}
+          />
           {(city || query) && (
             <button
               type="button"

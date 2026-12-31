@@ -1,4 +1,5 @@
 @use '../Card/surface' as cards;
+@use '../../styles/secondary-navigation' as secondary;
 .shell {
   min-height: 100vh;
   background: var(--channel-shell-background, var(--color-main-bg));
@@ -131,6 +132,12 @@
 .categoryIcons button.categoryActive {
   color: var(--channel-accent, var(--control-accent));
   background: var(--channel-selected-background, var(--color-main-content-bg));
+}
+.marketCategories button:not(.categoryActive) {
+  background: transparent;
+}
+.marketCategories button:not(.categoryActive):hover {
+  @include secondary.active;
 }
 .filters {
   width: min(var(--max-page-width), 100%);

@@ -1,4 +1,5 @@
 import { CgpInput } from '@/shared/cgp/controls';
+import { PageHeader } from '@/shared/cgp/PageHeader';
 import Button from '@/components/Button';
 import { useTranslation } from 'next-i18next';
 import { DEMO_CONTENT_ENABLED } from '@/utils/environment';
@@ -16,18 +17,17 @@ export default function LocalServicePage() {
         <div className={styles.channelNav}>
           <LocalServiceNav />
         </div>
-        <section className={styles.serviceHero}>
-          <p className={styles.subtle}>{t('本地服务')}</p>
-          <h1>{t('找到值得信赖的本地专业服务')}</h1>
-          <p className={styles.subtle}>
-            {t('浏览大温地区经过整理的维修、装修与生活服务。')}
-          </p>
-          <div className={styles.filters}>
-            <CgpInput placeholder={t('需要什么服务？')} />
-            <CgpInput placeholder={t('城市或邮编')} />
-            <Button type="button" filled fullWidth className={styles.primary}>{t('搜索服务')}</Button>
+        <PageHeader
+          eyebrow={t('本地服务')}
+          title={t('找到值得信赖的本地专业服务')}
+          description={t('浏览大温地区经过整理的维修、装修与生活服务。')}
+        >
+          <div className="cgp-page-header__search">
+            <CgpInput aria-label={t('需要什么服务？')} placeholder={t('需要什么服务？')} />
+            <CgpInput aria-label={t('城市或邮编')} placeholder={t('城市或邮编')} />
+            <Button type="button" filled>{t('搜索服务')}</Button>
           </div>
-        </section>
+        </PageHeader>
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>{t('即时上门维修服务')}</h2>
           <div className={styles.serviceCategories}>

@@ -1,6 +1,6 @@
 'use client';
 import { PillTab, PillTabs } from '@/components/PillTabs';
-import { CgpChoiceInput, CgpInput, CgpNativeSelect, CgpTextarea } from '@/shared/cgp/controls';
+import { CgpChoiceInput, CgpInput, CgpSelect, CgpTextarea } from '@/shared/cgp/controls';
 import {
   useState,
   type ChangeEvent,
@@ -373,21 +373,22 @@ export default function PostComposer({
     <form className={styles.form} onSubmit={handleSubmit}>
       {official && (
         <>
-          <label>
-            发布身份 · Publish as
-            <CgpNativeSelect
+          <div className={styles.selectField}>
+            <span>{t('发布身份')}</span>
+            <CgpSelect
+              label={t('发布身份')}
+              placeholder={t('请选择')}
               disabled={!!initial?.id || busy}
-              value={author}
-              onChange={(e) => pick(Number(e.target.value))}
-            >
-              <option value={0}>选择已授权的官方账号</option>
-              {official.accounts.map((a) => (
-                <option key={a.user_id} value={a.user_id}>
-                  {a.nickname} · @{a.domain}
-                </option>
-              ))}
-            </CgpNativeSelect>
-          </label>
+              value={String(author)}
+              onChange={(value) => pick(Number(value))}
+              options={[
+                { value: '0', label: t('选择已授权的官方账号') },
+                ...official.accounts.map((account) => ({
+                  value: String(account.user_id), label: `${account.nickname} · @${account.domain}`,
+                })),
+              ]}
+            />
+          </div>
           <label>
             地区
             <CgpInput
@@ -430,54 +431,45 @@ export default function PostComposer({
         </fieldset>
       )}
       {publicationKind === 'pal' && (
-        <label>
-          {t('找搭子主题')}
-          <CgpNativeSelect
+        <div className={styles.selectField}>
+          <span>{t('找搭子主题')}</span>
+          <CgpSelect
+            label={t('找搭子主题')}
+            placeholder={t('请选择')}
             value={palTheme}
-            onChange={(event) => setPalTheme(event.target.value as PalTheme)}
-          >
-            {PAL_THEMES.map((theme) => (
-              <option value={theme} key={theme}>
-                {t(theme)}
-              </option>
-            ))}
-          </CgpNativeSelect>
-        </label>
+            onChange={(value) => setPalTheme(value as PalTheme)}
+            options={PAL_THEMES.map((value) => ({ value, label: t(value) }))}
+          />
+        </div>
       )}
 
       {publicationKind === 'market' && (
         <div className={styles.marketFields}>
           <div className={styles.categoryFields}>
-            <label>
-              {t('一级分类')}
-              <CgpNativeSelect
+            <div className={styles.selectField}>
+              <span>{t('一级分类')}</span>
+              <CgpSelect
+                label={t('一级分类')}
+                placeholder={t('请选择')}
                 value={marketPrimary}
-                onChange={(event) => {
-                  const primary = event.target.value as MarketPrimaryCategory;
+                onChange={(value) => {
+                  const primary = value as MarketPrimaryCategory;
                   setMarketPrimary(primary);
                   setMarketSecondary(MARKET_CATEGORIES[primary][0]);
                 }}
-              >
-                {MARKET_PRIMARY_CATEGORIES.map((category) => (
-                  <option value={category} key={category}>
-                    {t(category)}
-                  </option>
-                ))}
-              </CgpNativeSelect>
-            </label>
-            <label>
-              {t('二级分类')}
-              <CgpNativeSelect
+                options={MARKET_PRIMARY_CATEGORIES.map((value) => ({ value, label: t(value) }))}
+              />
+            </div>
+            <div className={styles.selectField}>
+              <span>{t('二级分类')}</span>
+              <CgpSelect
+                label={t('二级分类')}
+                placeholder={t('请选择')}
                 value={marketSecondary}
-                onChange={(event) => setMarketSecondary(event.target.value)}
-              >
-                {MARKET_CATEGORIES[marketPrimary].map((category) => (
-                  <option value={category} key={category}>
-                    {t(category)}
-                  </option>
-                ))}
-              </CgpNativeSelect>
-            </label>
+                onChange={(value) => setMarketSecondary(value)}
+                options={MARKET_CATEGORIES[marketPrimary].map((value) => ({ value, label: t(value) }))}
+              />
+            </div>
           </div>
           <div className={styles.categoryFields}>
             <label>
@@ -495,19 +487,16 @@ export default function PostComposer({
                 />
               </div>
             </label>
-            <label>
-              {t('新旧程度')}
-              <CgpNativeSelect
+            <div className={styles.selectField}>
+              <span>{t('新旧程度')}</span>
+              <CgpSelect
+                label={t('新旧程度')}
+                placeholder={t('请选择')}
                 value={itemCondition}
-                onChange={(event) => setItemCondition(event.target.value)}
-              >
-                <option>全新未使用</option>
-                <option>几乎全新</option>
-                <option>轻微使用痕迹</option>
-                <option>正常使用痕迹</option>
-                <option>需要维修</option>
-              </CgpNativeSelect>
-            </label>
+                onChange={(value) => setItemCondition(value)}
+                options={['全新未使用', '几乎全新', '轻微使用痕迹', '正常使用痕迹', '需要维修'].map((value) => ({ value, label: t(value) }))}
+              />
+            </div>
           </div>
           <label>
             {t('地址')}
@@ -593,36 +582,30 @@ export default function PostComposer({
               </div>
             </div>
             <div className={styles.propertyGrid}>
-              <label>
-                {t('发布类型')}
-                <CgpNativeSelect
+              <div className={styles.selectField}>
+                <span>{t('发布类型')}</span>
+                <CgpSelect
+                  label={t('发布类型')}
+                  placeholder={t('请选择')}
                   value={propertyDetails.listingType}
-                  onChange={(e) =>
-                    setPropertyField('listingType', e.target.value)
+                  onChange={(value) =>
+                    setPropertyField('listingType', value)
                   }
-                >
-                  <option>出租</option>
-                  <option>出售</option>
-                  <option>转租</option>
-                  <option>合租</option>
-                </CgpNativeSelect>
-              </label>
-              <label>
-                {t('物业类型')}
-                <CgpNativeSelect
+                  options={['出租', '出售', '转租', '合租'].map((value) => ({ value, label: t(value) }))}
+                />
+              </div>
+              <div className={styles.selectField}>
+                <span>{t('物业类型')}</span>
+                <CgpSelect
+                  label={t('物业类型')}
+                  placeholder={t('请选择')}
                   value={propertyDetails.propertyType}
-                  onChange={(e) =>
-                    setPropertyField('propertyType', e.target.value)
+                  onChange={(value) =>
+                    setPropertyField('propertyType', value)
                   }
-                >
-                  <option>公寓</option>
-                  <option>独立屋</option>
-                  <option>联排别墅</option>
-                  <option>地下室</option>
-                  <option>单间</option>
-                  <option>商业地产</option>
-                </CgpNativeSelect>
-              </label>
+                  options={['公寓', '独立屋', '联排别墅', '地下室', '单间', '商业地产'].map((value) => ({ value, label: t(value) }))}
+                />
+              </div>
             </div>
           </section>
           <section className={styles.formSection}>
@@ -634,23 +617,16 @@ export default function PostComposer({
               </div>
             </div>
             <div className={styles.propertyGrid}>
-              <label>
-                {t('城市')}
-                <CgpNativeSelect
+              <div className={styles.selectField}>
+                <span>{t('城市')}</span>
+                <CgpSelect
+                  label={t('城市')}
+                  placeholder={t('请选择')}
                   value={propertyDetails.city}
-                  onChange={(e) => setPropertyField('city', e.target.value)}
-                >
-                  <option>Vancouver</option>
-                  <option>Richmond</option>
-                  <option>Burnaby</option>
-                  <option>Surrey</option>
-                  <option>Coquitlam</option>
-                  <option>North Vancouver</option>
-                  <option>West Vancouver</option>
-                  <option>Delta</option>
-                  <option>Langley</option>
-                </CgpNativeSelect>
-              </label>
+                  onChange={(value) => setPropertyField('city', value)}
+                  options={['Vancouver', 'Richmond', 'Burnaby', 'Surrey', 'Coquitlam', 'North Vancouver', 'West Vancouver', 'Delta', 'Langley'].map((value) => ({ value, label: t(value) }))}
+                />
+              </div>
               <label>
                 {propertyDetails.listingType === '出售' ? t('售价') : t('月租')}
                 <div className={styles.priceInput}>
@@ -685,41 +661,38 @@ export default function PostComposer({
               </div>
             </div>
             <div className={styles.propertyGridFour}>
-              <label>
-                {t('卧室')}
-                <CgpNativeSelect
+              <div className={styles.selectField}>
+                <span>{t('卧室')}</span>
+                <CgpSelect
+                  label={t('卧室')}
+                  placeholder={t('请选择')}
                   value={propertyDetails.bedrooms}
-                  onChange={(e) => setPropertyField('bedrooms', e.target.value)}
-                >
-                  {['Studio', '1', '2', '3', '4', '5+'].map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </CgpNativeSelect>
-              </label>
-              <label>
-                {t('卫生间')}
-                <CgpNativeSelect
+                  onChange={(value) => setPropertyField('bedrooms', value)}
+                  options={['Studio', '1', '2', '3', '4', '5+'].map((value) => ({ value, label: value }))}
+                />
+              </div>
+              <div className={styles.selectField}>
+                <span>{t('卫生间')}</span>
+                <CgpSelect
+                  label={t('卫生间')}
+                  placeholder={t('请选择')}
                   value={propertyDetails.bathrooms}
-                  onChange={(e) =>
-                    setPropertyField('bathrooms', e.target.value)
+                  onChange={(value) =>
+                    setPropertyField('bathrooms', value)
                   }
-                >
-                  {['1', '1.5', '2', '2.5', '3', '4+'].map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </CgpNativeSelect>
-              </label>
-              <label>
-                Den
-                <CgpNativeSelect
+                  options={['1', '1.5', '2', '2.5', '3', '4+'].map((value) => ({ value, label: value }))}
+                />
+              </div>
+              <div className={styles.selectField}>
+                <span>Den</span>
+                <CgpSelect
+                  label="Den"
+                  placeholder={t('请选择')}
                   value={propertyDetails.den}
-                  onChange={(e) => setPropertyField('den', e.target.value)}
-                >
-                  {['0', '1', '2+'].map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </CgpNativeSelect>
-              </label>
+                  onChange={(value) => setPropertyField('den', value)}
+                  options={['0', '1', '2+'].map((value) => ({ value, label: value }))}
+                />
+              </div>
               <label>
                 {t('面积')}
                 <div className={styles.unitInput}>
@@ -732,55 +705,50 @@ export default function PostComposer({
                   <span>sqft</span>
                 </div>
               </label>
-              <label>
-                {t('家具')}
-                <CgpNativeSelect
+              <div className={styles.selectField}>
+                <span>{t('家具')}</span>
+                <CgpSelect
+                  label={t('家具')}
+                  placeholder={t('请选择')}
                   value={propertyDetails.furnishing}
-                  onChange={(e) =>
-                    setPropertyField('furnishing', e.target.value)
+                  onChange={(value) =>
+                    setPropertyField('furnishing', value)
                   }
-                >
-                  <option>无家具</option>
-                  <option>部分家具</option>
-                  <option>家具齐全</option>
-                </CgpNativeSelect>
-              </label>
-              <label>
-                {t('宠物')}
-                <CgpNativeSelect
+                  options={['无家具', '部分家具', '家具齐全'].map((value) => ({ value, label: t(value) }))}
+                />
+              </div>
+              <div className={styles.selectField}>
+                <span>{t('宠物')}</span>
+                <CgpSelect
+                  label={t('宠物')}
+                  placeholder={t('请选择')}
                   value={propertyDetails.pets}
-                  onChange={(e) => setPropertyField('pets', e.target.value)}
-                >
-                  <option>允许</option>
-                  <option>不允许</option>
-                  <option>需协商</option>
-                </CgpNativeSelect>
-              </label>
-              <label>
-                {t('停车位')}
-                <CgpNativeSelect
+                  onChange={(value) => setPropertyField('pets', value)}
+                  options={['允许', '不允许', '需协商'].map((value) => ({ value, label: t(value) }))}
+                />
+              </div>
+              <div className={styles.selectField}>
+                <span>{t('停车位')}</span>
+                <CgpSelect
+                  label={t('停车位')}
+                  placeholder={t('请选择')}
                   value={propertyDetails.parking}
-                  onChange={(e) => setPropertyField('parking', e.target.value)}
-                >
-                  {['0', '1', '2', '3+'].map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </CgpNativeSelect>
-              </label>
-              <label>
-                {t('最短租期')}
-                <CgpNativeSelect
+                  onChange={(value) => setPropertyField('parking', value)}
+                  options={['0', '1', '2', '3+'].map((value) => ({ value, label: value }))}
+                />
+              </div>
+              <div className={styles.selectField}>
+                <span>{t('最短租期')}</span>
+                <CgpSelect
+                  label={t('最短租期')}
+                  placeholder={t('请选择')}
                   value={propertyDetails.leaseTerm}
-                  onChange={(e) =>
-                    setPropertyField('leaseTerm', e.target.value)
+                  onChange={(value) =>
+                    setPropertyField('leaseTerm', value)
                   }
-                >
-                  <option>短租</option>
-                  <option>半年</option>
-                  <option>一年</option>
-                  <option>一年以上</option>
-                </CgpNativeSelect>
-              </label>
+                  options={['短租', '半年', '一年', '一年以上'].map((value) => ({ value, label: t(value) }))}
+                />
+              </div>
               <label>
                 {t('可入住日期')}
                 <CgpInput
@@ -791,21 +759,18 @@ export default function PostComposer({
                   }
                 />
               </label>
-              <label>
-                {t('费用包含')}
-                <CgpNativeSelect
+              <div className={styles.selectField}>
+                <span>{t('费用包含')}</span>
+                <CgpSelect
+                  label={t('费用包含')}
+                  placeholder={t('请选择')}
                   value={propertyDetails.utilities}
-                  onChange={(e) =>
-                    setPropertyField('utilities', e.target.value)
+                  onChange={(value) =>
+                    setPropertyField('utilities', value)
                   }
-                >
-                  <option>不包含</option>
-                  <option>水</option>
-                  <option>水、电</option>
-                  <option>水、电、网</option>
-                  <option>全部包含</option>
-                </CgpNativeSelect>
-              </label>
+                  options={['不包含', '水', '水、电', '水、电、网', '全部包含'].map((value) => ({ value, label: t(value) }))}
+                />
+              </div>
             </div>
           </section>
           <section className={styles.formSection}>
@@ -942,20 +907,21 @@ export default function PostComposer({
         />
       </label>
       {!!availableTopics?.length && (
-        <label>
-          {t('主题')}
-          <CgpNativeSelect
-            value={category}
-            onChange={(event) => setCategory(Number(event.target.value))}
-          >
-            {!availableTopics.some((topic) => topic.id === category) && (
-              <option value={category}>{t('原有主题')}</option>
-            )}
-            {availableTopics.map((topic) => (
-              <option key={topic.id} value={topic.id}>{topic.cate_name}</option>
-            ))}
-          </CgpNativeSelect>
-        </label>
+        <div className={styles.selectField}>
+          <span>{t('主题')}</span>
+          <CgpSelect
+            label={t('主题')}
+            placeholder={t('请选择')}
+            value={String(category)}
+            onChange={(value) => setCategory(Number(value))}
+            options={[
+              ...(!availableTopics.some((topic) => topic.id === category)
+                ? [{ value: String(category), label: t('原有主题') }]
+                : []),
+              ...availableTopics.map((topic) => ({ value: String(topic.id), label: topic.cate_name })),
+            ]}
+          />
+        </div>
       )}
       <div>
         <label>

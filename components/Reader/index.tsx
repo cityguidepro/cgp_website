@@ -48,6 +48,7 @@ export default function Documentation({
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<Record<number, boolean>>({});
   const [expanded, setExpanded] = useResponsiveSidebar(true);
+  const page = useRef<HTMLDivElement>(null);
   const catalog = useRef<HTMLDetailsElement>(null);
   const [loading, setLoading] = useState(Boolean(api));
   const language =
@@ -58,6 +59,13 @@ export default function Documentation({
       ? router.query.slug[0]
       : undefined
     : initialDocument?.slug;
+  useEffect(() => {
+    const update = () =>
+      page.current?.toggleAttribute('data-scrolled', window.scrollY > 0);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
   useEffect(() => {
     if (!api) return;
     setLoading(true);
@@ -225,6 +233,7 @@ export default function Documentation({
 
   return (
     <div
+      ref={page}
       className={`${styles.page} ${styles.readerLayout}`}
       data-channel={knowledge ? 'knowledge' : 'docs'}
       data-knowledge={knowledge}
@@ -244,6 +253,7 @@ export default function Documentation({
       </Head>
       <ReaderTopbar
         knowledge={knowledge}
+        showSearch={knowledge}
         noun={noun}
         query={query}
         onQueryChange={setQuery}

@@ -2,8 +2,11 @@
 @mixin field($border: var(--color-gray300)) {
   border: 1px solid $border;
   border-radius: var(--control-radius);
-  background-color: var(--color-main-content-bg);
+  background-color: var(--control-background);
   transition: border-color var(--duration-ui) ease, box-shadow var(--duration-ui) ease;
+  &:hover:not(:disabled, :has(:disabled)) {
+    background-color: var(--control-hover-background);
+  }
 }
 
 @mixin focus {
@@ -18,7 +21,7 @@
     outline: 0;
   }
   &:disabled {
-    background-color: var(--color-gray100);
+    background-color: var(--control-background);
     color: var(--color-gray500);
     cursor: not-allowed;
   }

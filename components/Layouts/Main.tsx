@@ -9,6 +9,7 @@ type Props = {
   children?: React.ReactNode;
   title?: React.ReactNode;
   wrapClass?: string;
+  header?: React.ReactNode;
   footer?: React.ReactNode;
 };
 
@@ -16,6 +17,7 @@ const Layout: React.FC<Props> = ({
   children,
   title,
   wrapClass = '',
+  header,
   footer,
 }) => {
   const [hasLogin, setHasLogin] = useState(false);
@@ -25,12 +27,12 @@ const Layout: React.FC<Props> = ({
   return (
     <>
       <div className={styles.main}>
-        <Header />
+        {header ?? <Header />}
 
         <div className={`main ${wrapClass}`}>{children}</div>
 
         <div className={styles.footer}>
-          <Footer />
+          {footer ?? <Footer />}
         </div>
       </div>
       {hasLogin && (

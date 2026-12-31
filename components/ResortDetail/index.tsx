@@ -84,8 +84,8 @@ function GuidePage({resort:r,resortCards}:{resort:ResortInfo;resortCards:ResortI
  }
  return <DockLayout>
   <Head><title>{r.name} · 雪场详情 | CGP 滑雪指南</title><meta name="description" content={r.summary}/></Head>
+  <SkiGuideNav/>
   <div className={'community-content '+css.page}>
-   <SkiGuideNav/>
    <header className={css.hero}>
     <ResortCover resort={r} hero/>
 

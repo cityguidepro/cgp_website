@@ -1,4 +1,5 @@
-import { CgpChoiceInput, CgpNativeSelect, CgpSelect } from '@/shared/cgp/controls';
+import { CgpChoiceInput, CgpSelect } from '@/shared/cgp/controls';
+import { PageHeader } from '@/shared/cgp/PageHeader';
 import { CourseRail, SkiRail } from './SkiRail';
 import { filterLabels } from './filterLabels';
 import Button from '@/components/Button';
@@ -428,12 +429,18 @@ export default function SkiGuidePage({
           </p>
           {activeSection==='resorts' && <>
             {filterCount>0 && <button type="button" onClick={resetFilters}>{t('清除条件')} ({filterCount})</button>}
-            <CgpNativeSelect aria-label={t('雪场排序')} value={sortBy} onChange={e=>setSortBy(e.target.value as typeof sortBy)}>
-              <option value="">{t('默认排序')}</option>
-              <option value="totalTrails">{t('雪道从多到少')}</option>
-              <option value="verticalDrop">{t('落差从大到小')}</option>
-              <option value="beginnerPercentage">{t('初级雪道占比优先')}</option>
-            </CgpNativeSelect>
+            <CgpSelect
+              className={sidebar.sort}
+              label={t('雪场排序')}
+              value={sortBy}
+              onChange={(value) => setSortBy(value as typeof sortBy)}
+              options={[
+                { value: '', label: t('默认排序') },
+                { value: 'totalTrails', label: t('雪道从多到少') },
+                { value: 'verticalDrop', label: t('落差从大到小') },
+                { value: 'beginnerPercentage', label: t('初级雪道占比优先') },
+              ]}
+            />
           </>}
           </div>
           {mapMode && (activeSection !== 'resorts' || visibleProperties.length>0) ? (
@@ -486,9 +493,8 @@ export default function SkiGuidePage({
             sidebarExpanded ? styles.mainExpanded : ''
           }`}
         >
-          <section className={styles.searchSection}>
-            <h1>{t('探索加拿大雪场')}</h1>
-            <div className={styles.searchBox}>
+          <PageHeader title={t('探索加拿大雪场')}>
+            <div>
               <div className={styles.searchRow}>
                 <SearchInput
                   value={query}
@@ -518,7 +524,7 @@ export default function SkiGuidePage({
                 ))}
               </div>
             </div>
-          </section>
+          </PageHeader>
 
           <>
             {
