@@ -13,9 +13,11 @@ import EmptyState from '@/components/EmptyState';
 import { PageHeader } from '@/shared/cgp/PageHeader';
 import styles from '@/styles/learning.module.scss';
 
-const categories = ['all', 'language', 'math', 'english', 'printables'] as const;
+const categories = ['all', 'language', 'math', 'english', 'printables', 'other'] as const;
 type Category = (typeof categories)[number];
-const resources = [
+type Material = { id: number; title: string; summary?: string; category?: string; href: string };
+
+const starterResources = [
   {
     id: 'quatrains',
     category: 'language',
@@ -27,8 +29,10 @@ const resources = [
   },
 ] satisfies { id: string; category: Exclude<Category, 'all' | 'printables'>; printable: boolean; title: string; summary: string; cover: string; href: string }[];
 
+type Resource = { id: string; category: Category; printable: boolean; title: string; summary: string; cover: string; href: string; translated?: boolean };
+
 function ResourceCard({ resource, detail = false }: {
-  resource: (typeof resources)[number];
+  resource: Resource;
   detail?: boolean;
 }) {
   const { t } = useTranslation('learning');
@@ -37,13 +41,13 @@ function ResourceCard({ resource, detail = false }: {
       {!detail && (
         <div className={styles.preview} aria-hidden="true">
           <span>PDF</span>
-          <strong>{t(resource.cover)}</strong>
+          <strong>{resource.translated ? t(resource.cover) : resource.cover}</strong>
         </div>
       )}
       <div className={styles.cardBody}>
         <div className={styles.meta}><span>{t(resource.category)}</span><span>PDF</span></div>
-        <h3>{t(resource.title)}</h3>
-        <p>{t(resource.summary)}</p>
+        <h3>{resource.translated ? t(resource.title) : resource.title}</h3>
+        <p>{resource.translated ? t(resource.summary) : resource.summary}</p>
         <div className={styles.cardFooter}>
           <span>{t('free')}</span>
           <CgpButtonLink href={resource.href} download size="sm">{t('download')}</CgpButtonLink>
@@ -53,11 +57,30 @@ function ResourceCard({ resource, detail = false }: {
   );
 }
 
-export default function LearningHome() {
+export default function LearningHome({ materials }: { materials: Material[] | null }) {
   const { t } = useTranslation('learning');
   const [category, setCategory] = useState<Category>('all');
   const [view, setView] = useState<'cards' | 'list'>('cards');
   const [selectedId, setSelectedId] = useState<string>();
+  const resources: Resource[] = materials === null
+    ? starterResources.map((resource) => ({ ...resource, translated: true }))
+    : materials.map((material): Resource => {
+        const starter = starterResources.find((resource) =>
+          new URL(material.href).pathname === new URL(resource.href, 'https://cityguidepro.ca').pathname &&
+          material.title === '小学必背24首五言绝句 · A4打印版' &&
+          material.summary === '适合小学阶段背诵与打印使用的古诗资料。',
+        );
+        return {
+          id: `material-${material.id}`,
+          title: starter?.title ?? material.title,
+          summary: starter?.summary ?? material.summary ?? '',
+          cover: starter?.cover ?? material.title,
+          href: material.href,
+          category: categories.find((item) => item === material.category) || 'other',
+          printable: Boolean(starter?.printable || material.category === 'printables'),
+          translated: Boolean(starter),
+        };
+      });
   const visible = resources.filter((resource) =>
     category === 'all' || category === resource.category ||
     (category === 'printables' && resource.printable),
@@ -108,7 +131,7 @@ export default function LearningHome() {
                       onClick={() => setSelectedId(resource.id)}>
                       <FileText size={22} aria-hidden="true" />
                       <span>
-                        <strong>{t(resource.title)}</strong>
+                        <strong>{resource.translated ? t(resource.title) : resource.title}</strong>
                         <small>{t(resource.category)} · PDF</small>
                       </span>
                     </button>
@@ -126,6 +149,15 @@ export default function LearningHome() {
   );
 }
 
-export const getStaticProps: GetStaticProps = async ({ locale }) => ({
-  props: await serverSideTranslations(locale ?? 'cn', ['common', 'learning']),
-});
+export const getStaticProps: GetStaticProps = async ({ locale }) => {
+  const hub = process.env.CGP_LEARN_HUB || (process.env.NODE_ENV === 'development'
+    ? 'http://127.0.0.1:3021' : 'https://admin.cityguidepro.ca');
+  let materials: Material[] | null = null;
+  try {
+    const response = await fetch(new URL('/api/learning-catalog', hub), { signal: AbortSignal.timeout(4000) });
+    if (response.ok) materials = (await response.json()).materials ?? null;
+  } catch {
+    // Keep the bundled starter PDF available during a catalog outage.
+  }
+  return { props: { ...await serverSideTranslations(locale ?? 'cn', ['common', 'learning']), materials }, revalidate: 60 };
+};
