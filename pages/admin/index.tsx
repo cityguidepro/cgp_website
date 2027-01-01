@@ -780,9 +780,12 @@ export default function Admin({ authenticated }: Props) {
     </div>
   );
 }
-export const getServerSideProps: GetServerSideProps = async () => ({
-  redirect: {
-    destination: 'https://admin.cityguidepro.ca/admin',
-    permanent: false,
+export const getServerSideProps: GetServerSideProps<Props> = async ({
+  req,
+}) => ({
+  props: {
+    authenticated:
+      Boolean(adminSessionToken()) &&
+      req.cookies['cgp-admin-session'] === adminSessionToken(),
   },
 });
