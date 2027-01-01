@@ -96,7 +96,11 @@ const CardLogin: React.FC<Props> = ({ children, expand, next, showSocialLogin = 
         return;
       }
       if (register.password.length < 8) {
-        setFormError('密码至少需要 8 个字符');
+        setFormError(t('密码规则长度'));
+        return;
+      }
+      if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d\s])/.test(register.password)) {
+        setFormError(t('密码规则复杂度'));
         return;
       }
       if (!/^\S+@\S+\.\S+$/.test(register.email.trim())) {
