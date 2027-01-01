@@ -5,6 +5,7 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useTranslation } from 'next-i18next';
 import DockLayout from '@/components/Dock/Layout';
 import Card from '@/components/Card';
+import { CgpButtonLink } from '@/shared/cgp/controls';
 import { Switch } from '@/shared/cgp/Switch';
 import { FileText } from '@/components/icons';
 import { PillTabs, PillTab } from '@/components/PillTabs';
@@ -14,7 +15,7 @@ import styles from '@/styles/learning.module.scss';
 
 const categories = ['all', 'language', 'math', 'english', 'printables', 'other'] as const;
 type Category = (typeof categories)[number];
-type Material = { id: number; title: string; summary?: string; category?: string; images: string[] };
+type Material = { id: number; title: string; summary?: string; category?: string; images: string[]; pdfUrl?: string | null };
 
 const starterResources = [
   {
@@ -25,10 +26,11 @@ const starterResources = [
     summary: 'poemsSummary',
     cover: 'poemsCover',
     images: [] as string[],
+    pdfUrl: '/小学必背24首五言绝句-A4打印版.pdf',
   },
-] satisfies { id: string; category: Exclude<Category, 'all' | 'printables'>; printable: boolean; title: string; summary: string; cover: string; images: string[] }[];
+] satisfies { id: string; category: Exclude<Category, 'all' | 'printables'>; printable: boolean; title: string; summary: string; cover: string; images: string[]; pdfUrl?: string | null }[];
 
-type Resource = { id: string; category: Category; printable: boolean; title: string; summary: string; cover: string; images: string[]; translated?: boolean };
+type Resource = { id: string; category: Category; printable: boolean; title: string; summary: string; cover: string; images: string[]; pdfUrl?: string | null; translated?: boolean };
 
 function ResourceCard({ resource, detail = false }: {
   resource: Resource;
@@ -53,6 +55,11 @@ function ResourceCard({ resource, detail = false }: {
         <div className={styles.meta}><span>{t(resource.category)}</span></div>
         <h3>{resource.translated ? t(resource.title) : resource.title}</h3>
         <p>{resource.translated ? t(resource.summary) : resource.summary}</p>
+        {resource.pdfUrl && (
+          <div>
+            <CgpButtonLink href={resource.pdfUrl} download size="sm">{t('download')}</CgpButtonLink>
+          </div>
+        )}
       </div>
     </Card>
   );
@@ -77,6 +84,7 @@ export default function LearningHome({ materials }: { materials: Material[] | nu
           summary: starter?.summary ?? material.summary ?? '',
           cover: starter?.cover ?? material.title,
           images: material.images,
+          pdfUrl: material.pdfUrl,
           category: categories.find((item) => item === material.category) || 'other',
           printable: Boolean(starter?.printable || material.category === 'printables'),
           translated: Boolean(starter),
@@ -159,7 +167,7 @@ export const getStaticProps: GetStaticProps = async ({ locale }) => {
     if (response.ok) {
       const result = (await response.json()).materials as (Omit<Material, 'images'> & { imageCount?: number })[] | undefined;
       materials = result?.map(({ imageCount, ...material }) => ({
-        id: material.id, title: material.title, summary: material.summary ?? '', category: material.category ?? 'other',
+        id: material.id, title: material.title, summary: material.summary ?? '', category: material.category ?? 'other', pdfUrl: material.pdfUrl ?? null,
         images: Array.from({ length: Math.min(imageCount ?? 0, 8) }, (_, index) =>
           new URL(`/api/learning-catalog?id=${material.id}&image=${index}`, hub).href),
       })) ?? null;
