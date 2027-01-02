@@ -95,9 +95,9 @@ export const img = {
 
 export const article = {
   /** Explore 公开帖子列表 */
-  getArticleList(params: { before_id?: number; view?: 'home-cards'; news_section?: 'local' | 'commerce'; exclude_rss?: 1; exclude_xhs?: 1; following?: 1; favorites?: 1; limit?: number; content_kind?: string; author_domain?: string; keyword?: string; cate_id?: number } = {}) {
+  getArticleList(params: { before_id?: number; view?: 'home-cards'; news_section?: 'local' | 'commerce'; exclude_rss?: 1; exclude_xhs?: 1; following?: 1; favorites?: 1; limit?: number; content_kind?: string; author_domain?: string; keyword?: string; cate_id?: number } = {}, signal?: AbortSignal) {
     const path = '/article/getArticleList';
-    return get<API.GetArticleListResp>(path, params);
+    return get<API.GetArticleListResp>(path, params, {}, undefined, signal);
   },
   /**
    * getUserArticleList - 获取动态
@@ -137,9 +137,9 @@ export const article = {
   /**
    * articleDetail - 文章详情
    */
-  articleDetail(data: API.ArticleDetailReq) {
+  articleDetail(data: API.ArticleDetailReq, signal?: AbortSignal) {
     const path = '/article/articleDetail';
-    return post<API.ArticleDetailResp>(path, data);
+    return post<API.ArticleDetailResp>(path, data, {}, undefined, signal);
   },
 };
 export const category = {

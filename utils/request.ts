@@ -25,6 +25,7 @@ export async function request<T>(
   params: API.Obj,
   headers: API.Obj,
   body?: API.Obj,
+  signal?: AbortSignal,
 ): Promise<TResponse<T>> {
   if (!process.env.NEXT_PUBLIC_API_URL) {
     return { code: -1, msg: '尚未配置社区 API', data: {} as T };
@@ -32,6 +33,7 @@ export async function request<T>(
   let url = `${process.env.NEXT_PUBLIC_API_URL}${path}`;
   let options: any = {
     method,
+    signal,
     headers: {
       ...(typeof window !== 'undefined' ? authHeaders(String(getCookie(TOKEN_NAME) || '')) : {}),
       ...headers,
@@ -118,13 +120,14 @@ type TCustomRequest = <T = any>(
   params?: API.Obj,
   headers?: API.Obj,
   body?: API.Obj,
+  signal?: AbortSignal,
 ) => Promise<TResponse<T>>;
 
-export const get: TCustomRequest = (path, params = {}, headers = {}) =>
-  request(HttpProtocol.GET, path, params, headers);
+export const get: TCustomRequest = (path, params = {}, headers = {}, body, signal) =>
+  request(HttpProtocol.GET, path, params, headers, body, signal);
 
-export const post: TCustomRequest = (path, params = {}, headers = {}, body) =>
-  request(HttpProtocol.POST, path, params, headers, body);
+export const post: TCustomRequest = (path, params = {}, headers = {}, body, signal) =>
+  request(HttpProtocol.POST, path, params, headers, body, signal);
 
 export const put: TCustomRequest = (path, params = {}, headers = {}) =>
   request(HttpProtocol.PUT, path, params, headers);

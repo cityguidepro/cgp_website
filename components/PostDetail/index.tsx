@@ -4,6 +4,7 @@ import usePublishedPosts from '@/hooks/usePublishedPosts';
 import ManagePost from '@/components/PostComments/ManagePost';
 import OfficialBadge from '@/components/OfficialBadge';
 import { useSidebarExpanded } from '@/components/Dock/Layout';
+import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -50,18 +51,22 @@ function RelatedPosts({ topicId, postId }: { topicId: number; postId: string }) 
   );
 }
 
-export default function PostDetail() {
+type Neighbor = { id: number; article_title: string };
+type Neighbors = { previous?: Neighbor | null; next?: Neighbor | null };
+
+export type InitialPost = { post: DemoPost; neighbors: Neighbors };
+
+export default function PostDetail({ initial }: { initial: InitialPost | null }) {
   const router = useRouter();
   const user = useAtomValue(userAtom);
   const { t } = useTranslation('common');
-  const [post, setPost] = useState<DemoPost | null>(null);
-  type Neighbor={id:number;article_title:string};
-  const [neighbors,setNeighbors]=useState<{previous?:Neighbor;next?:Neighbor}>({});
+  const [post, setPost] = useState<DemoPost | null>(initial?.post ?? null);
+  const [neighbors, setNeighbors] = useState<Neighbors>(initial?.neighbors ?? {});
   const note = post?.official && redNoteId(post.authorDomain) ? noteText(post.content) : null;
-  const [isLoadingPost, setIsLoadingPost] = useState(true);
+  const [isLoadingPost, setIsLoadingPost] = useState(!initial);
   const [loadError, setLoadError] = useState(false);
-  const [isServerPost, setIsServerPost] = useState(false);
-  const [serverArticleId, setServerArticleId] = useState<number | null>(null);
+  const [isServerPost, setIsServerPost] = useState(Boolean(initial));
+  const [serverArticleId, setServerArticleId] = useState<number | null>(initial ? Number(initial.post.id) : null);
   const [votes, setVotes] = useState(0);
   const [voted, setVoted] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -77,7 +82,7 @@ export default function PostDetail() {
     t('社区用户'),
   );
   useEffect(() => {
-    if (!router.isReady) return;
+    if (!router.isReady || initial) return;
     let active = true;
     setIsLoadingPost(true);
     setLoadError(false);
@@ -129,7 +134,7 @@ export default function PostDetail() {
     return () => {
       active = false;
     };
-  }, [router.isReady, router.query.id, router.locale]);
+  }, [initial, router.isReady, router.query.id, router.locale]);
 
   useEffect(() => {
     if (!serverArticleId) return;
@@ -201,6 +206,10 @@ export default function PostDetail() {
 
   return (
     <div className={sidebarExpanded ? styles.page : styles.pageCollapsed}>
+      <Head>
+        <title>{post ? `${post.title} · CityGuidePro` : `${t('帖子详情')} · CityGuidePro`}</title>
+        {post?.description && <meta name="description" content={post.description} />}
+      </Head>
       <main className={styles.article}>
         <Breadcrumbs
           title={post?.title || t('帖子详情')}
@@ -266,7 +275,10 @@ export default function PostDetail() {
                 </div>
               )}
               {post.createTime ? (
-                <time dateTime={new Date(post.createTime * 1000).toISOString()}>
+                <time
+                  dateTime={new Date(post.createTime * 1000).toISOString()}
+                  suppressHydrationWarning
+                >
                   {post.rssSource?.publishedAt
                     ? new Date(post.createTime * 1000).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
                     : new Date(post.createTime * 1000).toLocaleDateString()}
