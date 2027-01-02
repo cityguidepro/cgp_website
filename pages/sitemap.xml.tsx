@@ -1,20 +1,27 @@
 import type { GetServerSideProps } from 'next';
-import { article } from '@api';
 import { channels, origin } from '@/utils/seo';
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   const paths = new Set(channels);
-  const [docs, knowledge, posts] = await Promise.allSettled([
-    addPublishedDocuments(paths, 'docs'),
-    addPublishedDocuments(paths, 'knowledge'),
-    addPublishedPosts(paths),
-  ]);
-  const incomplete = [docs, knowledge, posts].some((result) => result.status === 'rejected');
-  if (incomplete) console.warn('Sitemap could not load all public content feeds');
+  try {
+    await Promise.all([
+      addPublishedDocuments(paths, 'docs'),
+      addPublishedDocuments(paths, 'knowledge'),
+      addPublishedPosts(paths),
+    ]);
+    if (paths.size > 50_000) throw new Error('Sitemap URL limit exceeded');
+  } catch (error) {
+    console.warn('Sitemap generation failed', error);
+    res.statusCode = 503;
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Retry-After', '60');
+    res.end('Sitemap temporarily unavailable');
+    return { props: {} };
+  }
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-  res.setHeader('Cache-Control', incomplete ? 'no-store' : 'public, s-maxage=300, stale-while-revalidate=600');
+  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
   res.end('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    Array.from(paths, path => '<url><loc>' + origin + '/' + path + '/</loc></url>').join('\n') +
+    Array.from(paths).sort().map(path => '<url><loc>' + origin + '/' + path + '/</loc></url>').join('\n') +
     '\n</urlset>');
   return { props: {} };
 };
@@ -38,21 +45,43 @@ async function addPublishedDocuments(paths: Set<string>, section: 'docs' | 'know
 
 async function addPublishedPosts(paths: Set<string>) {
   if (!process.env.NEXT_PUBLIC_API_URL) return;
-  const signal = AbortSignal.timeout(8000);
-  const limit = 50;
-  let beforeId: number | undefined;
-  // Keep the synchronous sitemap bounded on larger feeds.
-  for (let page = 0; page < 10; page++) {
-    const response = await article.getArticleList({ content_kind: 'feed', limit, before_id: beforeId }, signal);
-    const rows = response.data?.article_list;
-    if (response.code !== 0 || !Array.isArray(rows)) throw new Error('Public post feed unavailable');
-    for (const row of rows) {
-      if (/^[1-9]\d*$/.test(String(row.id))) paths.add(`post/${row.id}`);
+  const endpoint = new URL(process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, '') + '/article/sitemapPosts');
+  const deadline = Date.now() + 25_000;
+  let beforeId: number | null = null;
+  do {
+    if (beforeId !== null) endpoint.searchParams.set('before_id', String(beforeId));
+    const { ids, next_before_id } = await loadPostPage(endpoint, deadline);
+    if (!Array.isArray(ids) || ids.length > 1000) throw new Error('Invalid sitemap post page');
+
+    let previousId = beforeId ?? Infinity;
+    for (const id of ids) {
+      if (!Number.isSafeInteger(id) || id <= 0 || id >= previousId)
+        throw new Error('Invalid sitemap post order');
+      paths.add(`post/${id}`);
+      previousId = id;
     }
-    if (rows.length < limit) return;
-    const nextId = Number(rows[rows.length - 1].id);
-    if (!Number.isSafeInteger(nextId) || nextId <= 0 || nextId === beforeId)
-      throw new Error('Invalid public post feed cursor');
-    beforeId = nextId;
+    if (paths.size > 50_000) throw new Error('Sitemap URL limit exceeded');
+    if (next_before_id !== null && (ids.length === 0 || next_before_id !== previousId))
+      throw new Error('Invalid sitemap post cursor');
+    beforeId = next_before_id;
+  } while (beforeId !== null);
+}
+
+async function loadPostPage(endpoint: URL, deadline: number) {
+  for (let attempt = 0; ; attempt++) {
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) break;
+    try {
+      const response = await fetch(endpoint, {
+        signal: AbortSignal.timeout(Math.min(remaining, 8000)),
+        redirect: 'error',
+      });
+      if (response.ok) return await response.json();
+      if (response.status < 500 && response.status !== 429) break;
+    } catch (error) {
+      if (attempt > 0 || Date.now() >= deadline) throw error;
+    }
+    if (attempt > 0 || Date.now() >= deadline) break;
   }
+  throw new Error('Sitemap post feed unavailable');
 }
